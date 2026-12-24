@@ -134,7 +134,7 @@ A language model may recognise late columns from their names. Ministral 3 3B, an
 |---|---|---|---|---|
 | SBA 7(a), loans of 2013 to 2019 | 3 of 6 | 6 of 6 | 0.92 / 0.61 | 0.73 / 0.71 |
 | SBA 7(a), loans of 2020 to 2024 | 1 of 2 | 2 of 2 | 0.89 / 0.75 | 0.77 / 0.76 |
-| LendingClub, personal loans | 1 of 12 | 12 of 12 | 1.00 / 0.77 | 0.75 / 0.75 |
+| LendingClub, personal loans | 1 of 12 | 12 of 12 | 1.00 / 0.78 | 0.75 / 0.75 |
 | Kickstarter projects, winter 2026 | 6 of 15 | 15 of 15 | 1.00 / 0.49 | 0.75 / 0.76 |
 | NASA planet candidates, Exoplanet Archive | 1 of 1 | 1 of 1 | 0.90 / 0.90 | 0.86 / 0.86 |
 | NASA planet candidates, ExoFOP table | 13 of 32 | 31 of 32 | 1.00 / 0.30 | 0.89 / 0.86 |
