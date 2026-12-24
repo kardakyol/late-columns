@@ -12,6 +12,8 @@
     "failed",
     "canceled"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "successful": 965,
     "failed": 140,
@@ -562,13 +564,13 @@
     },
     {
       "column": "source_url",
-      "verdict": "until_outcome",
+      "verdict": "with_outcome",
       "changed": {
-        "successful": 0.342,
-        "failed": 0.4929,
+        "successful": 0.142,
+        "failed": 0.4786,
         "canceled": 0.6667,
-        "open": 0.4235,
-        "closed before": 0.1454
+        "open": 0.1618,
+        "closed before": 0.0872
       },
       "filled": {
         "successful": 0.0,
@@ -739,6 +741,38 @@
         "open": 0.0265,
         "closed before": 0.0
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "successful",
+      "n_rows": 55980,
+      "missing": 17422
+    },
+    {
+      "outcome": "failed",
+      "n_rows": 26235,
+      "missing": 15783
+    },
+    {
+      "outcome": "canceled",
+      "n_rows": 3384,
+      "missing": 1782
+    },
+    {
+      "outcome": "live",
+      "n_rows": 2633,
+      "missing": 1179
+    },
+    {
+      "outcome": "submitted",
+      "n_rows": 5351,
+      "missing": 534
+    },
+    {
+      "outcome": "started",
+      "n_rows": 1535,
+      "missing": 174
     }
   ]
 }

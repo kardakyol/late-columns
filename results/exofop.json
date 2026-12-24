@@ -20,6 +20,8 @@
     "FP",
     "FA"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "CP": 456,
     "KP": 11,
@@ -1129,5 +1131,6 @@
         "closed before": 0.0814
       }
     }
-  ]
+  ],
+  "missing_rows": []
 }

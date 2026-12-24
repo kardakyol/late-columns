@@ -1,0 +1,64 @@
+{
+  "extracts": [
+    {
+      "extract": "foia-7a-fy2010-fy2019-asof-250930_sample.csv",
+      "date": "2025-09-30",
+      "file": "sba_2026.parquet",
+      "n_official": 500,
+      "n_loans": 185,
+      "n_same_term": 184,
+      "n_failed": 32,
+      "n_failed_same_term": 32
+    },
+    {
+      "extract": "foia-7a-fy2020-present-asof-250930_sample.csv",
+      "date": "2025-09-30",
+      "file": "sba_2026_panel.parquet",
+      "n_official": 500,
+      "n_loans": 438,
+      "n_same_term": 436,
+      "n_failed": 6,
+      "n_failed_same_term": 6
+    },
+    {
+      "extract": "FOIA_7a_FY2010_FY2019_asof_260930.csv",
+      "date": "2026-09-30",
+      "file": "sba_2026.parquet",
+      "n_official": 87,
+      "n_loans": 27,
+      "n_same_term": 26,
+      "n_failed": 6,
+      "n_failed_same_term": 6
+    },
+    {
+      "extract": "FOIA_7a_FY2020_Present_asof_260930.csv",
+      "date": "2026-09-30",
+      "file": "sba_2026_panel.parquet",
+      "n_official": 85,
+      "n_loans": 71,
+      "n_same_term": 70,
+      "n_failed": 1,
+      "n_failed_same_term": 1
+    },
+    {
+      "extract": "FOIA_7a_FY2020_Present_subset.csv",
+      "date": "2026-09-30",
+      "file": "sba_2026_panel.parquet",
+      "n_official": 48,
+      "n_loans": 43,
+      "n_same_term": 42,
+      "n_failed": 9,
+      "n_failed_same_term": 9
+    }
+  ],
+  "terms": {
+    "CHGOFF": {
+      "n_loans": 55,
+      "n_unusual": 52
+    },
+    "PIF": {
+      "n_loans": 521,
+      "n_unusual": 66
+    }
+  }
+}

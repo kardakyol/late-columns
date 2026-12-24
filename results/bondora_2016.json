@@ -19,6 +19,8 @@
     "repaid",
     "defaulted"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "repaid": 1755,
     "defaulted": 2840,
@@ -1516,7 +1518,7 @@
     },
     {
       "column": "PrincipalWriteOffs",
-      "verdict": "with_outcome",
+      "verdict": "stable",
       "changed": {
         "repaid": 0.0023,
         "defaulted": 0.0144,
@@ -1689,6 +1691,13 @@
         "open": 0.1166,
         "closed before": 0.0003
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "running",
+      "n_rows": 12126,
+      "missing": 2
     }
   ]
 }

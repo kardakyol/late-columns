@@ -80,6 +80,12 @@
     "FP",
     "FA"
   ],
+  "no_new_rows": [
+    "KP"
+  ],
+  "not_final": [
+    "KP"
+  ],
   "n_rows": {
     "CP": 138,
     "FP": 108,
@@ -520,5 +526,6 @@
         "closed before": 0.0
       }
     }
-  ]
+  ],
+  "missing_rows": []
 }

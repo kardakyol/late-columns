@@ -14,6 +14,13 @@
     "Closed",
     "Untimely response"
   ],
+  "no_new_rows": [
+    "Closed with relief",
+    "Closed without relief"
+  ],
+  "not_final": [
+    "Untimely response"
+  ],
   "n_rows": {
     "Closed with monetary relief": 116,
     "Closed with explanation": 2397,
@@ -331,6 +338,33 @@
         "open": 0.0,
         "closed before": 0.0523
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "In progress",
+      "n_rows": 3078,
+      "missing": 56
+    },
+    {
+      "outcome": "Untimely response",
+      "n_rows": 2152,
+      "missing": 36
+    },
+    {
+      "outcome": "Closed with explanation",
+      "n_rows": 296528,
+      "missing": 7
+    },
+    {
+      "outcome": "Closed",
+      "n_rows": 10102,
+      "missing": 3
+    },
+    {
+      "outcome": "Closed with non-monetary relief",
+      "n_rows": 53365,
+      "missing": 1
     }
   ]
 }

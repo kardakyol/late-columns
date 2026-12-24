@@ -11,6 +11,8 @@
     "repaid",
     "defaulted"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "repaid": 2926,
     "defaulted": 5083,
@@ -1794,5 +1796,6 @@
         "closed before": 0.058
       }
     }
-  ]
+  ],
+  "missing_rows": []
 }

@@ -21,6 +21,10 @@
     "ipo",
     "closed"
   ],
+  "no_new_rows": [],
+  "not_final": [
+    "ipo"
+  ],
   "n_rows": {
     "acquired": 1271,
     "ipo": 374,
@@ -208,6 +212,28 @@
         "open": 0.0039,
         "closed before": 0.0029
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "operating",
+      "n_rows": 15140,
+      "missing": 822
+    },
+    {
+      "outcome": "acquired",
+      "n_rows": 1672,
+      "missing": 18
+    },
+    {
+      "outcome": "closed",
+      "n_rows": 553,
+      "missing": 17
+    },
+    {
+      "outcome": "ipo",
+      "n_rows": 344,
+      "missing": 12
     }
   ]
 }

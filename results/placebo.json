@@ -1,0 +1,68 @@
+{
+  "tables": [
+    "sba",
+    "sba_later",
+    "lendingclub",
+    "lendingclub_later",
+    "kickstarter_2026",
+    "kickstarter_2025",
+    "kickstarter_2023",
+    "bondora_2016",
+    "bondora_2017",
+    "bondora_2018",
+    "complaints",
+    "world_bank",
+    "nfl_2025",
+    "nfl_2024"
+  ],
+  "group_sizes": {
+    "20": {
+      "single_interval": {
+        "tables_with_a_false_alarm": 0.1416,
+        "worst_pair": 0.345,
+        "false_alarms_per_100_columns": 0.3708
+      },
+      "used_rule": {
+        "tables_with_a_false_alarm": 0.0047,
+        "worst_pair": 0.014,
+        "false_alarms_per_100_columns": 0.0132
+      }
+    },
+    "50": {
+      "single_interval": {
+        "tables_with_a_false_alarm": 0.0521,
+        "worst_pair": 0.123,
+        "false_alarms_per_100_columns": 0.1533
+      },
+      "used_rule": {
+        "tables_with_a_false_alarm": 0.0037,
+        "worst_pair": 0.01,
+        "false_alarms_per_100_columns": 0.0117
+      }
+    },
+    "200": {
+      "single_interval": {
+        "tables_with_a_false_alarm": 0.0031,
+        "worst_pair": 0.013,
+        "false_alarms_per_100_columns": 0.0079
+      },
+      "used_rule": {
+        "tables_with_a_false_alarm": 0.0001,
+        "worst_pair": 0.001,
+        "false_alarms_per_100_columns": 0.0006
+      }
+    },
+    "1000": {
+      "single_interval": {
+        "tables_with_a_false_alarm": 0.0,
+        "worst_pair": 0.0,
+        "false_alarms_per_100_columns": 0.0
+      },
+      "used_rule": {
+        "tables_with_a_false_alarm": 0.0,
+        "worst_pair": 0.0,
+        "false_alarms_per_100_columns": 0.0
+      }
+    }
+  }
+}

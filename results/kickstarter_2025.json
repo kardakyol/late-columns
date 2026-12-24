@@ -12,6 +12,8 @@
     "failed",
     "canceled"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "successful": 1309,
     "failed": 632,
@@ -24,10 +26,10 @@
       "column": "backers_count",
       "verdict": "with_outcome",
       "changed": {
-        "successful": 0.9725,
+        "successful": 0.974,
         "failed": 0.7864,
         "canceled": 0.549,
-        "open": 0.7299,
+        "open": 0.7277,
         "closed before": 0.0043
       },
       "filled": {
@@ -58,7 +60,7 @@
     },
     {
       "column": "category",
-      "verdict": "until_outcome",
+      "verdict": "stable",
       "changed": {
         "successful": 0.0122,
         "failed": 0.0032,
@@ -78,10 +80,10 @@
       "column": "converted_pledged_amount",
       "verdict": "with_outcome",
       "changed": {
-        "successful": 0.9885,
+        "successful": 0.9893,
         "failed": 0.8354,
         "canceled": 0.6078,
-        "open": 0.8013,
+        "open": 0.7991,
         "closed before": 0.0043
       },
       "filled": {
@@ -222,10 +224,10 @@
       "column": "current_currency",
       "verdict": "stable",
       "changed": {
-        "successful": 0.0015,
+        "successful": 0.0069,
         "failed": 0.0,
-        "canceled": 0.0196,
-        "open": 0.0089,
+        "canceled": 0.0588,
+        "open": 0.0112,
         "closed before": 0.0
       },
       "filled": {
@@ -276,9 +278,9 @@
       "column": "fx_rate",
       "verdict": "always",
       "changed": {
-        "successful": 0.4354,
+        "successful": 0.4385,
         "failed": 0.4842,
-        "canceled": 0.3333,
+        "canceled": 0.3725,
         "open": 0.471,
         "closed before": 0.3484
       },
@@ -384,10 +386,10 @@
       "column": "is_starrable",
       "verdict": "with_outcome",
       "changed": {
-        "successful": 0.9924,
+        "successful": 0.9931,
         "failed": 0.9921,
         "canceled": 1.0,
-        "open": 0.0179,
+        "open": 0.0156,
         "closed before": 0.0
       },
       "filled": {
@@ -456,7 +458,7 @@
       "column": "percent_funded",
       "verdict": "with_outcome",
       "changed": {
-        "successful": 0.9824,
+        "successful": 0.984,
         "failed": 0.8038,
         "canceled": 0.549,
         "open": 0.7634,
@@ -475,7 +477,7 @@
       "verdict": "until_outcome",
       "changed": {
         "successful": 0.1429,
-        "failed": 0.0348,
+        "failed": 0.0364,
         "canceled": 0.1176,
         "open": 0.0781,
         "closed before": 0.0001
@@ -492,7 +494,7 @@
       "column": "pledged",
       "verdict": "with_outcome",
       "changed": {
-        "successful": 0.9824,
+        "successful": 0.984,
         "failed": 0.8038,
         "canceled": 0.549,
         "open": 0.7634,
@@ -529,10 +531,10 @@
       "verdict": "with_outcome",
       "changed": {
         "successful": 0.259,
-        "failed": 0.0348,
+        "failed": 0.0364,
         "canceled": 0.1176,
         "open": 0.0781,
-        "closed before": 0.003
+        "closed before": 0.0029
       },
       "filled": {
         "successful": 0.0,
@@ -562,13 +564,13 @@
     },
     {
       "column": "source_url",
-      "verdict": "until_outcome",
+      "verdict": "with_outcome",
       "changed": {
-        "successful": 0.6432,
-        "failed": 0.6709,
-        "canceled": 0.7451,
-        "open": 0.6071,
-        "closed before": 0.085
+        "successful": 0.204,
+        "failed": 0.4858,
+        "canceled": 0.6471,
+        "open": 0.0536,
+        "closed before": 0.0038
       },
       "filled": {
         "successful": 0.0,
@@ -636,10 +638,10 @@
       "column": "static_usd_rate",
       "verdict": "stable",
       "changed": {
-        "successful": 0.0031,
+        "successful": 0.0046,
         "failed": 0.0016,
         "canceled": 0.0,
-        "open": 0.0,
+        "open": 0.0022,
         "closed before": 0.0
       },
       "filled": {
@@ -690,8 +692,8 @@
       "column": "usd_pledged",
       "verdict": "with_outcome",
       "changed": {
-        "successful": 0.9824,
-        "failed": 0.8038,
+        "successful": 0.984,
+        "failed": 0.8054,
         "canceled": 0.549,
         "open": 0.7634,
         "closed before": 0.0043
@@ -708,17 +710,17 @@
       "column": "usd_type",
       "verdict": "stable",
       "changed": {
-        "successful": 0.0015,
+        "successful": 0.0069,
         "failed": 0.0,
-        "canceled": 0.0196,
-        "open": 0.0089,
+        "canceled": 0.0588,
+        "open": 0.0112,
         "closed before": 0.0
       },
       "filled": {
-        "successful": 0.0015,
+        "successful": 0.0069,
         "failed": 0.0,
-        "canceled": 0.0196,
-        "open": 0.0089,
+        "canceled": 0.0588,
+        "open": 0.0112,
         "closed before": 0.0
       }
     },
@@ -739,6 +741,38 @@
         "open": 0.0223,
         "closed before": 0.0
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "successful",
+      "n_rows": 113652,
+      "missing": 1436
+    },
+    {
+      "outcome": "failed",
+      "n_rows": 72924,
+      "missing": 1013
+    },
+    {
+      "outcome": "live",
+      "n_rows": 2945,
+      "missing": 505
+    },
+    {
+      "outcome": "submitted",
+      "n_rows": 6547,
+      "missing": 187
+    },
+    {
+      "outcome": "canceled",
+      "n_rows": 9124,
+      "missing": 131
+    },
+    {
+      "outcome": "started",
+      "n_rows": 846,
+      "missing": 22
     }
   ]
 }

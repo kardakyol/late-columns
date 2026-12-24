@@ -73,6 +73,8 @@
     "Fully Paid",
     "Charged Off"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "Fully Paid": 12515,
     "Charged Off": 1533,
@@ -800,5 +802,6 @@
         "closed before": 0.0
       }
     }
-  ]
+  ],
+  "missing_rows": []
 }

@@ -1,0 +1,2573 @@
+[
+  {
+    "project": "eclipse",
+    "year": 2002,
+    "n_rows": {
+      "FIXED": 1259,
+      "DUPLICATE": 232,
+      "INVALID": 496,
+      "LATER": 193,
+      "REMIND": 3,
+      "WONTFIX": 506,
+      "WORKSFORME": 399,
+      "open": 512,
+      "closed before": 2351
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "until_outcome",
+      "bug_status": "with_outcome",
+      "cc": "until_outcome",
+      "component": "until_outcome",
+      "op_sys": "stable",
+      "priority": "until_outcome",
+      "product": "always",
+      "severity": "until_outcome",
+      "short_desc": "until_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.3131,
+        "same_edit": 0.0,
+        "after": 0.0136
+      },
+      "bug_status": {
+        "before": 0.2063,
+        "same_edit": 1.0,
+        "after": 0.0903
+      },
+      "cc": {
+        "before": 0.0972,
+        "same_edit": 0.0146,
+        "after": 0.0236
+      },
+      "component": {
+        "before": 0.0372,
+        "same_edit": 0.0006,
+        "after": 0.0023
+      },
+      "op_sys": {
+        "before": 0.0036,
+        "same_edit": 0.0013,
+        "after": 0.0003
+      },
+      "priority": {
+        "before": 0.1752,
+        "same_edit": 0.0117,
+        "after": 0.0016
+      },
+      "product": {
+        "before": 0.0139,
+        "same_edit": 0.0,
+        "after": 0.0
+      },
+      "severity": {
+        "before": 0.0282,
+        "same_edit": 0.0026,
+        "after": 0.01
+      },
+      "short_desc": {
+        "before": 0.067,
+        "same_edit": 0.0026,
+        "after": 0.013
+      },
+      "version": {
+        "before": 0.0042,
+        "same_edit": 0.001,
+        "after": 0.0
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.729,
+        0.711,
+        0.746
+      ],
+      "all_columns": [
+        0.626,
+        0.608,
+        0.645
+      ],
+      "without_late": [
+        0.556,
+        0.535,
+        0.578
+      ],
+      "old_values": [
+        0.658,
+        0.639,
+        0.675
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.571,
+        0.551,
+        0.592
+      ],
+      "without_late": [
+        0.517,
+        0.496,
+        0.54
+      ],
+      "old_values": [
+        0.548,
+        0.527,
+        0.571
+      ]
+    }
+  },
+  {
+    "project": "eclipse",
+    "year": 2003,
+    "n_rows": {
+      "FIXED": 1313,
+      "DUPLICATE": 314,
+      "INVALID": 116,
+      "LATER": 308,
+      "REMIND": 4,
+      "WONTFIX": 315,
+      "WORKSFORME": 326,
+      "open": 2376,
+      "closed before": 22084
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "until_outcome",
+      "bug_status": "with_outcome",
+      "cc": "until_outcome",
+      "component": "until_outcome",
+      "op_sys": "stable",
+      "priority": "until_outcome",
+      "product": "until_outcome",
+      "severity": "with_outcome",
+      "short_desc": "until_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2964,
+        "same_edit": 0.0,
+        "after": 0.0011
+      },
+      "bug_status": {
+        "before": 0.1754,
+        "same_edit": 1.0,
+        "after": 0.1142
+      },
+      "cc": {
+        "before": 0.1684,
+        "same_edit": 0.0082,
+        "after": 0.0478
+      },
+      "component": {
+        "before": 0.0493,
+        "same_edit": 0.0026,
+        "after": 0.0007
+      },
+      "op_sys": {
+        "before": 0.0059,
+        "same_edit": 0.0026,
+        "after": 0.0
+      },
+      "priority": {
+        "before": 0.1035,
+        "same_edit": 0.0111,
+        "after": 0.0019
+      },
+      "product": {
+        "before": 0.023,
+        "same_edit": 0.0007,
+        "after": 0.0007
+      },
+      "severity": {
+        "before": 0.0304,
+        "same_edit": 0.0096,
+        "after": 0.0
+      },
+      "short_desc": {
+        "before": 0.0753,
+        "same_edit": 0.0185,
+        "after": 0.0056
+      },
+      "version": {
+        "before": 0.0134,
+        "same_edit": 0.0004,
+        "after": 0.0033
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.724,
+        0.704,
+        0.743
+      ],
+      "all_columns": [
+        0.629,
+        0.61,
+        0.648
+      ],
+      "without_late": [
+        0.579,
+        0.558,
+        0.599
+      ],
+      "old_values": [
+        0.668,
+        0.649,
+        0.688
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.613,
+        0.595,
+        0.632
+      ],
+      "without_late": [
+        0.519,
+        0.5,
+        0.539
+      ],
+      "old_values": [
+        0.592,
+        0.573,
+        0.61
+      ]
+    }
+  },
+  {
+    "project": "eclipse",
+    "year": 2004,
+    "n_rows": {
+      "FIXED": 1773,
+      "DUPLICATE": 467,
+      "INVALID": 230,
+      "LATER": 390,
+      "REMIND": 13,
+      "WONTFIX": 333,
+      "WORKSFORME": 455,
+      "open": 4093,
+      "closed before": 38320
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "until_outcome",
+      "component": "with_outcome",
+      "op_sys": "stable",
+      "priority": "with_outcome",
+      "product": "stable",
+      "severity": "until_outcome",
+      "short_desc": "until_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2453,
+        "same_edit": 0.0,
+        "after": 0.0033
+      },
+      "bug_status": {
+        "before": 0.1535,
+        "same_edit": 1.0,
+        "after": 0.1409
+      },
+      "cc": {
+        "before": 0.2079,
+        "same_edit": 0.0178,
+        "after": 0.0497
+      },
+      "component": {
+        "before": 0.0434,
+        "same_edit": 0.0008,
+        "after": 0.0008
+      },
+      "op_sys": {
+        "before": 0.0074,
+        "same_edit": 0.003,
+        "after": 0.0003
+      },
+      "priority": {
+        "before": 0.0576,
+        "same_edit": 0.006,
+        "after": 0.0003
+      },
+      "product": {
+        "before": 0.0107,
+        "same_edit": 0.0003,
+        "after": 0.0005
+      },
+      "severity": {
+        "before": 0.0238,
+        "same_edit": 0.0046,
+        "after": 0.0003
+      },
+      "short_desc": {
+        "before": 0.0568,
+        "same_edit": 0.0167,
+        "after": 0.0027
+      },
+      "version": {
+        "before": 0.0074,
+        "same_edit": 0.0014,
+        "after": 0.0003
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.779,
+        0.765,
+        0.794
+      ],
+      "all_columns": [
+        0.698,
+        0.681,
+        0.716
+      ],
+      "without_late": [
+        0.619,
+        0.602,
+        0.636
+      ],
+      "old_values": [
+        0.717,
+        0.697,
+        0.734
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.698,
+        0.683,
+        0.712
+      ],
+      "without_late": [
+        0.633,
+        0.617,
+        0.651
+      ],
+      "old_values": [
+        0.703,
+        0.688,
+        0.719
+      ]
+    }
+  },
+  {
+    "project": "eclipse",
+    "year": 2005,
+    "n_rows": {
+      "FIXED": 1864,
+      "DUPLICATE": 479,
+      "INVALID": 243,
+      "LATER": 542,
+      "REMIND": 46,
+      "WONTFIX": 717,
+      "WORKSFORME": 663,
+      "open": 6483,
+      "closed before": 61185
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "until_outcome",
+      "bug_status": "with_outcome",
+      "cc": "until_outcome",
+      "component": "until_outcome",
+      "op_sys": "stable",
+      "priority": "until_outcome",
+      "product": "stable",
+      "severity": "until_outcome",
+      "short_desc": "until_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2591,
+        "same_edit": 0.0,
+        "after": 0.0007
+      },
+      "bug_status": {
+        "before": 0.1293,
+        "same_edit": 1.0,
+        "after": 0.1535
+      },
+      "cc": {
+        "before": 0.1919,
+        "same_edit": 0.0281,
+        "after": 0.0621
+      },
+      "component": {
+        "before": 0.0314,
+        "same_edit": 0.0011,
+        "after": 0.0007
+      },
+      "op_sys": {
+        "before": 0.0057,
+        "same_edit": 0.0018,
+        "after": 0.0002
+      },
+      "priority": {
+        "before": 0.0492,
+        "same_edit": 0.0024,
+        "after": 0.0004
+      },
+      "product": {
+        "before": 0.0077,
+        "same_edit": 0.0011,
+        "after": 0.0004
+      },
+      "severity": {
+        "before": 0.0173,
+        "same_edit": 0.0064,
+        "after": 0.0002
+      },
+      "short_desc": {
+        "before": 0.0593,
+        "same_edit": 0.0167,
+        "after": 0.0026
+      },
+      "version": {
+        "before": 0.0057,
+        "same_edit": 0.0018,
+        "after": 0.0002
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.845,
+        0.835,
+        0.858
+      ],
+      "all_columns": [
+        0.756,
+        0.744,
+        0.77
+      ],
+      "without_late": [
+        0.708,
+        0.693,
+        0.724
+      ],
+      "old_values": [
+        0.795,
+        0.784,
+        0.808
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.673,
+        0.658,
+        0.686
+      ],
+      "without_late": [
+        0.624,
+        0.609,
+        0.639
+      ],
+      "old_values": [
+        0.686,
+        0.672,
+        0.701
+      ]
+    }
+  },
+  {
+    "project": "eclipse",
+    "year": 2006,
+    "n_rows": {
+      "FIXED": 1816,
+      "DUPLICATE": 600,
+      "INVALID": 262,
+      "LATER": 359,
+      "REMIND": 748,
+      "WONTFIX": 727,
+      "WORKSFORME": 848,
+      "open": 8574,
+      "closed before": 80753
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "until_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "stable",
+      "severity": "until_outcome",
+      "short_desc": "with_outcome",
+      "version": "until_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.3035,
+        "same_edit": 0.0,
+        "after": 0.0
+      },
+      "bug_status": {
+        "before": 0.1125,
+        "same_edit": 0.9998,
+        "after": 0.1287
+      },
+      "cc": {
+        "before": 0.1787,
+        "same_edit": 0.0761,
+        "after": 0.0479
+      },
+      "component": {
+        "before": 0.0375,
+        "same_edit": 0.0017,
+        "after": 0.0007
+      },
+      "op_sys": {
+        "before": 0.0041,
+        "same_edit": 0.0056,
+        "after": 0.0004
+      },
+      "priority": {
+        "before": 0.0485,
+        "same_edit": 0.0556,
+        "after": 0.0004
+      },
+      "product": {
+        "before": 0.0088,
+        "same_edit": 0.0002,
+        "after": 0.0002
+      },
+      "severity": {
+        "before": 0.0125,
+        "same_edit": 0.0054,
+        "after": 0.0007
+      },
+      "short_desc": {
+        "before": 0.0765,
+        "same_edit": 0.0356,
+        "after": 0.0138
+      },
+      "version": {
+        "before": 0.0177,
+        "same_edit": 0.0017,
+        "after": 0.0
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.846,
+        0.836,
+        0.857
+      ],
+      "all_columns": [
+        0.728,
+        0.715,
+        0.74
+      ],
+      "without_late": [
+        0.641,
+        0.623,
+        0.658
+      ],
+      "old_values": [
+        0.787,
+        0.776,
+        0.798
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.661,
+        0.643,
+        0.675
+      ],
+      "without_late": [
+        0.64,
+        0.626,
+        0.656
+      ],
+      "old_values": [
+        0.681,
+        0.665,
+        0.697
+      ]
+    }
+  },
+  {
+    "project": "eclipse",
+    "year": 2007,
+    "n_rows": {
+      "FIXED": 1893,
+      "DUPLICATE": 622,
+      "INVALID": 244,
+      "LATER": 73,
+      "NOT_ECLIPSE": 6,
+      "REMIND": 21,
+      "WONTFIX": 850,
+      "WORKSFORME": 778,
+      "open": 10124,
+      "closed before": 97214
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "until_outcome",
+      "op_sys": "stable",
+      "priority": "until_outcome",
+      "product": "stable",
+      "severity": "with_outcome",
+      "short_desc": "until_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2311,
+        "same_edit": 0.0,
+        "after": 0.0
+      },
+      "bug_status": {
+        "before": 0.0934,
+        "same_edit": 0.9991,
+        "after": 0.1667
+      },
+      "cc": {
+        "before": 0.2391,
+        "same_edit": 0.0731,
+        "after": 0.0675
+      },
+      "component": {
+        "before": 0.0261,
+        "same_edit": 0.0011,
+        "after": 0.0002
+      },
+      "op_sys": {
+        "before": 0.0062,
+        "same_edit": 0.0002,
+        "after": 0.0103
+      },
+      "priority": {
+        "before": 0.0283,
+        "same_edit": 0.0029,
+        "after": 0.0004
+      },
+      "product": {
+        "before": 0.0096,
+        "same_edit": 0.0002,
+        "after": 0.0
+      },
+      "severity": {
+        "before": 0.0189,
+        "same_edit": 0.0069,
+        "after": 0.0004
+      },
+      "short_desc": {
+        "before": 0.0662,
+        "same_edit": 0.0136,
+        "after": 0.0033
+      },
+      "version": {
+        "before": 0.006,
+        "same_edit": 0.0013,
+        "after": 0.0
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.818,
+        0.807,
+        0.83
+      ],
+      "all_columns": [
+        0.728,
+        0.714,
+        0.743
+      ],
+      "without_late": [
+        0.678,
+        0.664,
+        0.695
+      ],
+      "old_values": [
+        0.761,
+        0.746,
+        0.774
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.644,
+        0.626,
+        0.664
+      ],
+      "without_late": [
+        0.622,
+        0.603,
+        0.642
+      ],
+      "old_values": [
+        0.657,
+        0.637,
+        0.676
+      ]
+    }
+  },
+  {
+    "project": "eclipse",
+    "year": 2008,
+    "n_rows": {
+      "FIXED": 1479,
+      "DUPLICATE": 425,
+      "INVALID": 186,
+      "LATER": 1,
+      "NOT_ECLIPSE": 57,
+      "REMIND": 1,
+      "WONTFIX": 362,
+      "WORKSFORME": 496,
+      "open": 13495,
+      "closed before": 112516
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "with_outcome",
+      "op_sys": "stable",
+      "priority": "until_outcome",
+      "product": "stable",
+      "severity": "until_outcome",
+      "short_desc": "with_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2474,
+        "same_edit": 0.0,
+        "after": 0.0
+      },
+      "bug_status": {
+        "before": 0.0908,
+        "same_edit": 0.9937,
+        "after": 0.2411
+      },
+      "cc": {
+        "before": 0.3565,
+        "same_edit": 0.1842,
+        "after": 0.1237
+      },
+      "component": {
+        "before": 0.0279,
+        "same_edit": 0.0023,
+        "after": 0.0003
+      },
+      "op_sys": {
+        "before": 0.0073,
+        "same_edit": 0.003,
+        "after": 0.0
+      },
+      "priority": {
+        "before": 0.0146,
+        "same_edit": 0.001,
+        "after": 0.0003
+      },
+      "product": {
+        "before": 0.011,
+        "same_edit": 0.0,
+        "after": 0.0003
+      },
+      "severity": {
+        "before": 0.016,
+        "same_edit": 0.0023,
+        "after": 0.0
+      },
+      "short_desc": {
+        "before": 0.0552,
+        "same_edit": 0.015,
+        "after": 0.0043
+      },
+      "version": {
+        "before": 0.0063,
+        "same_edit": 0.0007,
+        "after": 0.0007
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.821,
+        0.807,
+        0.835
+      ],
+      "all_columns": [
+        0.745,
+        0.728,
+        0.762
+      ],
+      "without_late": [
+        0.679,
+        0.66,
+        0.698
+      ],
+      "old_values": [
+        0.769,
+        0.753,
+        0.786
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.766,
+        0.751,
+        0.778
+      ],
+      "without_late": [
+        0.692,
+        0.677,
+        0.707
+      ],
+      "old_values": [
+        0.755,
+        0.74,
+        0.767
+      ]
+    }
+  },
+  {
+    "project": "eclipse",
+    "year": 2009,
+    "n_rows": {
+      "FIXED": 1322,
+      "DUPLICATE": 477,
+      "INVALID": 1237,
+      "NOT_ECLIPSE": 36,
+      "WONTFIX": 4571,
+      "WORKSFORME": 496,
+      "open": 15760,
+      "closed before": 118824
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "until_outcome",
+      "op_sys": "until_outcome",
+      "priority": "until_outcome",
+      "product": "until_outcome",
+      "severity": "with_outcome",
+      "short_desc": "until_outcome",
+      "version": "until_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.1078,
+        "same_edit": 0.2328,
+        "after": 0.001
+      },
+      "bug_status": {
+        "before": 0.085,
+        "same_edit": 0.4024,
+        "after": 0.074
+      },
+      "cc": {
+        "before": 0.1199,
+        "same_edit": 0.0702,
+        "after": 0.0457
+      },
+      "component": {
+        "before": 0.0252,
+        "same_edit": 0.002,
+        "after": 0.0006
+      },
+      "op_sys": {
+        "before": 0.0042,
+        "same_edit": 0.0014,
+        "after": 0.0
+      },
+      "priority": {
+        "before": 0.0038,
+        "same_edit": 0.0002,
+        "after": 0.0
+      },
+      "product": {
+        "before": 0.0085,
+        "same_edit": 0.0,
+        "after": 0.0005
+      },
+      "severity": {
+        "before": 0.0082,
+        "same_edit": 0.0009,
+        "after": 0.0004
+      },
+      "short_desc": {
+        "before": 0.0188,
+        "same_edit": 0.0063,
+        "after": 0.0021
+      },
+      "version": {
+        "before": 0.0087,
+        "same_edit": 0.0011,
+        "after": 0.0009
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.955,
+        0.95,
+        0.96
+      ],
+      "all_columns": [
+        0.87,
+        0.86,
+        0.88
+      ],
+      "without_late": [
+        0.711,
+        0.697,
+        0.724
+      ],
+      "old_values": [
+        0.922,
+        0.914,
+        0.929
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.608,
+        0.583,
+        0.634
+      ],
+      "without_late": [
+        0.597,
+        0.574,
+        0.617
+      ],
+      "old_values": [
+        0.567,
+        0.545,
+        0.59
+      ]
+    }
+  },
+  {
+    "project": "eclipse",
+    "year": 2010,
+    "n_rows": {
+      "FIXED": 1052,
+      "DUPLICATE": 340,
+      "INVALID": 76,
+      "NOT_ECLIPSE": 34,
+      "WONTFIX": 188,
+      "WORKSFORME": 294,
+      "open": 18061,
+      "closed before": 133870
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "with_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "stable",
+      "severity": "with_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2828,
+        "same_edit": 0.0701,
+        "after": 0.0176
+      },
+      "bug_status": {
+        "before": 0.13,
+        "same_edit": 0.9929,
+        "after": 0.2117
+      },
+      "cc": {
+        "before": 0.3684,
+        "same_edit": 0.1895,
+        "after": 0.1613
+      },
+      "component": {
+        "before": 0.0408,
+        "same_edit": 0.0055,
+        "after": 0.001
+      },
+      "op_sys": {
+        "before": 0.0323,
+        "same_edit": 0.0116,
+        "after": 0.0025
+      },
+      "priority": {
+        "before": 0.0161,
+        "same_edit": 0.0,
+        "after": 0.0
+      },
+      "product": {
+        "before": 0.0151,
+        "same_edit": 0.001,
+        "after": 0.0005
+      },
+      "severity": {
+        "before": 0.0176,
+        "same_edit": 0.006,
+        "after": 0.0015
+      },
+      "short_desc": {
+        "before": 0.0751,
+        "same_edit": 0.0161,
+        "after": 0.0076
+      },
+      "version": {
+        "before": 0.0227,
+        "same_edit": 0.0066,
+        "after": 0.0035
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.858,
+        0.841,
+        0.873
+      ],
+      "all_columns": [
+        0.728,
+        0.706,
+        0.749
+      ],
+      "without_late": [
+        0.607,
+        0.585,
+        0.633
+      ],
+      "old_values": [
+        0.776,
+        0.757,
+        0.796
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2000,
+    "n_rows": {
+      "FIXED": 1307,
+      "DUPLICATE": 350,
+      "INVALID": 162,
+      "LATER": 12,
+      "REMIND": 9,
+      "WONTFIX": 100,
+      "WORKSFORME": 357,
+      "open": 786,
+      "closed before": 10639
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "until_outcome",
+      "bug_status": "with_outcome",
+      "cc": "until_outcome",
+      "component": "always",
+      "op_sys": "until_outcome",
+      "priority": "until_outcome",
+      "product": "stable",
+      "severity": "until_outcome",
+      "short_desc": "until_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.3526,
+        "same_edit": 0.0,
+        "after": 0.0048
+      },
+      "bug_status": {
+        "before": 0.3017,
+        "same_edit": 0.9996,
+        "after": 0.8015
+      },
+      "cc": {
+        "before": 0.2721,
+        "same_edit": 0.02,
+        "after": 0.0566
+      },
+      "component": {
+        "before": 0.1145,
+        "same_edit": 0.003,
+        "after": 0.0383
+      },
+      "op_sys": {
+        "before": 0.0588,
+        "same_edit": 0.0022,
+        "after": 0.0017
+      },
+      "priority": {
+        "before": 0.0814,
+        "same_edit": 0.0004,
+        "after": 0.0004
+      },
+      "product": {
+        "before": 0.0052,
+        "same_edit": 0.0,
+        "after": 0.0
+      },
+      "severity": {
+        "before": 0.0509,
+        "same_edit": 0.003,
+        "after": 0.0009
+      },
+      "short_desc": {
+        "before": 0.2416,
+        "same_edit": 0.0065,
+        "after": 0.0039
+      },
+      "version": {
+        "before": 0.0022,
+        "same_edit": 0.0,
+        "after": 0.0
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.697,
+        0.676,
+        0.721
+      ],
+      "all_columns": [
+        0.629,
+        0.607,
+        0.653
+      ],
+      "without_late": [
+        0.608,
+        0.586,
+        0.63
+      ],
+      "old_values": [
+        0.642,
+        0.621,
+        0.664
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.626,
+        0.605,
+        0.645
+      ],
+      "without_late": [
+        0.585,
+        0.567,
+        0.604
+      ],
+      "old_values": [
+        0.594,
+        0.574,
+        0.612
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2001,
+    "n_rows": {
+      "FIXED": 1597,
+      "DUPLICATE": 555,
+      "INVALID": 218,
+      "LATER": 5,
+      "REMIND": 3,
+      "WONTFIX": 197,
+      "WORKSFORME": 744,
+      "open": 3092,
+      "closed before": 28418
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "until_outcome",
+      "bug_status": "with_outcome",
+      "cc": "until_outcome",
+      "component": "until_outcome",
+      "op_sys": "until_outcome",
+      "priority": "until_outcome",
+      "product": "until_outcome",
+      "severity": "until_outcome",
+      "short_desc": "until_outcome",
+      "version": "until_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.3257,
+        "same_edit": 0.0,
+        "after": 0.0286
+      },
+      "bug_status": {
+        "before": 0.273,
+        "same_edit": 0.9997,
+        "after": 0.5743
+      },
+      "cc": {
+        "before": 0.47,
+        "same_edit": 0.0446,
+        "after": 0.0895
+      },
+      "component": {
+        "before": 0.1112,
+        "same_edit": 0.003,
+        "after": 0.0844
+      },
+      "op_sys": {
+        "before": 0.0621,
+        "same_edit": 0.0051,
+        "after": 0.0021
+      },
+      "priority": {
+        "before": 0.0714,
+        "same_edit": 0.0015,
+        "after": 0.0003
+      },
+      "product": {
+        "before": 0.0298,
+        "same_edit": 0.0,
+        "after": 0.0627
+      },
+      "severity": {
+        "before": 0.0443,
+        "same_edit": 0.0012,
+        "after": 0.0
+      },
+      "short_desc": {
+        "before": 0.1136,
+        "same_edit": 0.0069,
+        "after": 0.009
+      },
+      "version": {
+        "before": 0.0277,
+        "same_edit": 0.0003,
+        "after": 0.063
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.749,
+        0.732,
+        0.765
+      ],
+      "all_columns": [
+        0.663,
+        0.646,
+        0.683
+      ],
+      "without_late": [
+        0.562,
+        0.541,
+        0.581
+      ],
+      "old_values": [
+        0.691,
+        0.674,
+        0.711
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.668,
+        0.651,
+        0.684
+      ],
+      "without_late": [
+        0.582,
+        0.566,
+        0.598
+      ],
+      "old_values": [
+        0.685,
+        0.668,
+        0.702
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2002,
+    "n_rows": {
+      "FIXED": 1763,
+      "DUPLICATE": 768,
+      "INVALID": 226,
+      "LATER": 1,
+      "WONTFIX": 274,
+      "WORKSFORME": 1122,
+      "open": 6586,
+      "closed before": 48632
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "until_outcome",
+      "bug_status": "with_outcome",
+      "cc": "until_outcome",
+      "component": "until_outcome",
+      "op_sys": "until_outcome",
+      "priority": "until_outcome",
+      "product": "stable",
+      "severity": "until_outcome",
+      "short_desc": "until_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2429,
+        "same_edit": 0.0,
+        "after": 0.0002
+      },
+      "bug_status": {
+        "before": 0.22,
+        "same_edit": 1.0,
+        "after": 0.4735
+      },
+      "cc": {
+        "before": 0.4961,
+        "same_edit": 0.0534,
+        "after": 0.1143
+      },
+      "component": {
+        "before": 0.0578,
+        "same_edit": 0.0029,
+        "after": 0.0096
+      },
+      "op_sys": {
+        "before": 0.0513,
+        "same_edit": 0.0017,
+        "after": 0.0017
+      },
+      "priority": {
+        "before": 0.1141,
+        "same_edit": 0.0029,
+        "after": 0.001
+      },
+      "product": {
+        "before": 0.006,
+        "same_edit": 0.0,
+        "after": 0.0014
+      },
+      "severity": {
+        "before": 0.0409,
+        "same_edit": 0.001,
+        "after": 0.0026
+      },
+      "short_desc": {
+        "before": 0.0992,
+        "same_edit": 0.0106,
+        "after": 0.0072
+      },
+      "version": {
+        "before": 0.0048,
+        "same_edit": 0.0017,
+        "after": 0.0024
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.784,
+        0.771,
+        0.798
+      ],
+      "all_columns": [
+        0.718,
+        0.701,
+        0.732
+      ],
+      "without_late": [
+        0.592,
+        0.575,
+        0.607
+      ],
+      "old_values": [
+        0.73,
+        0.714,
+        0.745
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.697,
+        0.682,
+        0.713
+      ],
+      "without_late": [
+        0.621,
+        0.604,
+        0.641
+      ],
+      "old_values": [
+        0.695,
+        0.678,
+        0.712
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2003,
+    "n_rows": {
+      "FIXED": 1344,
+      "DUPLICATE": 755,
+      "INVALID": 367,
+      "WONTFIX": 364,
+      "WORKSFORME": 1240,
+      "open": 11453,
+      "closed before": 71057
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "until_outcome",
+      "bug_status": "with_outcome",
+      "cc": "until_outcome",
+      "component": "until_outcome",
+      "op_sys": "until_outcome",
+      "priority": "until_outcome",
+      "product": "stable",
+      "severity": "until_outcome",
+      "short_desc": "until_outcome",
+      "version": "stable"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2199,
+        "same_edit": 0.0,
+        "after": 0.0005
+      },
+      "bug_status": {
+        "before": 0.1378,
+        "same_edit": 0.9998,
+        "after": 0.1978
+      },
+      "cc": {
+        "before": 0.4405,
+        "same_edit": 0.1143,
+        "after": 0.0774
+      },
+      "component": {
+        "before": 0.0518,
+        "same_edit": 0.0076,
+        "after": 0.0027
+      },
+      "op_sys": {
+        "before": 0.0381,
+        "same_edit": 0.0061,
+        "after": 0.002
+      },
+      "priority": {
+        "before": 0.0666,
+        "same_edit": 0.0101,
+        "after": 0.0002
+      },
+      "product": {
+        "before": 0.0049,
+        "same_edit": 0.0,
+        "after": 0.0005
+      },
+      "severity": {
+        "before": 0.0314,
+        "same_edit": 0.002,
+        "after": 0.0012
+      },
+      "short_desc": {
+        "before": 0.0862,
+        "same_edit": 0.0192,
+        "after": 0.0084
+      },
+      "version": {
+        "before": 0.0066,
+        "same_edit": 0.0012,
+        "after": 0.0007
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.81,
+        0.794,
+        0.825
+      ],
+      "all_columns": [
+        0.756,
+        0.74,
+        0.771
+      ],
+      "without_late": [
+        0.631,
+        0.611,
+        0.65
+      ],
+      "old_values": [
+        0.769,
+        0.753,
+        0.786
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.758,
+        0.741,
+        0.774
+      ],
+      "without_late": [
+        0.631,
+        0.614,
+        0.649
+      ],
+      "old_values": [
+        0.746,
+        0.729,
+        0.764
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2004,
+    "n_rows": {
+      "FIXED": 1277,
+      "DUPLICATE": 858,
+      "INVALID": 400,
+      "WONTFIX": 312,
+      "WORKSFORME": 1586,
+      "open": 14381,
+      "closed before": 86209
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "until_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "stable",
+      "severity": "until_outcome",
+      "short_desc": "with_outcome",
+      "version": "until_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.159,
+        "same_edit": 0.0,
+        "after": 0.0002
+      },
+      "bug_status": {
+        "before": 0.1272,
+        "same_edit": 1.0,
+        "after": 0.083
+      },
+      "cc": {
+        "before": 0.4022,
+        "same_edit": 0.1304,
+        "after": 0.1006
+      },
+      "component": {
+        "before": 0.0302,
+        "same_edit": 0.0052,
+        "after": 0.0036
+      },
+      "op_sys": {
+        "before": 0.0343,
+        "same_edit": 0.0056,
+        "after": 0.002
+      },
+      "priority": {
+        "before": 0.0501,
+        "same_edit": 0.0007,
+        "after": 0.0
+      },
+      "product": {
+        "before": 0.0102,
+        "same_edit": 0.0018,
+        "after": 0.0011
+      },
+      "severity": {
+        "before": 0.0221,
+        "same_edit": 0.0029,
+        "after": 0.0005
+      },
+      "short_desc": {
+        "before": 0.0713,
+        "same_edit": 0.0113,
+        "after": 0.0102
+      },
+      "version": {
+        "before": 0.0124,
+        "same_edit": 0.0027,
+        "after": 0.0007
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.851,
+        0.838,
+        0.864
+      ],
+      "all_columns": [
+        0.786,
+        0.771,
+        0.802
+      ],
+      "without_late": [
+        0.636,
+        0.615,
+        0.656
+      ],
+      "old_values": [
+        0.82,
+        0.806,
+        0.834
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.825,
+        0.812,
+        0.837
+      ],
+      "without_late": [
+        0.657,
+        0.643,
+        0.674
+      ],
+      "old_values": [
+        0.83,
+        0.817,
+        0.841
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2005,
+    "n_rows": {
+      "FIXED": 1427,
+      "DUPLICATE": 1501,
+      "EXPIRED": 3314,
+      "INVALID": 518,
+      "WONTFIX": 283,
+      "WORKSFORME": 1752,
+      "open": 17142,
+      "closed before": 106151
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "until_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "always",
+      "severity": "with_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.1225,
+        "same_edit": 0.0,
+        "after": 0.005
+      },
+      "bug_status": {
+        "before": 0.0893,
+        "same_edit": 0.9998,
+        "after": 0.0504
+      },
+      "cc": {
+        "before": 0.2631,
+        "same_edit": 0.1228,
+        "after": 0.064
+      },
+      "component": {
+        "before": 0.0381,
+        "same_edit": 0.0028,
+        "after": 0.0025
+      },
+      "op_sys": {
+        "before": 0.0254,
+        "same_edit": 0.003,
+        "after": 0.0013
+      },
+      "priority": {
+        "before": 0.0196,
+        "same_edit": 0.0016,
+        "after": 0.0001
+      },
+      "product": {
+        "before": 0.0332,
+        "same_edit": 0.0019,
+        "after": 0.0023
+      },
+      "severity": {
+        "before": 0.0219,
+        "same_edit": 0.0026,
+        "after": 0.0006
+      },
+      "short_desc": {
+        "before": 0.0429,
+        "same_edit": 0.0063,
+        "after": 0.002
+      },
+      "version": {
+        "before": 0.0348,
+        "same_edit": 0.0063,
+        "after": 0.0017
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.925,
+        0.917,
+        0.933
+      ],
+      "all_columns": [
+        0.858,
+        0.846,
+        0.869
+      ],
+      "without_late": [
+        0.754,
+        0.74,
+        0.769
+      ],
+      "old_values": [
+        0.898,
+        0.889,
+        0.907
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.743,
+        0.728,
+        0.758
+      ],
+      "without_late": [
+        0.7,
+        0.684,
+        0.716
+      ],
+      "old_values": [
+        0.769,
+        0.756,
+        0.782
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2006,
+    "n_rows": {
+      "FIXED": 1641,
+      "DUPLICATE": 815,
+      "INVALID": 373,
+      "WONTFIX": 245,
+      "WORKSFORME": 1202,
+      "open": 27894,
+      "closed before": 129822
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "until_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "until_outcome",
+      "severity": "with_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2002,
+        "same_edit": 0.0,
+        "after": 0.0042
+      },
+      "bug_status": {
+        "before": 0.1604,
+        "same_edit": 0.9984,
+        "after": 0.061
+      },
+      "cc": {
+        "before": 0.4369,
+        "same_edit": 0.21,
+        "after": 0.1427
+      },
+      "component": {
+        "before": 0.0346,
+        "same_edit": 0.0061,
+        "after": 0.0016
+      },
+      "op_sys": {
+        "before": 0.0465,
+        "same_edit": 0.0094,
+        "after": 0.0021
+      },
+      "priority": {
+        "before": 0.0458,
+        "same_edit": 0.0014,
+        "after": 0.0
+      },
+      "product": {
+        "before": 0.0171,
+        "same_edit": 0.0019,
+        "after": 0.0012
+      },
+      "severity": {
+        "before": 0.0281,
+        "same_edit": 0.0037,
+        "after": 0.0002
+      },
+      "short_desc": {
+        "before": 0.0629,
+        "same_edit": 0.0126,
+        "after": 0.0063
+      },
+      "version": {
+        "before": 0.0393,
+        "same_edit": 0.015,
+        "after": 0.0051
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.87,
+        0.859,
+        0.881
+      ],
+      "all_columns": [
+        0.777,
+        0.762,
+        0.791
+      ],
+      "without_late": [
+        0.647,
+        0.628,
+        0.664
+      ],
+      "old_values": [
+        0.827,
+        0.815,
+        0.841
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.796,
+        0.784,
+        0.807
+      ],
+      "without_late": [
+        0.712,
+        0.701,
+        0.727
+      ],
+      "old_values": [
+        0.846,
+        0.836,
+        0.856
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2007,
+    "n_rows": {
+      "FIXED": 1837,
+      "DUPLICATE": 1008,
+      "INCOMPLETE": 1143,
+      "INVALID": 663,
+      "WONTFIX": 337,
+      "WORKSFORME": 2705,
+      "open": 32223,
+      "closed before": 149645
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "with_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "with_outcome",
+      "severity": "with_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.1663,
+        "same_edit": 0.0,
+        "after": 0.0005
+      },
+      "bug_status": {
+        "before": 0.1219,
+        "same_edit": 0.9639,
+        "after": 0.0621
+      },
+      "cc": {
+        "before": 0.5081,
+        "same_edit": 0.3728,
+        "after": 0.1322
+      },
+      "component": {
+        "before": 0.0309,
+        "same_edit": 0.0047,
+        "after": 0.0013
+      },
+      "op_sys": {
+        "before": 0.0257,
+        "same_edit": 0.004,
+        "after": 0.0013
+      },
+      "priority": {
+        "before": 0.0204,
+        "same_edit": 0.0013,
+        "after": 0.0
+      },
+      "product": {
+        "before": 0.0149,
+        "same_edit": 0.001,
+        "after": 0.0005
+      },
+      "severity": {
+        "before": 0.0266,
+        "same_edit": 0.0056,
+        "after": 0.0012
+      },
+      "short_desc": {
+        "before": 0.0399,
+        "same_edit": 0.0114,
+        "after": 0.0031
+      },
+      "version": {
+        "before": 0.1724,
+        "same_edit": 0.0649,
+        "after": 0.0035
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.92,
+        0.913,
+        0.928
+      ],
+      "all_columns": [
+        0.842,
+        0.83,
+        0.853
+      ],
+      "without_late": [
+        0.725,
+        0.71,
+        0.74
+      ],
+      "old_values": [
+        0.891,
+        0.883,
+        0.899
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.802,
+        0.792,
+        0.813
+      ],
+      "without_late": [
+        0.679,
+        0.668,
+        0.693
+      ],
+      "old_values": [
+        0.823,
+        0.814,
+        0.832
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2008,
+    "n_rows": {
+      "FIXED": 1973,
+      "DUPLICATE": 1130,
+      "INCOMPLETE": 1691,
+      "INVALID": 504,
+      "WONTFIX": 565,
+      "WORKSFORME": 2259,
+      "open": 35454,
+      "closed before": 171333
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "always",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "with_outcome",
+      "severity": "with_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.2113,
+        "same_edit": 0.005,
+        "after": 0.0021
+      },
+      "bug_status": {
+        "before": 0.1336,
+        "same_edit": 0.9621,
+        "after": 0.0717
+      },
+      "cc": {
+        "before": 0.449,
+        "same_edit": 0.311,
+        "after": 0.1178
+      },
+      "component": {
+        "before": 0.041,
+        "same_edit": 0.0054,
+        "after": 0.0172
+      },
+      "op_sys": {
+        "before": 0.0294,
+        "same_edit": 0.0071,
+        "after": 0.0034
+      },
+      "priority": {
+        "before": 0.0563,
+        "same_edit": 0.0012,
+        "after": 0.0005
+      },
+      "product": {
+        "before": 0.0153,
+        "same_edit": 0.0016,
+        "after": 0.0009
+      },
+      "severity": {
+        "before": 0.0203,
+        "same_edit": 0.0037,
+        "after": 0.0007
+      },
+      "short_desc": {
+        "before": 0.0398,
+        "same_edit": 0.0101,
+        "after": 0.0052
+      },
+      "version": {
+        "before": 0.0371,
+        "same_edit": 0.016,
+        "after": 0.005
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.932,
+        0.926,
+        0.938
+      ],
+      "all_columns": [
+        0.85,
+        0.841,
+        0.858
+      ],
+      "without_late": [
+        0.801,
+        0.791,
+        0.813
+      ],
+      "old_values": [
+        0.904,
+        0.897,
+        0.91
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.788,
+        0.777,
+        0.799
+      ],
+      "without_late": [
+        0.743,
+        0.733,
+        0.755
+      ],
+      "old_values": [
+        0.858,
+        0.851,
+        0.865
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2009,
+    "n_rows": {
+      "FIXED": 2055,
+      "DUPLICATE": 1309,
+      "INCOMPLETE": 2133,
+      "INVALID": 633,
+      "WONTFIX": 785,
+      "WORKSFORME": 2540,
+      "open": 41113,
+      "closed before": 197623
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "with_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "until_outcome",
+      "severity": "with_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.1241,
+        "same_edit": 0.0135,
+        "after": 0.0056
+      },
+      "bug_status": {
+        "before": 0.1187,
+        "same_edit": 0.9674,
+        "after": 0.0655
+      },
+      "cc": {
+        "before": 0.4173,
+        "same_edit": 0.4289,
+        "after": 0.1148
+      },
+      "component": {
+        "before": 0.041,
+        "same_edit": 0.0106,
+        "after": 0.0344
+      },
+      "op_sys": {
+        "before": 0.0225,
+        "same_edit": 0.0053,
+        "after": 0.0029
+      },
+      "priority": {
+        "before": 0.0298,
+        "same_edit": 0.0019,
+        "after": 0.0034
+      },
+      "product": {
+        "before": 0.0165,
+        "same_edit": 0.0037,
+        "after": 0.0013
+      },
+      "severity": {
+        "before": 0.0212,
+        "same_edit": 0.0045,
+        "after": 0.0018
+      },
+      "short_desc": {
+        "before": 0.0467,
+        "same_edit": 0.013,
+        "after": 0.0049
+      },
+      "version": {
+        "before": 0.0442,
+        "same_edit": 0.0271,
+        "after": 0.0077
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.937,
+        0.932,
+        0.942
+      ],
+      "all_columns": [
+        0.845,
+        0.835,
+        0.854
+      ],
+      "without_late": [
+        0.694,
+        0.68,
+        0.71
+      ],
+      "old_values": [
+        0.901,
+        0.894,
+        0.908
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.869,
+        0.862,
+        0.877
+      ],
+      "without_late": [
+        0.701,
+        0.689,
+        0.713
+      ],
+      "old_values": [
+        0.903,
+        0.898,
+        0.91
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2010,
+    "n_rows": {
+      "FIXED": 2100,
+      "DUPLICATE": 971,
+      "EXPIRED": 2,
+      "INCOMPLETE": 6725,
+      "INVALID": 607,
+      "WONTFIX": 529,
+      "WORKSFORME": 2262,
+      "open": 37025,
+      "closed before": 229898
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "with_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "with_outcome",
+      "severity": "with_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.0662,
+        "same_edit": 0.0085,
+        "after": 0.0031
+      },
+      "bug_status": {
+        "before": 0.0958,
+        "same_edit": 0.9568,
+        "after": 0.0152
+      },
+      "cc": {
+        "before": 0.6597,
+        "same_edit": 0.1791,
+        "after": 0.0569
+      },
+      "component": {
+        "before": 0.0236,
+        "same_edit": 0.0079,
+        "after": 0.0013
+      },
+      "op_sys": {
+        "before": 0.0125,
+        "same_edit": 0.0031,
+        "after": 0.0018
+      },
+      "priority": {
+        "before": 0.0041,
+        "same_edit": 0.0013,
+        "after": 0.0006
+      },
+      "product": {
+        "before": 0.0096,
+        "same_edit": 0.0027,
+        "after": 0.0004
+      },
+      "severity": {
+        "before": 0.0182,
+        "same_edit": 0.0024,
+        "after": 0.0005
+      },
+      "short_desc": {
+        "before": 0.0299,
+        "same_edit": 0.0064,
+        "after": 0.0022
+      },
+      "version": {
+        "before": 0.1859,
+        "same_edit": 0.0107,
+        "after": 0.0029
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.952,
+        0.947,
+        0.956
+      ],
+      "all_columns": [
+        0.85,
+        0.841,
+        0.859
+      ],
+      "without_late": [
+        0.726,
+        0.712,
+        0.739
+      ],
+      "old_values": [
+        0.931,
+        0.925,
+        0.936
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.782,
+        0.772,
+        0.791
+      ],
+      "without_late": [
+        0.672,
+        0.661,
+        0.682
+      ],
+      "old_values": [
+        0.869,
+        0.862,
+        0.875
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2011,
+    "n_rows": {
+      "FIXED": 2711,
+      "DUPLICATE": 1176,
+      "INCOMPLETE": 4135,
+      "INVALID": 667,
+      "WONTFIX": 1230,
+      "WORKSFORME": 2838,
+      "open": 47030,
+      "closed before": 259969
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "with_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "with_outcome",
+      "severity": "until_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.0887,
+        "same_edit": 0.0122,
+        "after": 0.0034
+      },
+      "bug_status": {
+        "before": 0.1108,
+        "same_edit": 0.9581,
+        "after": 0.0487
+      },
+      "cc": {
+        "before": 0.4219,
+        "same_edit": 0.3575,
+        "after": 0.0952
+      },
+      "component": {
+        "before": 0.0239,
+        "same_edit": 0.0074,
+        "after": 0.0012
+      },
+      "op_sys": {
+        "before": 0.0186,
+        "same_edit": 0.0063,
+        "after": 0.0013
+      },
+      "priority": {
+        "before": 0.0061,
+        "same_edit": 0.0013,
+        "after": 0.0002
+      },
+      "product": {
+        "before": 0.0111,
+        "same_edit": 0.0027,
+        "after": 0.0003
+      },
+      "severity": {
+        "before": 0.0101,
+        "same_edit": 0.0032,
+        "after": 0.0002
+      },
+      "short_desc": {
+        "before": 0.0361,
+        "same_edit": 0.0058,
+        "after": 0.0041
+      },
+      "version": {
+        "before": 0.1002,
+        "same_edit": 0.0165,
+        "after": 0.0036
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.937,
+        0.932,
+        0.941
+      ],
+      "all_columns": [
+        0.87,
+        0.863,
+        0.876
+      ],
+      "without_late": [
+        0.718,
+        0.707,
+        0.73
+      ],
+      "old_values": [
+        0.918,
+        0.913,
+        0.923
+      ]
+    },
+    "real": {
+      "all_columns": [
+        0.742,
+        0.731,
+        0.754
+      ],
+      "without_late": [
+        0.64,
+        0.628,
+        0.651
+      ],
+      "old_values": [
+        0.83,
+        0.821,
+        0.84
+      ]
+    }
+  },
+  {
+    "project": "mozilla",
+    "year": 2012,
+    "n_rows": {
+      "FIXED": 2366,
+      "DUPLICATE": 983,
+      "INCOMPLETE": 1485,
+      "INVALID": 467,
+      "WONTFIX": 888,
+      "WORKSFORME": 2553,
+      "open": 52985,
+      "closed before": 292697
+    },
+    "verdicts": {
+      "reporter": "stable",
+      "assigned_to": "with_outcome",
+      "bug_status": "with_outcome",
+      "cc": "with_outcome",
+      "component": "with_outcome",
+      "op_sys": "with_outcome",
+      "priority": "with_outcome",
+      "product": "with_outcome",
+      "severity": "with_outcome",
+      "short_desc": "with_outcome",
+      "version": "with_outcome"
+    },
+    "moments": {
+      "assigned_to": {
+        "before": 0.1322,
+        "same_edit": 0.0146,
+        "after": 0.0049
+      },
+      "bug_status": {
+        "before": 0.115,
+        "same_edit": 0.9799,
+        "after": 0.0201
+      },
+      "cc": {
+        "before": 0.389,
+        "same_edit": 0.3689,
+        "after": 0.0981
+      },
+      "component": {
+        "before": 0.0331,
+        "same_edit": 0.0092,
+        "after": 0.0033
+      },
+      "op_sys": {
+        "before": 0.0228,
+        "same_edit": 0.0027,
+        "after": 0.0023
+      },
+      "priority": {
+        "before": 0.0181,
+        "same_edit": 0.0002,
+        "after": 0.0002
+      },
+      "product": {
+        "before": 0.0128,
+        "same_edit": 0.0013,
+        "after": 0.0011
+      },
+      "severity": {
+        "before": 0.0157,
+        "same_edit": 0.0041,
+        "after": 0.0008
+      },
+      "short_desc": {
+        "before": 0.0462,
+        "same_edit": 0.0087,
+        "after": 0.0049
+      },
+      "version": {
+        "before": 0.0223,
+        "same_edit": 0.0045,
+        "after": 0.0035
+      }
+    },
+    "predicted": {
+      "paper": [
+        0.914,
+        0.908,
+        0.921
+      ],
+      "all_columns": [
+        0.798,
+        0.787,
+        0.807
+      ],
+      "without_late": [
+        0.682,
+        0.668,
+        0.695
+      ],
+      "old_values": [
+        0.881,
+        0.874,
+        0.889
+      ]
+    }
+  }
+]

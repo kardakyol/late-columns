@@ -3,7 +3,6 @@
     "backers_count",
     "converted_pledged_amount",
     "is_starrable",
-    "name",
     "pledged",
     "profile",
     "spotlight",
@@ -12,10 +11,10 @@
   ],
   "missed": [
     "disable_communication",
+    "name",
     "staff_pick"
   ],
   "false_alarms": [
-    "current_currency",
     "photo",
     "usd_exchange_rate"
   ],
@@ -27,6 +26,7 @@
     "currency",
     "currency_symbol",
     "currency_trailing_code",
+    "current_currency",
     "deadline",
     "fx_rate",
     "goal",

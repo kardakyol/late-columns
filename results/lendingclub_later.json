@@ -74,6 +74,8 @@
     "Fully Paid",
     "Charged Off"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "Fully Paid": 4060,
     "Charged Off": 427,
@@ -864,6 +866,48 @@
         "open": 0.0,
         "closed before": 0.0
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "Does not meet the credit policy.  Status:Fully Paid",
+      "n_rows": 1906,
+      "missing": 1906
+    },
+    {
+      "outcome": "Does not meet the credit policy.  Status:Charged Off",
+      "n_rows": 752,
+      "missing": 752
+    },
+    {
+      "outcome": "Does not meet the credit policy.  Status:Current",
+      "n_rows": 85,
+      "missing": 85
+    },
+    {
+      "outcome": "Current",
+      "n_rows": 5379,
+      "missing": 54
+    },
+    {
+      "outcome": "In Grace Period",
+      "n_rows": 118,
+      "missing": 7
+    },
+    {
+      "outcome": "Does not meet the credit policy.  Status:Late (31-120 days)",
+      "n_rows": 6,
+      "missing": 6
+    },
+    {
+      "outcome": "Late (31-120 days)",
+      "n_rows": 168,
+      "missing": 6
+    },
+    {
+      "outcome": "Late (16-30 days)",
+      "n_rows": 28,
+      "missing": 2
     }
   ]
 }
