@@ -56,5 +56,11 @@
     "title": "Crunchbase, startups",
     "publisher": "Crunchbase",
     "pairs": ["crunchbase"]
+  },
+  "nfl": {
+    "title": "NFL games",
+    "publisher": "nflverse",
+    "page": "https://github.com/nflverse/nfldata",
+    "pairs": ["nfl_2024", "nfl_2025"]
   }
 }

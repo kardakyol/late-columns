@@ -11,6 +11,7 @@ import urllib.request
 import zipfile
 
 import duckdb
+import numpy as np
 import pandas as pd
 
 from experiments.common import load_datasets
@@ -99,6 +100,15 @@ def convert_crunchbase(path, target):
     companies.to_parquet(target, index=False)
 
 
+# games of the NFL, the result is a number of points and empty until the game is played
+def convert_nfl(path, target):
+    games = pd.read_csv(path, dtype=str)
+    points = games["result"].astype(float)
+    games["winner"] = np.select([points > 0, points < 0, points == 0], ["home", "away", "tie"], default="")
+    games["winner"] = games["winner"].replace("", None)
+    games.to_parquet(target, index=False)
+
+
 def prepare_copy(copy, data_dir):
     target = os.path.join(data_dir, copy["file"])
     if os.path.exists(target):
@@ -122,6 +132,9 @@ def prepare_copy(copy, data_dir):
     elif copy["file"].startswith("crunchbase"):
         check_sha256(paths[0], copy["sha256"])
         convert_crunchbase(paths[0], target)
+    elif copy["file"].startswith("nfl"):
+        check_sha256(paths[0], copy["sha256"])
+        convert_nfl(paths[0], target)
     elif paths[0].endswith(".zip"):
         check_sha256(paths[0], copy["sha256"])
         convert_kickstarter(paths[0], target)

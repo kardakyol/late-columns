@@ -6,6 +6,7 @@ import argparse
 import calendar
 import os
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -188,6 +189,45 @@ def run_project(project, data_dir):
     return results
 
 
+# score on paper, promised score and real score of every year
+def plot_years(results, save_path):
+    results = [result for result in results if "real" in result]
+    projects = list(YEARS)
+    n_years = [len([result for result in results if result["project"] == project]) for project in projects]
+
+    fig, axes = plt.subplots(1, 2, figsize=(8, 4), sharey=True, width_ratios=n_years, layout="constrained")
+    for ax, project in zip(axes, projects):
+        rows = [result for result in results if result["project"] == project]
+        years = [result["year"] + 1 for result in rows]   # year in which the model is used
+        paper = [result["predicted"]["paper"][0] for result in rows]
+        promised = [result["predicted"]["all_columns"][0] for result in rows]
+        real = [result["real"]["all_columns"][0] for result in rows]
+        ax.scatter(years, paper, s=45, color="#f47230", edgecolor="white", linewidth=1.5, zorder=3,
+                   label="random split of the newer copy")
+        ax.scatter(years, promised, s=45, color="#257de0", edgecolor="white", linewidth=1.5, zorder=3,
+                   label="late-columns, two copies")
+        ax.hlines(real, np.array(years) - 0.3, np.array(years) + 0.3, color="#191919", linewidth=2, zorder=2,
+                  label="same model in the next year")
+
+        ax.set_title(f"{project.capitalize()} bug reports", loc="left", fontsize=11, color="#191919")
+        ax.set_xlim(years[0] - 0.6, years[-1] + 0.6)
+        ax.set_xticks(years, [f"{year}" if i % 2 == 0 else "" for i, year in enumerate(years)])
+        ax.set_ylim(0.5, 1)
+        ax.set_yticks([0.5, 0.6, 0.7, 0.8, 0.9, 1])
+        ax.grid(axis="y", color="#e6e6e6", linewidth=0.8)
+        ax.set_axisbelow(True)
+        ax.tick_params(colors="#666666", length=0)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.spines["bottom"].set_color("#cccccc")
+    axes[0].set_ylabel("AUC", color="#666666")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside upper left", ncols=3, frameon=False, fontsize=9, labelcolor="#666666")
+
+    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+    fig.savefig(save_path, dpi=150)
+    plt.close(fig)
+
+
 # mean distance between the promised and the real AUC
 def print_summary(results):
     results = [result for result in results if "real" in result]
@@ -203,17 +243,23 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data_dir", type=str, default="data")
     parser.add_argument("--out_dir", type=str, default="results")
-    parser.add_argument("--projects", nargs="+", default=list(YEARS))
+    parser.add_argument("--fig_dir", type=str, default="images")
+    parser.add_argument("--saved_results", action="store_true", help="only the figure and the summary, from --out_dir")
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
-    results = []
-    for project in args.projects:
-        results += run_project(project, args.data_dir)
+    results_path = os.path.join(args.out_dir, "bug_reports.json")
+    if args.saved_results:
+        results = load_json(results_path)
+    else:
+        results = []
+        for project in YEARS:
+            results += run_project(project, args.data_dir)
+        save_json(results, results_path)
     print_summary(results)
-    save_json(results, os.path.join(args.out_dir, "bug_reports.json"))
+    plot_years(results, os.path.join(args.fig_dir, "next_year.png"))
 
 
 if __name__ == "__main__":

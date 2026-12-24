@@ -8,6 +8,7 @@ import os
 import duckdb
 import matplotlib.pyplot as plt
 import numpy as np
+from sklearn.metrics import roc_auc_score
 
 from experiments.common import save_json
 from experiments.download import check_sha256, download_file
@@ -89,6 +90,19 @@ def estimate_long_loans(months):
     return lower, upper
 
 
+# one line without a model, every loan with a term of no full years is taken for a failed one
+def evaluate_one_line(loans):
+    guess = loans["term"] % 12 != 0
+    failed = loans["failed"]
+    return {
+        "accuracy": (guess == failed).mean(),
+        "auc": roc_auc_score(failed, guess),
+        "found": guess[failed].mean(),
+        "false_alarms": guess[~failed].mean(),
+        "accuracy_always_paid": (~failed).mean(),
+    }
+
+
 def compute_statistics(loans):
     paid = loans[~loans["failed"]]
     failed = loans[loans["failed"] & (loans["months_lived"] >= 0)]
@@ -120,7 +134,9 @@ def compute_statistics(loans):
         "failure_rate_shorter": loans["failed"][~is_long].mean(),
         "failure_rate_20_years_estimated": [lower / (lower + n_long_paid), upper / (upper + n_long_paid)],
     }
-    return {key: np.round(value, 4).tolist() for key, value in statistics.items()}
+    statistics = {key: np.round(value, 4).tolist() for key, value in statistics.items()}
+    statistics["one_line"] = {key: round(float(value), 4) for key, value in evaluate_one_line(loans).items()}
+    return statistics
 
 
 # recorded term as new value, estimated first term as old value

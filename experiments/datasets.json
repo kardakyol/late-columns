@@ -637,5 +637,69 @@
     ],
     "question": "whether a startup will be acquired or go public (acquired, ipo) or close (closed)",
     "moment": "while the company is still operating"
+  },
+  "nfl_2025": {
+    "title": "NFL games, season of 2025",
+    "old": {
+      "date": "2025-09-01",
+      "file": "nfl_2025-09.parquet",
+      "sha256": "0769e40efd81805baca64a58c045aa653fff85e0c144c534771409e09a893950",
+      "urls": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/2e5057c3b28a3d61c9bfcfb298105e9037da5fe1/data/games.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-02-09",
+      "file": "nfl_2026-02.parquet",
+      "sha256": "3548096d65fc43a36b2eb67173be795892e019dc034ed13eb49fd17ce9917062",
+      "urls": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/79fe552fea78ae59ba10c1035a08caca97c8540b/data/games.csv"
+      ]
+    },
+    "key": [
+      "game_id"
+    ],
+    "outcome": "winner",
+    "good": [
+      "home"
+    ],
+    "bad": [
+      "away"
+    ],
+    "labels": "nfl",
+    "question": "whether the home team wins an NFL game (home) or the away team (away)",
+    "moment": "on 1 September, a few days before the first game of the season"
+  },
+  "nfl_2024": {
+    "title": "NFL games, season of 2024",
+    "old": {
+      "date": "2024-09-01",
+      "file": "nfl_2024-09.parquet",
+      "sha256": "2d5877ca2f8cf2870d0369c8b6f5c1b5635d2b5b0b3b3a67d16ecebb79207dd4",
+      "urls": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/8ae2d3445073ce030c1a7b39f49efdac22dbeb4e/data/games.csv"
+      ]
+    },
+    "new": {
+      "date": "2025-02-10",
+      "file": "nfl_2025-02.parquet",
+      "sha256": "15a9d5b4822809b3be6db0214ac221dea35a69cab4d0344dbd14d52f7843b9aa",
+      "urls": [
+        "https://raw.githubusercontent.com/nflverse/nfldata/dad98ebdbc3b095dd8f14ca0b10c973b54fe5b06/data/games.csv"
+      ]
+    },
+    "key": [
+      "game_id"
+    ],
+    "outcome": "winner",
+    "good": [
+      "home"
+    ],
+    "bad": [
+      "away"
+    ],
+    "labels": "nfl",
+    "question": "whether the home team wins an NFL game (home) or the away team (away)",
+    "moment": "on 1 September, a few days before the first game of the season"
   }
 }

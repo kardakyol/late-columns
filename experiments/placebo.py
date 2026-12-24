@@ -68,12 +68,14 @@ def main():
         results["group_sizes"][group_size] = {}
         for rule, values in scores.items():
             tables_with_alarm, alarms_per_100 = np.mean(values, axis=0)
+            worst = max(share for share, _ in values)   # pair with the most false alarms
             results["group_sizes"][group_size][rule] = {
                 "tables_with_a_false_alarm": round(float(tables_with_alarm), 4),
+                "worst_pair": round(float(worst), 4),
                 "false_alarms_per_100_columns": round(float(alarms_per_100), 4),
             }
             print(f"{group_size:>5} rows, {rule:<16} a false alarm in {100 * tables_with_alarm:.1f}% of the tables, "
-                  f"{alarms_per_100:.2f} per 100 columns")
+                  f"{100 * worst:.1f}% in the worst pair, {alarms_per_100:.2f} per 100 columns")
     save_json(results, os.path.join(args.results_dir, "placebo.json"))
 
 

@@ -150,7 +150,8 @@ def save_old_copy(copies, name, data_dir):
     return path
 
 
-def run_dataset(client, name, dataset, dictionary, tools, args):
+# path has the answers of an earlier run, they are only counted again with --saved_answers
+def run_dataset(client, name, dataset, dictionary, tools, args, path):
     report, copies = compare_dataset(dataset, args.data_dir)
     features = load_features(copies, dataset["good"], dataset["bad"])
     values = sample_values(copies, dataset)
@@ -158,7 +159,10 @@ def run_dataset(client, name, dataset, dictionary, tools, args):
     dataset["new_path"] = os.path.join(args.data_dir, dataset["new"]["file"])
     copies["con"].close()
 
-    results = ask_model(client, dataset, dictionary, values, tools, args)
+    if args.saved_answers:
+        results = load_json(path)
+    else:
+        results = ask_model(client, dataset, dictionary, values, tools, args)
     late = [result["column"] for result in report["columns"] if result["verdict"] in LATE_VERDICTS]
     stable = [result["column"] for result in report["columns"] if result["verdict"] == "stable"]
     results["found"] = [column for column in late if column in results["late"]]
@@ -187,6 +191,8 @@ def parse_args():
     parser.add_argument("--with_tool", action="store_true")
     parser.add_argument("--system_rules", action="store_true", help="rules as system message, needed for ministral-3:8b")
     parser.add_argument("--n_rounds", type=int, default=3)
+    parser.add_argument("--saved_answers", action="store_true",
+                        help="count the answers in results/llm again with the current reports, without a model")
     return parser.parse_args()
 
 
@@ -202,8 +208,9 @@ def main():
     for name in args.datasets:
         print(name, flush=True)
         dictionary = dictionaries.get(name.split("_")[0], {})
-        results = run_dataset(client, name, datasets[name], dictionary, tools, args)
-        save_json(results, os.path.join(args.out_dir, "llm", f"{name}_{model_name}_{mode}.json"))
+        path = os.path.join(args.out_dir, "llm", f"{name}_{model_name}_{mode}.json")
+        results = run_dataset(client, name, datasets[name], dictionary, tools, args, path)
+        save_json(results, path)
 
 
 if __name__ == "__main__":

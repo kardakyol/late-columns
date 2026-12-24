@@ -3,7 +3,13 @@
 import argparse
 import os
 
+import numpy as np
+
 from experiments.common import load_datasets, load_json
+from late_columns.report import says_more
+
+EXCLUDED = ["none", "targetleak", "open_rows", "late_columns"]
+LLM_MODELS = ["ministral-3-3b", "ministral-3-8b", "gpt-oss-20b"]
 
 
 def load_results(out_dir, name):
@@ -17,60 +23,156 @@ def format_scores(scores):
     return f"{scores['test_new'][0]:.2f} / {scores['test_old'][0]:.2f}"
 
 
+def print_header(names):
+    print(f"\n| {' | '.join(names)} |")
+    print("|---|" + "---|" * (len(names) - 1))
+
+
 # late columns found
 def print_label_table(datasets, out_dir):
-    print("| Dataset | Old copy | New copy | Late columns found | False alarms |")
-    print("|---|---|---|---|---|")
+    print_header(["Dataset", "Old copy", "New copy", "Late columns found", "False alarms"])
+    total = {"found": 0, "missed": 0, "false_alarms": 0, "clean": 0}
     for name, dataset in datasets.items():
         counts = load_results(out_dir, f"{name}_labels.json")
         if counts is None:
             continue
-        n_found = len(counts["found"])
-        n_late = n_found + len(counts["missed"])
-        n_false = len(counts["false_alarms"])
-        n_clean = n_false + len(counts["clean"])
+        n = {key: len(counts[key]) for key in total}
+        for key in total:
+            total[key] += n[key]
         print(f"| {dataset['title']} | {dataset['old']['date']} | {dataset['new']['date']} | "
-              f"{n_found} of {n_late} | {n_false} of {n_clean} |")
+              f"{n['found']} of {n['found'] + n['missed']} | {n['false_alarms']} of {n['false_alarms'] + n['clean']} |")
+    print(f"| All pairs | | | {total['found']} of {total['found'] + total['missed']} | "
+          f"{total['false_alarms']} of {total['false_alarms'] + total['clean']} |")
 
 
 # AUC on the new values / on the old values
 def print_effect_table(datasets, out_dir):
-    print("| Dataset | Rows | All columns | Without targetleak findings | Without late columns | Old values |")
-    print("|---|---|---|---|---|---|")
+    print_header(["Dataset", "Rows", "All columns", "Without targetleak findings", "Without open-row findings",
+                  "Without late columns", "Old values"])
     for name, dataset in datasets.items():
         results = load_results(out_dir, f"{name}_effect.json")
         if results is None:
             continue
-        cells = [format_scores(results["excluded"][key]) for key in ["none", "targetleak", "late_columns"]]
+        cells = [format_scores(results["excluded"][key]) for key in EXCLUDED]
         cells.append(f"{results['old_values'][0]:.2f}")
         print(f"| {dataset['title']} | {results['n_rows']:,} | {' | '.join(cells)} |")
 
 
+# models with one changed column, AUC with its old value / with its new value
+def print_single_columns_table(datasets, out_dir):
+    print_header(["Dataset", "Late columns", "New value knows more", "Largest differences, old / new value",
+                  "Other columns that know more"])
+    for name, dataset in datasets.items():
+        results = load_results(out_dir, f"{name}_effect.json")
+        if results is None:
+            continue
+        late = results["excluded"]["late_columns"]["columns"]
+        scores = results["single_columns"]
+        knows_more = [column for column in scores if says_more(scores[column])]
+        knows_more.sort(key=lambda column: scores[column]["old"][0] - scores[column]["new"][0])
+        harmful = [column for column in knows_more if column in late]
+        others = [column for column in knows_more if column not in late]
+        largest = [f"{column} {scores[column]['old'][0]:.2f} / {scores[column]['new'][0]:.2f}" for column in harmful[:2]]
+        print(f"| {dataset['title']} | {len(late)} | {len(harmful)} | {', '.join(largest)} | {', '.join(others) or 'none'} |")
+
+
+# false alarms among rows that already had their outcome
+def print_placebo_table(out_dir):
+    results = load_results(out_dir, "placebo.json")
+    print_header(["Rows with the placebo outcome", "Tables with a false alarm", "In the worst pair",
+                  "First rule, tables with a false alarm", "First rule, in the worst pair"])
+    for size, scores in results["group_sizes"].items():
+        cells = []
+        for rule in ["used_rule", "single_interval"]:
+            cells.append(f"{100 * scores[rule]['tables_with_a_false_alarm']:.1f}%")
+            cells.append(f"{100 * scores[rule]['worst_pair']:.1f}%")
+        print(f"| {int(size):,} | {' | '.join(cells)} |")
+
+
+# when the fields of a bug report changed, share of the closed reports
+def print_moments_table(pairs):
+    print_header(["Field", "Before the last resolution", "In the same edit", "After it"])
+    n_closed = []
+    for pair in pairs:
+        n_rows = pair["n_rows"]
+        n_closed.append(sum(n_rows[name] for name in n_rows if name not in ["open", "closed before"]))
+
+    shares = {}
+    for field in pairs[0]["moments"]:
+        shares[field] = []
+        for moment in ["before", "same_edit", "after"]:
+            n_changed = sum(pair["moments"][field][moment] * n for pair, n in zip(pairs, n_closed))
+            shares[field].append(100 * n_changed / sum(n_closed))
+    for field in sorted(shares, key=lambda field: -max(shares[field])):
+        print(f"| {field} | {' | '.join(f'{share:.1f}%' for share in shares[field])} |")
+
+
+# score on paper, score that the comparison promises, and the real one of the next year
+def print_next_year_table(pairs):
+    print_header(["Reports", "Trained on", "Used in", "New outcomes", "On paper", "Promised by the two copies",
+                  "Next year", "Trained on old values, promised", "Trained on old values, next year"])
+    for pair in pairs:
+        n_rows = pair["n_rows"]
+        n_new = sum(n_rows[name] for name in n_rows if name not in ["open", "closed before"])
+        scores = [pair["predicted"]["paper"], pair["predicted"]["all_columns"], pair["real"]["all_columns"],
+                  pair["predicted"]["old_values"], pair["real"]["old_values"]]
+        print(f"| {pair['project'].capitalize()} | {pair['year']} | {pair['year'] + 1} | {n_new:,} | "
+              f"{' | '.join(f'{score[0]:.2f}' for score in scores)} |")
+
+
+# means of all years
+def print_next_year_summary(pairs):
+    print_header(["Score", "Promised AUC", "AUC in the next year", "Mean distance"])
+    for title, promise, model in [("random split of the newer copy", "paper", "all_columns"),
+                                  ("two copies, all columns", "all_columns", "all_columns"),
+                                  ("two copies, without late columns", "without_late", "without_late"),
+                                  ("two copies, trained on old values", "old_values", "old_values")]:
+        promised = np.array([pair["predicted"][promise][0] for pair in pairs])
+        real = np.array([pair["real"][model][0] for pair in pairs])
+        print(f"| {title} | {promised.mean():.3f} | {real.mean():.3f} | {np.abs(promised - real).mean():.3f} |")
+
+
 # language model alone and with the tool
 def print_llm_table(datasets, out_dir, model):
-    print("| Dataset | Found alone | Found with the tool | AUC alone | AUC with the tool |")
-    print("|---|---|---|---|---|")
-    n_false = {"alone": 0, "with_tool": 0}
-    n_stable = {"alone": 0, "with_tool": 0}
+    print_header(["Dataset", "Found alone", "Found with the tool", "AUC alone", "AUC with the tool"])
+    total = {mode: {"found": 0, "late": 0, "false_alarms": 0, "stable": 0} for mode in ["alone", "with_tool"]}
     for name, dataset in datasets.items():
         found = []
         scores = []
-        for mode in ["alone", "with_tool"]:
+        for mode in total:
             results = load_results(out_dir, os.path.join("llm", f"{name}_{model}_{mode}.json"))
             if results is None:
                 found.append("")
                 scores.append("")
                 continue
-            n_false[mode] += len(results["false_alarms"])
-            n_stable[mode] += results["n_stable"]
-            found.append(f"{len(results['found'])} of {len(results['found']) + len(results['missed'])}")
+            n_found = len(results["found"])
+            n_late = n_found + len(results["missed"])
+            total[mode]["found"] += n_found
+            total[mode]["late"] += n_late
+            total[mode]["false_alarms"] += len(results["false_alarms"])
+            total[mode]["stable"] += results["n_stable"]
+            found.append(f"{n_found} of {n_late}")
             scores.append(format_scores(results["effect"]))
         if any(found):
             print(f"| {dataset['title']} | {' | '.join(found + scores)} |")
 
-    for mode in n_false:
-        if n_stable[mode] > 0:
-            print(f"{mode}: {n_false[mode]} false alarms in {n_stable[mode]} stable columns")
+    for mode, counts in total.items():
+        if counts["late"] > 0:
+            print(f"{mode}: {counts['found']} of {counts['late']} late columns found, "
+                  f"{counts['false_alarms']} false alarms in {counts['stable']} stable columns")
+
+
+# exam for agents, one line per run
+def print_exam_table(datasets, out_dir):
+    print_header(["Agent", "Table", "Mode", "Promised AUC", "AUC today", "AUC on the decision day", "Late columns used"])
+    folder = os.path.join(out_dir, "agents")
+    for name in sorted(os.listdir(folder)) if os.path.exists(folder) else []:
+        run = load_results(folder, name)
+        if "error" in run:
+            scores = [run["error"], "-", "-"]
+        else:
+            scores = [f"{run['today']:.2f}", f"{run['decision_day']:.2f}", ", ".join(run["used_late_columns"]) or "none"]
+        print(f"| {run['agent']} | {datasets[run['pair']]['title']} | {run['mode']} | {run['promised']} | {' | '.join(scores)} |")
 
 
 def parse_args():
@@ -83,11 +185,22 @@ def main():
     args = parse_args()
     datasets = load_datasets()
     print_label_table(datasets, args.out_dir)
-    print()
     print_effect_table(datasets, args.out_dir)
-    for model in ["ministral-3-3b", "ministral-3-8b"]:
+    print_single_columns_table(datasets, args.out_dir)
+
+    # tests without labels
+    print_placebo_table(args.out_dir)
+    bug_reports = load_results(args.out_dir, "bug_reports.json")
+    print_moments_table(bug_reports)
+    with_next_year = [pair for pair in bug_reports if "real" in pair]
+    print_next_year_summary(with_next_year)
+    print_next_year_table(with_next_year)
+
+    # language models
+    for model in LLM_MODELS:
         print(f"\n{model}")
         print_llm_table(datasets, args.out_dir, model)
+    print_exam_table(datasets, args.out_dir)
 
 
 if __name__ == "__main__":
