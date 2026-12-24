@@ -87,6 +87,17 @@ def convert_bondora(path, target):
     loans.to_parquet(target, index=False)
 
 
+# Crunchbase exports, the address of a company starts with /company/ in 2013 and with /organization/ in 2015
+# only its last part is kept, the export of 2013 is not UTF-8
+def convert_crunchbase(path, target):
+    try:
+        companies = pd.read_csv(path, dtype=str)
+    except UnicodeDecodeError:
+        companies = pd.read_csv(path, dtype=str, encoding="cp1252")
+    companies["permalink"] = companies["permalink"].str.split("/").str[-1]
+    companies.to_parquet(target, index=False)
+
+
 def prepare_copy(copy, data_dir):
     target = os.path.join(data_dir, copy["file"])
     if os.path.exists(target):
@@ -107,6 +118,9 @@ def prepare_copy(copy, data_dir):
     if copy["file"].startswith("bondora"):
         check_sha256(paths[0], copy["sha256"])
         convert_bondora(paths[0], target)
+    elif copy["file"].startswith("crunchbase"):
+        check_sha256(paths[0], copy["sha256"])
+        convert_crunchbase(paths[0], target)
     elif paths[0].endswith(".zip"):
         convert_kickstarter(paths[0], target)
     else:

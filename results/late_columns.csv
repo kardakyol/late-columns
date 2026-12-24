@@ -707,3 +707,13 @@ world_bank,world_bank,2022-07-31,2026-10-31,Board Approval Date,stable,0.0,0.0,0
 world_bank,world_bank,2022-07-31,2026-10-31,Effective Date (Most Recent),always,0.0034,0.0581,0.0264,no
 world_bank,world_bank,2022-07-31,2026-10-31,Closed Date (Most Recent),always,0.0101,0.2497,0.0,yes
 world_bank,world_bank,2022-07-31,2026-10-31,Last Disbursement Date,until_outcome,0.0336,0.3952,0.0,yes
+crunchbase,crunchbase,2013-10,2015-12-04,name,always,0.0428,0.0475,0.0173,
+crunchbase,crunchbase,2013-10,2015-12-04,funding_total_usd,until_outcome,0.7299,0.5601,0.3651,
+crunchbase,crunchbase,2013-10,2015-12-04,country_code,always,0.0321,0.0214,0.0198,
+crunchbase,crunchbase,2013-10,2015-12-04,state_code,always,0.0615,0.0575,0.0354,
+crunchbase,crunchbase,2013-10,2015-12-04,region,always,0.6137,0.5498,0.6097,
+crunchbase,crunchbase,2013-10,2015-12-04,city,always,0.115,0.1266,0.0568,
+crunchbase,crunchbase,2013-10,2015-12-04,funding_rounds,until_outcome,0.7086,0.478,0.2981,
+crunchbase,crunchbase,2013-10,2015-12-04,founded_at,until_outcome,0.2032,0.1669,0.0455,
+crunchbase,crunchbase,2013-10,2015-12-04,first_funding_at,always,0.369,0.228,0.1878,
+crunchbase,crunchbase,2013-10,2015-12-04,last_funding_at,until_outcome,0.5615,0.4239,0.1587,

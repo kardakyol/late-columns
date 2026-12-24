@@ -1,0 +1,60 @@
+{
+  "n_rows": 2943,
+  "n_bad": 1298,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        0.797,
+        0.783,
+        0.813
+      ],
+      "test_old": [
+        0.753,
+        0.737,
+        0.769
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "name",
+        "founded_at",
+        "first_funding_at",
+        "last_funding_at"
+      ],
+      "test_new": [
+        0.708,
+        0.688,
+        0.729
+      ],
+      "test_old": [
+        0.651,
+        0.633,
+        0.673
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "funding_total_usd",
+        "funding_rounds",
+        "founded_at",
+        "last_funding_at"
+      ],
+      "test_new": [
+        0.592,
+        0.57,
+        0.613
+      ],
+      "test_old": [
+        0.581,
+        0.564,
+        0.604
+      ]
+    }
+  },
+  "old_values": [
+    0.759,
+    0.743,
+    0.777
+  ]
+}

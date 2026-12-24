@@ -51,5 +51,10 @@
     "publisher": "the World Bank",
     "page": "https://financesone.worldbank.org/ibrd-statement-of-loans-and-guarantees-latest-available-snapshot/DS00047",
     "pairs": ["world_bank"]
+  },
+  "crunchbase": {
+    "title": "Crunchbase, startups",
+    "publisher": "Crunchbase",
+    "pairs": ["crunchbase"]
   }
 }

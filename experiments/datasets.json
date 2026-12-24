@@ -596,5 +596,40 @@
     "labels": "world_bank",
     "question": "whether a loan of the World Bank will be paid back (Fully Repaid) or cancelled (Fully Cancelled, Terminated)",
     "moment": "while the loan is still running"
+  },
+  "crunchbase": {
+    "title": "Crunchbase, startups",
+    "old": {
+      "date": "2013-10",
+      "file": "crunchbase_2013.parquet",
+      "sha256": "83217e8165db15124aec2799f5f28bda910ab09cc1ed9553b066eb97f60f195d",
+      "urls": [
+        "https://raw.githubusercontent.com/datahoarder/crunchbase-october-2013/9303ebdc38fd6dbaa597e12a81edeec0246a61e2/crunchbase-companies.csv"
+      ]
+    },
+    "new": {
+      "date": "2015-12-04",
+      "file": "crunchbase_2015.parquet",
+      "sha256": "3d3a8f386f1cd64e65b6f7a4cb57b464d5ed448202c0df45d9f80645d70e2354",
+      "urls": [
+        "https://raw.githubusercontent.com/notpeter/crunchbase-data/be8711fd4ee6b81110d243eb887ccc6bc8513601/companies.csv"
+      ]
+    },
+    "key": [
+      "permalink"
+    ],
+    "outcome": "status",
+    "running": [
+      "operating"
+    ],
+    "good": [
+      "acquired",
+      "ipo"
+    ],
+    "bad": [
+      "closed"
+    ],
+    "question": "whether a startup will be acquired or go public (acquired, ipo) or close (closed)",
+    "moment": "while the company is still operating"
   }
 }

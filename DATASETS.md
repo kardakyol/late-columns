@@ -34,8 +34,9 @@ A gradient boosting model is trained on the new copy with all columns, on the ro
 | Bondora, P2P loans | 2018-08-19 and 2021-07-01 | 19,658 | 38 | 1.00 | 0.50 | 0.90 |
 | Complaints about banks and lenders, CFPB | 2015-07-16 and 2015-09-21 | 3,018 | 5 | 0.75 | 0.73 | 0.72 |
 | Loans of the World Bank, IBRD | 2022-07-31 and 2026-10-31 | 314 | 8 | - | - | - |
+| Crunchbase, startups | 2013-10 and 2015-12-04 | 2,943 | 4 | 0.80 | 0.75 | 0.76 |
 
-- With all columns the AUC on the new values is 0.99 or 1.00 in eleven of the fourteen pairs with a model. On the old values it is between 0.47 and 0.51 in nine of them.
+- With all columns the AUC on the new values is 0.99 or 1.00 in eleven of the fifteen pairs with a model. On the old values it is between 0.47 and 0.51 in nine of them.
 - The loans of the World Bank have only 16 bad outcomes, which is too few for a model.
 - The number of late columns contains the false alarms, which have the label "no" in the tables below.
 
@@ -336,6 +337,27 @@ python -m experiments.show_pair world_bank
 
 - Only 16 of the 314 loans with a new outcome were cancelled or terminated, which is too few for a verdict on these outcomes and for a model.
 - Four of the seven missed columns changed for 1% of the loans or fewer in more than four years.
+
+## Crunchbase, startups
+
+The table comes from Crunchbase. The outcome column is `status`, and the question is whether a startup will be acquired or go public (acquired, ipo) or close (closed).
+
+| Column | 2013-10 and 2015-12-04 |
+|---|---|
+| funding_total_usd | until the outcome, 73% |
+| funding_rounds | until the outcome, 71% |
+| last_funding_at | until the outcome, 56% |
+| founded_at | until the outcome, 20% |
+
+```
+python -m experiments.show_pair crunchbase
+```
+
+- The copies are the exports of October 2013 and of 4 December 2015. According to the repositories that keep them, Crunchbase offered the first one under CC-BY and the second one under CC-BY-NC.
+- The address of a company starts with `/company/` in the first export and with `/organization/` in the second one, so only its last part is used as the key.
+- The effect on the model is small. A model trained on the old values has an AUC of 0.76, and without the four late columns it is 0.59 on the new values, since the funding of October 2013 is removed as well.
+- The number of funding rounds also changed for 30% of the companies that already had their outcome in October 2013. Most of them have no round after October 2013 in the new copy, so earlier rounds were added later.
+- The pair was run once before any label was written, so the table has no labels.
 
 ---
 
