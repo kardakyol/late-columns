@@ -1,0 +1,29 @@
+column,late,why
+plant_name_eia,no,name of the plant
+utility_id_eia,unsure,projects are often sold around the start of operation and the form does not say which owner is meant
+utility_name_eia,unsure,projects are often sold around the start of operation and the form does not say which owner is meant
+balancing_authority_code_eia,no,part of the grid and follows from the place
+capacity_mw,yes,planned capacity until the generator runs and the installed capacity after that
+county,no,place of the plant
+current_planned_generator_operating_date,yes,planned start and it is moved while the project is late
+energy_source_code_1,no,fuel or source of the generator
+energy_storage_capacity_mwh,yes,planned capacity until the generator runs and the installed capacity after that
+fuel_type_code_pudl,no,fuel or source of the generator
+generator_operating_date,yes,date of the first operation
+generator_retirement_date,yes,written when the generator is retired
+latitude,no,place of the plant
+longitude,no,place of the plant
+net_capacity_mwdc,yes,planned capacity until the generator runs and the installed capacity after that
+operational_status_code,yes,detailed status and it changes with the outcome
+planned_derate_date,yes,reported for running generators only
+planned_generator_retirement_date,yes,reported for running generators only
+planned_net_summer_capacity_derate_mw,yes,reported for running generators only
+planned_net_summer_capacity_uprate_mw,yes,reported for running generators only
+planned_uprate_date,yes,reported for running generators only
+planned_repower_date,yes,reported for running generators only
+prime_mover_code,no,kind of machine
+sector_id_eia,no,kind of owner
+state,no,place of the plant
+summer_capacity_mw,yes,planned capacity until the generator runs and the installed capacity after that
+technology_description,no,kind of generator
+winter_capacity_mw,yes,planned capacity until the generator runs and the installed capacity after that
