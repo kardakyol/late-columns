@@ -35,9 +35,9 @@ def measure_model(old_path: str, new_path: str, key: list[str], outcome: str, go
     Takes a minute or more.
     """
     report, copies = compare_files(old_path, new_path, key, outcome, final=good + bad)
-    effect = measure_effect(copies, get_late_columns(report), good, bad)
+    effect = measure_effect(copies, report, good, bad)
     copies["con"].close()
-    return format_effect(effect, bad)
+    return format_effect(effect, bad, get_late_columns(report))
 
 
 @server.tool()

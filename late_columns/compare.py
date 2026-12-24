@@ -4,7 +4,7 @@ import duckdb
 
 from late_columns.files import prepare_copies, quote_column
 from late_columns.query import build_query, match_keys, unique_rows
-from late_columns.verdict import LATE_VERDICTS, build_groups, find_final_outcomes, get_verdict
+from late_columns.verdict import LATE_VERDICTS, build_groups, compute_z, find_final_outcomes, get_verdict
 
 
 # query result to dictionaries
@@ -60,9 +60,10 @@ def build_report(rows, columns, final=None, running=None):
     for name in final + ["open", "closed before"]:
         n_rows[name] = groups[name]["n_rows"]
 
+    z = compute_z(len(columns) * len(final))
     results = []
     for i, column in enumerate(columns):
-        result = {"column": column, "verdict": get_verdict(groups, final, i), "changed": {}, "filled": {}}
+        result = {"column": column, "verdict": get_verdict(groups, final, i, z), "changed": {}, "filled": {}}
         for name in n_rows:
             if n_rows[name] > 0:
                 result["changed"][name] = round(groups[name]["changed"][i] / n_rows[name], 4)
@@ -71,21 +72,38 @@ def build_report(rows, columns, final=None, running=None):
     return {"final_outcomes": final, "n_rows": n_rows, "columns": results}
 
 
-# rows with a new final outcome, old_row and new_row are their positions in the files
-def create_new_outcomes(con, key, outcome, final, running):
+# key and outcome of the rows with a unique key, enough to find the same row in the other copy
+def select_keys(table, key, outcome):
     names = ", ".join(quote_column(column) for column in key)
-    rows = f"select row_in_file, {names}, {quote_column(outcome)} as outcome from"
-    old_rows = unique_rows(f"({rows} old_copy)", key, '"', "varchar")
-    new_rows = unique_rows(f"({rows} new_copy)", key, '"', "varchar")
+    rows = f"(select row_in_file, {names}, {quote_column(outcome)} as outcome from {table})"
+    return unique_rows(rows, key, '"', "varchar")
+
+
+# rows that were open in the old copy, with their new outcome
+# old_row and new_row are their positions in the files, new_outcomes has only the rows with a final outcome
+def create_open_rows(con, key, outcome, final, running):
     con.execute(f"""
-        create table new_outcomes as
-        select o.row_in_file as old_row, n.row_in_file as new_row, n.outcome as outcome
-        from {old_rows} o
-        join {new_rows} n on {match_keys(key, '"')}
-        where list_contains(?, n.outcome)
-          and not list_contains(?, coalesce(o.outcome, ''))
+        create table open_rows as
+        select o.row_in_file as old_row, n.row_in_file as new_row, n.outcome as outcome,
+          list_contains(?, coalesce(n.outcome, '')) as is_final
+        from {select_keys("old_copy", key, outcome)} o
+        join {select_keys("new_copy", key, outcome)} n on {match_keys(key, '"')}
+        where not list_contains(?, coalesce(o.outcome, ''))
           and (? is null or list_contains(?, o.outcome))
     """, [final, final, running, running])
+    con.execute("create view new_outcomes as select old_row, new_row, outcome from open_rows where is_final")
+
+
+# rows of the old copy that are not in the new copy, by their old outcome
+# a table can lose rows because of their outcome, cancelled loans for example
+def count_missing(con, key, outcome):
+    counts = con.execute(f"""
+        select o.outcome, count(*), count(*) filter (where n.row_in_file is null)
+        from {select_keys("old_copy", key, outcome)} o
+        left join {select_keys("new_copy", key, outcome)} n on {match_keys(key, '"')}
+        group by 1 order by 3 desc, 1
+    """).fetchall()
+    return [{"outcome": name, "n_rows": n_rows, "missing": missing} for name, n_rows, missing in counts if missing > 0]
 
 
 # three most common changes of a column as [old, new]
@@ -110,8 +128,9 @@ def get_examples(con, column):
 
 
 # renamed maps the column names of the old copy to the names of the new copy
+# filled is for an outcome like a closing date or a price, the column is empty until the outcome is known
 # returns the report and the loaded copies, which effect.py and training_table.py use
-def compare_files(old_path, new_path, key, outcome, final=None, running=None, renamed=None):
+def compare_files(old_path, new_path, key, outcome, final=None, running=None, renamed=None, filled=False):
     old_path, new_path = str(old_path), str(new_path)   # pathlib objects
     con = duckdb.connect(config={"memory_limit": "4GB"})
 
@@ -120,7 +139,8 @@ def compare_files(old_path, new_path, key, outcome, final=None, running=None, re
     if progress_bar:
         con.execute("set enable_progress_bar = false")
 
-    key, outcome, columns, kinds, info = prepare_copies(con, old_path, new_path, key, outcome, renamed or {})
+    key, outcome, columns, kinds, info = prepare_copies(con, old_path, new_path, key, outcome, renamed or {},
+                                                          filled)
     columns = [column for column in columns if column not in key + [outcome]]
 
     # comparison
@@ -128,9 +148,10 @@ def compare_files(old_path, new_path, key, outcome, final=None, running=None, re
     rows = parse_counts(con.execute(query).fetchall())
     n_common = sum(row["n_rows"] for row in rows)
     report = {**info, "rows_in_both": n_common, **build_report(rows, columns, final, running)}
+    report["missing_rows"] = count_missing(con, key, outcome)
 
     # examples of the late columns
-    create_new_outcomes(con, key, outcome, report["final_outcomes"], running)
+    create_open_rows(con, key, outcome, report["final_outcomes"], running)
     for result in report["columns"]:
         if result["verdict"] in LATE_VERDICTS:
             result["examples"] = get_examples(con, result["column"])

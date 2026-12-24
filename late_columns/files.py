@@ -200,10 +200,15 @@ def date_expr(value, formats):
 
 
 # letters are compared in upper case without punctuation (Main St. = MAIN ST), signs of ratings are kept (BBB+, BBB-)
+# a decimal point and a minus in front of a number are kept as well (1.5 mg, -5 USD), written as = and <
 # without letters only spaces and the type of dash are ignored (180 + = 180+), long texts are compared as they are
-def text_expr(value):
+def text_expr(value, ignore_special=False):
+    if ignore_special:
+        value = f"regexp_replace({value}, '[^\\x00-\\x7F]', '', 'g')"
     has_letters = f"regexp_matches({value}, '\\p{{L}}')"
-    only_letters = f"regexp_replace(upper({value}), '[^\\p{{L}}\\p{{N}}+<>=]', '', 'g')"
+    with_points = f"regexp_replace(upper({value}), '(\\d)\\.(\\d)', '\\1=\\2', 'g')"
+    with_signs = f"regexp_replace({with_points}, '(^|[^\\p{{L}}\\p{{N}}])[–—−-]([$€£]?\\d)', '\\1<\\2', 'g')"
+    only_letters = f"regexp_replace({with_signs}, '[^\\p{{L}}\\p{{N}}+<>=]', '', 'g')"
     minus_at_the_end = f"if(trim({value}) like '%-', '-', '')"
     without_spaces = f"nullif(regexp_replace(translate({value}, '–—−', '---'), '\\s', '', 'g'), '')"
     return (f"case when length({value}) > 200 then nullif(trim({value}), '') when {has_letters} "
@@ -255,7 +260,7 @@ def detect_type(con, table, column):
 
 
 # sql expressions for the comparable values of the old and the new copy
-def build_expressions(column, old_type, new_type):
+def build_expressions(column, old_type, new_type, ignore_special=False):
     value = quote_column(column)
 
     # empty in one copy, the other copy decides
@@ -276,7 +281,8 @@ def build_expressions(column, old_type, new_type):
         new_date = date_expr(value, new_type["formats"])
         return "date", f"date_trunc('{unit}', {old_date})", f"date_trunc('{unit}', {new_date})"
 
-    return "text", text_expr(value), text_expr(value)
+    text = text_expr(value, ignore_special)
+    return "text", text, text
 
 
 # same outcome names in both copies (Completed = COMPLETED, 1 = 1.0), the names of the new copy are used
@@ -321,7 +327,7 @@ def count_rows(con, table, key):
     return n_rows, n_unique
 
 
-# the copy that was read as Latin-1 if the other one was not, its special characters can look changed
+# the copy that was read as Latin-1 if the other one was not, special characters are ignored in this case
 def find_latin_1_copy(old_encoding, new_encoding):
     if old_encoding == "latin-1" and new_encoding != "latin-1":
         return "old"
@@ -332,7 +338,7 @@ def find_latin_1_copy(old_encoding, new_encoding):
 
 # old_file and new_file have the cells as text, old_copy and new_copy the comparable values
 # returns key and outcome as they are spelled in the files, the shared columns, their kinds and file information
-def prepare_copies(con, old_path, new_path, key, outcome, renamed):
+def prepare_copies(con, old_path, new_path, key, outcome, renamed, filled=False):
     n_old_broken, old_encoding = load_table(con, old_path, "old_file")
     n_new_broken, new_encoding = load_table(con, new_path, "new_file")
     rename_columns(con, renamed)
@@ -350,20 +356,24 @@ def prepare_copies(con, old_path, new_path, key, outcome, renamed):
         if column not in columns:
             raise ValueError(f"Column {column} is not in both copies, shared columns: {', '.join(columns) or 'none'}")
 
-    align_outcomes(con, outcome)
+    if not filled:
+        align_outcomes(con, outcome)
     number_rows(con, "old_file")
     number_rows(con, "new_file")
 
     # comparable values
+    latin_1_copy = find_latin_1_copy(old_encoding, new_encoding)
     kinds = {}
     old_values = [ROW_NUMBER]
     new_values = [ROW_NUMBER]
     for column in columns:
         old_type = detect_type(con, "old_file", column)
         new_type = detect_type(con, "new_file", column)
-        kinds[column], old_value, new_value = build_expressions(column, old_type, new_type)
+        kinds[column], old_value, new_value = build_expressions(column, old_type, new_type, latin_1_copy is not None)
         if column == outcome:   # stays readable
             old_value = new_value = f"trim({quote_column(column)})"
+            if filled:
+                old_value = new_value = f"if({quote_column(column)} is null, 'empty', 'filled')"
         old_values.append(f"{old_value} as {quote_column(column)}")
         new_values.append(f"{new_value} as {quote_column(column)}")
     con.execute(f"create view old_copy as select {', '.join(old_values)} from old_file")
@@ -376,7 +386,7 @@ def prepare_copies(con, old_path, new_path, key, outcome, renamed):
         "rows_in_new_copy": n_new,
         "rows_without_unique_key": (n_old - n_old_unique) + (n_new - n_new_unique),
         "broken_lines": n_old_broken + n_new_broken,
-        "latin_1_copy": find_latin_1_copy(old_encoding, new_encoding),
+        "latin_1_copy": latin_1_copy,
         "only_in_old_copy": [column for column in old_columns if column not in new_columns],
         "only_in_new_copy": [column for column in new_columns if column not in old_columns],
     }

@@ -29,6 +29,30 @@ def test_old_values(tmp_path):
         assert row["amount"] == f"{1000 + i}.50"
 
 
+# 100 loans are still running
+def test_keep_open(tmp_path):
+    old, new = write_copies(tmp_path)
+    path = str(tmp_path / "training.csv")
+    _, copies = compare_files(old, new, ["id"], "status")
+    assert save_training_table(copies, path, keep_open=True) == 300
+
+    rows = read_csv(path)
+    assert [row["status"] for row in rows] == ["failed"] * 100 + ["paid"] * 100 + ["running"] * 100
+    assert {row["balance"] for row in rows} == {"700"}
+
+
+# the dates of the new copy are kept
+def test_filled_outcome(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in old_rows + new_rows:
+        row["closed_on"] = "" if row.pop("status") == "running" else "2021-02-03"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    path = str(tmp_path / "training.csv")
+    _, copies = compare_files(old, new, ["id"], "closed_on", filled=True)
+    assert save_training_table(copies, path) == 200
+    assert {row["closed_on"] for row in read_csv(path)} == {"2021-02-03"}
+
+
 # columns with the names that the queries use, and the outcome in another spelling
 def test_names_of_the_queries(tmp_path):
     old_rows, new_rows = make_rows()

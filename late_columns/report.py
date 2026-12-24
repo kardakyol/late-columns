@@ -65,6 +65,14 @@ def format_table(results, names):
     return "\n".join(text)
 
 
+# a loan table without the failed loans looks better than it was
+def format_missing(missing_rows, n_old):
+    n_missing = sum(row["missing"] for row in missing_rows)
+    groups = [f"{format_value(row['outcome'])} {row['missing']:,} of {row['n_rows']:,}" for row in missing_rows[:5]]
+    return (f"Rows of the old copy that are not in the new copy: {n_missing:,} of {n_old:,}, "
+            f"by old outcome: {', '.join(groups)}")
+
+
 def format_report(report):
     n_rows = report["n_rows"]
     names = [name for name in report["final_outcomes"] + ["open", "closed before"] if n_rows[name] > 0]
@@ -101,14 +109,16 @@ def format_report(report):
         text.append(f"Only in the new copy, not judged: {', '.join(report['only_in_new_copy'])}")
     if report.get("not_compared"):   # lists and other types of a database
         text.append(f"Not compared because of their type: {', '.join(report['not_compared'])}")
+    if report.get("missing_rows"):
+        text.append(format_missing(report["missing_rows"], report["rows_in_old_copy"]))
     if report.get("rows_without_unique_key", 0) > 0:
         text.append(f"Skipped rows with an empty or duplicate key: {report['rows_without_unique_key']:,}")
     n_broken = report.get("broken_lines", 0)
     if n_broken > 0:
         text.append(f"Skipped broken lines: {n_broken}{' or more, check the files' if n_broken >= 1000 else ''}")
     if report.get("latin_1_copy"):
-        text.append(f"The {report['latin_1_copy']} copy is not UTF-8 and was read as Latin-1. If texts with special "
-                    "characters look changed, save both copies with the same encoding.")
+        text.append(f"The {report['latin_1_copy']} copy is not UTF-8 and was read as Latin-1, special characters were "
+                    "ignored. Save both copies as UTF-8 if the texts are in another alphabet.")
 
     # as a list, easy to copy for a person or an agent
     late = get_late_columns(report)
@@ -123,8 +133,29 @@ def format_auc(scores):
     return f"{auc:.3f} [{lower:.3f}-{upper:.3f}]"
 
 
+# the intervals of the old and the new values do not overlap
+def says_more(scores):
+    return scores["new"][1] > scores["old"][2]
+
+
+# largest difference first, columns below 0.01 only by name
+def format_single_columns(single_columns):
+    differences = {column: scores["new"][0] - scores["old"][0] for column, scores in single_columns.items()}
+    columns = sorted(differences, key=lambda column: -abs(differences[column]))
+    shown = [column for column in columns if abs(differences[column]) >= 0.01]
+
+    width = max([len(column) for column in shown] + [28]) + 2
+    text = [f"{'changed column alone':<{width}}{'old values':<23}new values"]
+    for column in shown:
+        scores = single_columns[column]
+        text.append(f"{column:<{width}}{format_auc(scores['old']):<23}{format_auc(scores['new'])}")
+    if len(shown) < len(columns):
+        text.append(f"No difference: {', '.join(column for column in columns if column not in shown)}")
+    return text
+
+
 # output of measure_effect in effect.py
-def format_effect(effect, bad):
+def format_effect(effect, bad, late):
     old_values = format_auc(effect["old_values"])
     lines = [("trained on", "test on new values", "test on old values")]
     for key, title in [("all_columns", "new values"), ("without_late", "new values, no late columns")]:
@@ -134,4 +165,13 @@ def format_effect(effect, bad):
     text = [f"\nModel effect, AUC with 95% interval ({effect['n_rows']:,} rows, {effect['n_bad']:,} {', '.join(bad)})\n"]
     for title, test_new, test_old in lines:
         text.append(f"{title:<30}{test_new:<23}{test_old}")
+
+    # single columns
+    single_columns = effect["single_columns"]
+    if single_columns:
+        text += [""] + format_single_columns(single_columns)
+    hidden = [column for column in single_columns if column not in late and says_more(single_columns[column])]
+    if hidden:
+        text.append("Changed in all groups, but the new values know more about the outcome than the old ones, "
+                    f"check these by hand: {', '.join(hidden)}")
     return "\n".join(text)

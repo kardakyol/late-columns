@@ -18,6 +18,8 @@ def parse_args():
     parser.add_argument("new", help="new copy of the same table")
     parser.add_argument("--key", nargs="+", required=True, help="columns that identify a row")
     parser.add_argument("--outcome", required=True, help="outcome column")
+    parser.add_argument("--filled", action="store_true",
+                        help="the outcome is empty until it is known, like a closing date or a price")
     parser.add_argument("--final", nargs="+", help="final outcomes, detected if not given")
     parser.add_argument("--running", nargs="+", help="only rows with this outcome in the old copy")
     parser.add_argument("--rename", nargs="+", default=[], metavar="OLD=NEW",
@@ -26,6 +28,8 @@ def parse_args():
     parser.add_argument("--bad", nargs="+", help="bad outcomes, the model predicts these")
     parser.add_argument("--features", nargs="+", help="features of your model, exit code 1 if one of them is late")
     parser.add_argument("--save", metavar="FILE", help="write the training table")
+    parser.add_argument("--keep_open", action="store_true",
+                        help="training table and model also with the rows that have no final outcome yet, as not bad")
     parser.add_argument("--json", metavar="FILE", help="write the report as json")
     args = parser.parse_args()
     if (args.good is None) != (args.bad is None):
@@ -76,7 +80,7 @@ def main():
     # comparison
     try:
         report, copies = compare_files(args.old, args.new, args.key, args.outcome, final=final,
-                                       running=args.running, renamed=renamed)
+                                       running=args.running, renamed=renamed, filled=args.filled)
     except ValueError as error:
         print(f"Error: {error}", file=sys.stderr)
         sys.exit(2)
@@ -86,13 +90,13 @@ def main():
     if args.good is not None:
         from late_columns.effect import measure_effect   # scikit-learn is only needed here
         try:
-            report["effect"] = measure_effect(copies, get_late_columns(report), args.good, args.bad)
-            print(format_effect(report["effect"], args.bad))
+            report["effect"] = measure_effect(copies, report, args.good, args.bad, args.keep_open)
+            print(format_effect(report["effect"], args.bad, get_late_columns(report)))
         except ValueError as error:
             print(f"\n{error}")
 
     if args.save:
-        n_rows = save_training_table(copies, args.save)
+        n_rows = save_training_table(copies, args.save, args.keep_open)
         print(f"\nSaved {n_rows:,} rows to {args.save}")
 
     if args.json:

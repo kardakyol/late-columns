@@ -93,17 +93,19 @@ def test_gzip(tmp_path):
     assert report["latin_1_copy"] is None
 
 
-# Turkish Windows encoding in the old copy, its special characters look changed in all groups
+# Turkish Windows encoding in the old copy, only the loans that fail have special characters
 def test_other_encoding(tmp_path):
     old_rows, new_rows = make_rows()
-    for row in old_rows + new_rows:
-        row["branch"] = "Şişli"
+    for old_row, new_row in zip(old_rows, new_rows):
+        old_row["branch"] = new_row["branch"] = "Şişli" if new_row["status"] == "failed" else "Kars"
+        old_row["manager"] = "Çağla Işık"
+        new_row["manager"] = "Çağrı Işık" if new_row["status"] == "failed" else "Çağla Işık"
     old = write_csv(tmp_path / "old.csv", old_rows, encoding="cp1254")
     new = write_csv(tmp_path / "new.csv", new_rows)
     report, _ = compare_files(old, new, ["id"], "status")
     assert report["latin_1_copy"] == "old"
-    assert get_result(report, "branch")["verdict"] == "always"
-    assert get_late(report) == EXPECTED
+    assert get_result(report, "branch")["verdict"] == "stable"
+    assert get_late(report) == {**EXPECTED, "manager": "with_outcome"}
     assert "The old copy is not UTF-8 and was read as Latin-1" in format_report(report)
 
 
@@ -124,6 +126,47 @@ def test_apostrophe_in_column_name(tmp_path):
     old, new = write_copies(tmp_path, old_rows, new_rows)
     report, _ = compare_files(old, new, ["id"], "status")
     assert get_late(report)["borrower's debt"] == "until_outcome"
+
+
+# only the decimal point or the sign is different
+def test_numbers_with_units(tmp_path):
+    old_rows, new_rows = make_rows()
+    for old_row, new_row in zip(old_rows, new_rows):
+        old_row["dose"] = "1.5 mg"
+        old_row["fee"] = "$ 5 USD"
+        fails = old_row["status"] == "running" and new_row["status"] == "failed"
+        new_row["dose"] = "15 mg" if fails else "1.5 MG"
+        new_row["fee"] = "-$5 USD" if fails else "$5 USD"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert get_late(report) == {**EXPECTED, "dose": "with_outcome", "fee": "with_outcome"}
+
+
+# cancelled loans are not in the new copy
+def test_missing_rows(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in old_rows[400:430]:
+        row["status"] = "cancelled"
+    old, new = write_copies(tmp_path, old_rows, new_rows[:400] + new_rows[430:499])
+    report, _ = compare_files(old, new, ["id"], "status", final=["failed", "paid"])
+    assert report["missing_rows"] == [
+        {"outcome": "cancelled", "n_rows": 30, "missing": 30},
+        {"outcome": "running", "n_rows": 270, "missing": 1},
+    ]
+    assert "31 of 500, by old outcome: cancelled 30 of 30, running 1 of 270" in format_report(report)
+
+
+# the outcome is a date that is empty until the loan is closed
+def test_filled_outcome(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in old_rows + new_rows:
+        row["closed_on"] = "" if row.pop("status") == "running" else f"2021-02-{row['id'] % 28 + 1:02d}"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "closed_on", filled=True)
+    assert report["final_outcomes"] == ["filled"]
+    assert report["n_rows"] == {"filled": 200, "open": 100, "closed before": 200}
+    assert get_late(report)["loss"] == "with_outcome"
+    assert get_late(report)["term"] == "with_outcome"
 
 
 def test_duplicate_key(tmp_path):

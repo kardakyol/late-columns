@@ -6,29 +6,33 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 
 from late_columns.files import quote_column
+from late_columns.report import get_late_columns
 
 MIN_OUTCOMES = 20      # good and bad outcomes needed for a model
 MAX_CATEGORIES = 200   # per text column
+MAX_ROWS = 10000       # for the models with a single column
 N_FOLDS = 5
 N_REPEATS = 3
 N_BOOTSTRAP = 300
 
 
 # rows with a good or bad outcome, once with the old and once with the new values
-def load_rows(copies, good, bad):
+# with keep_open the rows without a final outcome are not bad either, the model predicts what happens until the new copy
+def load_rows(copies, good, bad, keep_open):
     con = copies["con"]
+    is_used = "(list_contains(?, coalesce(open_rows.outcome, '')) or (? and not open_rows.is_final))"
     tables = {}
     for table, row in [("old_copy", "old_row"), ("new_copy", "new_row")]:
         # every name with its table, a column of the files can be called outcome as well
         names = ", ".join(f"{table}.{quote_column(column)}" for column in copies["columns"])
         query = f"""
-            select {names} from new_outcomes join {table} on {table}.row_in_file = new_outcomes.{row}
-            where list_contains(?, new_outcomes.outcome) order by new_outcomes.old_row
+            select {names} from open_rows join {table} on {table}.row_in_file = open_rows.{row}
+            where {is_used} order by open_rows.old_row
         """
-        tables[table] = con.execute(query, [good + bad]).fetch_df()
+        tables[table] = con.execute(query, [good + bad, keep_open]).fetch_df()
 
-    query = "select outcome from new_outcomes where list_contains(?, outcome) order by old_row"
-    outcomes = con.execute(query, [good + bad]).fetch_df()["outcome"]
+    query = f"select outcome from open_rows where {is_used} order by old_row"
+    outcomes = con.execute(query, [good + bad, keep_open]).fetch_df()["outcome"]
     is_bad = outcomes.isin(bad).to_numpy()
     return tables["old_copy"], tables["new_copy"], is_bad
 
@@ -60,8 +64,8 @@ def encode_features(old_rows, new_rows, kinds):
     return np.column_stack(old_features), np.column_stack(new_features), np.array(is_category)
 
 
-def load_features(copies, good, bad):
-    old_rows, new_rows, is_bad = load_rows(copies, good, bad)
+def load_features(copies, good, bad, keep_open=False):
+    old_rows, new_rows, is_bad = load_rows(copies, good, bad, keep_open)
     old, new, is_category = encode_features(old_rows, new_rows, copies["kinds"])
     return {"columns": copies["columns"], "old": old, "new": new, "is_category": is_category, "is_bad": is_bad}
 
@@ -113,19 +117,39 @@ def evaluate_old_values(features):
     return compute_auc(is_bad, cross_validate(old, old, is_bad, features["is_category"]))
 
 
-# all columns, without the late columns, old values
-def measure_effect(copies, late, good, bad):
-    features = load_features(copies, good, bad)
+# AUC of a model with a single column, once with its old and once with its new values
+# the changed columns only, a random sample is enough for them
+def evaluate_columns(features, columns):
+    rng = np.random.default_rng(42)
+    idx = np.sort(rng.permutation(len(features["is_bad"]))[:MAX_ROWS])
+    is_bad = features["is_bad"][idx]
+
+    results = {}
+    for column in columns:
+        i = features["columns"].index(column)
+        is_category = features["is_category"][[i]]
+        results[column] = {}
+        for copy in ["old", "new"]:
+            values = features[copy][idx][:, [i]]
+            results[column][copy] = compute_auc(is_bad, cross_validate(values, values, is_bad, is_category))
+    return results
+
+
+# all columns, without the late columns, old values, and every changed column alone
+def measure_effect(copies, report, good, bad, keep_open=False):
+    features = load_features(copies, good, bad, keep_open)
     n_rows = len(features["is_bad"])
     n_bad = int(features["is_bad"].sum())
     n_good = n_rows - n_bad
     if min(n_good, n_bad) < MIN_OUTCOMES:
         raise ValueError(f"Not enough outcomes for a model, {n_good} good and {n_bad} bad, at least {MIN_OUTCOMES} each")
 
+    changed = [result["column"] for result in report["columns"] if result["verdict"] != "stable"]
     return {
         "n_rows": n_rows,
         "n_bad": n_bad,
         "all_columns": evaluate_new_values(features),
-        "without_late": evaluate_new_values(features, late),
+        "without_late": evaluate_new_values(features, get_late_columns(report)),
         "old_values": evaluate_old_values(features),
+        "single_columns": evaluate_columns(features, changed),
     }

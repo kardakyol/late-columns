@@ -6,7 +6,7 @@ import pytest
 
 from late_columns.compare import compare_files
 from late_columns.effect import evaluate_new_values, evaluate_old_values, load_features, measure_effect
-from late_columns.report import get_late_columns
+from late_columns.report import format_effect, get_late_columns, says_more
 from synthetic_loans import make_rows, write_copies
 
 
@@ -49,6 +49,37 @@ def test_late_term(tmp_path):
     assert 0.58 < evaluate_old_values(features)[0] < 0.72
 
 
+# every score is rewritten, but those of the failed loans get lower, the change rate alone cannot show it
+def test_single_columns(tmp_path):
+    old_rows, new_rows = make_loans_with_income()
+    rng = random.Random(7)
+    for old_row, new_row in zip(old_rows, new_rows):
+        old_row["score"] = rng.randint(500, 700)
+        new_row["score"] = old_row["score"] + (rng.randint(1, 50) if new_row["status"] == "paid" else -rng.randint(1, 50))
+    for i in range(5000, 5300):   # closed before
+        row = {"id": i, "status": "paid", "income": 2000, "term": 60, "town": "town 1"}
+        old_rows.append({**row, "score": 600})
+        new_rows.append({**row, "score": 601})
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, copies = compare_files(old, new, ["id"], "status", final=["failed", "paid"])
+    late = get_late_columns(report)
+    assert late == ["term"]
+
+    effect = measure_effect(copies, report, ["paid"], ["failed"])
+    assert list(effect["single_columns"]) == ["term", "score"]
+    assert says_more(effect["single_columns"]["term"]) and says_more(effect["single_columns"]["score"])
+    assert "check these by hand: score" in format_effect(effect, ["failed"], late)
+
+
+# 100 loans are still running, they count as not failed
+def test_keep_open(tmp_path):
+    old, new = write_copies(tmp_path)
+    report, copies = compare_files(old, new, ["id"], "status", final=["failed", "paid"])
+    effect = measure_effect(copies, report, ["paid"], ["failed"], keep_open=True)
+    assert effect["n_rows"] == 300
+    assert effect["n_bad"] == 100
+
+
 # columns with the names that the queries use
 def test_names_of_the_queries(tmp_path):
     old_rows, new_rows = make_loans_with_income()
@@ -70,6 +101,6 @@ def test_names_of_the_queries(tmp_path):
 # 10 failed and no paid loans
 def test_too_few_outcomes(tmp_path):
     old, new = write_copies(tmp_path, *make_rows(210))
-    _, copies = compare_files(old, new, ["id"], "status", final=["failed", "paid"])
+    report, copies = compare_files(old, new, ["id"], "status", final=["failed", "paid"])
     with pytest.raises(ValueError, match="0 good and 10 bad"):
-        measure_effect(copies, [], ["paid"], ["failed"])
+        measure_effect(copies, report, ["paid"], ["failed"])

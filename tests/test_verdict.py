@@ -2,6 +2,7 @@
 
 from late_columns.verdict import (
     build_groups,
+    compute_z,
     find_final_outcomes,
     get_verdict,
     newcombe_lower_bound,
@@ -26,6 +27,11 @@ def test_wilson_interval():
 # 56/70 against 48/80, example of Newcombe (1998), method 10
 def test_newcombe_lower_bound():
     assert round(newcombe_lower_bound(56, 70, 48, 80), 4) == 0.0524
+
+
+def test_compute_z():
+    assert round(compute_z(1), 2) == 1.96
+    assert round(compute_z(300), 2) == 3.76
 
 
 def test_odds_ratio():
@@ -62,9 +68,9 @@ def test_running_filter():
     assert groups["paid"]["n_rows"] == 90
 
 
-def get_verdict_of(rows):
+def get_verdict_of(rows, n_comparisons=2):
     groups = build_groups(rows, ["failed", "paid"], None, 1)
-    return get_verdict(groups, ["failed", "paid"], 0)
+    return get_verdict(groups, ["failed", "paid"], 0, compute_z(n_comparisons))
 
 
 # recovery costs go on after the outcome
@@ -99,3 +105,25 @@ def test_too_few_closed_rows():
         make_row("paid", "paid", 5),
     ]
     assert get_verdict_of(rows) == "always"
+
+
+# two of 51 projects were cancelled with another currency, no reason to call the column late
+def test_two_changed_rows():
+    rows = [
+        make_row("live", "failed", 51, changed=2),
+        make_row("live", "paid", 900),
+        make_row("live", "live", 900),
+        make_row("paid", "paid", 20000),
+    ]
+    assert get_verdict_of(rows) == "stable"
+
+
+# 6 of 50 against 3% is enough for one column, but one of a thousand columns can look like this by chance
+def test_many_columns():
+    rows = [
+        make_row("live", "failed", 50, changed=6),
+        make_row("live", "live", 5000, changed=150),
+        make_row("paid", "paid", 5000, changed=150),
+    ]
+    assert get_verdict_of(rows) == "with_outcome"
+    assert get_verdict_of(rows, n_comparisons=2000) == "always"
