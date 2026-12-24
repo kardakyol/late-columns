@@ -114,6 +114,25 @@ Older copies can also answer open questions about a dataset. The notes of the be
 
 ---
 
+## Tests without labels
+
+Most labels were written by the author of the tool, so they can contain the same mistakes as the tool. Two further tests do not need any labels. Their questions and goals were fixed before the first run.
+
+### Placebo outcomes
+
+The rows that were closed before already had their outcome in the old copy. Some of them are drawn at random and treated as if they had just received it. Nothing in these rows can change because of the outcome, so every late column is a false alarm. This is repeated 1,000 times for each pair with at least 5,000 closed rows, with groups of 20, 50, 200 and 1,000 rows. The goal is a false alarm in at most 5 of 100 tables. The first rule, which used one 95% interval per column and no minimum of changed rows, is measured as well.
+
+### Bug reports with a full history
+
+The [dataset](https://github.com/ansymo/msr2013-bug_dataset) of Lamkanfi, Perez and Demeyer (MSR 2013) has the bug reports of Eclipse and Mozilla with every change of every field and its time. The table of any day can therefore be rebuilt. One copy is made for 1 January of every year, which gives nine pairs for Eclipse and 13 for Mozilla. The outcome is the resolution, and a report was either closed with a fix or without one.
+
+1. When did a late column change? The history shows whether a field changed before the last resolution, in the same edit, or after it.
+2. Is the promised score right? Two copies give the AUC that a model should have on the values of the day of the prediction. The same model is then used on all reports that are open on the day of the new copy, and their outcomes are known one year later. This is possible for 20 of the 22 pairs. The goal is a mean distance of at most 0.05 between the promised and the real AUC.
+
+The status of a report is compared, but no model uses it, since it says that the report is closed. The opening date is left out because a model of last year knows no dates of this year.
+
+---
+
 ## Test on new and old values
 
 Both numbers use the same rows, the same folds and the same models. Only the values of the test rows are different, so the difference can only come from the late values. The model on the old values is trained on the old values and tested on the old values of other rows.
