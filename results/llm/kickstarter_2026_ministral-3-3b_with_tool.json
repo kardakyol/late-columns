@@ -1,0 +1,130 @@
+{
+  "late": [
+    "backers_count",
+    "blurb",
+    "converted_pledged_amount",
+    "deadline",
+    "goal",
+    "is_in_post_campaign_pledging_phase",
+    "is_launched",
+    "is_starrable",
+    "launched_at",
+    "name",
+    "percent_funded",
+    "photo",
+    "pledged",
+    "profile",
+    "source_url",
+    "spotlight",
+    "staff_pick",
+    "state_changed_at",
+    "static_usd_rate",
+    "usd_exchange_rate",
+    "usd_pledged"
+  ],
+  "votes": {
+    "backers_count": 3,
+    "blurb": 3,
+    "category": 0,
+    "converted_pledged_amount": 3,
+    "country": 0,
+    "country_displayable_name": 0,
+    "created_at": 0,
+    "creator": 0,
+    "currency": 0,
+    "currency_symbol": 0,
+    "currency_trailing_code": 0,
+    "current_currency": 0,
+    "deadline": 3,
+    "disable_communication": 0,
+    "fx_rate": 0,
+    "goal": 3,
+    "is_disliked": 0,
+    "is_in_post_campaign_pledging_phase": 3,
+    "is_launched": 3,
+    "is_liked": 0,
+    "is_starrable": 3,
+    "launched_at": 3,
+    "location": 0,
+    "name": 3,
+    "percent_funded": 3,
+    "photo": 3,
+    "pledged": 3,
+    "prelaunch_activated": 0,
+    "profile": 3,
+    "slug": 0,
+    "source_url": 3,
+    "spotlight": 3,
+    "staff_pick": 3,
+    "state_changed_at": 3,
+    "static_usd_rate": 2,
+    "urls": 0,
+    "usd_exchange_rate": 3,
+    "usd_pledged": 3,
+    "usd_type": 0,
+    "video": 0
+  },
+  "calls": [
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/kickstarter_2026_older.parquet\",\"new_path\":\"data/kickstarter_2026-12-14.parquet\",\"key\":[\"id\"],\"outcome\":\"state\",\"good\":[\"successful\"],\"bad\":[\"failed\",\"canceled\"]}",
+        "answer": "Rows in both copies: 58,249 (old copy 95,123, new copy 84,510)\n  successful                   1,019  outcome set between the copies\n  failed                         143  outcome set between the copies"
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/kickstarter_2026_older.parquet\",\"new_path\":\"data/kickstarter_2026-12-14.parquet\",\"key\":[\"id\"],\"outcome\":\"state\",\"good\":[\"successful\"],\"bad\":[\"failed\",\"canceled\"]}",
+        "answer": "Rows in both copies: 58,249 (old copy 95,123, new copy 84,510)\n  successful                   1,019  outcome set between the copies\n  failed                         143  outcome set between the copies"
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/kickstarter_2026_older.parquet\",\"new_path\":\"data/kickstarter_2026-12-14.parquet\",\"key\":[\"id\"],\"outcome\":\"state\",\"good\":[\"successful\"],\"bad\":[\"failed\",\"canceled\"]}",
+        "answer": "Rows in both copies: 58,249 (old copy 95,123, new copy 84,510)\n  successful                   1,019  outcome set between the copies\n  failed                         143  outcome set between the copies"
+      }
+    ]
+  ],
+  "seconds_per_round": 236.2,
+  "found": [
+    "backers_count",
+    "blurb",
+    "converted_pledged_amount",
+    "is_in_post_campaign_pledging_phase",
+    "is_starrable",
+    "percent_funded",
+    "photo",
+    "pledged",
+    "profile",
+    "source_url",
+    "spotlight",
+    "staff_pick",
+    "state_changed_at",
+    "usd_exchange_rate",
+    "usd_pledged"
+  ],
+  "missed": [],
+  "false_alarms": [
+    "deadline",
+    "goal",
+    "is_launched",
+    "launched_at",
+    "name",
+    "static_usd_rate"
+  ],
+  "n_stable": 21,
+  "effect": {
+    "test_new": [
+      0.747,
+      0.711,
+      0.79
+    ],
+    "test_old": [
+      0.758,
+      0.722,
+      0.8
+    ]
+  }
+}

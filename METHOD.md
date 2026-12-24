@@ -158,6 +158,18 @@ The page showed a mistake that the tests had not found. The query for the exampl
 
 ---
 
+## Language model baseline
+
+The columns are given in a different order in every round, and the majority of three rounds counts. The labels are the verdicts of the comparison. With the tool the model receives the same comparison, so it only has to read the report. The AUC comes from a classifier without the columns that the language model named, so it does not depend on these labels.
+
+The first report had the late columns only in its tables, and the 3B model skipped 13 of the 31 late columns that the ExoFOP table had at that time. The AUC was then 1.00 on the new values and 0.48 on the old ones. Since then the rules are given as the system message and the report ends with a list of all late columns. With the system message alone the model found 29 of 32, measured with an earlier wording of the report. With the list it finds 31.
+
+Alone the 3B model gets the rules and the columns in one message, because with a system message it called every column of the older SBA pair late. The 8B model needs the system message. Without it, it writes its reasoning first, and the first answer was not finished after six minutes on a CPU.
+
+The server also has a tool that writes the training table itself, so an agent does not have to copy any column names.
+
+---
+
 ## Related work
 
 ### Loan term of the SBA data

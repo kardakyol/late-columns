@@ -169,6 +169,7 @@ The method was tested on 15 pairs of copies from public tables. Six of them are 
 - The labels of the Bondora loans come from the benchmark [PaMIR](https://github.com/zypl-ai/pamir). The first run found 68 of 85 late columns and showed two mistakes in the method. After the corrections it finds 75, with 2 false alarms in 135 other columns.
 - Two tables were added after the method was fixed, with labels written before the first run. It found 4 of 4 late columns in the complaints and 8 of 15 in the loans of the World Bank, with 1 false alarm in 25 other columns.
 - [targetleak](https://github.com/ShriyansBharuka/TargetLeak) needs only one copy. It finds the loan term in the older SBA pair but not in the newer one, where the AUC is 0.92 on the new values and 0.81 on the old values.
+- Ministral 3 3B, an open language model, finds 27 of 73 late columns from their names, example values and descriptions, and never the loan term. With the MCP server it finds 72. The table is in [RESULTS.md](RESULTS.md#language-model-baseline).
 
 ---
 

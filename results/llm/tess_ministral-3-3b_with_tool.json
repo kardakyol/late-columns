@@ -1,0 +1,80 @@
+{
+  "late": [
+    "pl_tranmid",
+    "pl_orbper",
+    "pl_trandurh",
+    "pl_trandep",
+    "pl_rade",
+    "pl_insol",
+    "pl_eqt",
+    "rowupdate"
+  ],
+  "votes": {
+    "tid": 0,
+    "toipfx": 0,
+    "ctoi_alias": 0,
+    "pl_pnum": 0,
+    "st_tmag": 0,
+    "rastr": 0,
+    "ra": 0,
+    "decstr": 0,
+    "dec": 0,
+    "st_pmra": 0,
+    "st_pmdec": 0,
+    "pl_tranmid": 3,
+    "pl_orbper": 3,
+    "pl_trandurh": 3,
+    "pl_trandep": 3,
+    "pl_rade": 2,
+    "pl_insol": 2,
+    "pl_eqt": 2,
+    "st_dist": 0,
+    "st_teff": 0,
+    "st_logg": 0,
+    "st_rad": 0,
+    "toi_created": 0,
+    "rowupdate": 3
+  },
+  "calls": [
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/tess_older.parquet\",\"new_path\":\"data/tess_2026.csv\",\"key\":[\"toi\"],\"outcome\":\"tfopwg_disp\",\"good\":[\"CP\",\"KP\"],\"bad\":[\"FP\",\"FA\"]}",
+        "answer": "Rows in both copies: 7,703 (old copy 7,703, new copy 8,175)\n  CP                             138  outcome set between the copies\n  FP                             108  outcome set between the copies\n  "
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/tess_older.parquet\",\"new_path\":\"data/tess_2026.csv\",\"key\":[\"toi\"],\"outcome\":\"tfopwg_disp\",\"good\":[\"CP\",\"KP\"],\"bad\":[\"FP\",\"FA\"]}",
+        "answer": "Rows in both copies: 7,703 (old copy 7,703, new copy 8,175)\n  CP                             138  outcome set between the copies\n  FP                             108  outcome set between the copies\n  "
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/tess_older.parquet\",\"new_path\":\"data/tess_2026.csv\",\"key\":[\"toi\"],\"outcome\":\"tfopwg_disp\",\"good\":[\"CP\",\"KP\"],\"bad\":[\"FP\",\"FA\"]}",
+        "answer": "Rows in both copies: 7,703 (old copy 7,703, new copy 8,175)\n  CP                             138  outcome set between the copies\n  FP                             108  outcome set between the copies\n  "
+      }
+    ]
+  ],
+  "seconds_per_round": 326.3,
+  "found": [
+    "rowupdate"
+  ],
+  "missed": [],
+  "false_alarms": [],
+  "n_stable": 16,
+  "effect": {
+    "test_new": [
+      0.863,
+      0.813,
+      0.906
+    ],
+    "test_old": [
+      0.863,
+      0.813,
+      0.906
+    ]
+  }
+}

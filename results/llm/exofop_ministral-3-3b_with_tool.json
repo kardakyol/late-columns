@@ -1,0 +1,172 @@
+{
+  "late": [
+    "Master",
+    "SG1A",
+    "SG1B",
+    "SG2",
+    "SG3",
+    "SG4",
+    "SG5",
+    "TSM",
+    "Time Series Observations",
+    "Spectroscopy Observations",
+    "Imaging Observations",
+    "TESS Disposition",
+    "Source",
+    "Epoch (BJD) err",
+    "Period (days)",
+    "Period (days) err",
+    "Duration (hours)",
+    "Duration (hours) err",
+    "Depth (mmag)",
+    "Depth (mmag) err",
+    "Depth (ppm)",
+    "Depth (ppm) err",
+    "Planet Radius (R_Earth)",
+    "Planet Radius (R_Earth) err",
+    "Planet Insolation (Earth Flux)",
+    "Planet Equil Temp (K)",
+    "Planet SNR",
+    "Stellar Eff Temp (K) err",
+    "Stellar log(g) (cm/s^2) err",
+    "Stellar Radius (R_Sun) err",
+    "Stellar Metallicity err",
+    "Sectors",
+    "Date TOI Alerted (UTC)",
+    "Date TOI Updated (UTC)"
+  ],
+  "votes": {
+    "TIC ID": 0,
+    "Previous CTOI": 0,
+    "Master": 3,
+    "SG1A": 3,
+    "SG1B": 3,
+    "SG2": 3,
+    "SG3": 3,
+    "SG4": 3,
+    "SG5": 3,
+    "ESM": 0,
+    "TSM": 3,
+    "Time Series Observations": 3,
+    "Spectroscopy Observations": 3,
+    "Imaging Observations": 2,
+    "TESS Disposition": 3,
+    "TESS Mag": 0,
+    "TESS Mag err": 0,
+    "Pipeline Signal ID": 0,
+    "Source": 3,
+    "RA": 0,
+    "Dec": 0,
+    "PM RA (mas/yr)": 0,
+    "PM RA err (mas/yr)": 1,
+    "PM Dec (mas/yr)": 0,
+    "PM Dec err (mas/yr)": 0,
+    "Epoch (BJD)": 0,
+    "Epoch (BJD) err": 3,
+    "Period (days)": 3,
+    "Period (days) err": 3,
+    "Duration (hours)": 2,
+    "Duration (hours) err": 3,
+    "Depth (mmag)": 2,
+    "Depth (mmag) err": 3,
+    "Depth (ppm)": 2,
+    "Depth (ppm) err": 3,
+    "Planet Radius (R_Earth)": 2,
+    "Planet Radius (R_Earth) err": 3,
+    "Planet Insolation (Earth Flux)": 3,
+    "Planet Equil Temp (K)": 3,
+    "Planet SNR": 3,
+    "Stellar Distance (pc)": 0,
+    "Stellar Distance (pc) err": 0,
+    "Stellar Eff Temp (K)": 0,
+    "Stellar Eff Temp (K) err": 2,
+    "Stellar log(g) (cm/s^2)": 0,
+    "Stellar log(g) (cm/s^2) err": 3,
+    "Stellar Radius (R_Sun)": 0,
+    "Stellar Radius (R_Sun) err": 3,
+    "Stellar Metallicity": 1,
+    "Stellar Metallicity err": 2,
+    "Sectors": 3,
+    "Date TOI Alerted (UTC)": 3,
+    "Date TOI Updated (UTC)": 3,
+    "Date Modified": 1,
+    "Comments": 1
+  },
+  "calls": [
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/exofop_older.parquet\",\"new_path\":\"data/exofop_2026.csv\",\"key\":[\"TOI\"],\"outcome\":\"TFOPWG Disposition\",\"good\":[\"CP\",\"KP\"],\"bad\":[\"FP\",\"FA\"]}",
+        "answer": "Rows in both copies: 4,436 (old copy 4,436, new copy 8,175)\n  CP                             456  outcome set between the copies\n  KP                              11  outcome set between the copies, t"
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/exofop_older.parquet\",\"new_path\":\"data/exofop_2026.csv\",\"key\":[\"TOI\"],\"outcome\":\"TFOPWG Disposition\",\"good\":[\"CP\",\"KP\"],\"bad\":[\"FP\",\"FA\"]}",
+        "answer": "Rows in both copies: 4,436 (old copy 4,436, new copy 8,175)\n  CP                             456  outcome set between the copies\n  KP                              11  outcome set between the copies, t"
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/exofop_older.parquet\",\"new_path\":\"data/exofop_2026.csv\",\"key\":[\"TOI\"],\"outcome\":\"TFOPWG Disposition\",\"good\":[\"CP\",\"KP\"],\"bad\":[\"FP\",\"FA\"]}",
+        "answer": "Rows in both copies: 4,436 (old copy 4,436, new copy 8,175)\n  CP                             456  outcome set between the copies\n  KP                              11  outcome set between the copies, t"
+      }
+    ]
+  ],
+  "seconds_per_round": 370.1,
+  "found": [
+    "Master",
+    "SG1A",
+    "SG1B",
+    "SG2",
+    "SG3",
+    "SG4",
+    "SG5",
+    "TSM",
+    "Time Series Observations",
+    "Spectroscopy Observations",
+    "Imaging Observations",
+    "TESS Disposition",
+    "Source",
+    "Epoch (BJD) err",
+    "Period (days)",
+    "Period (days) err",
+    "Duration (hours)",
+    "Duration (hours) err",
+    "Depth (mmag)",
+    "Depth (mmag) err",
+    "Depth (ppm)",
+    "Depth (ppm) err",
+    "Planet Radius (R_Earth)",
+    "Planet Radius (R_Earth) err",
+    "Planet Insolation (Earth Flux)",
+    "Planet Equil Temp (K)",
+    "Planet SNR",
+    "Stellar log(g) (cm/s^2) err",
+    "Stellar Radius (R_Sun) err",
+    "Sectors",
+    "Date TOI Updated (UTC)"
+  ],
+  "missed": [
+    "Comments"
+  ],
+  "false_alarms": [
+    "Stellar Eff Temp (K) err",
+    "Stellar Metallicity err"
+  ],
+  "n_stable": 16,
+  "effect": {
+    "test_new": [
+      0.885,
+      0.862,
+      0.905
+    ],
+    "test_old": [
+      0.861,
+      0.837,
+      0.884
+    ]
+  }
+}

@@ -146,8 +146,7 @@ def ask_model(client, dataset, dictionary, values, tools, args):
 # old copy with the column names of the new copy
 def save_old_copy(copies, name, data_dir):
     path = os.path.join(data_dir, f"{name}_older.parquet")
-    if not os.path.exists(path):
-        copies["con"].execute(f"copy old_file to '{path}'")
+    copies["con"].execute(f"copy old_file to '{path}'")
     return path
 
 

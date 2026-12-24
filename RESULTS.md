@@ -123,3 +123,24 @@ The table also shows the effect of a single late column. In the second and third
 | values of June 2024 | 0.85 | 0.21 |
 | values of June 2024 with the new term, tested on the new term | 0.92 | 0.46 |
 | values of June 2024 with the new term, tested on the old term | 0.83 | 0.17 |
+
+---
+
+## Language model baseline
+
+A language model may recognise late columns from their names. Ministral 3 3B, an open model that runs on a laptop, was asked for every column whether it was filled in or changed later. Alone it sees the new copy with the column names, three values per column and the official description if there is one. With the tool it can also compare the two copies. The AUC is from a classifier without the columns that it named, first on the new and then on the old values.
+
+| Dataset | Found alone | Found with the tool | AUC alone | AUC with the tool |
+|---|---|---|---|---|
+| SBA 7(a), loans of 2013 to 2019 | 3 of 6 | 6 of 6 | 0.92 / 0.61 | 0.73 / 0.71 |
+| SBA 7(a), loans of 2020 to 2024 | 1 of 2 | 2 of 2 | 0.89 / 0.75 | 0.77 / 0.76 |
+| LendingClub, personal loans | 1 of 12 | 12 of 12 | 1.00 / 0.77 | 0.75 / 0.75 |
+| Kickstarter projects, winter 2026 | 6 of 15 | 15 of 15 | 1.00 / 0.49 | 0.75 / 0.76 |
+| NASA planet candidates, Exoplanet Archive | 1 of 1 | 1 of 1 | 0.90 / 0.90 | 0.86 / 0.86 |
+| NASA planet candidates, ExoFOP table | 13 of 32 | 31 of 32 | 1.00 / 0.30 | 0.89 / 0.86 |
+| Clinical trials on COVID-19, ClinicalTrials.gov | 2 of 5 | 5 of 5 | 0.83 / 0.57 | 0.61 / 0.55 |
+
+- Alone the model finds 27 of 73 late columns and takes 24 of 102 stable columns for late. With the tool it finds 72 of 73, with 8 false alarms. Columns that change in all groups are not counted.
+- Alone it did not recognise the loan term in any round. The larger Ministral 3 8B, which was only run alone on the two SBA pairs, did not recognise it either. It finds 3 of 6 and 1 of 2 late columns, with 3 false alarms in 14 stable columns.
+- The model called `compare_copies` by itself in all 21 rounds, with the correct arguments.
+- With the tool the model only has to read the report, but it still makes mistakes. In the Kickstarter table it also takes six stable columns for late, such as the goal and the deadline, so the AUC is 0.75 instead of 0.83. In the ExoFOP table it misses the column with the comments.

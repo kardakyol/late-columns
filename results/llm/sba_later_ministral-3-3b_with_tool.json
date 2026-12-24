@@ -1,0 +1,66 @@
+{
+  "late": [
+    "BankName",
+    "BankState",
+    "TermInMonths",
+    "FranchiseName",
+    "GrossChargeOffAmount",
+    "as_of"
+  ],
+  "votes": {
+    "BankName": 3,
+    "BankFDICNumber": 1,
+    "BankNCUANumber": 0,
+    "BankState": 3,
+    "ApprovalFY": 0,
+    "TermInMonths": 3,
+    "FranchiseCode": 0,
+    "FranchiseName": 3,
+    "GrossChargeOffAmount": 3,
+    "JobsSupported": 0,
+    "as_of": 3
+  },
+  "calls": [
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/sba_later_older.parquet\",\"new_path\":\"data/sba_2026_panel.parquet\",\"key\":[\"approval_date\",\"GrossApproval\",\"SBAGuaranteedApproval\",\"BorrState\",\"naics6\"],\"outcome\":\"LoanStatus\",\"good\":[\"PIF\"],\"bad\":[\"CHGOFF\"]}",
+        "answer": "Rows in both copies: 213,061 (old copy 249,056, new copy 338,234)\n  PIF                         35,112  outcome set between the copies\n  CHGOFF                       4,870  outcome set between the cop"
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/sba_later_older.parquet\",\"new_path\":\"data/sba_2026_panel.parquet\",\"key\":[\"approval_date\",\"GrossApproval\",\"SBAGuaranteedApproval\",\"BorrState\",\"naics6\"],\"outcome\":\"LoanStatus\",\"good\":[\"PIF\"],\"bad\":[\"CHGOFF\"]}",
+        "answer": "Rows in both copies: 213,061 (old copy 249,056, new copy 338,234)\n  PIF                         35,112  outcome set between the copies\n  CHGOFF                       4,870  outcome set between the cop"
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/sba_later_older.parquet\",\"new_path\":\"data/sba_2026_panel.parquet\",\"key\":[\"approval_date\",\"GrossApproval\",\"SBAGuaranteedApproval\",\"BorrState\",\"naics6\"],\"outcome\":\"LoanStatus\",\"good\":[\"PIF\"],\"bad\":[\"CHGOFF\"]}",
+        "answer": "Rows in both copies: 213,061 (old copy 249,056, new copy 338,234)\n  PIF                         35,112  outcome set between the copies\n  CHGOFF                       4,870  outcome set between the cop"
+      }
+    ]
+  ],
+  "seconds_per_round": 54.3,
+  "found": [
+    "TermInMonths",
+    "GrossChargeOffAmount"
+  ],
+  "missed": [],
+  "false_alarms": [],
+  "n_stable": 4,
+  "effect": {
+    "test_new": [
+      0.77,
+      0.764,
+      0.777
+    ],
+    "test_old": [
+      0.758,
+      0.751,
+      0.765
+    ]
+  }
+}

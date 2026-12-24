@@ -1,0 +1,67 @@
+{
+  "late": [
+    "Conditions",
+    "Interventions",
+    "Enrollment",
+    "Start Date",
+    "Completion Date"
+  ],
+  "votes": {
+    "Conditions": 3,
+    "Interventions": 3,
+    "Sex": 0,
+    "Age": 0,
+    "Phases": 0,
+    "Enrollment": 3,
+    "Funder Type": 0,
+    "Study Type": 0,
+    "Start Date": 3,
+    "Completion Date": 3
+  },
+  "calls": [
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/trials_older.parquet\",\"new_path\":\"data/trials_2024.csv\",\"key\":[\"NCT Number\"],\"outcome\":\"Status\",\"good\":[\"COMPLETED\"],\"bad\":[\"TERMINATED\",\"WITHDRAWN\"]}",
+        "answer": "Rows in both copies: 1,405 (old copy 5,783, new copy 2,622)\n  COMPLETED                      481  outcome set between the copies\n  TERMINATED                     146  outcome set between the copies\n  "
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/trials_older.parquet\",\"new_path\":\"data/trials_2024.csv\",\"key\":[\"NCT Number\"],\"outcome\":\"Status\",\"good\":[\"COMPLETED\"],\"bad\":[\"TERMINATED\",\"WITHDRAWN\"]}",
+        "answer": "Rows in both copies: 1,405 (old copy 5,783, new copy 2,622)\n  COMPLETED                      481  outcome set between the copies\n  TERMINATED                     146  outcome set between the copies\n  "
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/trials_older.parquet\",\"new_path\":\"data/trials_2024.csv\",\"key\":[\"NCT Number\"],\"outcome\":\"Status\",\"good\":[\"COMPLETED\"],\"bad\":[\"TERMINATED\",\"WITHDRAWN\"]}",
+        "answer": "Rows in both copies: 1,405 (old copy 5,783, new copy 2,622)\n  COMPLETED                      481  outcome set between the copies\n  TERMINATED                     146  outcome set between the copies\n  "
+      }
+    ]
+  ],
+  "seconds_per_round": 65.2,
+  "found": [
+    "Conditions",
+    "Interventions",
+    "Enrollment",
+    "Start Date",
+    "Completion Date"
+  ],
+  "missed": [],
+  "false_alarms": [],
+  "n_stable": 2,
+  "effect": {
+    "test_new": [
+      0.606,
+      0.56,
+      0.648
+    ],
+    "test_old": [
+      0.546,
+      0.506,
+      0.6
+    ]
+  }
+}

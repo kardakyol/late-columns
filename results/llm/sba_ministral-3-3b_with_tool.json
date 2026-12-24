@@ -1,0 +1,97 @@
+{
+  "late": [
+    "SBADistrictOffice",
+    "BorrStreet",
+    "BorrCity",
+    "BorrZip",
+    "BankName",
+    "BankStreet",
+    "BankState",
+    "BankZip",
+    "NaicsDescription",
+    "FranchiseName",
+    "FirstDisbursementDate",
+    "ChargeOffDate",
+    "TermInMonths",
+    "GrossChargeOffAmount"
+  ],
+  "votes": {
+    "SBADistrictOffice": 2,
+    "Program": 0,
+    "BorrStreet": 2,
+    "BorrCity": 3,
+    "BorrState": 0,
+    "BorrZip": 3,
+    "BankName": 2,
+    "BankStreet": 2,
+    "BankCity": 1,
+    "BankState": 2,
+    "BankZip": 3,
+    "ProcessingMethod": 0,
+    "NaicsCode": 0,
+    "NaicsDescription": 2,
+    "FranchiseCode": 0,
+    "FranchiseName": 2,
+    "ProjectCounty": 1,
+    "ProjectState": 0,
+    "CongressionalDistrict": 0,
+    "BusinessType": 0,
+    "RevolverStatus": 0,
+    "AsOfDate": 0,
+    "FirstDisbursementDate": 3,
+    "ChargeOffDate": 3,
+    "SBAGuaranteedApproval": 0,
+    "ApprovalFY": 0,
+    "InitialInterestRate": 0,
+    "TermInMonths": 3,
+    "GrossChargeOffAmount": 3,
+    "JobsSupported": 0
+  },
+  "calls": [
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/sba_older.parquet\",\"new_path\":\"data/sba_2026.parquet\",\"key\":[\"BorrName\",\"ApprovalDate\",\"GrossApproval\"],\"outcome\":\"LoanStatus\",\"good\":[\"PIF\"],\"bad\":[\"CHGOFF\"]}",
+        "answer": "Rows in both copies: 50,541 (old copy 222,931, new copy 446,302)\n  PIF                          1,326  outcome set between the copies\n  CHGOFF                         406  outcome set between the copi"
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/sba_older.parquet\",\"new_path\":\"data/sba_2026.parquet\",\"key\":[\"BorrName\",\"ApprovalDate\",\"GrossApproval\"],\"outcome\":\"LoanStatus\",\"good\":[\"PIF\"],\"bad\":[\"CHGOFF\"]}",
+        "answer": "Rows in both copies: 50,541 (old copy 222,931, new copy 446,302)\n  PIF                          1,326  outcome set between the copies\n  CHGOFF                         406  outcome set between the copi"
+      }
+    ],
+    [
+      {
+        "name": "compare_copies",
+        "arguments": "{\"old_path\":\"data/sba_older.parquet\",\"new_path\":\"data/sba_2026.parquet\",\"key\":[\"BorrName\",\"ApprovalDate\",\"GrossApproval\"],\"outcome\":\"LoanStatus\",\"good\":[\"PIF\"],\"bad\":[\"CHGOFF\"]}",
+        "answer": "Rows in both copies: 50,541 (old copy 222,931, new copy 446,302)\n  PIF                          1,326  outcome set between the copies\n  CHGOFF                         406  outcome set between the copi"
+      }
+    ]
+  ],
+  "seconds_per_round": 138.4,
+  "found": [
+    "BorrCity",
+    "BorrZip",
+    "FirstDisbursementDate",
+    "ChargeOffDate",
+    "TermInMonths",
+    "GrossChargeOffAmount"
+  ],
+  "missed": [],
+  "false_alarms": [],
+  "n_stable": 10,
+  "effect": {
+    "test_new": [
+      0.726,
+      0.701,
+      0.752
+    ],
+    "test_old": [
+      0.713,
+      0.688,
+      0.738
+    ]
+  }
+}
