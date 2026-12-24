@@ -55,6 +55,15 @@ late-columns old.csv new.csv --key id --outcome status
 | --final, --running | final outcomes (detected if not given) and outcomes of the running rows |
 | --json | report as JSON |
 
+The copies are .csv or .parquet files, and .csv.gz is read as well. Separator, header line and encoding are detected.
+
+A clone of this repository has two small synthetic copies for a first run, which takes about 15 seconds.
+
+```
+late-columns page/example/loans_june_2025.csv page/example/loans_june_2026.csv \
+  --key loan_id --outcome status --good paid --bad failed
+```
+
 The SBA loans from above, in a clone of this repository.
 
 ```
@@ -99,6 +108,25 @@ new values, no late columns   0.792 [0.786-0.799]    0.786 [0.780-0.792]
 old values                                           0.839 [0.834-0.844]
 
 Saved 39,982 rows to training.csv
+```
+
+### Check before training
+
+```
+late-columns loans_june.parquet loans_today.parquet --key id --outcome status --features amount rate term
+```
+
+The exit code is 1 if one of the features is late, 2 if this cannot be checked and 0 otherwise, so a pipeline can stop before the model is trained.
+
+### Python
+
+```python
+from late_columns.compare import compare_files
+from late_columns.report import format_report, get_late_columns
+
+report, copies = compare_files("old.csv", "new.csv", key=["id"], outcome="status")
+print(format_report(report))
+late = get_late_columns(report)
 ```
 
 ### Browser
@@ -230,6 +258,10 @@ It contains only the rows that got their outcome between the copies, so its shar
 ### Some columns cannot be judged
 
 At least 20 rows per outcome are needed, and a column that exists only in the new copy cannot be judged. Both are reported. If the formats of the two exports are too different, a column seems to change in all groups, such as the age groups of the clinical trials.
+
+### Closed rows are the reference
+
+If the old copy has no rows with a final outcome, a column that changes in every row is listed as late as well, such as the date of the export. The report has a line about this.
 
 ### The older SBA pair is incomplete
 

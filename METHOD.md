@@ -43,6 +43,10 @@ The first rule was a difference of more than one percentage point with 95% confi
 
 The value of three was chosen on the SBA and LendingClub data and was not changed later. Groups with fewer than 20 rows are not judged. The comparison stops with an error if the name of an outcome does not exist, or if no row got its outcome between the copies. Otherwise every row would count as open and no column as late.
 
+### Copies without closed rows
+
+If fewer than 20 rows had a final outcome in the old copy, there is no reference for changes that have nothing to do with the outcome. A column is then late if it changes in more than 1% of the rows with a new outcome, with 95% confidence. This includes a column that changes in every row, such as the date of the export, since it cannot be told from a column that changes until the outcome. A needless warning costs less than a missed late column, and the report has a line about this case.
+
 ---
 
 ## Reading the files
@@ -64,8 +68,17 @@ The two copies are often saved by different programs, so the same value can have
 | `"Borrower's Obligation"` | DuckDB detected `'` as the escape sign, about 100 SBA loans were lost | escape sign fixed to `"` |
 | `07/31/2022 12:00:00 AM` | every date of the World Bank counted as changed | format added |
 | `0` and `0.35`, ids with 18 digits, `20200421` and `20200422` | equal after rounding | zeros do not count for the number of decimals, long ids are texts, tolerance of 0.5 at most |
+| "Unicode text" of Excel, which is UTF-16 | not read | encoding detected from the first bytes |
+| `.xlsx` file, folder, file with random bytes | stopped with a traceback | error message with the reason |
+| old copy in Windows-1254, new copy in UTF-8 | `Þiþli` and `Şişli` counted as a change | the report says that one copy was read as Latin-1 |
+| columns called `old_row` or `outcome` | stopped with a traceback, since the queries use these names | every name is written with its table |
+| column called `rowid`, as in a NASA table | hides the row number of DuckDB, so rows were matched by the values of this column | own row numbers are stored |
+| `--key ID` for the column `id` | column not found | upper and lower case are equal |
+| copies in the wrong order, with `open` as a status | `open` shown as two groups | stopped with an error |
 
-The last row did not occur in the datasets. It was found while reading the code again.
+The last eight rows were found after the experiments, the first of them while reading the code again and the others in a test with 46 unusual inputs. Seven of them did not occur in the datasets.
+
+The column `rowid` is in the NASA table of the Exoplanet Archive. Its values are unique, so the rows were matched correctly, but their order was the order of these values as text. With the stored row numbers the rows are in the order of the file, the folds of the cross-validation are different, and the AUC values of this table changed by less than 0.01. No verdict changed, and the results of the other pairs are the same as before.
 
 ---
 
@@ -155,6 +168,8 @@ The estimate matters for the first two models. If the months are added without r
 The page in page/ has no server. Pyodide runs Python and DuckDB inside the browser and loads the files of late_columns/ without changes, so a table does not have to leave the computer.
 
 The page showed a mistake that the tests had not found. The query for the examples joined the copies on "value is different", which is true for almost every pair of rows. The older DuckDB of Pyodide needed more than 24 GB for the Kickstarter table. The condition is now part of the count and the query takes less than a second. The tests are run with both DuckDB versions.
+
+A second mistake was in the page itself and was found in a test with a browser. Every step sent its request to Python and took the next answer that arrived. With two steps at the same time the answers were mixed up. A click on the download during the training left the page waiting for the models forever, and a second file that was selected during the reading of the first pair showed the columns of the wrong pair. A step now waits for the step before it, and the answer for files that are no longer selected is dropped.
 
 ---
 
