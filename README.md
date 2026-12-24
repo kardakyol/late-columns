@@ -201,6 +201,24 @@ The method was tested on 15 pairs of copies from public tables. Six of them are 
 
 ---
 
+## Late columns of public tables
+
+[DATASETS.md](DATASETS.md) lists the late columns of the nine public tables behind these results, with the verdict for every pair of copies. Every pair can be checked with one command, which downloads both copies and prints the report.
+
+```
+python -m experiments.show_pair lendingclub
+```
+
+The verdicts are also in results/late_columns.csv, so the late columns of a table can be removed in code.
+
+```python
+columns = pd.read_csv("https://raw.githubusercontent.com/kardakyol/late-columns/main/results/late_columns.csv")
+is_late = columns["verdict"].isin(["with_outcome", "until_outcome"])
+late = columns[is_late & (columns["table"] == "lendingclub")]["column"].unique()
+```
+
+---
+
 ## Repository layout
 
 ```
@@ -213,6 +231,7 @@ tests/          tests on synthetic loans
 images/         figures
 METHOD.md       reasons for the method, file formats, analysis of the loan term, related work
 RESULTS.md      all tables
+DATASETS.md     late columns of every public table
 ```
 
 ---
@@ -238,6 +257,8 @@ python -m experiments.download
 | open questions about Bondora, printed | python -m experiments.bondora_checks |
 | comparison inside BigQuery, printed | python -m experiments.bigquery_check my-project |
 | tables of RESULTS.md, printed | python -m experiments.print_tables |
+| tables of DATASETS.md, printed, and results/late_columns.csv | python -m experiments.dataset_list |
+| report of one pair with both downloads, printed | python -m experiments.show_pair sba_later |
 
 The download is about 1.8 GB, most of it Kickstarter. The data belongs to its publishers, so this repository contains only the addresses (experiments/datasets.json) and the results.
 
