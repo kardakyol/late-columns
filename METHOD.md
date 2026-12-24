@@ -128,6 +128,18 @@ The complaints and the World Bank loans were added after the method was fixed. T
 
 The table of the NFL games was added after the rule for many columns, as a table from another field. Its [repository](https://github.com/nflverse/nfldata) has 56,851 commits of the table since August 2019, so there is a copy for any day. The older copies are the last ones before 1 September 2024 and 1 September 2025, a few days before the first game, and the newer ones are from the day after the Super Bowl. The labels were written from the description of the table and committed before the first run. The question is what was known on 1 September, so a column is late if its value can still change after this day. For seven columns with ids the description does not say when they are given, and they are marked as unsure. The first run found 23 of 28 late columns for the season of 2025 and 22 of 28 for 2024, without a false alarm in the ten other columns. The missed columns are the date and the weekday of a game, the days of rest, the roof and the two coaches. They changed for at most seven games of a season, and the coaches for none. Nothing was corrected after this run.
 
+Four more tables were added on 24 December 2026, each with labels that were committed and pushed before its first run. Nothing was corrected after these runs.
+
+The NASCAR races come from a [repository](https://github.com/armstjc/racing-data-repository) that stores the schedule of the three national series as the feed of NASCAR returns it, with one file per season since 2015. The older copy is from a few days before the Daytona 500 and the newer one from the end of the season. A race is finished when it has a race time, and the outcome is whether it ran longer than its scheduled laps. One race of 2025 was looked at before the labels were written, to see whether the feed changes old values at all. The four columns that had changed in this race are labelled as unsure, and their labels say so. In every copy the file with the name of 2017 holds the races of 2018, so these 97 races are there twice and the season of 2017 is missing. Rows without a unique key are left out. The file was not repaired, since this would have been a correction after the first run.
+
+The planned power plants come from the monthly reports of the US Energy Information Administration on form EIA-860M. [PUDL](https://github.com/catalyst-cooperative/pudl) keeps one row for every change of every generator, so the table of any month can be built from one file. The older copies are the reports of October 2018 and October 2023, and the newer ones are three years later. The outcome has one class, a planned generator that is in operation, so `--keep_open` is used and the model predicts which planned generators run three years later. The labels were written from the instructions of the form, and they were poor. Seven columns are reported for running generators only and were labelled as late, but they stay empty in the first years of operation. They count as missed.
+
+The matches of the Premier League come from a [repository](https://github.com/vaastav/Fantasy-Premier-League) that stores the feed of the game Fantasy Premier League, with one file of fixtures per season since 2018/19. The older copy is the last commit before the first match, and the newer one is the first commit after the last match. For 2026/27 the newer copy is from 24 November, and 280 matches are still open. The outcome is the winner, which is computed from the two scores, and the question is whether the home team wins. Four columns exist only in the files of some seasons and have no label.
+
+The calendar of Formula 1 comes from the releases of [F1DB](https://github.com/f1db/f1db). A race counts as run when the release has results for it. The key is the season and the name of the Grand Prix, since the running number of a race moves when the calendar changes. The pair of 2026 is not counted as a first run, because both releases were opened before the labels were written, to find the names of the files. The first release of 2024 has no CSV files, so there is no pair for that season. No column that was labelled as late is found in either season. A season has 24 races, the laps and the distance changed for two of them, and the rule needs five changed rows. In 2026 the race in Bahrain was moved and the race in Saudi Arabia was dropped, so 20 of the 23 races got a new number and a new id. These two columns are found in that pair, and they were labelled as unsure.
+
+The software vulnerabilities have no labels. The [mirror](https://github.com/fkie-cad/nvd-json-data-feeds) of the US National Vulnerability Database has one tag per day, and the copies are the records of 2023 to 2025 on 1 January and on 24 December 2026. The outcome is whether a vulnerability was put on the list of known exploited vulnerabilities of CISA in between, which happened for 63 of 108,892 records.
+
 More of them would be found if a column that changes only in open rows also counted as late. In all datasets together this gives six more late columns and three more false alarms. The rule was not changed, since the answers were already known.
 
 Older copies can also answer open questions about a dataset. The notes of the benchmark [TabArena](https://github.com/TabArena/data-foundry) say that a single copy of the Bondora loans cannot show whether default dates are written backwards. `python -m experiments.bondora_checks` compares the copies for this. 19,122 loans got a default date between two copies, and none of these dates is before the day of the older copy.
@@ -155,11 +167,27 @@ The goal was missed by a small margin, since the mean distance is 0.056. The sco
 
 The status of a report is compared, but no model uses it, since it says that the report is closed. The opening date is left out because a model of last year knows no dates of this year.
 
+### Power plants with a report for every month
+
+The record of the planned power plants has every monthly report, so the first question can be asked again in another field. `python -m experiments.generators` takes the generators that were planned in October 2023 and were running in October 2026, and looks for every changed cell at the month of the change. The month is before the first report that calls the generator running, the same report, or a later one. The comparison of two copies is also repeated for nine windows of three years, which start in October of 2015 to 2023, to see whether a column is late in every window or only in some.
+
 ---
 
 ## Test on new and old values
 
 Both numbers use the same rows, the same folds and the same models. Only the values of the test rows are different, so the difference can only come from the late values. The model on the old values is trained on the old values and tested on the old values of other rows.
+
+### Model of the whole table
+
+The test above uses only the rows that got their outcome between the copies, and a table of games or races has few of them. Someone with a single copy trains on all closed rows instead. `python -m experiments.whole_table` therefore trains a model on the rows that were closed before the old copy, with their values of today, and at most 20,000 of them. Three scores are measured.
+
+1. The AUC of a random split of all rows that are closed today. This is the score on paper.
+2. The AUC for the rows with a new outcome, with their values of the newer copy.
+3. The AUC for the same rows with their values of the older copy, which is the score on the day of the decision.
+
+The distance between the first and the second score comes from the rows, since new rows differ from old ones and a random split mixes them. The distance between the second and the third score can only come from late values.
+
+The experiment is run three times. The first run has all columns. The second one has only the columns that the labels call known or unsure, as a careful person would choose them from the names and the descriptions. A column without a label is left out there, since nobody judged it. The third run has all columns except the late ones of the comparison.
 
 ---
 
@@ -193,6 +221,10 @@ The file of 2026 has no date for the charge-off, only the number of months since
 The two files of 2026 were taken from other public projects. Five small extracts of the official files of September 2025 and September 2026 are in three more repositories, and `python -m experiments.sba_official_files` compares them. 764 of their loans could be matched, and 758 have the same term. This includes all 54 loans that have failed in both files.
 
 The extracts also show the change without any other file. The term is not a number of full years for 52 of their 55 failed loans and for 66 of their 521 paid loans.
+
+AEGIS has published counts of the two whole official files of 30 June 2026 in its [records](https://github.com/KorayAydin3k/AEGIS/tree/547ca8f9dd2ac3bdd1a46239157274b77ab99324/benchmarks/sba_term_attempt_records), which are the number of loans and the number of terms that are not full years for every loan status. The same script compares them with the two files used here. For the loans approved since 2020 all six counts that both sides have are equal. These are 6,893 failed loans with 4,758 such terms, 21,079 committed loans with 1,079, 242,061 exempt loans and 68,201 paid loans. For the loans of 2010 to 2019 the file used here has the same 34,153 failed loans with the same 30,537 terms, but only 98,925 of the 394,721 paid loans. This file is therefore complete for the failed loans and not for the paid ones.
+
+The counts also show the change in the official file of today without any second copy. Of the loans approved from 2010 to 2019 the term is not a number of full years for 30,537 of 34,153 failed loans (89%) and for 53,498 of 394,721 paid loans (14%).
 
 ### Term at approval in the course data
 
@@ -255,6 +287,14 @@ The server also has a tool that writes the training table itself, so an agent do
 
 - [Kaufman, Rosset, Perlich and Stitelman](https://doi.org/10.1145/2382577.2382579) (2012) define leakage as information about the target that is not legitimately available, and propose to separate what is known at the time of learning and of prediction. Comparing two copies is a way to check this separation afterwards, when the time of every value was not recorded.
 - [Tu, Zhu, Zheng and Zhou](https://doi.org/10.1145/3236024.3236054) (2018) is an empirical study on the time-related misuse of data from issue trackers, which is the field of the bug reports used here.
+- [TabReD](https://arxiv.org/abs/2406.19380) (2025) inspected 100 datasets of earlier tabular benchmarks. It reports leakage in 11 of them, from errors in the preparation, near-duplicate rows or unsuitable splits, and 53 that would need a split by time. It does not compare dated copies of a table.
+
+### Agents that build models
+
+- [LeakBench](https://arxiv.org/abs/2610.26088) lets agents predict hospital mortality and checks whether they use features that are not known at admission. Two models did so in 10 of 10 runs, and in none after one sentence that names the moment of the prediction. Its checker needs the time of every column in advance, and the paper notes that these times were not validated independently. The exam here takes them from two copies.
+- [Silent Failures](https://arxiv.org/abs/2610.14115) has 220 tasks and a language model as judge. Every set-up failed in at least 43% of the pipelines.
+- [arXiv 2611.18598](https://arxiv.org/abs/2611.18598) puts leaks into six datasets and states that measurements after the outcome are out of its scope. [SleuthBench](https://arxiv.org/abs/2609.34228) plants problems in tables as well.
+- Among the work that was read, none uses well-known tables whose late columns are measured from two dated copies instead of being planted.
 
 ### Loan term in other projects
 
@@ -273,6 +313,7 @@ The server also has a tool that writes the training table itself, so an agent do
 
 - [matthewgg22/SBA](https://github.com/matthewgg22/SBA) and [ML-Pilot](https://github.com/Harsh-Yadav-664/ML-Pilot) check for changing columns inside a larger project.
 - [datadiffer](https://github.com/gauthierpiarrette/datadiffer) compares any two tables and reports in which part of the rows most changes are. It is made for data pipelines and does not consider outcomes or models.
+- [PUDL Diff](https://github.com/catalyst-cooperative/pudl-diff) compares two builds of the PUDL tables, with their schemas, row counts and rows, to notice changes that were not intended. PUDL is the source of the power plants used here.
 - [TransmogrifAI](https://docs.transmogrif.ai/en/0.5.0/automl-capabilities) by Salesforce compares finished rows with open rows to find columns that are filled in after the outcome. It uses the distribution of a column and not the same row on two days.
 - [targetleak](https://github.com/ShriyansBharuka/TargetLeak), DataRobot and H2O look for columns in a single copy that predict the outcome too well.
 - Feature stores such as Feast and tools such as [Timefence](https://github.com/gauthierpiarrette/timefence) build point-in-time tables if every change was recorded from the beginning.

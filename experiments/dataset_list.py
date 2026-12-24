@@ -156,10 +156,11 @@ def save_columns(tables, datasets, pairs, out_dir):
             for name in table["pairs"]:
                 dataset = datasets[name]
                 report = pairs[name]["report"]
+                # a pair without open rows or without rows that were closed before has no share for that group
                 for result in report["columns"]:
                     writer.writerow([table_name, name, dataset["old"]["date"], dataset["new"]["date"],
                                      result["column"], result["verdict"], get_share_with_outcome(result, report),
-                                     result["changed"]["open"], result["changed"]["closed before"],
+                                     result["changed"].get("open"), result["changed"].get("closed before"),
                                      labels.get(result["column"])])
     print(f"Saved {path}")
 

@@ -11,7 +11,7 @@ GROUP_INFO = {
 TITLES = {
     "with_outcome": "Changed with the outcome or on the way to it (late, do not train on the new values)",
     "until_outcome": "Changed until the outcome (late, use the value of the decision date)",
-    "always": "Changed in all groups (not caused by the outcome)",
+    "always": "Changed in all groups (the change is not caused by the outcome, --effect checks the new values)",
 }
 
 

@@ -8,7 +8,7 @@ let lastStep = Promise.resolve();
 const TITLES = {
   with_outcome: ["Changed with the outcome", "Late columns, do not train on the new values."],
   until_outcome: ["Changed until the outcome", "Late columns, use the value of the decision date."],
-  always: ["Changed in all groups", "Not caused by the outcome."],
+  always: ["Changed in all groups", "The change is not caused by the outcome. The new values are not checked here."],
 };
 const MIN_AUC = 0.4;   // left end of the scale
 

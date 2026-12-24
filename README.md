@@ -38,7 +38,7 @@ Of 77 public GitHub projects that train a model on the course data, 57 use this 
 
 ## Tables from other fields
 
-The method was tested on 18 pairs of copies from eleven public tables, and on the bug reports of Eclipse and Mozilla. The table has one pair for each of them. The first number is the AUC on the new values and the second one the AUC of the same model on the old values, which are the ones available before the outcome.
+The method was tested on 30 pairs of copies from 16 public tables, and on the bug reports of Eclipse and Mozilla. The table has one pair for each of them. The first number is the AUC on the new values and the second one the AUC of the same model on the old values, which are the ones available before the outcome.
 
 | Table | Examples of late columns | All columns | Without late columns | Old values |
 |---|---|---|---|---|
@@ -53,11 +53,17 @@ The method was tested on 18 pairs of copies from eleven public tables, and on th
 | Complaints about banks, CFPB | public response, text of the complaint | 0.75 / 0.73 | 0.71 / 0.71 | 0.72 |
 | Development loans, World Bank | balance, interest rate | too few bad outcomes | | |
 | NFL games, nflverse | betting line, quarterback, kick-off time | 1.00 / 0.50 | 0.56 / 0.56 | 0.59 |
+| Premier League matches, Fantasy Premier League | goals, kick-off time, team ratings | 1.00 / 0.49 | 0.63 / 0.63 | 0.65 |
+| NASCAR races, feed of NASCAR | laps of the last stage, winner, race time | 0.64 / 0.54 | 0.48 / 0.48 | 0.52 |
+| Formula 1 calendar, F1DB | none, a season has 24 races | too few races | | |
+| Planned power plants, EIA | operating date, capacity | 1.00 / 0.49 | 0.89 / 0.88 | 0.96 |
+| Software vulnerabilities, NVD | references, severity score, affected products | 1.00 / 0.49 | 1.00 / 0.49 | 0.47 |
 | Bug reports, Eclipse and Mozilla | person in charge, priority, title | 0.84 / 0.76 | 0.66 | 0.80 |
 
 - An AUC of 0.50 on the old values is the worst case. One column that reveals the outcome is enough for it, such as the amount charged off or the score of a game, and most people would remove it because of its name. Others do not look late, such as the loan term, the founding date of a start-up or the number of patients in a trial.
 - The effect is not always large. For the complaints and one of the NASA tables the AUC on the old values is only 0.02 lower.
-- Training on the old values gives the best AUC in 15 of 17 pairs, since a removed column also takes away what was already known.
+- Training on the old values gives the best AUC in 21 of 27 pairs, since a removed column also takes away what was already known.
+- In the vulnerabilities the AUC stays at 1.00 without the late columns. One column was added to all records between the copies and gives the outcome away, and only `--effect` shows it.
 - The numbers of the bug reports are the means of 20 years.
 
 ---
@@ -121,7 +127,7 @@ Column                PIF  CHGOFF  open  closed before  Examples
 GrossChargeOffAmount   0%    100%    0%             2%  0 -> 25000, 0 -> 100000
 TermInMonths           3%     54%    6%           0.0%  60 -> 59, 120 -> 95
 
-Changed in all groups (not caused by the outcome)
+Changed in all groups (the change is not caused by the outcome, --effect checks the new values)
 
 Column           PIF  CHGOFF  open  closed before  Examples
 BankName         10%      9%    9%            11%
@@ -221,7 +227,7 @@ Without an older copy, a copy of today can be compared in a few months.
 1. Rows that are in both copies are divided into groups. There is one group per final outcome that was set between the copies, one for the open rows and one for the rows that were closed before.
 2. For every column the share of changed values is computed in every group. Different formats of the same value, such as `$1,250.0` and `1250`, do not count as a change.
 3. A column is late if it changes much more often in rows with a new outcome than in the open rows and in the closed rows. It is also late if it changes in the open rows and stops with the outcome, such as the amount paid so far.
-4. A column that changes in all groups is not caused by the outcome, such as a bank name after a merger.
+4. A column that changes in all groups does not change because of the outcome, such as a bank name after a merger. Its new values can still know the outcome, for example if the column was added for all rows at once. The comparison counts changes and does not read the values, so this is tested with `--effect`.
 
 Much more often means a difference of more than one percentage point and an odds ratio above three, with at least five changed rows. The confidence interval gets wider with the number of columns, so a table with 100 columns does not have more false alarms than one with 10. The reasons are in [METHOD.md](METHOD.md).
 
@@ -231,12 +237,23 @@ Much more often means a difference of more than one percentage point and an odds
 
 ### Labelled columns
 
-The columns of eight tables were labelled as late or not before the first run, or have labels from another project. In all 14 pairs 199 of 237 late columns were found, with 12 false alarms in 321 other columns.
+The columns of twelve tables were labelled as late or not before the first run, or have labels from another project. In all 25 pairs 283 of 369 late columns were found, with 21 false alarms in 440 other columns.
 
 - The labels of the Bondora loans come from the benchmark [PaMIR](https://github.com/zypl-ai/pamir). The first run found 68 of 85 late columns and showed two mistakes in the method. After the corrections it finds 74, with 2 false alarms in 135 other columns.
-- For three tables that were added later the labels were written from the official descriptions and committed before the first run. This run found 4 of 4 late columns in the complaints about banks, 8 of 15 in the loans of the World Bank and 45 of 56 in two seasons of NFL games, with 1 false alarm in 45 other columns. Only the NFL games came after the last change of the method.
-- A column that changes for a few rows only is missed, such as the date of a game that was moved.
-- In no pair does a column that was not called late know more about the outcome in its new value, so no harmful column was missed among the changed ones.
+- For the complaints about banks and the loans of the World Bank the labels were written from the official descriptions and committed before the first run, which found 4 of 4 and 8 of 15 late columns.
+- Five tables were added after the last change of the method, again with labels that were committed before the first run. These are the NFL games, the NASCAR races, the planned power plants, the matches of the Premier League and the calendar of Formula 1. In their twelve pairs 129 of 182 late columns were found, with 9 false alarms in 120 other columns. Nothing was corrected after these runs.
+- The result is different from table to table. It is 45 of 56 for the NFL, 41 of 54 for NASCAR, 33 of 36 for the Premier League, 10 of 30 for the power plants and 0 of 6 for Formula 1, where a season has only 24 races.
+- 86 late columns were missed. 47 of them did not change in any row with a new outcome, so a comparison cannot find them. Most of the others changed for a few rows only, such as the date of a game that was moved.
+- In 26 of 27 pairs no column that was not called late knows more about the outcome in its new value. The exception are two columns of the vulnerabilities, which were added to all records between the copies. `--effect` names them.
+
+### Model of the whole table
+
+Someone with a single copy trains on all rows that are closed today. This was repeated for 23 pairs, with a model that is trained on the rows that were closed before the old copy.
+
+- With all columns the score of a random split is 1.00 in 18 pairs. For the rows with a new outcome and their values of the older copy, the AUC is at most 0.51 in 16 pairs.
+- Without the late columns the AUC on the new values and on the old values differ by at most 0.02 in every pair.
+- A careful person, who keeps only the columns that the labels call known or unsure, is as good in ten of the 21 pairs with labels. In the other eleven a difference of more than 0.03 is left, for example 0.77 against 0.50 in the NASCAR season of 2025.
+- Removing columns is not free. In the Premier League the careful choice is better on the day of the decision, with 0.62 to 0.67 against 0.48 to 0.61, since the ratings of the teams from before the season are useful.
 
 ### Tests without labels
 
@@ -253,7 +270,7 @@ The score of a random split was too high in all 20 years, by 0.13 on average. Th
 ### What a single copy shows
 
 - [targetleak](https://github.com/ShriyansBharuka/TargetLeak) looks for columns that predict the outcome too well. It finds the loan term in the older SBA pair but not in the newer one, where the AUC is 0.92 on the new values and 0.81 on the old values.
-- The rule of [TransmogrifAI](https://docs.transmogrif.ai/en/0.5.0/automl-capabilities) compares closed with open rows. It finds columns that are empty until the outcome, but not a column that is overwritten such as the loan term. In 13 of 17 pairs the AUC on the old values stays the same.
+- The rule of [TransmogrifAI](https://docs.transmogrif.ai/en/0.5.0/automl-capabilities) compares closed with open rows. It finds columns that are empty until the outcome, but not a column that is overwritten such as the loan term. In 20 of 27 pairs the AUC on the old values stays the same.
 - Ministral 3 3B, an open language model, finds 27 of 72 late columns from their names, example values and descriptions, and never the loan term. With the MCP server it finds 71.
 
 All tables are in [RESULTS.md](RESULTS.md).
@@ -262,7 +279,7 @@ All tables are in [RESULTS.md](RESULTS.md).
 
 ## Late columns of public tables
 
-[DATASETS.md](DATASETS.md) lists the late columns of the eleven public tables behind these results, with the verdict for every pair of copies. Every pair can be checked with one command, which downloads both copies and prints the report.
+[DATASETS.md](DATASETS.md) lists the late columns of the 16 public tables behind these results, with the verdict for every pair of copies. Every pair can be checked with one command, which downloads both copies and prints the report.
 
 ```
 python -m experiments.show_pair lendingclub
@@ -288,6 +305,8 @@ python -m experiments.agent_exam score --pair sba --folder ../exam/sba_1 --name 
 ```
 
 Between the two commands the agent works in the folder, where the file TASK.md has the task. There are three versions. The agent gets only the table of today (`--mode today`), both copies (`--mode both`), or both copies and this program (`--mode tool`). The folder has to be outside of this repository, since the results here give the answer away.
+
+So far there is one valid run, with the open model gpt-oss-20b on the older SBA pair and only the table of today. The agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95. On the hidden rows its model has 0.90 with the values of today and 0.59 with those of the older copy. One run of a small model says nothing about agents in general.
 
 The rules are in [METHOD.md](METHOD.md#exam-for-agents), and `experiments/simple_agent.py` is a small agent for any model behind a server with the OpenAI API.
 
@@ -322,6 +341,8 @@ python -m experiments.download
 |---|---|
 | results/\<dataset\>.json, results/\<dataset\>_labels.json | python -m experiments.evaluate_labels |
 | results/\<dataset\>_effect.json | python -m experiments.model_effect |
+| results/\<dataset\>_whole_table.json | python -m experiments.whole_table |
+| results/generators_moments.json | python -m experiments.generators |
 | results/placebo.json | python -m experiments.placebo |
 | results/bug_reports.json, images/next_year.png | python -m experiments.bug_reports |
 | results/sba_teaching_set.json, images/teaching_set_terms.png | python -m experiments.sba_teaching_set |
@@ -339,7 +360,7 @@ python -m experiments.download
 | tables of DATASETS.md, printed, and results/late_columns.csv | python -m experiments.dataset_list |
 | report of one pair with both downloads, printed | python -m experiments.show_pair sba_later |
 
-The download is about 1.8 GB, most of it Kickstarter, and the bug reports are another 640 MB. The data belongs to its publishers, so this repository contains only the addresses (experiments/datasets.json) and the results.
+The download is about 1.8 GB, most of it Kickstarter. The bug reports are another 640 MB, and the two copies of the vulnerability records need 2.2 GB on disk. The data belongs to its publishers, so this repository contains only the addresses (experiments/datasets.json) and the results.
 
 The language model needs [Ollama](https://ollama.com/library/ministral-3) or another server with the OpenAI API. The 8B model was run with `--model ministral-3:8b --system_rules`.
 
@@ -370,6 +391,10 @@ A row that is only in the old copy cannot be compared. The report counts these r
 ### Some columns cannot be judged
 
 At least 20 rows per outcome are needed, and a column that exists only in the new copy cannot be judged. Both are reported. If the formats of the two exports are too different, a column seems to change in all groups, such as the age groups of the clinical trials.
+
+### Changes are counted and values are not read
+
+A column that changes in every group is not called late. If it was added for all rows at once, its new value can still depend on the outcome, as one field of the vulnerability records does. `--effect` trains a model on every changed column alone and names such a column.
 
 ### Closed rows are the reference
 

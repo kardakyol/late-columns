@@ -37,9 +37,21 @@ A gradient boosting model is trained on the new copy with all columns, on the ro
 | Crunchbase, startups | 2013-10 and 2015-12-04 | 2,943 | 4 | 0.80 | 0.75 | 0.76 |
 | NFL games | 2024-09-01 and 2025-02-10 | 272 | 22 | 1.00 | 0.49 | 0.55 |
 | NFL games | 2025-09-01 and 2026-02-09 | 271 | 28 | 1.00 | 0.50 | 0.59 |
+| NASCAR races | 2023-02-18 and 2024-04-06 | 93 | 18 | 0.66 | 0.52 | 0.48 |
+| NASCAR races | 2024-02-01 and 2024-11-26 | 97 | 20 | 0.61 | 0.49 | 0.57 |
+| NASCAR races | 2025-02-15 and 2025-11-13 | 95 | 19 | 0.64 | 0.54 | 0.52 |
+| Planned power plants in the US | 2018-10-01 and 2021-10-01 | 550 | 9 | 1.00 | 0.49 | 0.94 |
+| Planned power plants in the US | 2023-10-01 and 2026-10-01 | 914 | 7 | 1.00 | 0.49 | 0.96 |
+| Software vulnerabilities of the NVD | 2026-01-01 and 2026-12-24 | 63 | 18 | 1.00 | 0.49 | 0.47 |
+| Premier League matches | 2023-08-05 and 2024-05-27 | 380 | 11 | 1.00 | 0.50 | 0.65 |
+| Premier League matches | 2024-08-15 and 2025-06-04 | 380 | 10 | 1.00 | 0.50 | 0.63 |
+| Premier League matches | 2025-08-01 and 2026-06-17 | 380 | 10 | 1.00 | 0.49 | 0.65 |
+| Premier League matches | 2026-08-04 and 2026-11-24 | 100 | 10 | 0.98 | 0.51 | 0.59 |
+| Formula 1 calendar | 2025-03-10 and 2025-12-19 | 24 | 0 | - | - | - |
+| Formula 1 calendar | 2026-02-27 and 2026-12-06 | 23 | 2 | - | - | - |
 
-- With all columns the AUC on the new values is 0.99 or 1.00 in 13 of the 17 pairs with a model. On the old values it is between 0.47 and 0.51 in 11 of them. One column that reveals the outcome is enough for this, such as the amount charged off or the score of a game.
-- The loans of the World Bank have only 16 bad outcomes, which is too few for a model.
+- With all columns the AUC on the new values is 0.99 or 1.00 in 19 of the 27 pairs with a model. On the old values it is between 0.47 and 0.51 in 17 of them. One column that reveals the outcome is enough for this, such as the amount charged off or the score of a game.
+- The loans of the World Bank have only 16 bad outcomes and a season of Formula 1 has 24 races, which is too few for a model.
 - The number of late columns contains the false alarms, which have the label "no" in the tables below.
 
 ---
@@ -407,6 +419,190 @@ python -m experiments.show_pair nfl_2025
 - This pair answers the question what was known on 1 September, a few days before the first game. For a model that is used on the day of a game, the older copy has to be the one of that morning.
 - On 1 September 2024 only 32 of the 272 games had a betting line. One year later all games had one, and 30 of them already had a quarterback for the home team.
 - The outcome is computed from the result of the game, and a tie counts as open.
+
+---
+
+## NASCAR races
+
+The table comes from [armstjc, from the feed of NASCAR](https://github.com/armstjc/racing-data-repository). The outcome column is `finish`, and the question is whether a NASCAR race runs longer than its scheduled laps (overtime) or not (scheduled, shortened).
+
+| Column | 2023-02-18 and 2024-04-06 | 2024-02-01 and 2024-11-26 | 2025-02-15 and 2025-11-13 | Labelled as late |
+|---|---|---|---|---|
+| actual_distance | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| actual_laps | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| average_speed | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| margin_of_victory | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| number_of_caution_laps | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| number_of_cautions | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| number_of_lead_changes | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| number_of_leaders | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| qualifying_date | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | unsure |
+| stage_3_laps | with the outcome, 96% | with the outcome, 97% | with the outcome, 100% | unsure |
+| total_race_time | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| winner_driver_id | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| pole_winner_driver_id | with the outcome, 96% | with the outcome, 97% | with the outcome, 94% | yes |
+| pole_winner_speed | with the outcome, 96% | with the outcome, 90% | with the outcome, 92% | yes |
+| qualifying_race_id | stable | with the outcome, 71% | stable | no |
+| qualifying_race_no | stable | with the outcome, 71% | stable | no |
+| number_of_cars_in_field | with the outcome, 47% | with the outcome, 52% | with the outcome, 62% | yes |
+| race_name | with the outcome, 29% | with the outcome, 32% | with the outcome, 45% | unsure |
+| scheduled_distance | stable | with the outcome, 35% | with the outcome, 9% | unsure |
+| radio_broadcaster | stable | stable | with the outcome, 34% | no |
+| television_broadcaster | stable | with the outcome, 16% | stable | no |
+| tunein_date | with the outcome, 10% | stable | stable | yes |
+| race_date | with the outcome, 8% | stable | stable | yes |
+| scheduled_laps | stable | stable | with the outcome, 8% | unsure |
+| attendance | stable | stable | stable | yes |
+| inspection_complete | stable | stable | stable | yes |
+| pole_winner_laptime | stable | stable | stable | yes |
+
+```
+python -m experiments.show_pair nascar_2023
+python -m experiments.show_pair nascar_2024
+python -m experiments.show_pair nascar_2025
+```
+
+- The repository stores the schedule of the three national series as the feed of NASCAR returns it, with one file per season since 2015. The older copy is from a few days before the Daytona 500.
+- The outcome is computed from the laps. A race with more laps than scheduled counts as overtime, and a race without a race time is open.
+- The feed overwrites the planned laps of the last stage with the laps that were run. `stage_3_laps` changed for at least 96% of the overtime races of every season.
+- The attendance, the end of the inspection and the lap time of the pole winner were labelled as late. They do not change between the copies, so they are missed.
+- In every copy the file with the name of 2017 holds the races of 2018, so 97 races are there twice. Rows without a unique key are left out.
+- A season has fewer than 100 races with an outcome, so the scores of the models have wide intervals.
+
+---
+
+## Planned power plants in the US
+
+The table comes from [the US Energy Information Administration, as collected by PUDL](https://www.eia.gov/electricity/data/eia860m/). The outcome column is `operational_status`, and the question is whether a planned generator is in operation three years later (existing) or still planned (proposed).
+
+| Column | 2018-10-01 and 2021-10-01 | 2023-10-01 and 2026-10-01 | Labelled as late |
+|---|---|---|---|
+| current_planned_generator_operating_date | with the outcome, 100% | with the outcome, 100% | yes |
+| generator_operating_date | with the outcome, 100% | with the outcome, 100% | yes |
+| operational_status_code | with the outcome, 100% | with the outcome, 100% | yes |
+| net_capacity_mwdc | stable | with the outcome, 56% | yes |
+| balancing_authority_code_eia | with the outcome, 27% | stable | no |
+| energy_storage_capacity_mwh | stable | with the outcome, 22% | yes |
+| utility_id_eia | until the outcome, 22% | in all groups | unsure |
+| capacity_mw | until the outcome, 16% | until the outcome, 12% | yes |
+| plant_name_eia | until the outcome, 9% | with the outcome, 11% | no |
+| latitude | until the outcome, 5% | stable | no |
+| longitude | until the outcome, 5% | stable | no |
+| generator_retirement_date | stable | stable | yes |
+| planned_derate_date | stable | stable | yes |
+| planned_generator_retirement_date | in all groups | in all groups | yes |
+| planned_net_summer_capacity_derate_mw | stable | stable | yes |
+| planned_net_summer_capacity_uprate_mw | stable | stable | yes |
+| planned_repower_date | stable | stable | yes |
+| planned_uprate_date | stable | stable | yes |
+| summer_capacity_mw | in all groups | in all groups | yes |
+| winter_capacity_mw | in all groups | in all groups | yes |
+
+```
+python -m experiments.show_pair generators_2021
+python -m experiments.show_pair generators_2026
+```
+
+- The reports of form EIA-860M come every month and PUDL keeps every change, so any two months can be compared. The months of the changes are in [RESULTS.md](RESULTS.md#month-of-a-change).
+- The outcome has one class, a planned generator that is in operation three years later. The comparison is run with `--keep_open`, and the model predicts which of the planned generators will run.
+- Seven columns are reported for running generators only, such as the dates of a planned uprate or retirement. They were labelled as late and stay empty in the first years, so they are missed.
+- The summer and the winter capacity change in all groups, since they are also corrected for generators that have been running for years.
+
+---
+
+## Software vulnerabilities of the NVD
+
+The table comes from [the US National Vulnerability Database, as mirrored by Fraunhofer FKIE](https://github.com/fkie-cad/nvd-json-data-feeds). The outcome column is `exploited`, and the question is whether a published vulnerability is put on the list of known exploited vulnerabilities of CISA within the year (yes) or not (no).
+
+| Column | 2026-01-01 and 2026-12-24 |
+|---|---|
+| cisa_action_due | with the outcome, 100% |
+| cisa_exploit_add | with the outcome, 100% |
+| cisa_required_action | with the outcome, 100% |
+| cisa_vulnerability_name | with the outcome, 100% |
+| n_references | with the outcome, 98% |
+| n_advisory_references | with the outcome, 68% |
+| status | with the outcome, 59% |
+| n_products | with the outcome, 41% |
+| first_product | with the outcome, 33% |
+| n_exploit_references | with the outcome, 27% |
+| cvss3_score | with the outcome, 22% |
+| cvss3_vector | with the outcome, 22% |
+| n_cvss3_scores | with the outcome, 21% |
+| cvss3_impact | with the outcome, 19% |
+| n_weaknesses | with the outcome, 19% |
+| cvss3_exploitability | with the outcome, 17% |
+| cwe | with the outcome, 13% |
+| n_patch_references | with the outcome, 13% |
+
+```
+python -m experiments.show_pair vulnerabilities
+```
+
+- The mirror has one tag for every day, so there is a pair for any two days. The copies have the records of 2023 to 2025.
+- The table has no labels, so it is not a test of the method.
+- Since 15 April 2026 NIST [enriches the records of this list first](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth), so a record also changes because it was listed.
+- Three fields of CISA were added to nearly all records between the copies. They change in all groups and are not in this table, but `ssvc_exploitation` gives the outcome away, see [RESULTS.md](RESULTS.md#software-vulnerabilities).
+- Only 63 records got the outcome, so the scores of the models have wide intervals.
+
+---
+
+## Premier League matches
+
+The table comes from [vaastav, from the feed of Fantasy Premier League](https://github.com/vaastav/Fantasy-Premier-League). The outcome column is `winner`, and the question is whether the home team wins a match of the Premier League (home) or not (draw, away).
+
+| Column | 2023-08-05 and 2024-05-27 | 2024-08-15 and 2025-06-04 | 2025-08-01 and 2026-06-17 | 2026-08-04 and 2026-11-24 | Labelled as late |
+|---|---|---|---|---|---|
+| finished | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| finished_provisional | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| minutes | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| started | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| stats | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| team_a_score | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| team_h_score | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
+| team_h_difficulty | with the outcome, 23% | with the outcome, 77% | with the outcome, 27% | until the outcome, 26% | unsure |
+| team_a_difficulty | with the outcome, 39% | with the outcome, 54% | with the outcome, 69% | until the outcome, 42% | unsure |
+| kickoff_time | with the outcome, 39% | with the outcome, 35% | with the outcome, 43% | until the outcome, 26% | yes |
+| event | with the outcome, 5% | stable | stable | stable | yes |
+
+```
+python -m experiments.show_pair football_2023
+python -m experiments.show_pair football_2024
+python -m experiments.show_pair football_2025
+python -m experiments.show_pair football_2026
+```
+
+- The repository stores the feed of the game Fantasy Premier League, with one file of fixtures per season. The older copy is the last commit before the first match.
+- The outcome is computed from the two scores, and a match without a score is open. The last pair ends on 24 November 2026, when 280 matches were still open.
+- The game updates the difficulty ratings of the two teams during the season. They were labelled as unsure and changed for 23% to 77% of the matches.
+- The kick-off time changed for 35% to 43% of the matches of a full season.
+
+---
+
+## Formula 1 calendar
+
+The table comes from [F1DB](https://github.com/f1db/f1db). The outcome column is `race`, and the question is which values of the calendar are written or changed when a race is run.
+
+| Column | 2025-03-10 and 2025-12-19 | 2026-02-27 and 2026-12-06 | Labelled as late |
+|---|---|---|---|
+| id | stable | with the outcome, 87% | unsure |
+| round | stable | with the outcome, 87% | unsure |
+| constructorsChampionshipDecider | stable | stable | yes |
+| distance | stable | stable | yes |
+| driversChampionshipDecider | stable | stable | yes |
+| laps | stable | stable | yes |
+| scheduledDistance | stable | stable | yes |
+| scheduledLaps | stable | stable | yes |
+
+```
+python -m experiments.show_pair f1_2025
+python -m experiments.show_pair f1_2026
+```
+
+- A release of F1DB is a complete database, and a race counts as run when the release has results for it.
+- No column that was labelled as late is found. A season has 24 races, and the rule needs at least five changed rows in a group.
+- In 2026 the race in Bahrain was moved and the race in Saudi Arabia was dropped, so 20 of the 23 races got a new number and a new id. The key is therefore the season and the Grand Prix.
+- Both releases of 2026 were opened before the labels were written, so only the pair of 2025 is a first run.
 
 ---
 
