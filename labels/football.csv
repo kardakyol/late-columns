@@ -1,0 +1,18 @@
+column,late,why
+code,no,code of the match
+event,yes,gameweek and it changes when a match is postponed
+finished,yes,true after the match
+finished_provisional,yes,true after the match
+id,no,number of the match in the season
+kickoff_time,yes,matches are moved for television during the season
+minutes,yes,minutes that were played
+provisional_start_time,unsure,flag for a start time that is not confirmed and the feed does not say when it is cleared
+started,yes,true after the kick-off
+team_a,no,away team
+team_a_score,yes,goals of the away team
+team_h,no,home team
+team_h_score,yes,goals of the home team
+stats,yes,goals and cards of the match
+team_h_difficulty,unsure,rating of the opponent and the game may update it during the season
+team_a_difficulty,unsure,rating of the opponent and the game may update it during the season
+pulse_id,unsure,id in another system and the feed does not say when it is given
