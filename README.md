@@ -181,7 +181,7 @@ Much more often means a difference of more than one percentage point with 95% co
 
 ## Results
 
-The method was tested on 15 pairs of copies from public tables. Six of them are shown here, all others are in [RESULTS.md](RESULTS.md). The first number is the AUC on the new values and the second one the AUC of the same model on the old values, which are the ones available before the outcome.
+The method was tested on 16 pairs of copies from public tables. Six of them are shown here, all others are in [RESULTS.md](RESULTS.md). The first number is the AUC on the new values and the second one the AUC of the same model on the old values, which are the ones available before the outcome.
 
 | Dataset | Rows | All columns | Without late columns | Old values |
 |---|---|---|---|---|
@@ -192,8 +192,8 @@ The method was tested on 15 pairs of copies from public tables. Six of them are 
 | NASA planet candidates, ExoFOP table | 908 | 1.00 / 0.47 | 0.89 / 0.86 | 0.96 |
 | Clinical trials on COVID-19, ClinicalTrials.gov | 680 | 0.82 / 0.60 | 0.61 / 0.55 | 0.61 |
 
-- With all columns the AUC on the old values is close to 0.5 in nine of fourteen pairs. The last pair has too few bad outcomes for a model.
-- Training on the old values gives the best AUC in thirteen of fourteen pairs, although three of these differences may be due to chance. In the complaints about banks it is 0.01 behind, which may also be due to chance.
+- With all columns the AUC on the old values is close to 0.5 in nine of fifteen pairs. The loans of the World Bank have too few bad outcomes for a model.
+- Training on the old values gives the best AUC in fourteen of fifteen pairs, although four of these differences may be due to chance. In the complaints about banks it is 0.01 behind, which may also be due to chance.
 - The labels of the Bondora loans come from the benchmark [PaMIR](https://github.com/zypl-ai/pamir). The first run found 68 of 85 late columns and showed two mistakes in the method. After the corrections it finds 75, with 2 false alarms in 135 other columns.
 - Two tables were added after the method was fixed, with labels written before the first run. It found 4 of 4 late columns in the complaints and 8 of 15 in the loans of the World Bank, with 1 false alarm in 25 other columns.
 - [targetleak](https://github.com/ShriyansBharuka/TargetLeak) needs only one copy. It finds the loan term in the older SBA pair but not in the newer one, where the AUC is 0.92 on the new values and 0.81 on the old values.
@@ -203,7 +203,7 @@ The method was tested on 15 pairs of copies from public tables. Six of them are 
 
 ## Late columns of public tables
 
-[DATASETS.md](DATASETS.md) lists the late columns of the nine public tables behind these results, with the verdict for every pair of copies. Every pair can be checked with one command, which downloads both copies and prints the report.
+[DATASETS.md](DATASETS.md) lists the late columns of the ten public tables behind these results, with the verdict for every pair of copies. Every pair can be checked with one command, which downloads both copies and prints the report.
 
 ```
 python -m experiments.show_pair lendingclub
