@@ -8,9 +8,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from experiments.common import get_used_outcomes
 from experiments.download import (check_sha256_of_all, convert_f1, convert_football, convert_generators, convert_nascar,
                                   convert_vulnerabilities, flatten_vulnerability)
-from experiments.model_effect import get_used_outcomes
 from late_columns.effect import evaluate_columns
 
 

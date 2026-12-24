@@ -28,3 +28,12 @@ def compare_dataset(dataset, data_dir):
     new_path = os.path.join(data_dir, dataset["new"]["file"])
     return compare_files(old_path, new_path, dataset["key"], dataset["outcome"], final=dataset["good"] + dataset["bad"],
                          running=dataset.get("running"), renamed=dataset.get("renamed"))
+
+
+# outcomes of the rows that a model is trained on
+# with keep_open the question is which open rows get the bad outcome, so the open rows belong to them
+def get_used_outcomes(dataset):
+    outcomes = dataset["good"] + dataset["bad"]
+    if dataset.get("keep_open"):
+        outcomes = outcomes + dataset["running"]
+    return outcomes

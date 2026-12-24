@@ -9,7 +9,7 @@ import pandas as pd
 import targetleak
 from scipy.spatial.distance import jensenshannon
 
-from experiments.common import compare_dataset, load_datasets, save_json
+from experiments.common import compare_dataset, get_used_outcomes, load_datasets, save_json
 from late_columns.effect import evaluate_columns, evaluate_new_values, evaluate_old_values, load_features
 from late_columns.files import quote_column
 from late_columns.report import get_late_columns, says_more
@@ -24,15 +24,6 @@ MAX_FILL_RATIO = 20
 MAX_DIVERGENCE = 0.9
 MAX_CORRELATION = 0.95
 N_BINS = 100
-
-
-# outcomes of the rows that a model is trained on
-# with keep_open the question is which open rows get the bad outcome, so the open rows belong to them
-def get_used_outcomes(dataset):
-    outcomes = dataset["good"] + dataset["bad"]
-    if dataset.get("keep_open"):
-        outcomes = outcomes + dataset["running"]
-    return outcomes
 
 
 # baseline with a single copy, targetleak 0.3.2 looks for columns that predict the outcome too well
