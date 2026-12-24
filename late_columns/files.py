@@ -185,8 +185,11 @@ def get_columns(con, table):
 
 
 # without $, % and thousands separators, a list like 25,26,52 is not a number
-def number_expr(value):
-    without_signs = f"regexp_replace({value}, '[$%\\s]', '', 'g')"
+# with decimal_comma 1.234,5 is read like 1,234.5
+def number_expr(value, decimal_comma=False):
+    without_signs = f"regexp_replace({value}, '[$€£₺%\\s]', '', 'g')"
+    if decimal_comma:
+        without_signs = f"translate({without_signs}, '.,', ',.')"
     without_commas = f"regexp_replace({without_signs}, ',(\\d\\d\\d)', '\\1', 'g')"
     return f"try_cast({without_commas} as double)"
 
@@ -247,11 +250,16 @@ def detect_type(con, table, column):
     if n_long > 0:
         return {"kind": "text"}
 
+    # 1.234,5 is a number as well if the column has more cells like this
+    decimal_comma = n_numbers <= MIN_SHARE * n_filled
+    if decimal_comma:
+        n_numbers = con.execute(f"select count({number_expr(value, decimal_comma)}) from {sample}").fetchone()[0]
     if n_numbers > MIN_SHARE * n_filled:
-        fraction = f"split_part(rtrim({value}, '% '), '.', 2)"
-        query = f"select max(length({fraction})) from {sample} where {number_expr(value)} <> 0"
+        point = "," if decimal_comma else "."
+        fraction = f"split_part(rtrim({value}, '% '), '{point}', 2)"
+        query = f"select max(length({fraction})) from {sample} where {number_expr(value, decimal_comma)} <> 0"
         decimals = con.execute(query).fetchone()[0]   # None if all values are zero
-        return {"kind": "number", "decimals": decimals}
+        return {"kind": "number", "decimals": decimals, "decimal_comma": decimal_comma}
 
     formats = detect_date_formats(con, sample, value, n_filled)
     date = date_expr(value, formats)
@@ -273,9 +281,10 @@ def build_expressions(column, old_type, new_type, ignore_special=False):
     # round to the copy with fewer decimals
     if old_type["kind"] == "number" and new_type["kind"] == "number":
         decimals = [column_type["decimals"] for column_type in [old_type, new_type]]
-        known = [n for n in decimals if n is not None]
-        number = f"round({number_expr(value)}, {min(known, default=0)})"
-        return "number", number, number
+        n_decimals = min([n for n in decimals if n is not None], default=0)
+        old_number = number_expr(value, old_type["decimal_comma"])
+        new_number = number_expr(value, new_type["decimal_comma"])
+        return "number", f"round({old_number}, {n_decimals})", f"round({new_number}, {n_decimals})"
 
     # Dec-2011 has no day, compare the months
     if old_type["kind"] == "date" and new_type["kind"] == "date":

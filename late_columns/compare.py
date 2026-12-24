@@ -54,6 +54,7 @@ def build_report(rows, columns, final=None, running=None):
     check_group_names(final)
     not_final = [outcome for outcome in final if outcome not in detected]
     groups = build_groups(rows, final, running, len(columns))
+    no_new_rows = [outcome for outcome in final if groups[outcome]["n_rows"] == 0]
     final = [outcome for outcome in final if groups[outcome]["n_rows"] > 0]
     if not final:
         hint = f", rows still leave {', '.join(not_final)}, so this is not a final outcome" if not_final else ""
@@ -72,7 +73,8 @@ def build_report(rows, columns, final=None, running=None):
                 result["changed"][name] = round(groups[name]["changed"][i] / n_rows[name], 4)
                 result["filled"][name] = round(groups[name]["filled"][i] / n_rows[name], 4)
         results.append(result)
-    return {"final_outcomes": final, "not_final": not_final, "n_rows": n_rows, "columns": results}
+    return {"final_outcomes": final, "no_new_rows": no_new_rows, "not_final": not_final, "n_rows": n_rows,
+            "columns": results}
 
 
 # key and outcome of the rows with a unique key, enough to find the same row in the other copy
@@ -154,7 +156,7 @@ def compare_files(old_path, new_path, key, outcome, final=None, running=None, re
     report["missing_rows"] = count_missing(con, key, outcome)
 
     # examples of the late columns
-    create_open_rows(con, key, outcome, report["final_outcomes"], running)
+    create_open_rows(con, key, outcome, report["final_outcomes"] + report["no_new_rows"], running)
     for result in report["columns"]:
         if result["verdict"] in LATE_VERDICTS:
             result["examples"] = get_examples(con, result["column"])

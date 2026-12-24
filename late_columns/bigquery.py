@@ -101,7 +101,8 @@ def main():
 
     if args.save:
         save_training_table(client, args.old, args.new, args.key, args.outcome,
-                            final=report["final_outcomes"], target=args.save, running=args.running)
+                            final=report["final_outcomes"] + report["no_new_rows"], target=args.save,
+                            running=args.running)
         print(f"\nSaved training table to {args.save}")
 
 

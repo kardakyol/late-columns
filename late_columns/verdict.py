@@ -110,7 +110,7 @@ def build_groups(rows, final, running, n_columns):
     return groups
 
 
-# with_outcome    changes when the outcome is set
+# with_outcome    changes when the outcome is set or shortly before it, two copies do not show the day
 # until_outcome   changes while the row is open, stops with the outcome
 # always          changes in closed rows as well
 # stable          almost no changes

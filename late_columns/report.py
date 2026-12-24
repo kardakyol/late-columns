@@ -9,7 +9,7 @@ GROUP_INFO = {
     "closed before": "final outcome already in the old copy",
 }
 TITLES = {
-    "with_outcome": "Changed with the outcome (late, do not train on the new values)",
+    "with_outcome": "Changed with the outcome or on the way to it (late, do not train on the new values)",
     "until_outcome": "Changed until the outcome (late, use the value of the decision date)",
     "always": "Changed in all groups (not caused by the outcome)",
 }
@@ -86,6 +86,9 @@ def format_report(report):
         if name in report["final_outcomes"] and n_rows[name] < MIN_ROWS:
             info += ", too few rows for a verdict"
         text.append(f"  {format_value(name):<24} {n_rows[name]:>9,}  {info}")
+
+    if report.get("no_new_rows"):
+        text.append(f"No row received these outcomes between the copies: {', '.join(report['no_new_rows'])}")
 
     # a customer that is still active has no outcome yet
     if report.get("not_final"):

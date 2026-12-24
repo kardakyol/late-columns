@@ -421,7 +421,23 @@ def test_decimal_comma(tmp_path):
     new.write_text(text.replace("open", "paid"))
     report, copies = compare_files(str(old), str(new), ["id"], "status", final=["paid"])
     assert copies["columns"] == ["amount", "rate", "costs"]
+    assert [copies["kinds"][column] for column in copies["columns"]] == ["number"] * 3
     assert get_late(report) == {}
+
+
+# Excel saves 1,234.5 as 1.234,5 on a computer in Turkey or Germany
+def test_decimal_comma_in_one_copy(tmp_path):
+    old_rows, new_rows = make_rows()
+    for i in range(N_LOANS):
+        old_rows[i].update(price=f"{1 + i % 9}.{100 + i},5", rate=f"{i % 7},25")
+        new_rows[i].update(price=f"{1 + i % 9},{100 + i}.50", rate=f"{i % 7}.25")
+        if new_rows[i]["status"] == "failed" and old_rows[i]["status"] == "running":
+            new_rows[i]["rate"] = "9.75"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, copies = compare_files(old, new, ["id"], "status")
+    assert copies["kinds"]["price"] == copies["kinds"]["rate"] == "number"
+    assert get_result(report, "price")["changed"] == {"failed": 0, "paid": 0, "open": 0, "closed before": 0}
+    assert get_result(report, "rate")["verdict"] == "with_outcome"
 
 
 # rating signs, values close to zero, long ids and dates stored as integers

@@ -6,7 +6,7 @@ import pytest
 
 from late_columns.compare import compare_files
 from late_columns.effect import evaluate_new_values, evaluate_old_values, load_features, measure_effect
-from late_columns.report import format_effect, get_late_columns, says_more
+from late_columns.report import format_effect, format_report, get_late_columns, says_more
 from synthetic_loans import make_rows, write_copies
 
 
@@ -78,6 +78,18 @@ def test_keep_open(tmp_path):
     effect = measure_effect(copies, report, ["paid"], ["failed"], keep_open=True)
     assert effect["n_rows"] == 300
     assert effect["n_bad"] == 100
+
+
+# a loan that was sold before the old copy is closed, although no loan was sold between the copies
+def test_outcome_without_new_rows(tmp_path):
+    old_rows, new_rows = make_rows()
+    for i in range(50):
+        old_rows[i]["status"] = new_rows[i]["status"] = "sold"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, copies = compare_files(old, new, ["id"], "status", final=["failed", "paid", "sold"])
+    assert report["n_rows"] == {"failed": 100, "paid": 100, "open": 100, "closed before": 200}
+    assert "No row received these outcomes between the copies: sold" in format_report(report)
+    assert len(load_features(copies, ["paid", "sold"], ["failed"])["is_bad"]) == 200
 
 
 # columns with the names that the queries use
