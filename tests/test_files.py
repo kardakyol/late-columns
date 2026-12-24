@@ -156,6 +156,17 @@ def test_missing_rows(tmp_path):
     assert "31 of 500, by old outcome: cancelled 30 of 30, running 1 of 270" in format_report(report)
 
 
+# 60 of the 100 failed loans were paid later
+def test_outcome_that_is_not_final(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in new_rows[1:120:2]:
+        row["status"] = "paid"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "status", final=["failed", "paid"])
+    assert report["not_final"] == ["failed"]
+    assert "Rows still leave these outcomes, so they are not final: failed" in format_report(report)
+
+
 # the outcome is a date that is empty until the loan is closed
 def test_filled_outcome(tmp_path):
     old_rows, new_rows = make_rows()

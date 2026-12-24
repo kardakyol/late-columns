@@ -27,7 +27,7 @@ def format_share(share):
 def format_value(value, max_length=24):
     if value is None:
         return "empty"
-    value = value.replace(" 00:00:00", "")
+    value = " ".join(value.split()).replace(" 00:00:00", "")   # no line breaks in the table
     if value != ".0":   # some exports write zero like this
         value = value.removesuffix(".0")
     if len(value) > max_length:
@@ -86,6 +86,11 @@ def format_report(report):
         if name in report["final_outcomes"] and n_rows[name] < MIN_ROWS:
             info += ", too few rows for a verdict"
         text.append(f"  {format_value(name):<24} {n_rows[name]:>9,}  {info}")
+
+    # a customer that is still active has no outcome yet
+    if report.get("not_final"):
+        text.append(f"Rows still leave these outcomes, so they are not final: {', '.join(report['not_final'])}. "
+                    "If nothing happened is the good outcome, give only --bad and use --keep_open.")
 
     # the closed rows show which changes have nothing to do with the outcome
     if n_rows["closed before"] < MIN_ROWS:

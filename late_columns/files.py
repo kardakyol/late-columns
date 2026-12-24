@@ -109,11 +109,12 @@ def detect_header(path, encoding):
     return separator, header
 
 
-def load_parquet(con, path, table):
+# parquet and json files have types, reader is read_parquet or read_json
+def load_typed_file(con, path, table, reader):
     cell = "cast(columns(*) as varchar)"
     value = f"case when {cell} in {tuple(EMPTY_VALUES)} then null else {cell} end"
     try:
-        con.execute(f"create table {table} as select {value} from read_parquet({quote_path(path)})")
+        con.execute(f"create table {table} as select {value} from {reader}({quote_path(path)})")
     except duckdb.Error as error:
         message = str(error).splitlines()[0]
         raise ValueError(f"Unable to read {path}: {message}")
@@ -151,7 +152,7 @@ def load_csv(con, path, table):
 # all cells as text, returns the number of broken lines and the encoding
 def load_table(con, path, table):
     if os.path.isdir(path):
-        raise ValueError(f"{path} is a folder, a .csv or .parquet file is needed")
+        raise ValueError(f"{path} is a folder, a .csv, .parquet or .json file is needed")
     files = find_files(path)
     if not files:
         raise ValueError(f"{path} not found")
@@ -164,7 +165,9 @@ def load_table(con, path, table):
     n_broken = 0
     encoding = "utf-8"
     if path.endswith(".parquet") or start == PARQUET_START:
-        load_parquet(con, path, table)
+        load_typed_file(con, path, table, "read_parquet")
+    elif path.endswith((".json", ".jsonl", ".ndjson")):
+        load_typed_file(con, path, table, "read_json")
     else:
         n_broken, encoding = load_csv(con, path, table)
 

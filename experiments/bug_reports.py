@@ -8,7 +8,6 @@ import os
 
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingClassifier
 
 from experiments.common import load_json, save_json
 from experiments.download import download_file
@@ -19,6 +18,7 @@ from late_columns.effect import (
     encode_features,
     evaluate_new_values,
     evaluate_old_values,
+    fit_model,
     load_features,
     load_rows,
 )
@@ -143,16 +143,15 @@ def train_and_test(train_rows, train_is_bad, test_rows, test_is_bad, kinds, colu
     train, test, is_category = encode_features(train_rows[columns], test_rows[columns], kinds)
     predictions = np.zeros(len(test))
     for seed in range(N_REPEATS):
-        model = HistGradientBoostingClassifier(categorical_features=is_category, random_state=seed)
-        model.fit(train, train_is_bad)
+        model = fit_model(train, train_is_bad, is_category, seed)
         predictions += model.predict_proba(test)[:, 1] / N_REPEATS
     return compute_auc(test_is_bad, predictions)
 
 
 # what the same models really do with the reports that are open on the day of the new copy
 def measure_scores(copies, late, bad, next_copies, next_bad):
-    old_rows, new_rows, is_bad = load_rows(copies, GOOD, bad, keep_open=False)
-    next_rows, _, next_is_bad = load_rows(next_copies, GOOD, next_bad, keep_open=False)
+    old_rows, new_rows, is_bad = load_rows(copies, GOOD, bad)
+    next_rows, _, next_is_bad = load_rows(next_copies, GOOD, next_bad)
     columns = copies["columns"]
     without_late = [column for column in columns if column not in late]
     return {

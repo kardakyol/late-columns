@@ -71,6 +71,21 @@ def test_wrong_options(tmp_path, monkeypatch, capsys, options):
         assert f.read() == content
 
 
+# running is not an outcome, 200 loans leave it
+def test_running_as_outcome(tmp_path, monkeypatch, capsys):
+    old, new = write_copies(tmp_path)
+    command = ["late-columns", old, new, "--key", "id", "--outcome", "status"]
+    monkeypatch.setattr("sys.argv", command + ["--good", "running", "--bad", "failed"])
+    with pytest.raises(SystemExit):
+        main()
+    assert "rows still leave running, so this is not a final outcome" in capsys.readouterr().err
+
+    # everything that has not failed yet is good
+    monkeypatch.setattr("sys.argv", command + ["--bad", "failed", "--keep_open"])
+    main()
+    assert "300 rows, 100 failed" in capsys.readouterr().out
+
+
 def test_unknown_outcome(tmp_path, monkeypatch, capsys):
     old, new = write_copies(tmp_path)
     monkeypatch.setattr("sys.argv", ["late-columns", old, new, "--key", "id", "--outcome", "status", "--final", "Paid"])

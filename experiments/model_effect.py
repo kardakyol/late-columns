@@ -1,4 +1,4 @@
-# AUC with all columns, without the late columns and with the old values
+# AUC with all columns, without the late columns, with the old values, and of every changed column alone
 # python -m experiments.model_effect --datasets sba tess
 
 import argparse
@@ -7,9 +7,9 @@ import os
 import targetleak
 
 from experiments.common import compare_dataset, load_datasets, save_json
-from late_columns.effect import evaluate_new_values, evaluate_old_values, load_features
+from late_columns.effect import evaluate_columns, evaluate_new_values, evaluate_old_values, load_features
 from late_columns.files import quote_column
-from late_columns.report import get_late_columns
+from late_columns.report import get_late_columns, says_more
 
 MAX_ROWS = 20000   # for targetleak
 
@@ -51,7 +51,15 @@ def run_dataset(dataset, data_dir):
               flush=True)
 
     results["old_values"] = evaluate_old_values(features)
-    print(f"  trained on old values                    test old {results['old_values'][0]:.3f}")
+    print(f"  trained on old values                    test old {results['old_values'][0]:.3f}", flush=True)
+
+    # single columns
+    changed = [result["column"] for result in report["columns"] if result["verdict"] != "stable"]
+    results["single_columns"] = evaluate_columns(features, changed)
+    late = excluded["late_columns"]
+    harmful = [column for column in changed if says_more(results["single_columns"][column])]
+    print(f"  {len([column for column in late if column in harmful])} of {len(late)} late columns know more than before, "
+          f"others that know more: {', '.join(column for column in harmful if column not in late) or 'none'}")
     return results
 
 

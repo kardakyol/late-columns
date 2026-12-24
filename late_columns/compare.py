@@ -49,12 +49,15 @@ def build_report(rows, columns, final=None, running=None):
     if all(row["old_outcome"] == row["new_outcome"] for row in rows):
         raise ValueError("No row received a final outcome between the two copies")
 
-    final = final or find_final_outcomes(rows)
+    detected = find_final_outcomes(rows)
+    final = final or detected
     check_group_names(final)
+    not_final = [outcome for outcome in final if outcome not in detected]
     groups = build_groups(rows, final, running, len(columns))
     final = [outcome for outcome in final if groups[outcome]["n_rows"] > 0]
     if not final:
-        raise ValueError("No row received a final outcome between the two copies")
+        hint = f", rows still leave {', '.join(not_final)}, so this is not a final outcome" if not_final else ""
+        raise ValueError(f"No row received a final outcome between the two copies{hint}")
 
     n_rows = {}
     for name in final + ["open", "closed before"]:
@@ -69,7 +72,7 @@ def build_report(rows, columns, final=None, running=None):
                 result["changed"][name] = round(groups[name]["changed"][i] / n_rows[name], 4)
                 result["filled"][name] = round(groups[name]["filled"][i] / n_rows[name], 4)
         results.append(result)
-    return {"final_outcomes": final, "n_rows": n_rows, "columns": results}
+    return {"final_outcomes": final, "not_final": not_final, "n_rows": n_rows, "columns": results}
 
 
 # key and outcome of the rows with a unique key, enough to find the same row in the other copy
