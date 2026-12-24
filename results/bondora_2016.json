@@ -3,6 +3,7 @@
   "rows_in_new_copy": 36646,
   "rows_without_unique_key": 0,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [],
   "only_in_new_copy": [
     "NextPaymentDate",

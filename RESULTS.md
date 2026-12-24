@@ -58,7 +58,7 @@ Every cell has the AUC on the new values and the AUC of the same model on the ol
 | Kickstarter projects, winter 2026 | 1,114 | 1.00 / 0.49 | 0.89 / 0.88 | 0.83 / 0.84 | 0.99 |
 | Kickstarter projects, spring 2025 | 1,992 | 1.00 / 0.49 | 0.96 / 0.83 | 0.83 / 0.82 | 0.98 |
 | Kickstarter projects, winter 2023 | 299 | 1.00 / 0.47 | 0.84 / 0.84 | 0.95 / 0.95 | 0.98 |
-| NASA planet candidates, Exoplanet Archive | 250 | 0.92 / 0.90 | 0.91 / 0.91 | 0.91 / 0.91 | 0.91 |
+| NASA planet candidates, Exoplanet Archive | 250 | 0.92 / 0.90 | 0.90 / 0.90 | 0.90 / 0.91 | 0.91 |
 | NASA planet candidates, ExoFOP table | 908 | 1.00 / 0.47 | 0.96 / 0.94 | 0.89 / 0.86 | 0.96 |
 | Clinical trials on COVID-19, ClinicalTrials.gov | 680 | 0.82 / 0.60 | 0.61 / 0.54 | 0.61 / 0.55 | 0.61 |
 | Bondora, P2P loans, 2016 to 2017 | 4,595 | 1.00 / 0.50 | 0.83 / 0.82 | 0.82 / 0.81 | 0.90 |
@@ -136,7 +136,7 @@ A language model may recognise late columns from their names. Ministral 3 3B, an
 | SBA 7(a), loans of 2020 to 2024 | 1 of 2 | 2 of 2 | 0.89 / 0.75 | 0.77 / 0.76 |
 | LendingClub, personal loans | 1 of 12 | 12 of 12 | 1.00 / 0.78 | 0.75 / 0.75 |
 | Kickstarter projects, winter 2026 | 6 of 15 | 15 of 15 | 1.00 / 0.49 | 0.75 / 0.76 |
-| NASA planet candidates, Exoplanet Archive | 1 of 1 | 1 of 1 | 0.90 / 0.90 | 0.86 / 0.86 |
+| NASA planet candidates, Exoplanet Archive | 1 of 1 | 1 of 1 | 0.90 / 0.90 | 0.87 / 0.87 |
 | NASA planet candidates, ExoFOP table | 13 of 32 | 31 of 32 | 1.00 / 0.30 | 0.89 / 0.86 |
 | Clinical trials on COVID-19, ClinicalTrials.gov | 2 of 5 | 5 of 5 | 0.83 / 0.57 | 0.61 / 0.55 |
 
