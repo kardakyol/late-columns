@@ -11,7 +11,7 @@ GROUP_INFO = {
 TITLES = {
     "with_outcome": "Changed with the outcome or on the way to it (late, do not train on the new values)",
     "until_outcome": "Changed until the outcome (late, use the value of the decision date)",
-    "always": "Changed in all groups (the change is not caused by the outcome, --effect checks the new values)",
+    "always": "Changed in all groups (the change is not caused by the outcome)",
 }
 
 
@@ -65,6 +65,17 @@ def format_table(results, names):
     return "\n".join(text)
 
 
+# most common change of the rows with the outcome, and how often the other rows with that old value got it
+def format_new_values(new_values):
+    width = max(len(value["column"]) for value in new_values)
+    lines = []
+    for value in new_values:
+        change = f"{format_value(value['old'])} -> {'any value' if value['any_value'] else format_value(value['new'])}"
+        lines.append(f"{value['column']:<{width}}  {change} in {format_share(value['share'])} of the rows with "
+                     f"{format_value(value['outcome'])}, in {format_share(value['other_share'])} of the other rows")
+    return "\n".join(lines)
+
+
 # a loan table without the failed loans looks better than it was
 def format_missing(missing_rows, n_old):
     n_missing = sum(row["missing"] for row in missing_rows)
@@ -108,13 +119,19 @@ def format_report(report):
             text.append(f"\n{TITLES[verdict]}\n")
             text.append(format_table(results, names))
 
+    # the number of changes says nothing about these columns, their new values do
+    if report.get("new_values"):
+        text.append("\nNew value depends on the outcome (changed in all groups or only in the new copy, check these "
+                    "by hand)\n")
+        text.append(format_new_values(report["new_values"]))
+
     # remaining columns and skipped rows
     text.append("")
     stable = [result["column"] for result in report["columns"] if result["verdict"] == "stable"]
     if stable:
         text.append(f"Stable columns: {', '.join(stable)}")
     if report["only_in_new_copy"]:
-        text.append(f"Only in the new copy, not judged: {', '.join(report['only_in_new_copy'])}")
+        text.append(f"Only in the new copy, no old values to compare: {', '.join(report['only_in_new_copy'])}")
     if report.get("not_compared"):   # lists and other types of a database
         text.append(f"Not compared because of their type: {', '.join(report['not_compared'])}")
     if report.get("missing_rows"):

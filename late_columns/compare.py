@@ -4,7 +4,8 @@ import duckdb
 
 from late_columns.files import prepare_copies, quote_column
 from late_columns.query import build_query, match_keys, unique_rows
-from late_columns.verdict import LATE_VERDICTS, build_groups, compute_z, find_final_outcomes, get_verdict
+from late_columns.verdict import (LATE_VERDICTS, build_groups, compute_z, find_final_outcomes, get_verdict,
+                                  new_value_differs)
 
 
 # query result to dictionaries
@@ -132,6 +133,85 @@ def get_examples(con, column):
     return [[old, new] for old, new, _ in pairs]
 
 
+# old and new value of a column for the rows that were open in the old copy, has_outcome marks the rows of one outcome
+# the other rows are still open or have another outcome
+# a column that is only in the new copy has no old values, its cells count as empty before
+def select_pairs(column, in_old_copy):
+    value = quote_column(column)
+    old_value, old_text, new_value = f"old_copy.{value}", f"old_file.{value}", f"new_copy.{value}"
+    if not in_old_copy:
+        old_value, old_text, new_value = "null", "null", f"nullif(trim(new_file.{value}), '')"
+
+    # every name with its table, a column of the files can be called old_row as well
+    return f"""
+        select {old_value} as old_value, {new_value} as new_value, {old_text} as old_text, new_file.{value} as new_text,
+          coalesce(open_rows.is_final and open_rows.outcome = $outcome, false) as has_outcome
+        from open_rows
+        join old_copy on old_copy.row_in_file = open_rows.old_row
+        join new_copy on new_copy.row_in_file = open_rows.new_row
+        join old_file on old_file.row_in_file = open_rows.old_row
+        join new_file on new_file.row_in_file = open_rows.new_row
+    """
+
+
+# most common change of the rows with this outcome, and how often the same old value got the same new value
+# returns the change as text and the counts for the rows with the outcome and for the other rows
+def count_new_value(con, column, outcome, in_old_copy=True):
+    return con.execute(f"""
+        with pairs as ({select_pairs(column, in_old_copy)}),
+        top_change as (
+            select old_value, new_value, min(old_text) as old_text, min(new_text) as new_text
+            from pairs
+            where has_outcome and old_value is distinct from new_value
+            group by 1, 2
+            order by count(*) desc, 1, 2
+            limit 1
+        )
+        select any_value(top_change.old_text), any_value(top_change.new_text),
+          count(*) filter (where has_outcome and pairs.new_value is not distinct from top_change.new_value),
+          count(*) filter (where has_outcome),
+          count(*) filter (where not has_outcome and pairs.new_value is not distinct from top_change.new_value),
+          count(*) filter (where not has_outcome)
+        from pairs, top_change
+        where pairs.old_value is not distinct from top_change.old_value
+    """, {"outcome": outcome}).fetchone()
+
+
+# cells that were empty and have a value now, a date or a name is different in every row
+def count_filled(con, column, outcome, in_old_copy=True):
+    return con.execute(f"""
+        with pairs as ({select_pairs(column, in_old_copy)})
+        select count(*) filter (where has_outcome and new_value is not null), count(*) filter (where has_outcome),
+          count(*) filter (where not has_outcome and new_value is not null), count(*) filter (where not has_outcome)
+        from pairs
+        where old_value is null
+    """, {"outcome": outcome}).fetchone()
+
+
+def get_difference(value):
+    return value["share"] - value["other_share"]
+
+
+# the number of changes says nothing about a column that changed in all groups or is only in the new copy
+# such a column is listed if the same old value became another new value in the rows with an outcome,
+# or if its empty cells were filled there
+def check_new_values(con, report, z):
+    always = [result["column"] for result in report["columns"] if result["verdict"] == "always"]
+    found = []
+    for column in always + report["only_in_new_copy"]:
+        values = []
+        for outcome in report["final_outcomes"]:
+            old, new, *counts = count_new_value(con, column, outcome, column in always)
+            changes = [[old, new, False, counts], [None, None, True, count_filled(con, column, outcome, column in always)]]
+            for old, new, any_value, (count, n, other_count, other_n) in changes:
+                if new_value_differs(count, n, other_count, other_n, z):
+                    values.append({"column": column, "outcome": outcome, "old": old, "new": new, "any_value": any_value,
+                                   "share": round(count / n, 4), "other_share": round(other_count / other_n, 4)})
+        if values:   # the change with the largest difference
+            found.append(max(values, key=get_difference))
+    return sorted(found, key=get_difference, reverse=True)
+
+
 # renamed maps the column names of the old copy to the names of the new copy
 # filled is for an outcome like a closing date or a price, the column is empty until the outcome is known
 # returns the report and the loaded copies, which effect.py and training_table.py use
@@ -160,6 +240,7 @@ def compare_files(old_path, new_path, key, outcome, final=None, running=None, re
     for result in report["columns"]:
         if result["verdict"] in LATE_VERDICTS:
             result["examples"] = get_examples(con, result["column"])
+    report["new_values"] = check_new_values(con, report, compute_z(len(columns) * len(report["final_outcomes"])))
 
     copies = {"con": con, "columns": columns, "kinds": kinds, "outcome": outcome}
     return report, copies

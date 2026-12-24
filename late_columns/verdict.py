@@ -57,6 +57,16 @@ def changes_more(group, other, i, z):
     return difference > MIN_DIFFERENCE and ratio > MIN_ODDS_RATIO
 
 
+# a column that changes in all rows can still tell the outcome with its new values
+# count of the n rows with the same old value got the same new value, in the rows with the outcome and in the other rows
+def new_value_differs(count, n, other_count, other_n, z):
+    if n < MIN_ROWS or other_n < MIN_ROWS or count < MIN_CHANGED:
+        return False
+    group = {"n_rows": n, "changed": [count]}
+    other = {"n_rows": other_n, "changed": [other_count]}
+    return changes_more(group, other, 0, z)
+
+
 # many rows arrive at a final outcome and almost none leave it
 def find_final_outcomes(rows):
     n_before = {}

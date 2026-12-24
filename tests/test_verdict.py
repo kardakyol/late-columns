@@ -5,6 +5,7 @@ from late_columns.verdict import (
     compute_z,
     find_final_outcomes,
     get_verdict,
+    new_value_differs,
     newcombe_lower_bound,
     odds_ratio,
     wilson_interval,
@@ -37,6 +38,18 @@ def test_compute_z():
 def test_odds_ratio():
     assert odds_ratio(26, 100, 23, 100) < 2
     assert odds_ratio(87, 100, 8, 100) > 50
+
+
+# count of n rows with the outcome got the new value, and other_count of other_n other rows
+def test_new_value_differs():
+    z = compute_z(10)
+    assert new_value_differs(60, 60, 0, 900, z)
+    assert new_value_differs(30, 60, 90, 900, z)
+    assert not new_value_differs(60, 60, 890, 900, z)   # nearly all other rows got it too
+    assert not new_value_differs(12, 60, 90, 900, z)    # odds ratio below three
+    assert not new_value_differs(4, 60, 0, 900, z)      # fewer than five rows
+    assert not new_value_differs(19, 19, 0, 900, z)     # too few rows with the outcome
+    assert not new_value_differs(0, 0, 0, 0, z)         # column without a change
 
 
 def test_final_outcomes():

@@ -50,6 +50,44 @@ def test_change_rates(tmp_path):
     assert get_result(report, "bank")["changed"]["closed before"] == 0.25
     assert get_result(report, "bank")["verdict"] == "always"
     assert get_result(report, "town")["verdict"] == "stable"
+    assert report["new_values"] == []
+
+
+# a column that was added to all rows changes in every group, its new value still names the outcome
+def test_new_values(tmp_path):
+    old_rows, new_rows = make_rows()
+    for old_row, new_row in zip(old_rows, new_rows):
+        old_row["review"] = ""
+        new_row["review"] = "written off" if new_row["status"] == "failed" else "checked"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+
+    # the new name of the bank is the same in all groups
+    assert get_result(report, "review")["verdict"] == "always"
+    assert get_result(report, "bank")["verdict"] == "always"
+    assert report["new_values"] == [{"column": "review", "outcome": "failed", "old": None, "new": "written off",
+                                     "any_value": False, "share": 1, "other_share": 0}]
+    assert "empty -> written off in 100% of the rows with failed, in 0% of the other rows" in format_report(report)
+
+
+# a column that is only in the new copy has no old values, its new values are compared in the same way
+def test_new_values_of_a_new_column(tmp_path):
+    old_rows, new_rows = make_rows()
+    for i, new_row in enumerate(new_rows):
+        new_row["closed_by"] = "collections" if new_row["status"] == "failed" else ""
+        new_row["paid_on"] = f"2021-{i % 12 + 1:02d}-{i % 28 + 1:02d}" if new_row["status"] == "paid" else ""
+        new_row["checked_on"] = "2021-03-01"
+        new_row["notes"] = ""
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+
+    # the date of the payment is different in every row, so only the filled cells can be counted
+    assert report["only_in_new_copy"] == ["closed_by", "paid_on", "checked_on", "notes"]
+    assert [[value["column"], value["any_value"]] for value in report["new_values"]] == [["closed_by", False],
+                                                                                        ["paid_on", True]]
+    text = format_report(report)
+    assert "empty -> collections in 100% of the rows with failed, in 0% of the other rows" in text
+    assert "empty -> any value in 100% of the rows with paid, in 0% of the other rows" in text
 
 
 # line above the header, latin-1 and a broken line

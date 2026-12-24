@@ -8,7 +8,7 @@ let lastStep = Promise.resolve();
 const TITLES = {
   with_outcome: ["Changed with the outcome", "Late columns, do not train on the new values."],
   until_outcome: ["Changed until the outcome", "Late columns, use the value of the decision date."],
-  always: ["Changed in all groups", "The change is not caused by the outcome. The new values are not checked here."],
+  always: ["Changed in all groups", "The change is not caused by the outcome."],
 };
 const MIN_AUC = 0.4;   // left end of the scale
 
@@ -247,12 +247,24 @@ function showReport(report) {
     box.append(createTable(results, groups, verdict === "always" ? "calm" : ""));
   }
 
+  // the number of changes says nothing about these columns, their new values do
+  if (report.new_values.length > 0) {
+    box.append(createElement("h3", "New value depends on the outcome"),
+      createElement("p", "Changed in all groups or only in the new copy. Check these by hand."));
+    for (const value of report.new_values) {
+      const change = `${value.old ?? "empty"} \u2192 ${value.any_value ? "any value" : value.new ?? "empty"}`;
+      const note = `${value.column}: ${change} in ${formatShare(value.share)} of the rows with ${value.outcome}, ` +
+        `in ${formatShare(value.other_share)} of the other rows`;
+      box.append(createElement("p", note));
+    }
+  }
+
   // remaining columns and skipped rows
   const stable = report.columns.filter((result) => result.verdict === "stable").map((result) => result.column);
   const lists = [
     ["Stable columns", stable],
     ["Only in the old copy", report.only_in_old_copy],
-    ["Only in the new copy, not judged", report.only_in_new_copy],
+    ["Only in the new copy, no old values to compare", report.only_in_new_copy],
   ];
   for (const [title, names] of lists) {
     if (names.length > 0) box.append(createElement("h3", title), createElement("p", names.join(", ")));
