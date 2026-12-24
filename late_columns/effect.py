@@ -143,7 +143,8 @@ def evaluate_columns(features, columns):
 
 
 # all columns, without the late columns, old values, and every changed column alone
-def measure_effect(copies, report, good, bad, keep_open=False):
+# the browser page leaves out the single columns, they take as long as the rest
+def measure_effect(copies, report, good, bad, keep_open=False, with_single_columns=True):
     features = load_features(copies, good, bad, keep_open)
     n_rows = len(features["is_bad"])
     n_bad = int(features["is_bad"].sum())
@@ -151,7 +152,9 @@ def measure_effect(copies, report, good, bad, keep_open=False):
     if min(n_good, n_bad) < MIN_OUTCOMES:
         raise ValueError(f"Not enough outcomes for a model, {n_good} good and {n_bad} bad, at least {MIN_OUTCOMES} each")
 
-    changed = [result["column"] for result in report["columns"] if result["verdict"] != "stable"]
+    changed = []
+    if with_single_columns:
+        changed = [result["column"] for result in report["columns"] if result["verdict"] != "stable"]
     return {
         "n_rows": n_rows,
         "n_bad": n_bad,

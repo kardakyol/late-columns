@@ -33,8 +33,8 @@ def main():
 
     # model with and without the late columns
     try:
-        effect = measure_effect(copies, get_late_columns(report), dataset["good"], dataset["bad"])
-        print(format_effect(effect, dataset["bad"]))
+        effect = measure_effect(copies, report, dataset["good"], dataset["bad"])
+        print(format_effect(effect, dataset["bad"], get_late_columns(report)))
     except ValueError as error:
         print(f"\n{error}")
     copies["con"].close()

@@ -1,0 +1,46 @@
+column,late,why
+season,no,year of the season
+game_type,no,regular season or round of the play-offs
+week,no,week of the season
+gameday,yes,date on which the game occurred and the league moves games during the season
+weekday,yes,day of the week on which the game occurred
+gametime,yes,kickoff time and the league moves games during the season
+away_team,no,known from the schedule
+away_score,yes,points in the game
+home_team,no,known from the schedule
+home_score,yes,points in the game
+location,no,home stadium or neutral place
+result,yes,points of the home team minus points of the away team
+total,yes,points of both teams
+overtime,yes,known at the end of the game
+old_game_id,unsure,the description does not say when the ids are given
+gsis,unsure,the description does not say when the ids are given
+nfl_detail_id,unsure,the description does not say when the ids are given
+pfr,unsure,the description does not say when the ids are given
+pff,unsure,the description does not say when the ids are given
+espn,unsure,the description does not say when the ids are given
+ftn,unsure,the description does not say when the ids are given
+away_rest,yes,days since the last game of the team
+home_rest,yes,days since the last game of the team
+away_moneyline,yes,betting odds move until the kickoff
+home_moneyline,yes,betting odds move until the kickoff
+spread_line,yes,betting line moves until the kickoff
+away_spread_odds,yes,betting odds move until the kickoff
+home_spread_odds,yes,betting odds move until the kickoff
+total_line,yes,betting line moves until the kickoff
+under_odds,yes,betting odds move until the kickoff
+over_odds,yes,betting odds move until the kickoff
+div_game,no,both teams are in the same division
+roof,yes,a retractable roof is opened or closed on the day of the game
+surface,no,type of the ground in the stadium
+temp,yes,temperature during the game
+wind,yes,wind during the game
+away_qb_id,yes,quarterback who started the game
+home_qb_id,yes,quarterback who started the game
+away_qb_name,yes,quarterback who started the game
+home_qb_name,yes,quarterback who started the game
+away_coach,yes,a coach can be replaced during the season
+home_coach,yes,a coach can be replaced during the season
+referee,yes,the referees are assigned during the season
+stadium_id,no,known from the schedule
+stadium,no,known from the schedule

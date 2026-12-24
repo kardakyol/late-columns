@@ -6,7 +6,6 @@ import duckdb
 
 from late_columns.compare import compare_files
 from late_columns.files import get_columns, load_table, quote_column
-from late_columns.report import get_late_columns
 from late_columns.training_table import save_training_table
 
 MAX_OUTCOMES = 30   # columns with more values are not offered as outcome
@@ -53,8 +52,8 @@ def run_comparison(old_path, new_path, key, outcome, good, bad):
 
 def run_model():
     from late_columns.effect import measure_effect   # scikit-learn is loaded later than the page
-    late = get_late_columns(last["report"])
-    return json.dumps(measure_effect(last["copies"], late, last["good"], last["bad"]))
+    effect = measure_effect(last["copies"], last["report"], last["good"], last["bad"], with_single_columns=False)
+    return json.dumps(effect)
 
 
 def save_table(path):

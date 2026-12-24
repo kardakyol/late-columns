@@ -227,6 +227,12 @@ function showReport(report) {
   const box = get("columns");
   box.replaceChildren(createElement("p", "Share of the rows with a different value in the new copy."));
 
+  // a customer that is still active has no outcome yet
+  if (report.not_final.length > 0) {
+    const names = report.not_final.join(", ");
+    box.append(createElement("p", `Rows still leave these outcomes, so they are not final: ${names}`));
+  }
+
   // the closed rows show which changes have nothing to do with the outcome
   if (report.n_rows["closed before"] < 20) {
     const note = "Fewer than 20 rows had a final outcome in the old copy, " +
@@ -257,8 +263,18 @@ function showReport(report) {
   }
   if (report.broken_lines > 0) box.append(createElement("p", `Skipped broken lines: ${report.broken_lines}`));
   if (report.latin_1_copy) {
-    const note = `The ${report.latin_1_copy} copy is not UTF-8 and was read as Latin-1. ` +
-      "If texts with special characters look changed, save both copies with the same encoding.";
+    const note = `The ${report.latin_1_copy} copy is not UTF-8 and was read as Latin-1, special characters were ` +
+      "ignored. Save both copies as UTF-8 if the texts are in another alphabet.";
+    box.append(createElement("p", note));
+  }
+
+  // a loan table without the failed loans looks better than it was
+  if (report.missing_rows.length > 0) {
+    const nMissing = report.missing_rows.reduce((sum, row) => sum + row.missing, 0);
+    const groups = report.missing_rows.slice(0, 5).map(
+      (row) => `${row.outcome ?? "empty"} ${formatNumber(row.missing)} of ${formatNumber(row.n_rows)}`);
+    const note = `Rows of the old copy that are not in the new copy: ${formatNumber(nMissing)} of ` +
+      `${formatNumber(report.rows_in_old_copy)}, by old outcome: ${groups.join(", ")}`;
     box.append(createElement("p", note));
   }
 
