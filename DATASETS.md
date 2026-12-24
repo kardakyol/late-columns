@@ -368,7 +368,7 @@ This repository contains only the addresses of the copies ([experiments/datasets
 A table needs two dated copies with public addresses, the key columns, the outcome column and the final outcomes.
 
 1. The pair is added to experiments/datasets.json and the table to experiments/tables.json.
-2. A label for every column is written from the description of the data and committed before the first run.
+2. The labels of the columns are written from the description of the data and committed before the first run. A table can be listed without labels, but it is then not a test of the method.
 3. `python -m experiments.evaluate_labels --datasets name` and `python -m experiments.model_effect --datasets name` write the results.
 4. `python -m experiments.dataset_list` prints the tables of this file and writes results/late_columns.csv.
 
