@@ -166,14 +166,16 @@
       "file": "kickstarter_2026-11-16.parquet",
       "urls": [
         "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2026-11-16T07_32_37_797Z.zip"
-      ]
+      ],
+      "sha256": "32a09de2181373d80416974df44678618410bd88013d821bd76b54c9cc3f27d5"
     },
     "new": {
       "date": "2026-12-14",
       "file": "kickstarter_2026-12-14.parquet",
       "urls": [
         "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2026-12-14T09_30_40_630Z.zip"
-      ]
+      ],
+      "sha256": "e86eb4c0fb7bdea76f036981416363b11a1c070f138a4ec9c9ef7e79409d397b"
     },
     "key": [
       "id"
@@ -200,14 +202,16 @@
       "file": "kickstarter_2025-05-12.parquet",
       "urls": [
         "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2025-05-12T06_38_32_514Z.zip"
-      ]
+      ],
+      "sha256": "f4ef63d3083a1b77c1798fda9b032ae18ce4cf00efdfe14ab9d371ed27540305"
     },
     "new": {
       "date": "2025-06-12",
       "file": "kickstarter_2025-06-12.parquet",
       "urls": [
         "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2025-06-12T03_20_15_713Z.zip"
-      ]
+      ],
+      "sha256": "0ad599c4526b1be1ee5125e4114643c0cf1574ff425ae1b0bd3356be0c581744"
     },
     "key": [
       "id"
@@ -234,14 +238,16 @@
       "file": "kickstarter_2023-11-16.parquet",
       "urls": [
         "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2023-11-16T03_20_10_045Z.zip"
-      ]
+      ],
+      "sha256": "f5ea99449808058f048caf1b977b11a76c64604a4172bc55820956e2f6b11f21"
     },
     "new": {
       "date": "2023-12-14",
       "file": "kickstarter_2023-12-14.parquet",
       "urls": [
         "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2023-12-14T03_20_06_766Z.zip"
-      ]
+      ],
+      "sha256": "3416d3b6f6dcec2defb1a4663e3765586aa97fcc00e9ba131e354d5cef4f330b"
     },
     "key": [
       "id"

@@ -58,6 +58,7 @@ def convert_sba(paths, target):
 
 
 # Kickstarter copies, a zip with many csv files, a project can be in several of them
+# rows with the same date differ in the page they were found on, sorted as text the choice is always the same
 def convert_kickstarter(path, target):
     folder = target.replace(".parquet", "")
     with zipfile.ZipFile(path) as archive:
@@ -68,8 +69,8 @@ def convert_kickstarter(path, target):
         copy (
             select *
             from read_csv('{folder}/*.csv', all_varchar=true, union_by_name=true, quote='"', escape='"',
-                          strict_mode=false, parallel=false)
-            qualify row_number() over (partition by id order by state_changed_at desc) = 1
+                          strict_mode=false, parallel=false) as project
+            qualify row_number() over (partition by id order by state_changed_at desc, cast(project as varchar)) = 1
         ) to '{target}'
     """)
 
@@ -122,6 +123,7 @@ def prepare_copy(copy, data_dir):
         check_sha256(paths[0], copy["sha256"])
         convert_crunchbase(paths[0], target)
     elif paths[0].endswith(".zip"):
+        check_sha256(paths[0], copy["sha256"])
         convert_kickstarter(paths[0], target)
     else:
         convert_sba(paths, target)
