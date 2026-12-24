@@ -8,32 +8,57 @@ It runs on the command line, in the browser, in BigQuery and as an MCP server.
 
 ---
 
-## Loan term in the SBA data
+## One line finds 89% of the failed loans
 
-The US Small Business Administration (SBA) publishes its 7(a) loans. Between June 2024 and June 2026 the loan term changed for 54% of the loans that failed and for 3% of the loans that were paid back. The new value is close to the number of months that were left when the loan failed. The official description of the column is only "Length of loan term".
+```python
+loans["Term"] % 12 != 0
+```
 
-The [version of this data for statistics courses](https://doi.org/10.1080/10691898.2018.1434342), with 899,164 loans and also popular on Kaggle, has the same problem.
+The [SBA loan data for statistics courses](https://doi.org/10.1080/10691898.2018.1434342) has 899,164 small business loans and is also popular on Kaggle. This line has no model in it. It marks every loan whose term is not a number of full years, which finds 89% of the failed loans and marks only 13% of the paid ones. Its AUC is 0.88.
+
+An unusual term is the result of a failure and not its cause. When a loan fails, its term is overwritten with a value close to the number of months that were left. Paid loans keep usual terms such as 5, 7 or 10 years.
 
 ![Histograms of the loan term in three panels. Paid loans have usual terms such as 5, 7 and 10 years. The recorded terms of failed loans are spread over all months. With the months until the charge-off added, a third of the failed loans have 85 or 86 months.](images/teaching_set_terms.png)
 
-Paid loans have usual terms such as 5, 7 or 10 years, whereas the recorded terms of failed loans are spread over all months. When the months until the charge-off are added, the usual terms appear again. Among the loans with a term of full years 2.5% failed, and among all other loans 58.6%.
+The US Small Business Administration (SBA) publishes its 7(a) loans every quarter, and two of these files show the change directly. Between June 2024 and June 2026 the term changed for 54% of the loans that failed and for 3% of the loans that were paid back. Two other projects compared the files of June and September 2026 and report the same change ([cedar-credit-risk](https://github.com/deardanny/cedar-credit-risk), [AEGIS](https://github.com/KorayAydin3k/AEGIS)). The official description of the column is only "Length of loan term".
 
-```python
-loans["MIS_Status"].eq("CHGOFF").groupby(loans["Term"] % 12 == 0).mean()
-```
+The table shows the effect on a model with the columns that are known at approval. In the third column the same model is tested with the term at approval, since only this value is available when the decision is made.
 
-The table shows the effect on a model. In the last column the same model is tested with the term at approval, since only this value is known when the decision is made.
+| Loans | AUC, recorded term | AUC, term at approval | AUC without the term |
+|---|---|---|---|
+| Course data, sample of 100,000 loans | 0.98 | 0.60 | 0.83 |
+| SBA files, 1,730 loans closed between 2019 and 2026 | 0.92 | 0.61 | 0.70 |
+| SBA files, 39,976 loans closed between 2024 and 2026 | 0.92 | 0.83 | 0.81 |
 
-| Features | AUC, recorded term | AUC, term at approval |
-|---|---|---|
-| All columns known at approval | 0.98 | 0.60 |
-| Without the term | 0.83 | 0.83 |
+Only one copy of the course data exists, so the term at approval is an estimate in the first row. In the other two rows it is the value of the older copy.
 
-The term at approval is an estimate here, since only one copy of the course data exists. In the newer SBA files the earlier term is known, and the same estimate is exactly right for 83% of the changed loans.
+Of 77 public GitHub projects that train a model on the course data, 57 use this column as a feature and 9 noticed the problem. Three published models ([2021](https://arxiv.org/abs/2106.07954), [2025](https://doi.org/10.15415/jtmge/2025.162001), [2026](https://doi.org/10.2991/978-94-6239-774-3_34)) have it as their most important feature. Rebuilt with the recorded term, they reach almost the same AUC as in the papers (0.99, 0.97 and 0.92). With the term at approval the AUC is 0.63, 0.53 and 0.75. A single copy only shows that many terms look odd, and not what they were before. The details are in [RESULTS.md](RESULTS.md#loan-term-of-the-sba-loans).
 
-Three published models ([2021](https://arxiv.org/abs/2106.07954), [2025](https://doi.org/10.15415/jtmge/2025.162001), [2026](https://doi.org/10.2991/978-94-6239-774-3_34)) have the term as their most important feature. Rebuilt with the recorded term, they reach almost the same AUC as in the papers (0.99, 0.97 and 0.92). With the term at approval the AUC is 0.63, 0.53 and 0.75. The official description does not mention that the term is overwritten, and this is hard to see in a single copy. The details are in [RESULTS.md](RESULTS.md#published-models).
+---
 
-`python -m experiments.sba_running_loans` writes a table with 184,324 loans that were running in June 2024, with the values of that day and the status of June 2026.
+## Tables from other fields
+
+The method was tested on 18 pairs of copies from eleven public tables, and on the bug reports of Eclipse and Mozilla. The table has one pair for each of them. The first number is the AUC on the new values and the second one the AUC of the same model on the old values, which are the ones available before the outcome.
+
+| Table | Examples of late columns | All columns | Without late columns | Old values |
+|---|---|---|---|---|
+| Small business loans, SBA | loan term, amount charged off | 1.00 / 0.51 | 0.79 / 0.79 | 0.84 |
+| Personal loans, LendingClub | last payment, late fees | 1.00 / 0.77 | 0.75 / 0.75 | 0.83 |
+| P2P loans, Bondora | maturity date, collection costs | 1.00 / 0.50 | 0.82 / 0.82 | 0.90 |
+| Crowdfunding, Kickstarter | amount pledged, spotlight page | 1.00 / 0.49 | 0.84 / 0.85 | 0.99 |
+| Clinical trials, ClinicalTrials.gov | number of patients, completion date | 0.82 / 0.60 | 0.61 / 0.54 | 0.61 |
+| Planet candidates, NASA ExoFOP | disposition, planet radius, comments | 1.00 / 0.47 | 0.89 / 0.86 | 0.96 |
+| Planet candidates, NASA Exoplanet Archive | date of the last update | 0.92 / 0.90 | 0.90 / 0.91 | 0.91 |
+| Start-ups, Crunchbase | funding, founding date | 0.80 / 0.75 | 0.59 / 0.58 | 0.76 |
+| Complaints about banks, CFPB | public response, text of the complaint | 0.75 / 0.73 | 0.71 / 0.71 | 0.72 |
+| Development loans, World Bank | balance, interest rate | too few bad outcomes | | |
+| NFL games, nflverse | betting line, quarterback, kick-off time | 1.00 / 0.50 | 0.56 / 0.56 | 0.59 |
+| Bug reports, Eclipse and Mozilla | person in charge, priority, title | 0.84 / 0.76 | 0.66 | 0.80 |
+
+- An AUC of 0.50 on the old values is the worst case. One column that reveals the outcome is enough for it, such as the amount charged off or the score of a game, and most people would remove it because of its name. Others do not look late, such as the loan term, the founding date of a start-up or the number of patients in a trial.
+- The effect is not always large. For the complaints and one of the NASA tables the AUC on the old values is only 0.02 lower.
+- Training on the old values gives the best AUC in 15 of 17 pairs, since a removed column also takes away what was already known.
+- The numbers of the bug reports are the means of 20 years.
 
 ---
 
@@ -48,21 +73,29 @@ late-columns old.csv new.csv --key id --outcome status
 |---|---|
 | --key | columns that identify a row |
 | --outcome | outcome column |
+| --filled | the outcome is a date or a number that is empty until it is known |
 | --good, --bad | outcomes for a small model, prints its AUC with and without the late columns |
+| --keep_open | training table and model with all rows that were open in the old copy, for a question such as which customers will leave |
 | --save | training table, .csv or .parquet |
 | --features | features of an existing model, exit code 1 if one of them is late and 2 if this cannot be checked |
 | --rename | columns with another name in the old copy, OLD=NEW |
 | --final, --running | final outcomes (detected if not given) and outcomes of the running rows |
 | --json | report as JSON |
 
-The copies are .csv or .parquet files, and .csv.gz is read as well. Separator, header line and encoding are detected.
+The copies are .csv, .parquet or .json files, and .csv.gz is read as well. Separator, header line, encoding, number and date formats are detected.
 
-A clone of this repository has two small synthetic copies for a first run, which takes about 15 seconds.
+### Two copies of a public table
+
+Many public tables are kept in a Git repository, so the older copy is in its history. These two commands compare the NFL games of the season of 2025 before the first and after the last game. They take less than a minute.
 
 ```
-late-columns page/example/loans_june_2025.csv page/example/loans_june_2026.csv \
-  --key loan_id --outcome status --good paid --bad failed
+python -m late_columns.git_copies https://github.com/nflverse/nfldata data/games.csv --dates 2025-09-01 2026-02-09
+late-columns games_2025-09-01.csv games_2026-02-09.csv --key game_id --outcome result --filled
 ```
+
+The report names the scores, but also the betting lines, the quarterbacks, the referee and the kick-off time.
+
+### Example output
 
 The SBA loans from above, in a clone of this repository.
 
@@ -82,7 +115,7 @@ Rows in both copies: 213,061 (old copy 249,056, new copy 338,234)
   open                       144,477  no final outcome yet
   closed before               28,440  final outcome already in the old copy
 
-Changed with the outcome (late, do not train on the new values)
+Changed with the outcome or on the way to it (late, do not train on the new values)
 
 Column                PIF  CHGOFF  open  closed before  Examples
 GrossChargeOffAmount   0%    100%    0%             2%  0 -> 25000, 0 -> 100000
@@ -98,6 +131,7 @@ FranchiseName     4%      2%    4%             4%
 as_of           100%    100%  100%           100%
 
 Stable columns: BankNCUANumber, ApprovalFY, FranchiseCode, JobsSupported
+Rows of the old copy that are not in the new copy: 32,515 of 249,056, by old outcome: CANCLD 21,960 of 22,095, ...
 ...
 
 Model effect, AUC with 95% interval (39,982 rows, 4,870 CHGOFF)
@@ -107,7 +141,19 @@ new values                    0.999 [0.999-1.000]    0.513 [0.504-0.521]
 new values, no late columns   0.792 [0.786-0.799]    0.786 [0.780-0.792]
 old values                                           0.839 [0.834-0.844]
 
+changed column alone          old values             new values
+GrossChargeOffAmount          0.500 [0.500-0.500]    1.000 [1.000-1.000]
+TermInMonths                  0.679 [0.666-0.693]    0.836 [0.822-0.849]
+No difference: BankName, BankFDICNumber, BankState, FranchiseName, as_of
+
 Saved 39,982 rows to training.csv
+```
+
+A clone also has two small synthetic copies for a first run without a download.
+
+```
+late-columns page/example/loans_june_2025.csv page/example/loans_june_2026.csv \
+  --key loan_id --outcome status --good paid --bad failed
 ```
 
 ### Check before training
@@ -166,6 +212,8 @@ create snapshot table loans.last_week clone loans.today
 for system_time as of timestamp_sub(current_timestamp(), interval 6 day)
 ```
 
+Without an older copy, a copy of today can be compared in a few months.
+
 ---
 
 ## Method
@@ -175,35 +223,46 @@ for system_time as of timestamp_sub(current_timestamp(), interval 6 day)
 3. A column is late if it changes much more often in rows with a new outcome than in the open rows and in the closed rows. It is also late if it changes in the open rows and stops with the outcome, such as the amount paid so far.
 4. A column that changes in all groups is not caused by the outcome, such as a bank name after a merger.
 
-Much more often means a difference of more than one percentage point with 95% confidence and an odds ratio above three. The reasons are in [METHOD.md](METHOD.md).
+Much more often means a difference of more than one percentage point and an odds ratio above three, with at least five changed rows. The confidence interval gets wider with the number of columns, so a table with 100 columns does not have more false alarms than one with 10. The reasons are in [METHOD.md](METHOD.md).
 
 ---
 
 ## Results
 
-The method was tested on 16 pairs of copies from public tables. Six of them are shown here, all others are in [RESULTS.md](RESULTS.md). The first number is the AUC on the new values and the second one the AUC of the same model on the old values, which are the ones available before the outcome.
+### Labelled columns
 
-| Dataset | Rows | All columns | Without late columns | Old values |
-|---|---|---|---|---|
-| SBA 7(a), loans of 2020 to 2024 | 39,982 | 1.00 / 0.51 | 0.79 / 0.79 | 0.84 |
-| LendingClub, personal loans | 14,048 | 1.00 / 0.77 | 0.75 / 0.75 | 0.83 |
-| Bondora, P2P loans, 2018 to 2021 | 19,658 | 1.00 / 0.50 | 0.82 / 0.82 | 0.90 |
-| Kickstarter projects, winter 2026 | 1,114 | 1.00 / 0.49 | 0.83 / 0.84 | 0.99 |
-| NASA planet candidates, ExoFOP table | 908 | 1.00 / 0.47 | 0.89 / 0.86 | 0.96 |
-| Clinical trials on COVID-19, ClinicalTrials.gov | 680 | 0.82 / 0.60 | 0.61 / 0.55 | 0.61 |
+The columns of eight tables were labelled as late or not before the first run, or have labels from another project. In all 14 pairs 199 of 237 late columns were found, with 12 false alarms in 321 other columns.
 
-- With all columns the AUC on the old values is close to 0.5 in nine of fifteen pairs. The loans of the World Bank have too few bad outcomes for a model.
-- Training on the old values gives the best AUC in fourteen of fifteen pairs, although four of these differences may be due to chance. In the complaints about banks it is 0.01 behind, which may also be due to chance.
-- The labels of the Bondora loans come from the benchmark [PaMIR](https://github.com/zypl-ai/pamir). The first run found 68 of 85 late columns and showed two mistakes in the method. After the corrections it finds 75, with 2 false alarms in 135 other columns.
-- Two tables were added after the method was fixed, with labels written before the first run. It found 4 of 4 late columns in the complaints and 8 of 15 in the loans of the World Bank, with 1 false alarm in 25 other columns.
-- [targetleak](https://github.com/ShriyansBharuka/TargetLeak) needs only one copy. It finds the loan term in the older SBA pair but not in the newer one, where the AUC is 0.92 on the new values and 0.81 on the old values.
-- Ministral 3 3B, an open language model, finds 27 of 73 late columns from their names, example values and descriptions, and never the loan term. With the MCP server it finds 72. The table is in [RESULTS.md](RESULTS.md#language-model-baseline).
+- The labels of the Bondora loans come from the benchmark [PaMIR](https://github.com/zypl-ai/pamir). The first run found 68 of 85 late columns and showed two mistakes in the method. After the corrections it finds 74, with 2 false alarms in 135 other columns.
+- For three tables that were added later the labels were written from the official descriptions and committed before the first run. This run found 4 of 4 late columns in the complaints about banks, 8 of 15 in the loans of the World Bank and 45 of 56 in two seasons of NFL games, with 1 false alarm in 45 other columns. Only the NFL games came after the last change of the method.
+- A column that changes for a few rows only is missed, such as the date of a game that was moved.
+- In no pair does a column that was not called late know more about the outcome in its new value, so no harmful column was missed among the changed ones.
+
+### Tests without labels
+
+Two tests do not depend on anybody's labels.
+
+In the first test, rows that already had their outcome in the old copy are drawn at random and treated as if they had just received it, so every late column is a false alarm. With only 20 such rows there is a false alarm in 0.5% of the tables, and in 1.4% in the worst pair.
+
+The second test uses the bug reports of Eclipse and Mozilla. Every change of every field is known with its time, so the table of any day can be rebuilt. The model of one year is used on the reports that are open at its end, and their real outcomes are known one year later.
+
+![AUC of a model for bug reports in 20 years. The score of a random split is too high in every year. The score of the two copies is closer to the real score of the next year in 19 of the 20 years.](images/next_year.png)
+
+The score of a random split was too high in all 20 years, by 0.13 on average. The score that the two copies promise was closer to the real one in 19 of the 20 years, with a mean distance of 0.06. The rest is the change from one year to the next, which two copies cannot show. The goal for this distance was 0.05, so it was narrowly missed.
+
+### What a single copy shows
+
+- [targetleak](https://github.com/ShriyansBharuka/TargetLeak) looks for columns that predict the outcome too well. It finds the loan term in the older SBA pair but not in the newer one, where the AUC is 0.92 on the new values and 0.81 on the old values.
+- The rule of [TransmogrifAI](https://docs.transmogrif.ai/en/0.5.0/automl-capabilities) compares closed with open rows. It finds columns that are empty until the outcome, but not a column that is overwritten such as the loan term. In 13 of 17 pairs the AUC on the old values stays the same.
+- Ministral 3 3B, an open language model, finds 27 of 72 late columns from their names, example values and descriptions, and never the loan term. With the MCP server it finds 71.
+
+All tables are in [RESULTS.md](RESULTS.md).
 
 ---
 
 ## Late columns of public tables
 
-[DATASETS.md](DATASETS.md) lists the late columns of the ten public tables behind these results, with the verdict for every pair of copies. Every pair can be checked with one command, which downloads both copies and prints the report.
+[DATASETS.md](DATASETS.md) lists the late columns of the eleven public tables behind these results, with the verdict for every pair of copies. Every pair can be checked with one command, which downloads both copies and prints the report.
 
 ```
 python -m experiments.show_pair lendingclub
@@ -219,11 +278,26 @@ late = columns[is_late & (columns["table"] == "lendingclub")]["column"].unique()
 
 ---
 
+## Exam for AI agents
+
+An agent that builds a model from a table can make the same mistake. The exam gives an agent one of the public tables as it is today, the question, and the moment when the model is used. The agent writes a model and the AUC that it promises. The model is then tested on hidden rows, with the values of today and with those of the older copy.
+
+```
+python -m experiments.agent_exam prepare --pair sba --folder ../exam/sba_1
+python -m experiments.agent_exam score --pair sba --folder ../exam/sba_1 --name my-agent
+```
+
+Between the two commands the agent works in the folder, where the file TASK.md has the task. There are three versions. The agent gets only the table of today (`--mode today`), both copies (`--mode both`), or both copies and this program (`--mode tool`). The folder has to be outside of this repository, since the results here give the answer away.
+
+The rules are in [METHOD.md](METHOD.md#exam-for-agents), and `experiments/simple_agent.py` is a small agent for any model behind a server with the OpenAI API.
+
+---
+
 ## Repository layout
 
 ```
-late_columns/   comparison, model, training table, command line, BigQuery, MCP server
-experiments/    downloads and experiments
+late_columns/   comparison, model, training table, command line, older copies from Git, BigQuery, MCP server
+experiments/    downloads, experiments, exam for agents
 labels/         expected late columns, written before the first run
 results/        JSON produced by the experiment scripts
 page/           browser version
@@ -248,10 +322,15 @@ python -m experiments.download
 |---|---|
 | results/\<dataset\>.json, results/\<dataset\>_labels.json | python -m experiments.evaluate_labels |
 | results/\<dataset\>_effect.json | python -m experiments.model_effect |
+| results/placebo.json | python -m experiments.placebo |
+| results/bug_reports.json, images/next_year.png | python -m experiments.bug_reports |
 | results/sba_teaching_set.json, images/teaching_set_terms.png | python -m experiments.sba_teaching_set |
+| results/sba_first_term.json | python -m experiments.sba_first_term |
+| results/sba_official_files.json | python -m experiments.sba_official_files |
 | results/published_models.json | python -m experiments.published_models |
 | results/llm/\*_alone.json | python -m experiments.llm_baseline --datasets sba |
 | results/llm/\*_with_tool.json | python -m experiments.llm_baseline --with_tool --datasets sba |
+| results/agents/\*.json | python -m experiments.agent_exam, see above |
 | data/sba_running_loans.parquet | python -m experiments.sba_running_loans |
 | analysis of the loan term, printed | python -m experiments.sba_term |
 | open questions about Bondora, printed | python -m experiments.bondora_checks |
@@ -260,7 +339,7 @@ python -m experiments.download
 | tables of DATASETS.md, printed, and results/late_columns.csv | python -m experiments.dataset_list |
 | report of one pair with both downloads, printed | python -m experiments.show_pair sba_later |
 
-The download is about 1.8 GB, most of it Kickstarter. The data belongs to its publishers, so this repository contains only the addresses (experiments/datasets.json) and the results.
+The download is about 1.8 GB, most of it Kickstarter, and the bug reports are another 640 MB. The data belongs to its publishers, so this repository contains only the addresses (experiments/datasets.json) and the results.
 
 The language model needs [Ollama](https://ollama.com/library/ministral-3) or another server with the OpenAI API. The 8B model was run with `--model ministral-3:8b --system_rules`.
 
@@ -268,13 +347,25 @@ The language model needs [Ollama](https://ollama.com/library/ministral-3) or ano
 
 ## Notes for anyone using this code
 
+### It needs a table with outcomes and an older copy
+
+The method fits tables whose rows get their outcome later, such as loans, claims, orders, support tickets, customers, trials or games. It does not help with images, texts, one-time surveys, or a table without an older copy.
+
 ### Old values are the values on the day of the old copy
 
 They are the values of the decision only if the model is used on that day. A change between the application and the old copy is not visible. In the SBA file of June 2024 some loans that were in trouble already have their new term.
 
+### Two copies do not show the day of a change
+
+A late column changed with the outcome or on the way to it. For a model both are the same mistake, since the new value was not known on the day of the old copy.
+
 ### The training table is not a random sample
 
-It contains only the rows that got their outcome between the copies, so its share of bad outcomes is not the share of all rows. A model trained on it can rank the rows by risk, but its scores are not probabilities.
+It contains only the rows that got their outcome between the copies, so its share of bad outcomes is not the share of all rows. A model trained on it can rank the rows by risk, but its scores are not probabilities. With `--keep_open` the table has all rows that were open in the old copy.
+
+### Rows can disappear as well
+
+A row that is only in the old copy cannot be compared. The report counts these rows by their old outcome, since a loan table without some of its failed loans looks better than it was.
 
 ### Some columns cannot be judged
 
@@ -284,9 +375,9 @@ At least 20 rows per outcome are needed, and a column that exists only in the ne
 
 If the old copy has no rows with a final outcome, a column that changes in every row is listed as late as well, such as the date of the export. The report has a line about this.
 
-### The older SBA pair is incomplete
+### The SBA pairs are not complete
 
-The copy of 2019 has no loans that were being paid back at that time, and the copy of 2026 has more failed loans than the full file. The newer pair has all loans.
+The copy of 2019 has no loans that were being paid back at that time, and the copy of 2026 has more failed loans than the full file. In the newer pair 32,515 of the 249,056 loans of 2024 are not in the file of 2026, and 21,960 of them are cancelled loans. The file of 2026 is the processed version of [matthewgg22/SBA](https://github.com/matthewgg22/SBA), which leaves these out. Small extracts of the official files have the same term for all 54 failed loans that could be matched.
 
 ### Large tables belong in BigQuery
 
@@ -296,8 +387,9 @@ With four cores, one million rows with 20 columns take about 12 seconds. 20 mill
 
 ## Related work
 
-- [cedar-credit-risk](https://github.com/deardanny/cedar-credit-risk) compared two copies of the SBA files earlier. It reports that the term is overwritten when a loan fails and that the new value looks like the remaining term.
-- Several other projects found in a single copy that the term is not reliable and removed it, among them the benchmark [PaMIR](https://arxiv.org/abs/2610.03259).
+- [Kaufman, Rosset, Perlich and Stitelman](https://doi.org/10.1145/2382577.2382579) (2012) define leakage and propose to separate what is known at the time of learning and of prediction. Two copies are a way to check this afterwards, when the time of the values was not recorded.
+- [cedar-credit-risk](https://github.com/deardanny/cedar-credit-risk) compared two copies of the SBA files earlier. The term changed for 39% of the loans that failed in the three months between them, and the new value looks like the remaining term. [AEGIS](https://github.com/KorayAydin3k/AEGIS) finished the same comparison on 24 December 2026 and found 36%. The effect on a model was not part of either comparison.
+- At least 21 public projects doubted the term from a single copy, and so did the benchmark [PaMIR](https://arxiv.org/abs/2610.03259). A [study of 1.4 million loans](https://github.com/hakangulmez/credit-risk-sba) could not verify the timing of the term in one copy and left it out of its main models.
 - [datadiffer](https://github.com/gauthierpiarrette/datadiffer) compares any two tables. It is made for data pipelines and does not consider outcomes or models.
 - [TransmogrifAI](https://docs.transmogrif.ai/en/0.5.0/automl-capabilities) compares finished with open rows to find columns that are filled in after the outcome. It uses the distribution of a column and not the same row on two days.
 - Feature stores and [Timefence](https://github.com/timefence/timefence) build point-in-time tables if every change was recorded from the beginning.

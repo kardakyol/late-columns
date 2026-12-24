@@ -23,20 +23,22 @@ A gradient boosting model is trained on the new copy with all columns, on the ro
 | SBA 7(a) loans | 2024-06-30 and 2026-06-30 | 39,982 | 2 | 1.00 | 0.51 | 0.84 |
 | LendingClub, personal loans of 2007 to 2011 | 2013-08 and 2014-11 | 14,048 | 12 | 1.00 | 0.77 | 0.83 |
 | LendingClub, personal loans of 2007 to 2011 | 2015-07 and 2016-05 | 4,487 | 13 | 0.99 | 0.67 | 0.78 |
-| Kickstarter projects | 2023-11-16 and 2023-12-14 | 299 | 13 | 1.00 | 0.47 | 0.98 |
-| Kickstarter projects | 2025-05-12 and 2025-06-12 | 1,992 | 17 | 1.00 | 0.49 | 0.98 |
+| Kickstarter projects | 2023-11-16 and 2023-12-14 | 299 | 11 | 1.00 | 0.48 | 0.98 |
+| Kickstarter projects | 2025-05-12 and 2025-06-12 | 1,992 | 16 | 1.00 | 0.49 | 0.98 |
 | Kickstarter projects | 2026-11-16 and 2026-12-14 | 1,114 | 15 | 1.00 | 0.49 | 0.99 |
 | NASA planet candidates, Exoplanet Archive | 2025-10-04 and 2026-11-16 | 250 | 1 | 0.92 | 0.90 | 0.91 |
 | NASA planet candidates, ExoFOP table | 2021-08-18 and 2026-11-26 | 908 | 32 | 1.00 | 0.47 | 0.96 |
-| Clinical trials on COVID-19 | 2021-04-14 and 2024-03-10 | 680 | 5 | 0.82 | 0.60 | 0.61 |
-| Bondora, P2P loans | 2016-07-28 and 2017-06-04 | 4,595 | 34 | 1.00 | 0.50 | 0.90 |
+| Clinical trials on COVID-19 | 2021-04-14 and 2024-03-10 | 680 | 4 | 0.82 | 0.60 | 0.61 |
+| Bondora, P2P loans | 2016-07-28 and 2017-06-04 | 4,595 | 33 | 1.00 | 0.50 | 0.90 |
 | Bondora, P2P loans | 2017-06-04 and 2018-08-19 | 8,009 | 39 | 1.00 | 0.50 | 0.91 |
 | Bondora, P2P loans | 2018-08-19 and 2021-07-01 | 19,658 | 38 | 1.00 | 0.50 | 0.90 |
 | Complaints about banks and lenders, CFPB | 2015-07-16 and 2015-09-21 | 3,018 | 5 | 0.75 | 0.73 | 0.72 |
-| Loans of the World Bank, IBRD | 2022-07-31 and 2026-10-31 | 314 | 8 | - | - | - |
+| Loans of the World Bank, IBRD | 2022-07-31 and 2026-10-31 | 314 | 7 | - | - | - |
 | Crunchbase, startups | 2013-10 and 2015-12-04 | 2,943 | 4 | 0.80 | 0.75 | 0.76 |
+| NFL games | 2024-09-01 and 2025-02-10 | 272 | 22 | 1.00 | 0.49 | 0.55 |
+| NFL games | 2025-09-01 and 2026-02-09 | 271 | 28 | 1.00 | 0.50 | 0.59 |
 
-- With all columns the AUC on the new values is 0.99 or 1.00 in eleven of the fifteen pairs with a model. On the old values it is between 0.47 and 0.51 in nine of them.
+- With all columns the AUC on the new values is 0.99 or 1.00 in 13 of the 17 pairs with a model. On the old values it is between 0.47 and 0.51 in 11 of them. One column that reveals the outcome is enough for this, such as the amount charged off or the score of a game.
 - The loans of the World Bank have only 16 bad outcomes, which is too few for a model.
 - The number of late columns contains the false alarms, which have the label "no" in the tables below.
 
@@ -121,7 +123,7 @@ The table comes from [Web Robots](https://webrobots.io/kickstarter-datasets/). T
 | Column | 2023-11-16 and 2023-12-14 | 2025-05-12 and 2025-06-12 | 2026-11-16 and 2026-12-14 | Labelled as late |
 |---|---|---|---|---|
 | is_starrable | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
-| name | until the outcome, 3% | with the outcome, 100% | stable | yes |
+| name | stable | with the outcome, 100% | stable | yes |
 | spotlight | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
 | state_changed_at | with the outcome, 100% | with the outcome, 100% | with the outcome, 100% | yes |
 | converted_pledged_amount | with the outcome, 97% | with the outcome, 99% | with the outcome, 98% | yes |
@@ -129,15 +131,13 @@ The table comes from [Web Robots](https://webrobots.io/kickstarter-datasets/). T
 | pledged | with the outcome, 95% | with the outcome, 98% | with the outcome, 98% | yes |
 | usd_pledged | with the outcome, 95% | with the outcome, 98% | with the outcome, 98% | yes |
 | backers_count | with the outcome, 92% | with the outcome, 97% | with the outcome, 96% | yes |
-| source_url | in all groups | until the outcome, 75% | until the outcome, 49% | no |
+| source_url | stable | with the outcome, 65% | with the outcome, 48% | no |
 | is_in_post_campaign_pledging_phase | not in these copies | with the outcome, 35% | with the outcome, 52% | yes |
 | usd_exchange_rate | until the outcome, 45% | until the outcome, 47% | until the outcome, 46% | no |
 | profile | with the outcome, 40% | with the outcome, 26% | with the outcome, 27% | yes |
 | photo | until the outcome, 12% | until the outcome, 14% | until the outcome, 12% | no |
 | blurb | until the outcome, 3% | until the outcome, 6% | until the outcome, 3% | unsure |
 | staff_pick | stable | until the outcome, 3% | until the outcome, 4% | yes |
-| category | stable | until the outcome, 4% | stable | unsure |
-| current_currency | until the outcome, 2% | stable | stable | no |
 | disable_communication | stable | stable | stable | yes |
 
 ```
@@ -222,7 +222,6 @@ The table comes from [ClinicalTrials.gov](https://clinicaltrials.gov/). The outc
 | Completion Date | with the outcome, 92% |
 | Start Date | with the outcome, 43% |
 | Interventions | until the outcome, 15% |
-| Conditions | with the outcome, 5% |
 
 ```
 python -m experiments.show_pair trials
@@ -270,7 +269,7 @@ The table comes from [Bondora](https://goandgrow.eu/en/public-reports/). The out
 | ReScheduledOn | only in the new copy | until the outcome, 34% | until the outcome, 49% | no label |
 | MaturityDate_Last | until the outcome, 24% | until the outcome, 27% | until the outcome, 44% | no label |
 | Restructured | until the outcome, 13% | until the outcome, 14% | until the outcome, 28% | yes |
-| PrincipalWriteOffs | with the outcome, 1% | with the outcome, 2% | with the outcome, 26% | yes |
+| PrincipalWriteOffs | stable | with the outcome, 2% | with the outcome, 26% | yes |
 | InterestAndPenaltyWriteOffs | with the outcome, 5% | with the outcome, 3% | with the outcome, 25% | yes |
 | GracePeriodEnd | until the outcome, 12% | until the outcome, 13% | until the outcome, 24% | no label |
 | GracePeriodStart | until the outcome, 12% | until the outcome, 13% | until the outcome, 24% | no label |
@@ -321,10 +320,10 @@ The table comes from [the World Bank](https://financesone.worldbank.org/ibrd-sta
 | Repaid to IBRD (US$) | until the outcome, 84% | yes |
 | Interest Rate | with the outcome, 33% | yes |
 | Undisbursed Amount (US$) | until the outcome, 4% | yes |
-| Disbursed Amount (US$) | until the outcome, 3% | yes |
 | Last Disbursement Date | until the outcome, 3% | yes |
 | Cancelled Amount (US$) | in all groups | yes |
 | Closed Date (Most Recent) | in all groups | yes |
+| Disbursed Amount (US$) | in all groups | yes |
 | Due 3rd Party (US$) | stable | yes |
 | Exchange Adjustment (US$) | in all groups | yes |
 | Last Repayment Date | stable | yes |
@@ -336,7 +335,7 @@ python -m experiments.show_pair world_bank
 ```
 
 - Only 16 of the 314 loans with a new outcome were cancelled or terminated, which is too few for a verdict on these outcomes and for a model.
-- Four of the seven missed columns changed for 1% of the loans or fewer in more than four years.
+- Four of the eight missed columns changed for 1% of the loans or fewer in more than four years.
 
 ## Crunchbase, startups
 
@@ -359,6 +358,56 @@ python -m experiments.show_pair crunchbase
 - The number of funding rounds also changed for 30% of the companies that already had their outcome in October 2013. Most of them have no round after October 2013 in the new copy, so earlier rounds were added later.
 - The pair was run once before any label was written, so the table has no labels.
 
+## NFL games
+
+The table comes from [nflverse](https://github.com/nflverse/nfldata). The outcome column is `winner`, and the question is whether the home team wins an NFL game (home) or the away team (away).
+
+| Column | 2024-09-01 and 2025-02-10 | 2025-09-01 and 2026-02-09 | Labelled as late |
+|---|---|---|---|
+| away_moneyline | with the outcome, 100% | with the outcome, 99% | yes |
+| away_score | with the outcome, 100% | with the outcome, 100% | yes |
+| ftn | stable | with the outcome, 100% | unsure |
+| gsis | stable | with the outcome, 100% | unsure |
+| home_moneyline | with the outcome, 100% | with the outcome, 99% | yes |
+| home_score | with the outcome, 100% | with the outcome, 100% | yes |
+| overtime | with the outcome, 100% | with the outcome, 100% | yes |
+| pff | stable | with the outcome, 100% | unsure |
+| referee | with the outcome, 100% | with the outcome, 100% | yes |
+| result | with the outcome, 100% | with the outcome, 100% | yes |
+| total | with the outcome, 100% | with the outcome, 100% | yes |
+| away_spread_odds | with the outcome, 99% | with the outcome, 87% | yes |
+| home_spread_odds | with the outcome, 99% | with the outcome, 87% | yes |
+| total_line | with the outcome, 98% | with the outcome, 88% | yes |
+| over_odds | with the outcome, 98% | with the outcome, 81% | yes |
+| spread_line | with the outcome, 98% | with the outcome, 92% | yes |
+| under_odds | with the outcome, 98% | with the outcome, 81% | yes |
+| home_qb_id | with the outcome, 89% | with the outcome, 90% | yes |
+| home_qb_name | with the outcome, 89% | with the outcome, 90% | yes |
+| away_qb_id | with the outcome, 90% | with the outcome, 89% | yes |
+| away_qb_name | with the outcome, 90% | with the outcome, 90% | yes |
+| temp | with the outcome, 64% | with the outcome, 66% | yes |
+| wind | with the outcome, 64% | with the outcome, 66% | yes |
+| old_game_id | stable | with the outcome, 15% | unsure |
+| gametime | with the outcome, 12% | with the outcome, 8% | yes |
+| pfr | stable | with the outcome, 9% | unsure |
+| away_rest | stable | with the outcome, 8% | yes |
+| home_rest | with the outcome, 6% | with the outcome, 7% | yes |
+| away_coach | stable | stable | yes |
+| gameday | stable | stable | yes |
+| home_coach | stable | stable | yes |
+| roof | stable | stable | yes |
+| weekday | stable | stable | yes |
+
+```
+python -m experiments.show_pair nfl_2024
+python -m experiments.show_pair nfl_2025
+```
+
+- The repository has 56,851 commits of this table since August 2019, so there is a pair for any two days. Two commands are enough for it, see [README.md](README.md#two-copies-of-a-public-table).
+- This pair answers the question what was known on 1 September, a few days before the first game. For a model that is used on the day of a game, the older copy has to be the one of that morning.
+- On 1 September 2024 only 32 of the 272 games had a betting line. One year later all games had one, and 30 of them already had a quarterback for the home team.
+- The outcome is computed from the result of the game, and a tie counts as open.
+
 ---
 
 ## Notes for anyone using this list
@@ -373,7 +422,7 @@ A column that is unknown at the decision but already has its final value in the 
 
 ### The AUC belongs to all columns together
 
-The list does not say how much a single column contributes. For the loan term of the SBA loans this was measured separately, see [RESULTS.md](RESULTS.md#table-of-running-loans).
+The list does not say how much a single column contributes. The AUC of every changed column alone, with its old and with its new value, is in results/ and in [RESULTS.md](RESULTS.md#single-columns). For the loan term of the SBA loans there are further [experiments](RESULTS.md#loan-term-of-the-sba-loans).
 
 ### Old values are the values on the day of the old copy
 
