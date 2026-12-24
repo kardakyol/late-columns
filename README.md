@@ -392,6 +392,6 @@ With four cores, one million rows with 20 columns take about 12 seconds. 20 mill
 - At least 21 public projects doubted the term from a single copy, and so did the benchmark [PaMIR](https://arxiv.org/abs/2610.03259). A [study of 1.4 million loans](https://github.com/hakangulmez/credit-risk-sba) could not verify the timing of the term in one copy and left it out of its main models.
 - [datadiffer](https://github.com/gauthierpiarrette/datadiffer) compares any two tables. It is made for data pipelines and does not consider outcomes or models.
 - [TransmogrifAI](https://docs.transmogrif.ai/en/0.5.0/automl-capabilities) compares finished with open rows to find columns that are filled in after the outcome. It uses the distribution of a column and not the same row on two days.
-- Feature stores and [Timefence](https://github.com/timefence/timefence) build point-in-time tables if every change was recorded from the beginning.
+- Feature stores and [Timefence](https://github.com/gauthierpiarrette/timefence) build point-in-time tables if every change was recorded from the beginning.
 
 The full list, with earlier work from finance, economics and medicine, is in [METHOD.md](METHOD.md#related-work).

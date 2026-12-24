@@ -81,7 +81,7 @@ python -m experiments.show_pair sba
 python -m experiments.show_pair sba_later
 ```
 
-- The new value of the term is close to the number of months that were left when the loan failed, see [README.md](README.md#loan-term-in-the-sba-data). The version of this data for statistics courses exists in a single copy, so it is not a pair of this list, but its terms show the same pattern.
+- The new value of the term is close to the number of months that were left when the loan failed, see [RESULTS.md](RESULTS.md#loan-term-of-the-sba-loans). The version of this data for statistics courses exists in a single copy, so it is not a pair of this list, but its terms show the same pattern.
 - The older pair is incomplete, since the copy of 2019 has no loans that were being paid back at that time.
 - The table has no labels.
 
