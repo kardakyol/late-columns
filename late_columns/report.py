@@ -79,6 +79,11 @@ def format_report(report):
             info += ", too few rows for a verdict"
         text.append(f"  {format_value(name):<24} {n_rows[name]:>9,}  {info}")
 
+    # the closed rows show which changes have nothing to do with the outcome
+    if n_rows["closed before"] < MIN_ROWS:
+        text.append(f"Fewer than {MIN_ROWS} rows had a final outcome in the old copy, "
+                    "so a column that changes in all rows is listed as late as well.")
+
     # changed columns
     always = [result for result in report["columns"] if result["verdict"] == "always"]
     for verdict in TITLES:
@@ -101,6 +106,9 @@ def format_report(report):
     n_broken = report.get("broken_lines", 0)
     if n_broken > 0:
         text.append(f"Skipped broken lines: {n_broken}{' or more, check the files' if n_broken >= 1000 else ''}")
+    if report.get("latin_1_copy"):
+        text.append(f"The {report['latin_1_copy']} copy is not UTF-8 and was read as Latin-1. If texts with special "
+                    "characters look changed, save both copies with the same encoding.")
 
     # as a list, easy to copy for a person or an agent
     late = get_late_columns(report)

@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 import sys
 
 from late_columns.compare import compare_files
@@ -29,18 +30,28 @@ def parse_args():
     args = parser.parse_args()
     if (args.good is None) != (args.bad is None):
         parser.error("--good and --bad have to be used together")
+    for pair in args.rename:
+        if "=" not in pair:
+            parser.error(f"--rename needs OLD=NEW, not {pair}")
+
+    # the copies are never overwritten
+    for path in [args.save, args.json]:
+        for copy in [args.old, args.new]:
+            if path is not None and os.path.exists(path) and os.path.exists(copy) and os.path.samefile(path, copy):
+                parser.error(f"{path} is one of the two copies, choose another file name")
     return args
 
 
 # exit code for scripts, 1 for late features and 2 if they cannot be checked
 def check_features(report, features, final):
-    compared = [result["column"] for result in report["columns"]]
-    unknown = [column for column in features if column not in compared]
+    compared = [result["column"].lower() for result in report["columns"]]
+    unknown = [column for column in features if column.lower() not in compared]
     if unknown:
-        print(f"\nNot in both copies: {', '.join(unknown)}")
+        print(f"\nNot among the compared columns: {', '.join(unknown)}")
         return 2
 
-    late = [column for column in features if column in get_late_columns(report)]
+    late_columns = [column.lower() for column in get_late_columns(report)]
+    late = [column for column in features if column.lower() in late_columns]
     if late:
         print(f"\nLate features: {', '.join(late)}")
         return 1
@@ -57,6 +68,7 @@ def check_features(report, features, final):
 def main():
     args = parse_args()
     renamed = dict(pair.split("=", 1) for pair in args.rename)
+    sys.stdout.reconfigure(errors="replace")   # a Windows console cannot print every character of the files
     final = args.final
     if final is None and args.good is not None:
         final = args.good + args.bad
@@ -80,7 +92,7 @@ def main():
             print(f"\n{error}")
 
     if args.save:
-        n_rows = save_training_table(copies, args.outcome, args.save)
+        n_rows = save_training_table(copies, args.save)
         print(f"\nSaved {n_rows:,} rows to {args.save}")
 
     if args.json:

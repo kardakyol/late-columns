@@ -17,12 +17,13 @@ N_BOOTSTRAP = 300
 # rows with a good or bad outcome, once with the old and once with the new values
 def load_rows(copies, good, bad):
     con = copies["con"]
-    names = ", ".join(quote_column(column) for column in copies["columns"])
     tables = {}
     for table, row in [("old_copy", "old_row"), ("new_copy", "new_row")]:
+        # every name with its table, a column of the files can be called outcome as well
+        names = ", ".join(f"{table}.{quote_column(column)}" for column in copies["columns"])
         query = f"""
-            select {names} from new_outcomes join {table} on {table}.row_in_file = {row}
-            where list_contains(?, new_outcomes.outcome) order by old_row
+            select {names} from new_outcomes join {table} on {table}.row_in_file = new_outcomes.{row}
+            where list_contains(?, new_outcomes.outcome) order by new_outcomes.old_row
         """
         tables[table] = con.execute(query, [good + bad]).fetch_df()
 

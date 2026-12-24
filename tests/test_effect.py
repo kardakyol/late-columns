@@ -49,6 +49,24 @@ def test_late_term(tmp_path):
     assert 0.58 < evaluate_old_values(features)[0] < 0.72
 
 
+# columns with the names that the queries use
+def test_names_of_the_queries(tmp_path):
+    old_rows, new_rows = make_loans_with_income()
+    for row in old_rows + new_rows:
+        row["outcome"] = row.pop("term")
+        row["old_row"] = row.pop("income")
+        row["new_row"] = row.pop("town")
+        row["rowid"] = 7
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, copies = compare_files(old, new, ["id"], "status", final=["failed", "paid"])
+    assert get_late_columns(report) == ["outcome"]
+
+    features = load_features(copies, ["paid"], ["failed"])
+    assert features["columns"] == ["outcome", "old_row", "new_row", "rowid"]
+    assert features["old"][:5, 0].tolist() == [float(row["outcome"]) for row in old_rows[:5]]
+    assert features["new"][:5, 1].tolist() == [float(row["old_row"]) for row in new_rows[:5]]
+
+
 # 10 failed and no paid loans
 def test_too_few_outcomes(tmp_path):
     old, new = write_copies(tmp_path, *make_rows(210))

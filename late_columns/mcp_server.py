@@ -51,7 +51,7 @@ def write_training_table(old_path: str, new_path: str, key: list[str], outcome: 
     if os.path.exists(save_path):
         raise ValueError(f"{save_path} already exists")
     report, copies = compare_files(old_path, new_path, key, outcome, final=good + bad)
-    n_rows = save_training_table(copies, outcome, save_path)
+    n_rows = save_training_table(copies, save_path)
     copies["con"].close()
     return f"Saved {n_rows} rows to {save_path}"
 

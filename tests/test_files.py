@@ -1,9 +1,14 @@
 # late columns of clean and messy files
 
+import gzip
+import random
+import shutil
+
 import pandas as pd
 import pytest
 
 from late_columns.compare import compare_files
+from late_columns.report import format_report
 from late_columns.verdict import LATE_VERDICTS
 from synthetic_loans import N_LOANS, make_new_row, make_old_row, make_rows, write_copies, write_csv
 
@@ -63,6 +68,53 @@ def test_messy_files(tmp_path):
     assert "term" in get_late(report)
 
 
+# Excel saves "Unicode text" as utf-16 with tabs
+def test_utf_16(tmp_path):
+    old_rows, new_rows = make_rows()
+    old_rows[3]["town"] = new_rows[3]["town"] = "Şanlıurfa"
+    old = write_csv(tmp_path / "old.txt", old_rows, encoding="utf-16", separator="\t")
+    new = write_csv(tmp_path / "new.csv", new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert get_late(report) == EXPECTED
+    assert get_result(report, "town")["verdict"] == "stable"
+    assert report["latin_1_copy"] is None
+
+
+# compressed file with semicolons and a line above the header
+def test_gzip(tmp_path):
+    old_rows, new_rows = make_rows()
+    old_rows[3]["town"] = new_rows[3]["town"] = "Şanlıurfa"
+    old = write_csv(tmp_path / "old.csv", old_rows, first_line="Downloaded on 1 May 2020\n", separator=";")
+    with open(old, "rb") as f, gzip.open(old + ".gz", "wb") as compressed:
+        shutil.copyfileobj(f, compressed)
+    new = write_csv(tmp_path / "new.csv", new_rows)
+    report, _ = compare_files(old + ".gz", new, ["id"], "status")
+    assert get_late(report) == EXPECTED
+    assert report["latin_1_copy"] is None
+
+
+# Turkish Windows encoding in the old copy, its special characters look changed in all groups
+def test_other_encoding(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in old_rows + new_rows:
+        row["branch"] = "Şişli"
+    old = write_csv(tmp_path / "old.csv", old_rows, encoding="cp1254")
+    new = write_csv(tmp_path / "new.csv", new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert report["latin_1_copy"] == "old"
+    assert get_result(report, "branch")["verdict"] == "always"
+    assert get_late(report) == EXPECTED
+    assert "The old copy is not UTF-8 and was read as Latin-1" in format_report(report)
+
+
+# the path is a pathlib object here
+def test_brackets_in_file_name(tmp_path):
+    old, new = write_copies(tmp_path)
+    old = shutil.copy(old, tmp_path / "loans[1].csv")
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert get_late(report) == EXPECTED
+
+
 # DuckDB can take the apostrophe for the escape sign and drop it, needs some thousand rows
 def test_apostrophe_in_column_name(tmp_path):
     old_rows, new_rows = make_rows(3000)
@@ -114,6 +166,83 @@ def test_wrong_names(tmp_path):
         compare_files(old, new, ["id"], "status", final=["Paid", "failed"])
 
 
+# --key ID finds the column id
+def test_names_in_upper_case(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in old_rows:
+        row["months"] = row.pop("term")
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, copies = compare_files(old, new, ["ID"], "STATUS", renamed={"MONTHS": "term"})
+    assert copies["outcome"] == "status"
+    assert get_late(report) == EXPECTED
+
+
+# a column can have a name that the queries use themselves
+def test_names_of_the_queries(tmp_path):
+    old_rows, new_rows = make_rows()
+    names = {"term": "old_row", "loss": "new_row", "balance": "outcome", "bank": "n_changed", "town": "n_rows"}
+    for row in old_rows + new_rows:
+        for name, new_name in names.items():
+            row[new_name] = row.pop(name)
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert get_late(report) == {"old_row": "with_outcome", "new_row": "with_outcome", "outcome": "until_outcome"}
+    assert all(before == "84" and int(now) < 40 for before, now in get_result(report, "old_row")["examples"])
+    assert get_result(report, "n_changed")["verdict"] == "always"
+
+
+# rowid is the row number of DuckDB, a NASA table has a column with this name
+@pytest.mark.parametrize("name", ["rowid", "ROWID"])
+def test_column_called_rowid(tmp_path, name):
+    old_rows, new_rows = make_rows()
+    for row in old_rows + new_rows:
+        row[name] = row["id"] % 3
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert get_late(report) == EXPECTED
+    assert get_result(report, name)["verdict"] == "stable"
+    assert all(before == "84" and int(now) < 40 for before, now in get_result(report, "term")["examples"])
+
+
+def test_reserved_name(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in old_rows + new_rows:
+        row["Row_in_file"] = row["id"]
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    with pytest.raises(ValueError, match="Column Row_in_file of .* has a name that the comparison uses itself"):
+        compare_files(old, new, ["id"], "status")
+
+
+# with the copies in the wrong order all rows arrive at "open"
+def test_wrong_order(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in old_rows + new_rows:
+        row["status"] = row["status"].replace("running", "open")
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert get_late(report) == EXPECTED
+    with pytest.raises(ValueError, match="Check that the old copy is given first"):
+        compare_files(new, old, ["id"], "status")
+
+
+# without closed rows a column that changes in every row is listed as late, the report says so
+def test_no_closed_rows(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in old_rows:
+        row["as_of"] = "2020-05-01"
+    for row in new_rows:
+        row["as_of"] = "2021-05-01"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert get_result(report, "as_of")["verdict"] == "always"
+    assert "Fewer than 20 rows" not in format_report(report)
+
+    old, new = write_copies(tmp_path, old_rows[200:], new_rows[200:])
+    report, _ = compare_files(old, new, ["id"], "status")
+    assert get_result(report, "as_of")["verdict"] == "until_outcome"
+    assert "Fewer than 20 rows had a final outcome in the old copy" in format_report(report)
+
+
 def test_same_copy_twice(tmp_path):
     old, _ = write_copies(tmp_path)
     with pytest.raises(ValueError, match="No row received a final outcome"):
@@ -127,12 +256,22 @@ def test_unusable_files(tmp_path):
     broken = tmp_path / "broken.parquet"
     broken.write_text("this is no table")
     other = write_csv(tmp_path / "other.csv", [make_new_row(i) for i in range(500, 600)])
+    excel = tmp_path / "loans.xlsx"
+    excel.write_bytes(b"PK\x03\x04" + bytes(200))
+    noise = tmp_path / "noise.csv"
+    noise.write_bytes(random.Random(42).randbytes(5000))
+    high_byte_first = tmp_path / "high_byte_first.csv"
+    high_byte_first.write_bytes(b"\xfe\xff" + "id,status\n1,paid\n".encode("utf-16-be"))
 
     messages = {
         str(empty): "is empty",
         str(broken): "Unable to read",
         "missing.csv": "not found",
         other: "No common rows",
+        str(excel): "is an Excel or zip file, save the table as .csv first",
+        str(noise): "Unable to read",
+        str(high_byte_first): "save it as UTF-8",
+        str(tmp_path): "is a folder",
     }
     for path, message in messages.items():
         with pytest.raises(ValueError, match=message):

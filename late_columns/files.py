@@ -1,8 +1,11 @@
 # load two files into DuckDB and bring the values of both copies into the same form
 
+import codecs
 import csv
 import glob
+import gzip
 import itertools
+import os
 import statistics
 
 import duckdb
@@ -19,6 +22,12 @@ SAMPLE_SIZE = 5000        # cells per column for the type detection
 MIN_SHARE = 0.95          # of the cells that have to fit the type
 MAX_BROKEN_LINES = 1000   # DuckDB stops counting there
 
+# first bytes of a file
+PARQUET_START = b"PAR1"
+EXCEL_STARTS = [b"PK\x03\x04", b"\xd0\xcf\x11\xe0"]   # .xlsx is a zip archive, .xls an older format
+
+ROW_NUMBER = "row_in_file"   # added to both files, a row is found again by it
+
 
 def quote_column(column):
     return quote_name(column, '"')
@@ -28,11 +37,32 @@ def quote_path(path):
     return quote_name(path, "'")
 
 
-# older exports are often not utf-8
+# a path can also be a pattern like loans_*.csv, loans[1].csv is a file name
+def find_files(path):
+    if os.path.isfile(path):
+        return [path]
+    return [file_path for file_path in glob.glob(path) if os.path.isfile(file_path)]
+
+
+# .gz files are opened like the others
+def open_file(file_path, **options):
+    if file_path.endswith(".gz"):
+        return gzip.open(file_path, **options)
+    return open(file_path, **options)
+
+
+# older exports are often not utf-8, and Excel saves "Unicode text" as utf-16
 def detect_encoding(path):
-    for file_path in glob.glob(path):
+    for file_path in find_files(path):
+        with open_file(file_path, mode="rb") as f:
+            start = f.read(2)
+        if start == codecs.BOM_UTF16_LE:
+            return "utf-16"
+        if start == codecs.BOM_UTF16_BE:
+            raise ValueError(f"{path} is UTF-16 with the high byte first, save it as UTF-8")
+
         try:
-            with open(file_path, encoding="utf-8") as f:
+            with open_file(file_path, mode="rt", encoding="utf-8") as f:
                 for line in f:
                     pass
         except UnicodeDecodeError:
@@ -42,7 +72,7 @@ def detect_encoding(path):
 
 # separator and number of lines above the header
 def detect_header(path, encoding):
-    with open(glob.glob(path)[0], encoding=encoding, newline="") as f:
+    with open_file(find_files(path)[0], mode="rt", encoding=encoding, newline="") as f:
         lines = list(itertools.islice(f, 500))
     if not lines:
         raise ValueError(f"{path} is empty")
@@ -106,29 +136,45 @@ def load_csv(con, path, table):
         "store_rejects=true",
         f"rejects_limit={MAX_BROKEN_LINES}",
     ]
-    con.execute(f"create table {table} as select * from read_csv({quote_path(path)}, {', '.join(options)})")
+    try:
+        con.execute(f"create table {table} as select * from read_csv({quote_path(path)}, {', '.join(options)})")
+    except duckdb.Error as error:
+        message = str(error).splitlines()[0]
+        raise ValueError(f"Unable to read {path}: {message}")
 
     n_broken = con.execute("select count(distinct line) from reject_errors").fetchone()[0]
     con.execute("drop table reject_errors")
     con.execute("drop table reject_scans")
-    return n_broken
+    return n_broken, encoding
 
 
-# all cells as text, returns the number of broken lines
+# all cells as text, returns the number of broken lines and the encoding
 def load_table(con, path, table):
-    if not glob.glob(path):
+    if os.path.isdir(path):
+        raise ValueError(f"{path} is a folder, a .csv or .parquet file is needed")
+    files = find_files(path)
+    if not files:
         raise ValueError(f"{path} not found")
 
+    with open(files[0], "rb") as f:
+        start = f.read(4)
+    if start in EXCEL_STARTS:
+        raise ValueError(f"{path} is an Excel or zip file, save the table as .csv first")
+
     n_broken = 0
-    if path.endswith(".parquet"):
+    encoding = "utf-8"
+    if path.endswith(".parquet") or start == PARQUET_START:
         load_parquet(con, path, table)
     else:
-        n_broken = load_csv(con, path, table)
+        n_broken, encoding = load_csv(con, path, table)
 
     n_rows = con.execute(f"select count(*) from {table}").fetchone()[0]
     if n_rows == 0:
         raise ValueError(f"No readable rows in {path}")
-    return n_broken
+    for column in get_columns(con, table):
+        if column.lower() == ROW_NUMBER:
+            raise ValueError(f"Column {column} of {path} has a name that the comparison uses itself, rename it")
+    return n_broken, encoding
 
 
 def get_columns(con, table):
@@ -250,9 +296,20 @@ def align_outcomes(con, outcome):
 
 def rename_columns(con, renamed):
     for old_name, new_name in renamed.items():
-        if old_name not in get_columns(con, "old_file"):
+        old_columns = [column.lower() for column in get_columns(con, "old_file")]
+        if old_name.lower() not in old_columns:
             raise ValueError(f"Column {old_name} not found in the old copy")
         con.execute(f"alter table old_file rename {quote_column(old_name)} to {quote_column(new_name)}")
+
+
+# position of every row as a column
+# rowid is the row number of DuckDB, but a column of the file with this name hides it
+def number_rows(con, table):
+    if "rowid" in [column.lower() for column in get_columns(con, table)]:
+        con.execute(f"create or replace table {table} as select row_number() over () as {ROW_NUMBER}, * from {table}")
+    else:
+        con.execute(f"alter table {table} add column {ROW_NUMBER} bigint")
+        con.execute(f"update {table} set {ROW_NUMBER} = rowid")
 
 
 # number of rows and number of rows with a unique key
@@ -264,11 +321,20 @@ def count_rows(con, table, key):
     return n_rows, n_unique
 
 
+# the copy that was read as Latin-1 if the other one was not, its special characters can look changed
+def find_latin_1_copy(old_encoding, new_encoding):
+    if old_encoding == "latin-1" and new_encoding != "latin-1":
+        return "old"
+    if new_encoding == "latin-1" and old_encoding != "latin-1":
+        return "new"
+    return None
+
+
 # old_file and new_file have the cells as text, old_copy and new_copy the comparable values
-# returns the shared columns, their kinds and information about the files
+# returns key and outcome as they are spelled in the files, the shared columns, their kinds and file information
 def prepare_copies(con, old_path, new_path, key, outcome, renamed):
-    n_broken = load_table(con, old_path, "old_file")
-    n_broken += load_table(con, new_path, "new_file")
+    n_old_broken, old_encoding = load_table(con, old_path, "old_file")
+    n_new_broken, new_encoding = load_table(con, new_path, "new_file")
     rename_columns(con, renamed)
 
     # shared columns, TermInMonths and terminmonths are the same
@@ -276,16 +342,22 @@ def prepare_copies(con, old_path, new_path, key, outcome, renamed):
     new_names = {column.lower(): column for column in new_columns}
     old_columns = [new_names.get(column.lower(), column) for column in get_columns(con, "old_file")]
     columns = [column for column in new_columns if column in old_columns]
+
+    # --key ID finds the column id
+    key = [new_names.get(column.lower(), column) for column in key]
+    outcome = new_names.get(outcome.lower(), outcome)
     for column in key + [outcome]:
         if column not in columns:
             raise ValueError(f"Column {column} is not in both copies, shared columns: {', '.join(columns) or 'none'}")
 
     align_outcomes(con, outcome)
+    number_rows(con, "old_file")
+    number_rows(con, "new_file")
 
     # comparable values
     kinds = {}
-    old_values = ["rowid as row_in_file"]
-    new_values = ["rowid as row_in_file"]
+    old_values = [ROW_NUMBER]
+    new_values = [ROW_NUMBER]
     for column in columns:
         old_type = detect_type(con, "old_file", column)
         new_type = detect_type(con, "new_file", column)
@@ -303,8 +375,9 @@ def prepare_copies(con, old_path, new_path, key, outcome, renamed):
         "rows_in_old_copy": n_old,
         "rows_in_new_copy": n_new,
         "rows_without_unique_key": (n_old - n_old_unique) + (n_new - n_new_unique),
-        "broken_lines": n_broken,
+        "broken_lines": n_old_broken + n_new_broken,
+        "latin_1_copy": find_latin_1_copy(old_encoding, new_encoding),
         "only_in_old_copy": [column for column in old_columns if column not in new_columns],
         "only_in_new_copy": [column for column in new_columns if column not in old_columns],
     }
-    return columns, kinds, info
+    return key, outcome, columns, kinds, info

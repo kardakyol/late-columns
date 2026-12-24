@@ -65,10 +65,10 @@ def make_rows(n=N_LOANS):
     return old_rows, new_rows
 
 
-def write_csv(path, rows, first_line="", encoding="utf-8"):
+def write_csv(path, rows, first_line="", encoding="utf-8", separator=","):
     with open(path, "w", newline="", encoding=encoding) as f:
         f.write(first_line)
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter=separator)
         writer.writeheader()
         writer.writerows(rows)
     return str(path)

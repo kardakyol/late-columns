@@ -1,5 +1,9 @@
 # exit codes of the feature check
 
+import os
+import subprocess
+import sys
+
 import pytest
 
 from late_columns.__main__ import main
@@ -22,9 +26,13 @@ def test_feature_check(tmp_path, monkeypatch, capsys):
     assert run_check(monkeypatch, old, new, ["amount", "term"]) == 1
     assert "Late features: term" in capsys.readouterr().out
 
+    # other spelling of the names
+    assert run_check(monkeypatch, old, new, ["AMOUNT", "Term"]) == 1
+    assert "Late features: Term" in capsys.readouterr().out
+
     # typing error
     assert run_check(monkeypatch, old, new, ["amount", "trem"]) == 2
-    assert "Not in both copies: trem" in capsys.readouterr().out
+    assert "Not among the compared columns: trem" in capsys.readouterr().out
 
 
 # 100 failed and 5 paid loans
@@ -32,6 +40,35 @@ def test_too_few_outcomes(tmp_path, monkeypatch, capsys):
     old, new = write_copies(tmp_path, *make_rows(305))
     assert run_check(monkeypatch, old, new, ["amount", "town"]) == 2
     assert "Too few new outcomes for a check: paid" in capsys.readouterr().out
+
+
+# the examples of a late column have letters that the console cannot print
+def test_console_without_unicode(tmp_path):
+    old_rows, new_rows = make_rows()
+    for row in new_rows:
+        if row["status"] == "failed":
+            row["town"] = "Şişli"
+    old, new = write_copies(tmp_path, old_rows, new_rows)
+    command = [sys.executable, "-m", "late_columns", old, new, "--key", "id", "--outcome", "status"]
+    result = subprocess.run(command, capture_output=True, env={**os.environ, "PYTHONIOENCODING": "ascii"})
+    assert result.returncode == 0
+    assert b"town" in result.stdout and b"Traceback" not in result.stderr
+
+
+# the copies are not overwritten, also if the name is written in another way
+@pytest.mark.parametrize("options", [["--save", "old.csv"], ["--json", "./new.csv"], ["--rename", "months"]])
+def test_wrong_options(tmp_path, monkeypatch, capsys, options):
+    old, new = write_copies(tmp_path)
+    with open(old, encoding="utf-8") as f:
+        content = f.read()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sys.argv", ["late-columns", old, new, "--key", "id", "--outcome", "status"] + options)
+    with pytest.raises(SystemExit) as end:
+        main()
+    assert end.value.code == 2
+    assert "choose another file name" in capsys.readouterr().err or options[0] == "--rename"
+    with open(old, encoding="utf-8") as f:
+        assert f.read() == content
 
 
 def test_unknown_outcome(tmp_path, monkeypatch, capsys):

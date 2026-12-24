@@ -29,6 +29,15 @@ def check_outcomes(names, side, rows):
             raise ValueError(f"Unknown outcome {name}, available outcomes: {', '.join(known[:20])}")
 
 
+# an outcome with the name of another group would be counted twice
+# rows only arrive at "open" if the copies are in the wrong order
+def check_group_names(final):
+    for name in ["open", "closed before"]:
+        if name in final:
+            raise ValueError(f"The final outcome {name} has the same name as a group of the report. "
+                             "Check that the old copy is given first, or rename this outcome in the files")
+
+
 # change rate of every column in every group, used for files and for databases
 def build_report(rows, columns, final=None, running=None):
     if not rows:
@@ -36,7 +45,12 @@ def build_report(rows, columns, final=None, running=None):
     check_outcomes(final, "new_outcome", rows)
     check_outcomes(running, "old_outcome", rows)
 
+    # same copy twice
+    if all(row["old_outcome"] == row["new_outcome"] for row in rows):
+        raise ValueError("No row received a final outcome between the two copies")
+
     final = final or find_final_outcomes(rows)
+    check_group_names(final)
     groups = build_groups(rows, final, running, len(columns))
     final = [outcome for outcome in final if groups[outcome]["n_rows"] > 0]
     if not final:
@@ -77,17 +91,19 @@ def create_new_outcomes(con, key, outcome, final, running):
 # three most common changes of a column as [old, new]
 def get_examples(con, column):
     value = quote_column(column)
+    changed = f"count(*) filter (where old_copy.{value} is distinct from new_copy.{value})"
+
+    # every name with its table, a column of the files can be called old_row as well
     pairs = con.execute(f"""
-        select old_file.{value}, new_file.{value},
-               count(*) filter (where old_copy.{value} is distinct from new_copy.{value}) as n_changed
+        select old_file.{value}, new_file.{value}, {changed}
         from new_outcomes
-        join old_copy on old_copy.row_in_file = old_row
-        join new_copy on new_copy.row_in_file = new_row
-        join old_file on old_file.rowid = old_row
-        join new_file on new_file.rowid = new_row
+        join old_copy on old_copy.row_in_file = new_outcomes.old_row
+        join new_copy on new_copy.row_in_file = new_outcomes.new_row
+        join old_file on old_file.row_in_file = new_outcomes.old_row
+        join new_file on new_file.row_in_file = new_outcomes.new_row
         group by 1, 2
-        having n_changed > 0
-        order by n_changed desc, 1, 2
+        having {changed} > 0
+        order by 3 desc, 1, 2
         limit 3
     """).fetchall()
     return [[old, new] for old, new, _ in pairs]
@@ -96,6 +112,7 @@ def get_examples(con, column):
 # renamed maps the column names of the old copy to the names of the new copy
 # returns the report and the loaded copies, which effect.py and training_table.py use
 def compare_files(old_path, new_path, key, outcome, final=None, running=None, renamed=None):
+    old_path, new_path = str(old_path), str(new_path)   # pathlib objects
     con = duckdb.connect(config={"memory_limit": "4GB"})
 
     # the progress bar leaves black lines in Colab
@@ -103,7 +120,7 @@ def compare_files(old_path, new_path, key, outcome, final=None, running=None, re
     if progress_bar:
         con.execute("set enable_progress_bar = false")
 
-    columns, kinds, info = prepare_copies(con, old_path, new_path, key, outcome, renamed or {})
+    key, outcome, columns, kinds, info = prepare_copies(con, old_path, new_path, key, outcome, renamed or {})
     columns = [column for column in columns if column not in key + [outcome]]
 
     # comparison
@@ -118,5 +135,5 @@ def compare_files(old_path, new_path, key, outcome, final=None, running=None, re
         if result["verdict"] in LATE_VERDICTS:
             result["examples"] = get_examples(con, result["column"])
 
-    copies = {"con": con, "columns": columns, "kinds": kinds}
+    copies = {"con": con, "columns": columns, "kinds": kinds, "outcome": outcome}
     return report, copies

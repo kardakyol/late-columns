@@ -47,7 +47,7 @@ def run_comparison(old_path, new_path, key, outcome, good, bad):
     if "copies" in last:
         last["copies"]["con"].close()
     report, copies = compare_files(old_path, new_path, key, outcome, final=good + bad)
-    last.update(report=report, copies=copies, outcome=outcome, good=good, bad=bad)
+    last.update(report=report, copies=copies, good=good, bad=bad)
     return json.dumps(report, default=str)
 
 
@@ -58,4 +58,4 @@ def run_model():
 
 
 def save_table(path):
-    return save_training_table(last["copies"], last["outcome"], path)
+    return save_training_table(last["copies"], path)
