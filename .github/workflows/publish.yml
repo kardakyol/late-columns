@@ -1,0 +1,48 @@
+name: publish
+
+# uploads the package to PyPI, started by hand in the Actions tab
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # PyPI shows the README without the repository, so its links and images need the full address
+      - run: |
+          sed -i -E 's#\]\((images/[^)]*)\)#](https://raw.githubusercontent.com/kardakyol/late-columns/main/\1)#g' README.md
+          sed -i -E 's#\]\(((METHOD|RESULTS|DATASETS)\.md[^)]*)\)#](https://github.com/kardakyol/late-columns/blob/main/\1)#g' README.md
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      # the installed package runs outside the repository
+      - run: |
+          pip install dist/*.whl
+          cd "$RUNNER_TEMP" && late-columns --help
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  # only this job can ask PyPI for a token (trusted publishing), the build above runs without it
+  upload:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/late-columns
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
