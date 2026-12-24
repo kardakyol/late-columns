@@ -124,6 +124,9 @@ def format_report(report):
         text.append("\nNew value depends on the outcome (changed in all groups or only in the new copy, check these "
                     "by hand)\n")
         text.append(format_new_values(report["new_values"]))
+    elif "new_values" not in report and (always or report["only_in_new_copy"]):   # tables of a database
+        text.append("\nThe new values of the columns that changed in all groups or are only in the new copy were not "
+                    "compared. This is done for files only.")
 
     # remaining columns and skipped rows
     text.append("")

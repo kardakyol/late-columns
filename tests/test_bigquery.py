@@ -64,6 +64,10 @@ def test_late_columns(client):
     assert report["not_compared"] == ["payments"]
     assert "payments" in format_report(report)
 
+    # the bank changes in all groups, its new values are only compared for files
+    assert "new_values" not in report
+    assert "were not compared" in format_report(report)
+
 
 def test_training_table(client):
     save_training_table(client, OLD, NEW, KEY, "status", ["failed", "paid"], TRAINING)

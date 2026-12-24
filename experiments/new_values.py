@@ -7,7 +7,7 @@ import os
 
 from experiments.common import compare_dataset, load_datasets, save_json
 from experiments.evaluate_labels import load_labels
-from late_columns.compare import check_new_values, count_new_value
+from late_columns.compare import check_new_values, count_comparisons, count_new_value
 from late_columns.verdict import MIN_ROWS, compute_z, new_value_differs
 
 N_PLACEBO_RUNS = 20
@@ -22,7 +22,7 @@ def get_always(report):
 
 # a random part of the rows that are still open gets the outcome "placebo"
 # these rows have no outcome, so every column that is found is a false alarm
-def run_placebo(con, report, z, n_runs):
+def run_placebo(con, report, n_runs):
     n_open = con.execute("select count(*) from open_rows where not is_final").fetchone()[0]
     n_new = con.execute("select count(*) from open_rows where is_final").fetchone()[0]
     n_placebo = min(n_new, n_open // 2)
@@ -41,7 +41,7 @@ def run_placebo(con, report, z, n_runs):
             from (select *, row_number() over (order by draw) as number
                   from (select *, random() as draw from all_open_rows where not is_final))
         """, [n_placebo, n_placebo])
-        columns = [value["column"] for value in check_new_values(con, placebo_report, z)]
+        columns = [value["column"] for value in check_new_values(con, placebo_report)]
         found += columns
         runs_with_a_column += len(columns) > 0
     con.execute("create or replace table open_rows as select * from all_open_rows")
@@ -51,7 +51,8 @@ def run_placebo(con, report, z, n_runs):
 
 # a new column gets the value "seen" in a part of the rows with one outcome and in a part of the other open rows
 # returns for every share and outcome if the check lists the column
-def run_planted(con, report, z):
+def run_planted(con, report):
+    z = compute_z(count_comparisons({**report, "only_in_new_copy": report["only_in_new_copy"] + ["planted"]}))
     con.execute("alter table new_file add column planted varchar")
     results = []
     for share, other_share in PLANTED_SHARES:
@@ -92,15 +93,14 @@ def main():
         always = [result["column"] for result in get_always(report)]
         checked = always + report["only_in_new_copy"]
         found = [{**value, "label": labels.get(value["column"])} for value in report["new_values"]]
-        z = compute_z(len(copies["columns"]) * len(report["final_outcomes"]))
         results[name] = {
             "n_always": len(always),
             "n_only_in_new_copy": len(report["only_in_new_copy"]),
             "labelled_late": [column for column in checked if labels.get(column) == "yes"],
             "labelled_not_late": [column for column in checked if labels.get(column) == "no"],
             "found": found,
-            "planted": run_planted(copies["con"], report, z),
-            "placebo": run_placebo(copies["con"], report, z, args.n_placebo_runs),
+            "planted": run_planted(copies["con"], report),
+            "placebo": run_placebo(copies["con"], report, args.n_placebo_runs),
         }
         copies["con"].close()
 

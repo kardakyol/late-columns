@@ -192,11 +192,19 @@ def get_difference(value):
     return value["share"] - value["other_share"]
 
 
+# two comparisons for every column of the new copy and every final outcome
+# the interval of the new values is then at least as wide as the interval of the changes
+def count_comparisons(report):
+    n_columns = len(report["columns"]) + len(report["only_in_new_copy"])
+    return 2 * n_columns * len(report["final_outcomes"])
+
+
 # the number of changes says nothing about a column that changed in all groups or is only in the new copy
 # such a column is listed if the same old value became another new value in the rows with an outcome,
 # or if its empty cells were filled there
-def check_new_values(con, report, z):
+def check_new_values(con, report):
     always = [result["column"] for result in report["columns"] if result["verdict"] == "always"]
+    z = compute_z(count_comparisons(report))
     found = []
     for column in always + report["only_in_new_copy"]:
         values = []
@@ -240,7 +248,7 @@ def compare_files(old_path, new_path, key, outcome, final=None, running=None, re
     for result in report["columns"]:
         if result["verdict"] in LATE_VERDICTS:
             result["examples"] = get_examples(con, result["column"])
-    report["new_values"] = check_new_values(con, report, compute_z(len(columns) * len(report["final_outcomes"])))
+    report["new_values"] = check_new_values(con, report)
 
     copies = {"con": con, "columns": columns, "kinds": kinds, "outcome": outcome}
     return report, copies

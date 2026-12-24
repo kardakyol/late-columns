@@ -7,7 +7,7 @@ import shutil
 import pandas as pd
 import pytest
 
-from late_columns.compare import compare_files
+from late_columns.compare import compare_files, count_comparisons
 from late_columns.report import format_report
 from late_columns.verdict import LATE_VERDICTS
 from synthetic_loans import N_LOANS, make_new_row, make_old_row, make_rows, write_copies, write_csv
@@ -88,6 +88,9 @@ def test_new_values_of_a_new_column(tmp_path):
     text = format_report(report)
     assert "empty -> collections in 100% of the rows with failed, in 0% of the other rows" in text
     assert "empty -> any value in 100% of the rows with paid, in 0% of the other rows" in text
+
+    # two comparisons for seven shared and four new columns and two outcomes
+    assert count_comparisons(report) == 44
 
 
 # line above the header, latin-1 and a broken line
