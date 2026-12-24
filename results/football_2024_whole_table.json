@@ -1,0 +1,86 @@
+{
+  "n_closed": 2280,
+  "n_new_outcomes": 380,
+  "n_bad": 225,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "deadline_time",
+        "deadline_time_formatted",
+        "event",
+        "event_day",
+        "finished",
+        "finished_provisional",
+        "kickoff_time",
+        "kickoff_time_formatted",
+        "minutes",
+        "started",
+        "stats",
+        "team_a_score",
+        "team_h_score"
+      ],
+      "paper": [
+        0.701,
+        0.683,
+        0.72
+      ],
+      "new_values": [
+        0.696,
+        0.644,
+        0.743
+      ],
+      "old_values": [
+        0.655,
+        0.594,
+        0.713
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "finished",
+        "finished_provisional",
+        "minutes",
+        "started",
+        "stats",
+        "team_a_score",
+        "team_h_score",
+        "team_h_difficulty",
+        "team_a_difficulty",
+        "kickoff_time"
+      ],
+      "paper": [
+        0.62,
+        0.598,
+        0.638
+      ],
+      "new_values": [
+        0.592,
+        0.534,
+        0.653
+      ],
+      "old_values": [
+        0.591,
+        0.533,
+        0.652
+      ]
+    }
+  }
+}

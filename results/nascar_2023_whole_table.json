@@ -1,0 +1,99 @@
+{
+  "n_closed": 585,
+  "n_new_outcomes": 93,
+  "n_bad": 28,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        0.909,
+        0.883,
+        0.934
+      ],
+      "new_values": [
+        0.935,
+        0.874,
+        0.979
+      ],
+      "old_values": [
+        0.592,
+        0.472,
+        0.7
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "race_date",
+        "tunein_date",
+        "actual_distance",
+        "actual_laps",
+        "number_of_cars_in_field",
+        "pole_winner_driver_id",
+        "pole_winner_speed",
+        "number_of_lead_changes",
+        "number_of_leaders",
+        "number_of_cautions",
+        "number_of_caution_laps",
+        "average_speed",
+        "total_race_time",
+        "margin_of_victory",
+        "attendance",
+        "inspection_complete",
+        "winner_driver_id",
+        "pole_winner_laptime"
+      ],
+      "paper": [
+        0.69,
+        0.641,
+        0.738
+      ],
+      "new_values": [
+        0.695,
+        0.567,
+        0.803
+      ],
+      "old_values": [
+        0.601,
+        0.46,
+        0.707
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "qualifying_date",
+        "actual_distance",
+        "actual_laps",
+        "stage_3_laps",
+        "pole_winner_driver_id",
+        "pole_winner_speed",
+        "number_of_lead_changes",
+        "number_of_leaders",
+        "number_of_cautions",
+        "number_of_caution_laps",
+        "average_speed",
+        "total_race_time",
+        "margin_of_victory",
+        "winner_driver_id",
+        "race_name",
+        "number_of_cars_in_field",
+        "tunein_date",
+        "race_date"
+      ],
+      "paper": [
+        0.58,
+        0.535,
+        0.625
+      ],
+      "new_values": [
+        0.603,
+        0.473,
+        0.728
+      ],
+      "old_values": [
+        0.606,
+        0.473,
+        0.727
+      ]
+    }
+  }
+}

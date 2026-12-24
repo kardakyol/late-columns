@@ -7,7 +7,7 @@ import os
 
 import pandas as pd
 
-from experiments.common import save_json
+from experiments.common import load_json, save_json
 from experiments.download import download_file
 
 GITHUB = "https://raw.githubusercontent.com"
@@ -30,6 +30,14 @@ NAMES = {
                                "TermInMonths", "LoanStatus"],
 }
 KEY = ["approvaldate", "grossapproval", "sbaguaranteedapproval", "borrstate", "naicscode"]
+
+# counts of the two whole official files of 30 June 2026, published by another project
+# record, the file of this project, and the first approval year of the official file
+AEGIS = f"{GITHUB}/KorayAydin3k/AEGIS/547ca8f9dd2ac3bdd1a46239157274b77ab99324/benchmarks/sba_term_attempt_records"
+RECORDS = [
+    (f"{AEGIS}/P1-1.end.json", "sba_2026.parquet", 2010),
+    (f"{AEGIS}/P2-1.end.json", "sba_2026_panel.parquet", 2020),
+]
 
 
 # same names and types in every file, loans that share their key are left out
@@ -60,6 +68,40 @@ def compare_terms(official, loans):
 def count_unusual_terms(official, status):
     terms = official.loc[official["loanstatus"] == status, "terminmonths"]
     return {"n_loans": len(terms), "n_unusual": int((terms % 12 != 0).sum())}
+
+
+# loans and unusual terms of every status in a whole official file, some counts are not published
+def load_published_counts(path):
+    record = load_json(path)["publication"]
+    counts = {}
+    for status, shares in record["tier_2"]["earlier"]["term_shares"]["LoanStatus"].items():
+        n_unusual = shares["not a multiple of 12"]["count"]
+        counts[status] = {"n_loans": shares["rows"], "n_unusual": n_unusual if isinstance(n_unusual, int) else None}
+    return record["earlier"]["file"], counts
+
+
+# the same counts in a file of this project
+def count_terms(loans, first_year):
+    loans = loans[loans["ApprovalFY"] >= first_year]
+    status = loans["LoanStatus"].replace("P I F", "PIF")
+    is_unusual = loans["TermInMonths"].notna() & (loans["TermInMonths"] % 12 != 0)
+    counts = {}
+    for name in sorted(status.unique()):
+        counts[name] = {"n_loans": int((status == name).sum()), "n_unusual": int((is_unusual & (status == name)).sum())}
+    return counts
+
+
+# published counts next to the counts of this project, and how many of them are equal
+def compare_counts(official, here):
+    n_compared, n_same = 0, 0
+    for status in here:
+        for name in ["n_loans", "n_unusual"]:
+            if official[status][name] is not None:
+                n_compared = n_compared + 1
+                n_same = n_same + (official[status][name] == here[status][name])
+        print(f"  {status}: official {official[status]['n_loans']:,} loans, {official[status]['n_unusual']} unusual terms, "
+              f"here {here[status]['n_loans']:,} and {here[status]['n_unusual']:,}")
+    return n_compared, n_same
 
 
 def parse_args():
@@ -93,7 +135,22 @@ def main():
     terms = {status: count_unusual_terms(official, status) for status in ["CHGOFF", "PIF"]}
     for status, counts in terms.items():
         print(f"{status}: {counts['n_unusual']} of {counts['n_loans']} terms are not a number of full years")
-    save_json({"extracts": results, "terms": terms}, os.path.join(args.out_dir, "sba_official_files.json"))
+
+    # counts of the whole official files
+    published = []
+    for url, file, first_year in RECORDS:
+        path = os.path.join(args.data_dir, "sba_official", os.path.basename(url))
+        download_file(url, path)
+        official_file, official = load_published_counts(path)
+        loans = pd.read_parquet(os.path.join(args.data_dir, file), columns=["ApprovalFY", "TermInMonths", "LoanStatus"])
+        here = count_terms(loans, first_year)
+        print(f"{official_file} and {file}")
+        n_compared, n_same = compare_counts(official, here)
+        print(f"  {n_same} of {n_compared} counts are equal")
+        published.append({"official_file": official_file, "file": file, "official": official, "here": here,
+                          "n_compared": n_compared, "n_same": n_same})
+    save_json({"extracts": results, "terms": terms, "published_counts": published},
+              os.path.join(args.out_dir, "sba_official_files.json"))
 
 
 if __name__ == "__main__":

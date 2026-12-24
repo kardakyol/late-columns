@@ -7,9 +7,11 @@ import numpy as np
 
 from experiments.common import load_datasets, load_json
 from late_columns.report import says_more
+from late_columns.verdict import LATE_VERDICTS
 
 EXCLUDED = ["none", "targetleak", "open_rows", "late_columns"]
 LLM_MODELS = ["ministral-3-3b", "ministral-3-8b", "gpt-oss-20b"]
+MIN_CHANGED_CELLS = 50   # columns of the power plants with fewer changed cells are not printed
 
 
 def load_results(out_dir, name):
@@ -31,18 +33,22 @@ def print_header(names):
 # late columns found
 def print_label_table(datasets, out_dir):
     print_header(["Dataset", "Old copy", "New copy", "Late columns found", "False alarms"])
-    total = {"found": 0, "missed": 0, "false_alarms": 0, "clean": 0}
+    keys = ["found", "missed", "false_alarms", "clean"]
+    totals = {"All pairs": dict.fromkeys(keys, 0), "First runs of the current method": dict.fromkeys(keys, 0)}
     for name, dataset in datasets.items():
         counts = load_results(out_dir, f"{name}_labels.json")
         if counts is None:
             continue
-        n = {key: len(counts[key]) for key in total}
-        for key in total:
-            total[key] += n[key]
+        n = {key: len(counts[key]) for key in keys}
+        for title, total in totals.items():
+            if title == "All pairs" or dataset.get("first_run"):
+                for key in keys:
+                    total[key] += n[key]
         print(f"| {dataset['title']} | {dataset['old']['date']} | {dataset['new']['date']} | "
               f"{n['found']} of {n['found'] + n['missed']} | {n['false_alarms']} of {n['false_alarms'] + n['clean']} |")
-    print(f"| All pairs | | | {total['found']} of {total['found'] + total['missed']} | "
-          f"{total['false_alarms']} of {total['false_alarms'] + total['clean']} |")
+    for title, total in totals.items():
+        print(f"| {title} | | | {total['found']} of {total['found'] + total['missed']} | "
+              f"{total['false_alarms']} of {total['false_alarms'] + total['clean']} |")
 
 
 # AUC on the new values / on the old values
@@ -56,6 +62,24 @@ def print_effect_table(datasets, out_dir):
         cells = [format_scores(results["excluded"][key]) for key in EXCLUDED]
         cells.append(f"{results['old_values'][0]:.2f}")
         print(f"| {dataset['title']} | {results['n_rows']:,} | {' | '.join(cells)} |")
+
+
+# a model of the whole table, AUC of a random split / of the new outcomes with new values / with old values
+def print_whole_table(datasets, out_dir):
+    print_header(["Dataset", "Rows closed before", "New outcomes", "All columns", "Without the columns labelled late",
+                  "Without late columns"])
+    for name, dataset in datasets.items():
+        results = load_results(out_dir, f"{name}_whole_table.json")
+        if results is None:
+            continue
+        cells = []
+        for key in ["none", "labelled_late", "late_columns"]:
+            scores = results["excluded"].get(key)   # tables without labels have two of the three
+            if scores is None:
+                cells.append("")
+            else:
+                cells.append(f"{scores['paper'][0]:.2f} / {scores['new_values'][0]:.2f} / {scores['old_values'][0]:.2f}")
+        print(f"| {dataset['title']} | {results['n_closed']:,} | {results['n_new_outcomes']:,} | {' | '.join(cells)} |")
 
 
 # models with one changed column, AUC with its old value / with its new value
@@ -132,6 +156,46 @@ def print_next_year_summary(pairs):
         print(f"| {title} | {promised.mean():.3f} | {real.mean():.3f} | {np.abs(promised - real).mean():.3f} |")
 
 
+# when the changed cells of the built generators got their new value, both pairs together
+def print_generator_moments(out_dir):
+    results = load_results(out_dir, "generators_moments.json")
+    print_header(["Column", "Changed cells", "Before the first report as running", "In that report", "After it"])
+    counts = {}
+    for pair in results["pairs"]:
+        for column, moments in pair["moments"].items():
+            total = counts.setdefault(column, {"changed": 0, "before": 0, "same_report": 0, "after": 0})
+            total["changed"] += moments["changed"]
+            for moment in ["before", "same_report", "after"]:
+                total[moment] += moments[moment] * moments["changed"]
+    for column in sorted(counts, key=lambda column: -counts[column]["changed"]):
+        total = counts[column]
+        if total["changed"] >= MIN_CHANGED_CELLS:
+            shares = [f"{100 * total[moment] / total['changed']:.0f}%" for moment in ["before", "same_report", "after"]]
+            print(f"| {column} | {total['changed']:,} | {' | '.join(shares)} |")
+
+
+# the same comparison for every october
+def print_generator_windows(out_dir):
+    windows = load_results(out_dir, "generators_moments.json")["windows"]
+    print_header(["Column", "Late in"])
+    counts = {}
+    for window in windows:
+        for column in window["late"]:
+            counts[column] = counts.get(column, 0) + 1
+    for column in sorted(counts, key=lambda column: (-counts[column], column)):
+        print(f"| {column} | {counts[column]} of {len(windows)} |")
+
+
+# change rates of the late columns of one pair
+def print_change_table(out_dir, name):
+    report = load_results(out_dir, f"{name}.json")
+    groups = report["final_outcomes"] + ["open", "closed before"]
+    print_header(["Late column"] + [f"{group}, {report['n_rows'][group]:,} rows" for group in groups])
+    late = [result for result in report["columns"] if result["verdict"] in LATE_VERDICTS]
+    for result in sorted(late, key=lambda result: -result["changed"][groups[0]]):
+        print(f"| {result['column']} | {' | '.join(f'{100 * result['changed'][group]:.0f}%' for group in groups)} |")
+
+
 # language model alone and with the tool
 def print_llm_table(datasets, out_dir, model):
     print_header(["Dataset", "Found alone", "Found with the tool", "AUC alone", "AUC with the tool"])
@@ -187,6 +251,7 @@ def main():
     print_label_table(datasets, args.out_dir)
     print_effect_table(datasets, args.out_dir)
     print_single_columns_table(datasets, args.out_dir)
+    print_whole_table(datasets, args.out_dir)
 
     # tests without labels
     print_placebo_table(args.out_dir)
@@ -195,6 +260,11 @@ def main():
     with_next_year = [pair for pair in bug_reports if "real" in pair]
     print_next_year_summary(with_next_year)
     print_next_year_table(with_next_year)
+
+    # tables of a single dataset
+    print_generator_moments(args.out_dir)
+    print_generator_windows(args.out_dir)
+    print_change_table(args.out_dir, "vulnerabilities")
 
     # language models
     for model in LLM_MODELS:

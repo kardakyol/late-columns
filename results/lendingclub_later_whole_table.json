@@ -1,0 +1,91 @@
+{
+  "n_closed": 20000,
+  "n_new_outcomes": 4487,
+  "n_bad": 427,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        0.998,
+        0.998,
+        0.999
+      ],
+      "new_values": [
+        0.997,
+        0.994,
+        0.999
+      ],
+      "old_values": [
+        0.668,
+        0.644,
+        0.692
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "pymnt_plan",
+        "zip_code",
+        "out_prncp",
+        "out_prncp_inv",
+        "total_pymnt",
+        "total_pymnt_inv",
+        "total_rec_prncp",
+        "total_rec_int",
+        "total_rec_late_fee",
+        "recoveries",
+        "collection_recovery_fee",
+        "last_pymnt_d",
+        "last_pymnt_amnt",
+        "next_pymnt_d",
+        "last_credit_pull_d"
+      ],
+      "paper": [
+        0.694,
+        0.685,
+        0.703
+      ],
+      "new_values": [
+        0.652,
+        0.621,
+        0.682
+      ],
+      "old_values": [
+        0.651,
+        0.619,
+        0.679
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "out_prncp",
+        "out_prncp_inv",
+        "total_pymnt",
+        "total_pymnt_inv",
+        "total_rec_prncp",
+        "total_rec_int",
+        "next_pymnt_d",
+        "last_pymnt_amnt",
+        "last_credit_pull_d",
+        "last_pymnt_d",
+        "recoveries",
+        "collection_recovery_fee",
+        "total_rec_late_fee"
+      ],
+      "paper": [
+        0.677,
+        0.667,
+        0.687
+      ],
+      "new_values": [
+        0.643,
+        0.615,
+        0.672
+      ],
+      "old_values": [
+        0.641,
+        0.614,
+        0.669
+      ]
+    }
+  }
+}

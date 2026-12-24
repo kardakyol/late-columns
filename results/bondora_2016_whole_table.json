@@ -1,0 +1,155 @@
+{
+  "n_closed": 14064,
+  "n_new_outcomes": 4595,
+  "n_bad": 2840,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "ReportAsOfEOD",
+        "LoanNumber",
+        "ListedOnUTC",
+        "BiddingStartedOn",
+        "BidsPortfolioManager",
+        "BidsApi",
+        "BidsManual",
+        "UserName",
+        "LoanApplicationStartedDate",
+        "LoanDate",
+        "ContractEndDate",
+        "FirstPaymentDate",
+        "MaturityDate_Original",
+        "MaturityDate_Last",
+        "DateOfBirth",
+        "County",
+        "City",
+        "UseOfLoan",
+        "MaritalStatus",
+        "NrOfDependants",
+        "EmploymentStatus",
+        "EmploymentPosition",
+        "WorkExperience",
+        "ActiveScheduleFirstPaymentReached",
+        "PlannedPrincipalTillDate",
+        "PlannedInterestTillDate",
+        "LastPaymentOn",
+        "CurrentDebtDaysPrimary",
+        "DebtOccuredOn",
+        "CurrentDebtDaysSecondary",
+        "DebtOccuredOnForSecondary",
+        "DefaultDate",
+        "PrincipalOverdueBySchedule",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery",
+        "RecoveryStage",
+        "StageActiveSince",
+        "EL_V0",
+        "Rating_V0",
+        "EL_V1",
+        "Rating_V1",
+        "Rating_V2",
+        "Status",
+        "Restructured",
+        "ActiveLateCategory",
+        "WorseLateCategory",
+        "PrincipalPaymentsMade",
+        "InterestAndPenaltyPaymentsMade",
+        "PrincipalWriteOffs",
+        "InterestAndPenaltyWriteOffs",
+        "PrincipalBalance",
+        "InterestAndPenaltyBalance",
+        "PreviousEarlyRepaymentsBefoleLoan",
+        "GracePeriodStart",
+        "GracePeriodEnd"
+      ],
+      "paper": [
+        0.832,
+        0.826,
+        0.839
+      ],
+      "new_values": [
+        0.674,
+        0.658,
+        0.69
+      ],
+      "old_values": [
+        0.665,
+        0.65,
+        0.68
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "DefaultDate",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery",
+        "Status",
+        "ContractEndDate",
+        "CurrentDebtDaysSecondary",
+        "LastPaymentOn",
+        "PrincipalPaymentsMade",
+        "InterestAndPenaltyPaymentsMade",
+        "PrincipalBalance",
+        "InterestAndPenaltyBalance",
+        "CurrentDebtDaysPrimary",
+        "ActiveLateCategory",
+        "PlannedPrincipalTillDate",
+        "PlannedInterestTillDate",
+        "PrincipalOverdueBySchedule",
+        "StageActiveSince",
+        "RecoveryStage",
+        "DebtOccuredOn",
+        "DebtOccuredOnForSecondary",
+        "WorseLateCategory",
+        "ExistingLiabilities",
+        "MaturityDate_Last",
+        "ActiveScheduleFirstPaymentReached",
+        "Restructured",
+        "GracePeriodEnd",
+        "GracePeriodStart",
+        "MonthlyPayment",
+        "InterestAndPenaltyWriteOffs"
+      ],
+      "paper": [
+        0.846,
+        0.841,
+        0.852
+      ],
+      "new_values": [
+        0.58,
+        0.565,
+        0.598
+      ],
+      "old_values": [
+        0.57,
+        0.554,
+        0.587
+      ]
+    }
+  }
+}

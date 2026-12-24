@@ -1,0 +1,92 @@
+{
+  "n_closed": 20000,
+  "n_new_outcomes": 1992,
+  "n_bad": 683,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "backers_count",
+        "converted_pledged_amount",
+        "disable_communication",
+        "is_in_post_campaign_pledging_phase",
+        "is_starrable",
+        "name",
+        "percent_funded",
+        "pledged",
+        "profile",
+        "spotlight",
+        "staff_pick",
+        "state_changed_at",
+        "usd_pledged"
+      ],
+      "paper": [
+        0.907,
+        0.903,
+        0.911
+      ],
+      "new_values": [
+        0.957,
+        0.949,
+        0.964
+      ],
+      "old_values": [
+        0.728,
+        0.706,
+        0.755
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "is_starrable",
+        "name",
+        "spotlight",
+        "state_changed_at",
+        "converted_pledged_amount",
+        "percent_funded",
+        "pledged",
+        "usd_pledged",
+        "backers_count",
+        "source_url",
+        "usd_exchange_rate",
+        "is_in_post_campaign_pledging_phase",
+        "profile",
+        "photo",
+        "blurb",
+        "staff_pick"
+      ],
+      "paper": [
+        0.88,
+        0.876,
+        0.884
+      ],
+      "new_values": [
+        0.876,
+        0.861,
+        0.892
+      ],
+      "old_values": [
+        0.863,
+        0.847,
+        0.88
+      ]
+    }
+  }
+}

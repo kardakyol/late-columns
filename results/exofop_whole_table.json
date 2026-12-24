@@ -1,0 +1,108 @@
+{
+  "n_closed": 1145,
+  "n_new_outcomes": 908,
+  "n_bad": 441,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.855,
+        0.826,
+        0.876
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "Master",
+        "SG1A",
+        "SG1B",
+        "SG2",
+        "SG3",
+        "SG4",
+        "SG5",
+        "Time Series Observations",
+        "Spectroscopy Observations",
+        "Imaging Observations",
+        "Date TOI Updated (UTC)",
+        "Date Modified",
+        "Comments"
+      ],
+      "paper": [
+        0.996,
+        0.994,
+        0.997
+      ],
+      "new_values": [
+        0.967,
+        0.956,
+        0.977
+      ],
+      "old_values": [
+        0.813,
+        0.788,
+        0.842
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "Master",
+        "SG1A",
+        "SG1B",
+        "SG3",
+        "SG5",
+        "TSM",
+        "TESS Disposition",
+        "Source",
+        "Epoch (BJD) err",
+        "Period (days)",
+        "Period (days) err",
+        "Duration (hours)",
+        "Duration (hours) err",
+        "Depth (mmag)",
+        "Depth (mmag) err",
+        "Depth (ppm)",
+        "Depth (ppm) err",
+        "Planet Radius (R_Earth)",
+        "Planet Radius (R_Earth) err",
+        "Planet Insolation (Earth Flux)",
+        "Planet Equil Temp (K)",
+        "Planet SNR",
+        "Sectors",
+        "Date TOI Updated (UTC)",
+        "Comments",
+        "SG2",
+        "SG4",
+        "Time Series Observations",
+        "Spectroscopy Observations",
+        "Stellar Radius (R_Sun) err",
+        "Imaging Observations",
+        "Stellar log(g) (cm/s^2) err"
+      ],
+      "paper": [
+        0.909,
+        0.897,
+        0.922
+      ],
+      "new_values": [
+        0.752,
+        0.72,
+        0.782
+      ],
+      "old_values": [
+        0.767,
+        0.739,
+        0.797
+      ]
+    }
+  }
+}

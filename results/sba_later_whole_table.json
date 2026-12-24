@@ -1,0 +1,46 @@
+{
+  "n_closed": 20000,
+  "n_new_outcomes": 39982,
+  "n_bad": 4870,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        0.999,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        0.999,
+        1.0
+      ],
+      "old_values": [
+        0.446,
+        0.442,
+        0.45
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "GrossChargeOffAmount",
+        "TermInMonths"
+      ],
+      "paper": [
+        0.797,
+        0.792,
+        0.803
+      ],
+      "new_values": [
+        0.71,
+        0.703,
+        0.718
+      ],
+      "old_values": [
+        0.693,
+        0.685,
+        0.7
+      ]
+    }
+  }
+}

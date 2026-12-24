@@ -1,0 +1,50 @@
+{
+  "n_closed": 20000,
+  "n_new_outcomes": 1732,
+  "n_bad": 406,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.499,
+        0.497,
+        0.503
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "ChargeOffDate",
+        "GrossChargeOffAmount",
+        "FirstDisbursementDate",
+        "TermInMonths",
+        "BorrZip",
+        "BorrCity"
+      ],
+      "paper": [
+        0.697,
+        0.69,
+        0.707
+      ],
+      "new_values": [
+        0.648,
+        0.618,
+        0.677
+      ],
+      "old_values": [
+        0.633,
+        0.603,
+        0.662
+      ]
+    }
+  }
+}

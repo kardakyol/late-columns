@@ -1,0 +1,113 @@
+{
+  "n_closed": 6692,
+  "n_new_outcomes": 272,
+  "n_bad": 127,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "gameday",
+        "weekday",
+        "gametime",
+        "away_score",
+        "home_score",
+        "result",
+        "total",
+        "overtime",
+        "away_rest",
+        "home_rest",
+        "away_moneyline",
+        "home_moneyline",
+        "spread_line",
+        "away_spread_odds",
+        "home_spread_odds",
+        "total_line",
+        "under_odds",
+        "over_odds",
+        "roof",
+        "temp",
+        "wind",
+        "away_qb_id",
+        "home_qb_id",
+        "away_qb_name",
+        "home_qb_name",
+        "away_coach",
+        "home_coach",
+        "referee"
+      ],
+      "paper": [
+        0.629,
+        0.615,
+        0.642
+      ],
+      "new_values": [
+        0.576,
+        0.502,
+        0.638
+      ],
+      "old_values": [
+        0.586,
+        0.509,
+        0.649
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "away_score",
+        "home_score",
+        "result",
+        "total",
+        "overtime",
+        "away_moneyline",
+        "home_moneyline",
+        "referee",
+        "away_spread_odds",
+        "home_spread_odds",
+        "total_line",
+        "spread_line",
+        "under_odds",
+        "over_odds",
+        "away_qb_id",
+        "away_qb_name",
+        "home_qb_id",
+        "home_qb_name",
+        "temp",
+        "wind",
+        "gametime",
+        "home_rest"
+      ],
+      "paper": [
+        0.637,
+        0.622,
+        0.649
+      ],
+      "new_values": [
+        0.636,
+        0.578,
+        0.698
+      ],
+      "old_values": [
+        0.644,
+        0.585,
+        0.705
+      ]
+    }
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "pairs": [
+    {
+      "old": "2018-10-01",
+      "new": "2021-10-01",
+      "n_built": 550,
+      "moments": {
+        "plant_name_eia": {
+          "changed": 48,
+          "before": 0.2708,
+          "same_report": 0.125,
+          "after": 0.6042
+        },
+        "utility_id_eia": {
+          "changed": 119,
+          "before": 0.3445,
+          "same_report": 0.084,
+          "after": 0.5714
+        },
+        "utility_name_eia": {
+          "changed": 144,
+          "before": 0.2917,
+          "same_report": 0.0903,
+          "after": 0.6181
+        },
+        "balancing_authority_code_eia": {
+          "changed": 147,
+          "before": 0.6939,
+          "same_report": 0.1769,
+          "after": 0.1293
+        },
+        "capacity_mw": {
+          "changed": 90,
+          "before": 0.4333,
+          "same_report": 0.1667,
+          "after": 0.4
+        },
+        "county": {
+          "changed": 6,
+          "before": 0.6667,
+          "same_report": 0.1667,
+          "after": 0.1667
+        },
+        "current_planned_generator_operating_date": {
+          "changed": 550,
+          "before": 0.0,
+          "same_report": 1.0,
+          "after": 0.0
+        },
+        "energy_source_code_1": {
+          "changed": 1,
+          "before": 0.0,
+          "same_report": 0.0,
+          "after": 1.0
+        },
+        "fuel_type_code_pudl": {
+          "changed": 1,
+          "before": 0.0,
+          "same_report": 0.0,
+          "after": 1.0
+        },
+        "generator_operating_date": {
+          "changed": 550,
+          "before": 0.0,
+          "same_report": 0.9764,
+          "after": 0.0236
+        },
+        "latitude": {
+          "changed": 29,
+          "before": 0.4828,
+          "same_report": 0.1034,
+          "after": 0.4138
+        },
+        "longitude": {
+          "changed": 37,
+          "before": 0.5405,
+          "same_report": 0.1351,
+          "after": 0.3243
+        },
+        "operational_status_code": {
+          "changed": 550,
+          "before": 0.0,
+          "same_report": 1.0,
+          "after": 0.0
+        },
+        "planned_generator_retirement_date": {
+          "changed": 10,
+          "before": 0.0,
+          "same_report": 0.1,
+          "after": 0.9
+        },
+        "prime_mover_code": {
+          "changed": 6,
+          "before": 0.6667,
+          "same_report": 0.1667,
+          "after": 0.1667
+        },
+        "sector_id_eia": {
+          "changed": 5,
+          "before": 0.4,
+          "same_report": 0.0,
+          "after": 0.6
+        },
+        "summer_capacity_mw": {
+          "changed": 125,
+          "before": 0.312,
+          "same_report": 0.112,
+          "after": 0.576
+        },
+        "technology_description": {
+          "changed": 1,
+          "before": 0.0,
+          "same_report": 0.0,
+          "after": 1.0
+        },
+        "winter_capacity_mw": {
+          "changed": 128,
+          "before": 0.3516,
+          "same_report": 0.125,
+          "after": 0.5234
+        }
+      }
+    },
+    {
+      "old": "2023-10-01",
+      "new": "2026-10-01",
+      "n_built": 915,
+      "moments": {
+        "plant_name_eia": {
+          "changed": 102,
+          "before": 0.3235,
+          "same_report": 0.1373,
+          "after": 0.5392
+        },
+        "utility_id_eia": {
+          "changed": 137,
+          "before": 0.438,
+          "same_report": 0.0511,
+          "after": 0.5109
+        },
+        "utility_name_eia": {
+          "changed": 157,
+          "before": 0.4076,
+          "same_report": 0.0573,
+          "after": 0.535
+        },
+        "balancing_authority_code_eia": {
+          "changed": 8,
+          "before": 1.0,
+          "same_report": 0.0,
+          "after": 0.0
+        },
+        "capacity_mw": {
+          "changed": 113,
+          "before": 0.5752,
+          "same_report": 0.1504,
+          "after": 0.2743
+        },
+        "county": {
+          "changed": 12,
+          "before": 0.6667,
+          "same_report": 0.0,
+          "after": 0.3333
+        },
+        "current_planned_generator_operating_date": {
+          "changed": 915,
+          "before": 0.0,
+          "same_report": 0.9989,
+          "after": 0.0011
+        },
+        "energy_source_code_1": {
+          "changed": 4,
+          "before": 0.5,
+          "same_report": 0.0,
+          "after": 0.5
+        },
+        "energy_storage_capacity_mwh": {
+          "changed": 204,
+          "before": 0.0,
+          "same_report": 0.7598,
+          "after": 0.2402
+        },
+        "fuel_type_code_pudl": {
+          "changed": 4,
+          "before": 0.5,
+          "same_report": 0.0,
+          "after": 0.5
+        },
+        "generator_operating_date": {
+          "changed": 915,
+          "before": 0.0,
+          "same_report": 0.9781,
+          "after": 0.0219
+        },
+        "latitude": {
+          "changed": 23,
+          "before": 0.3913,
+          "same_report": 0.0435,
+          "after": 0.5652
+        },
+        "longitude": {
+          "changed": 24,
+          "before": 0.375,
+          "same_report": 0.0417,
+          "after": 0.5833
+        },
+        "net_capacity_mwdc": {
+          "changed": 509,
+          "before": 0.0,
+          "same_report": 0.0864,
+          "after": 0.9136
+        },
+        "operational_status_code": {
+          "changed": 915,
+          "before": 0.0,
+          "same_report": 0.9945,
+          "after": 0.0055
+        },
+        "planned_generator_retirement_date": {
+          "changed": 4,
+          "before": 0.0,
+          "same_report": 0.5,
+          "after": 0.5
+        },
+        "prime_mover_code": {
+          "changed": 5,
+          "before": 0.4,
+          "same_report": 0.4,
+          "after": 0.2
+        },
+        "sector_id_eia": {
+          "changed": 23,
+          "before": 0.1739,
+          "same_report": 0.087,
+          "after": 0.7391
+        },
+        "summer_capacity_mw": {
+          "changed": 124,
+          "before": 0.5645,
+          "same_report": 0.0726,
+          "after": 0.3629
+        },
+        "technology_description": {
+          "changed": 3,
+          "before": 0.6667,
+          "same_report": 0.0,
+          "after": 0.3333
+        },
+        "winter_capacity_mw": {
+          "changed": 135,
+          "before": 0.5259,
+          "same_report": 0.0519,
+          "after": 0.4222
+        }
+      }
+    }
+  ],
+  "windows": [
+    {
+      "old": "2015-10-01",
+      "new": "2018-10-01",
+      "n_rows": {
+        "existing": 605,
+        "open": 231,
+        "closed before": 18900
+      },
+      "late": [
+        "utility_id_eia",
+        "utility_name_eia",
+        "current_planned_generator_operating_date",
+        "generator_operating_date",
+        "operational_status_code",
+        "prime_mover_code"
+      ]
+    },
+    {
+      "old": "2016-10-01",
+      "new": "2019-10-01",
+      "n_rows": {
+        "existing": 508,
+        "open": 242,
+        "closed before": 19298
+      },
+      "late": [
+        "utility_id_eia",
+        "utility_name_eia",
+        "balancing_authority_code_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "generator_operating_date",
+        "operational_status_code"
+      ]
+    },
+    {
+      "old": "2017-10-01",
+      "new": "2020-10-01",
+      "n_rows": {
+        "existing": 686,
+        "open": 234,
+        "closed before": 20086
+      },
+      "late": [
+        "plant_name_eia",
+        "utility_id_eia",
+        "utility_name_eia",
+        "balancing_authority_code_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "generator_operating_date",
+        "latitude",
+        "longitude",
+        "operational_status_code"
+      ]
+    },
+    {
+      "old": "2018-10-01",
+      "new": "2021-10-01",
+      "n_rows": {
+        "existing": 550,
+        "open": 203,
+        "closed before": 20881
+      },
+      "late": [
+        "plant_name_eia",
+        "utility_id_eia",
+        "balancing_authority_code_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "generator_operating_date",
+        "latitude",
+        "longitude",
+        "operational_status_code"
+      ]
+    },
+    {
+      "old": "2019-10-01",
+      "new": "2022-10-01",
+      "n_rows": {
+        "existing": 727,
+        "open": 370,
+        "closed before": 21571
+      },
+      "late": [
+        "plant_name_eia",
+        "utility_id_eia",
+        "utility_name_eia",
+        "balancing_authority_code_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "energy_storage_capacity_mwh",
+        "generator_operating_date",
+        "latitude",
+        "longitude",
+        "net_capacity_mwdc",
+        "operational_status_code"
+      ]
+    },
+    {
+      "old": "2020-10-01",
+      "new": "2023-10-01",
+      "n_rows": {
+        "existing": 811,
+        "open": 382,
+        "closed before": 22266
+      },
+      "late": [
+        "plant_name_eia",
+        "utility_id_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "energy_storage_capacity_mwh",
+        "generator_operating_date",
+        "latitude",
+        "longitude",
+        "net_capacity_mwdc",
+        "operational_status_code"
+      ]
+    },
+    {
+      "old": "2021-10-01",
+      "new": "2024-10-01",
+      "n_rows": {
+        "existing": 811,
+        "open": 431,
+        "closed before": 23103
+      },
+      "late": [
+        "plant_name_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "energy_storage_capacity_mwh",
+        "generator_operating_date",
+        "latitude",
+        "longitude",
+        "net_capacity_mwdc",
+        "operational_status_code"
+      ]
+    },
+    {
+      "old": "2022-10-01",
+      "new": "2025-10-01",
+      "n_rows": {
+        "existing": 792,
+        "open": 411,
+        "closed before": 23970
+      },
+      "late": [
+        "plant_name_eia",
+        "balancing_authority_code_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "energy_storage_capacity_mwh",
+        "generator_operating_date",
+        "latitude",
+        "longitude",
+        "net_capacity_mwdc",
+        "operational_status_code"
+      ]
+    },
+    {
+      "old": "2023-10-01",
+      "new": "2026-10-01",
+      "n_rows": {
+        "existing": 914,
+        "open": 437,
+        "closed before": 24778
+      },
+      "late": [
+        "plant_name_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "energy_storage_capacity_mwh",
+        "generator_operating_date",
+        "net_capacity_mwdc",
+        "operational_status_code"
+      ]
+    }
+  ]
+}
