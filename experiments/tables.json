@@ -3,64 +3,140 @@
     "title": "SBA 7(a) loans",
     "publisher": "the US Small Business Administration",
     "page": "https://data.sba.gov/dataset/7-a-504-foia",
-    "pairs": ["sba", "sba_later"]
+    "pairs": [
+      "sba",
+      "sba_later"
+    ]
   },
   "lendingclub": {
     "title": "LendingClub, personal loans of 2007 to 2011",
     "publisher": "LendingClub",
-    "pairs": ["lendingclub", "lendingclub_later"]
+    "pairs": [
+      "lendingclub",
+      "lendingclub_later"
+    ]
   },
   "kickstarter": {
     "title": "Kickstarter projects",
     "publisher": "Web Robots",
     "page": "https://webrobots.io/kickstarter-datasets/",
-    "pairs": ["kickstarter_2023", "kickstarter_2025", "kickstarter_2026"]
+    "pairs": [
+      "kickstarter_2023",
+      "kickstarter_2025",
+      "kickstarter_2026"
+    ]
   },
   "tess": {
     "title": "NASA planet candidates, Exoplanet Archive",
     "publisher": "the NASA Exoplanet Archive",
     "page": "https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=TOI",
-    "pairs": ["tess"]
+    "pairs": [
+      "tess"
+    ]
   },
   "exofop": {
     "title": "NASA planet candidates, ExoFOP table",
     "publisher": "ExoFOP-TESS",
     "page": "https://exofop.ipac.caltech.edu/tess/",
-    "pairs": ["exofop"]
+    "pairs": [
+      "exofop"
+    ]
   },
   "trials": {
     "title": "Clinical trials on COVID-19",
     "publisher": "ClinicalTrials.gov",
     "page": "https://clinicaltrials.gov/",
-    "pairs": ["trials"]
+    "pairs": [
+      "trials"
+    ]
   },
   "bondora": {
     "title": "Bondora, P2P loans",
     "publisher": "Bondora",
     "page": "https://goandgrow.eu/en/public-reports/",
-    "pairs": ["bondora_2016", "bondora_2017", "bondora_2018"]
+    "pairs": [
+      "bondora_2016",
+      "bondora_2017",
+      "bondora_2018"
+    ]
   },
   "complaints": {
     "title": "Complaints about banks and lenders, CFPB",
     "publisher": "the Consumer Financial Protection Bureau",
     "page": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
-    "pairs": ["complaints"]
+    "pairs": [
+      "complaints"
+    ]
   },
   "world_bank": {
     "title": "Loans of the World Bank, IBRD",
     "publisher": "the World Bank",
     "page": "https://financesone.worldbank.org/ibrd-statement-of-loans-and-guarantees-latest-available-snapshot/DS00047",
-    "pairs": ["world_bank"]
+    "pairs": [
+      "world_bank"
+    ]
   },
   "crunchbase": {
     "title": "Crunchbase, startups",
     "publisher": "Crunchbase",
-    "pairs": ["crunchbase"]
+    "pairs": [
+      "crunchbase"
+    ]
   },
   "nfl": {
     "title": "NFL games",
     "publisher": "nflverse",
     "page": "https://github.com/nflverse/nfldata",
-    "pairs": ["nfl_2024", "nfl_2025"]
+    "pairs": [
+      "nfl_2024",
+      "nfl_2025"
+    ]
+  },
+  "nascar": {
+    "title": "NASCAR races",
+    "publisher": "armstjc, from the feed of NASCAR",
+    "page": "https://github.com/armstjc/racing-data-repository",
+    "pairs": [
+      "nascar_2023",
+      "nascar_2024",
+      "nascar_2025"
+    ]
+  },
+  "generators": {
+    "title": "Planned power plants in the US",
+    "publisher": "the US Energy Information Administration, as collected by PUDL",
+    "page": "https://www.eia.gov/electricity/data/eia860m/",
+    "pairs": [
+      "generators_2021",
+      "generators_2026"
+    ]
+  },
+  "vulnerabilities": {
+    "title": "Software vulnerabilities of the NVD",
+    "publisher": "the US National Vulnerability Database, as mirrored by Fraunhofer FKIE",
+    "page": "https://github.com/fkie-cad/nvd-json-data-feeds",
+    "pairs": [
+      "vulnerabilities"
+    ]
+  },
+  "football": {
+    "title": "Premier League matches",
+    "publisher": "vaastav, from the feed of Fantasy Premier League",
+    "page": "https://github.com/vaastav/Fantasy-Premier-League",
+    "pairs": [
+      "football_2023",
+      "football_2024",
+      "football_2025",
+      "football_2026"
+    ]
+  },
+  "f1": {
+    "title": "Formula 1 calendar",
+    "publisher": "F1DB",
+    "page": "https://github.com/f1db/f1db",
+    "pairs": [
+      "f1_2025",
+      "f1_2026"
+    ]
   }
 }

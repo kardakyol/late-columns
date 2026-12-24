@@ -1,0 +1,309 @@
+{
+  "n_rows": 93,
+  "n_bad": 28,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        0.662,
+        0.532,
+        0.778
+      ],
+      "test_old": [
+        0.523,
+        0.384,
+        0.65
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "date_scheduled",
+        "race_date",
+        "qualifying_date",
+        "tunein_date",
+        "actual_distance",
+        "number_of_lead_changes",
+        "number_of_leaders",
+        "total_race_time"
+      ],
+      "test_new": [
+        0.648,
+        0.525,
+        0.763
+      ],
+      "test_old": [
+        0.455,
+        0.33,
+        0.577
+      ]
+    },
+    "open_rows": {
+      "columns": [],
+      "test_new": [
+        0.662,
+        0.532,
+        0.778
+      ],
+      "test_old": [
+        0.523,
+        0.384,
+        0.65
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "race_name",
+        "race_date",
+        "qualifying_date",
+        "tunein_date",
+        "actual_distance",
+        "actual_laps",
+        "stage_3_laps",
+        "number_of_cars_in_field",
+        "pole_winner_driver_id",
+        "pole_winner_speed",
+        "number_of_lead_changes",
+        "number_of_leaders",
+        "number_of_cautions",
+        "number_of_caution_laps",
+        "average_speed",
+        "total_race_time",
+        "margin_of_victory",
+        "winner_driver_id"
+      ],
+      "test_new": [
+        0.459,
+        0.332,
+        0.588
+      ],
+      "test_old": [
+        0.473,
+        0.333,
+        0.597
+      ]
+    }
+  },
+  "old_values": [
+    0.478,
+    0.336,
+    0.611
+  ],
+  "single_columns": {
+    "race_name": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.459,
+        0.35,
+        0.584
+      ]
+    },
+    "race_date": {
+      "old": [
+        0.392,
+        0.253,
+        0.518
+      ],
+      "new": [
+        0.392,
+        0.253,
+        0.518
+      ]
+    },
+    "qualifying_date": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.374,
+        0.238,
+        0.503
+      ]
+    },
+    "tunein_date": {
+      "old": [
+        0.392,
+        0.253,
+        0.518
+      ],
+      "new": [
+        0.394,
+        0.255,
+        0.521
+      ]
+    },
+    "actual_distance": {
+      "old": [
+        0.464,
+        0.337,
+        0.6
+      ],
+      "new": [
+        0.645,
+        0.508,
+        0.772
+      ]
+    },
+    "actual_laps": {
+      "old": [
+        0.521,
+        0.371,
+        0.667
+      ],
+      "new": [
+        0.544,
+        0.419,
+        0.68
+      ]
+    },
+    "stage_3_laps": {
+      "old": [
+        0.446,
+        0.319,
+        0.564
+      ],
+      "new": [
+        0.494,
+        0.347,
+        0.62
+      ]
+    },
+    "number_of_cars_in_field": {
+      "old": [
+        0.517,
+        0.376,
+        0.643
+      ],
+      "new": [
+        0.535,
+        0.405,
+        0.662
+      ]
+    },
+    "pole_winner_driver_id": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.486,
+        0.337,
+        0.613
+      ]
+    },
+    "pole_winner_speed": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.563,
+        0.432,
+        0.677
+      ]
+    },
+    "number_of_lead_changes": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.484,
+        0.361,
+        0.608
+      ]
+    },
+    "number_of_leaders": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.293,
+        0.182,
+        0.4
+      ]
+    },
+    "number_of_cautions": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.611,
+        0.473,
+        0.761
+      ]
+    },
+    "number_of_caution_laps": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.502,
+        0.374,
+        0.619
+      ]
+    },
+    "average_speed": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.447,
+        0.324,
+        0.565
+      ]
+    },
+    "total_race_time": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.459,
+        0.35,
+        0.584
+      ]
+    },
+    "margin_of_victory": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.459,
+        0.35,
+        0.584
+      ]
+    },
+    "winner_driver_id": {
+      "old": [
+        0.459,
+        0.35,
+        0.584
+      ],
+      "new": [
+        0.386,
+        0.265,
+        0.523
+      ]
+    }
+  }
+}

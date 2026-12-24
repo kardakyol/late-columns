@@ -1,0 +1,415 @@
+{
+  "rows_in_old_copy": 109356,
+  "rows_in_new_copy": 116697,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "latin_1_copy": null,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [],
+  "rows_in_both": 109356,
+  "final_outcomes": [
+    "yes"
+  ],
+  "no_new_rows": [],
+  "not_final": [],
+  "n_rows": {
+    "yes": 63,
+    "open": 108829,
+    "closed before": 464
+  },
+  "columns": [
+    {
+      "column": "source",
+      "verdict": "stable",
+      "changed": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "published",
+      "verdict": "stable",
+      "changed": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "last_modified",
+      "verdict": "always",
+      "changed": {
+        "yes": 1.0,
+        "open": 0.9926,
+        "closed before": 1.0
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "status",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.5873,
+        "open": 0.3076,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "tags",
+      "verdict": "stable",
+      "changed": {
+        "yes": 0.0,
+        "open": 0.0006,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0002,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "description",
+      "verdict": "always",
+      "changed": {
+        "yes": 0.1111,
+        "open": 0.1026,
+        "closed before": 0.0733
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cvss3_score",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.2222,
+        "open": 0.0241,
+        "closed before": 0.0043
+      },
+      "filled": {
+        "yes": 0.1111,
+        "open": 0.0115,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cvss3_vector",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.2222,
+        "open": 0.0277,
+        "closed before": 0.0065
+      },
+      "filled": {
+        "yes": 0.1111,
+        "open": 0.0115,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cvss3_exploitability",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.1746,
+        "open": 0.0208,
+        "closed before": 0.0022
+      },
+      "filled": {
+        "yes": 0.1111,
+        "open": 0.0115,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cvss3_impact",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.1905,
+        "open": 0.0224,
+        "closed before": 0.0022
+      },
+      "filled": {
+        "yes": 0.1111,
+        "open": 0.0115,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "n_cvss3_scores",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.2063,
+        "open": 0.0392,
+        "closed before": 0.0129
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cvss4_score",
+      "verdict": "always",
+      "changed": {
+        "yes": 0.0159,
+        "open": 0.0286,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0002,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cvss2_score",
+      "verdict": "stable",
+      "changed": {
+        "yes": 0.0,
+        "open": 0.0001,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ssvc_exploitation",
+      "verdict": "always",
+      "changed": {
+        "yes": 1.0,
+        "open": 0.9206,
+        "closed before": 1.0
+      },
+      "filled": {
+        "yes": 1.0,
+        "open": 0.9206,
+        "closed before": 1.0
+      }
+    },
+    {
+      "column": "ssvc_automatable",
+      "verdict": "always",
+      "changed": {
+        "yes": 1.0,
+        "open": 0.9206,
+        "closed before": 1.0
+      },
+      "filled": {
+        "yes": 1.0,
+        "open": 0.9206,
+        "closed before": 1.0
+      }
+    },
+    {
+      "column": "ssvc_technical_impact",
+      "verdict": "always",
+      "changed": {
+        "yes": 1.0,
+        "open": 0.9206,
+        "closed before": 1.0
+      },
+      "filled": {
+        "yes": 1.0,
+        "open": 0.9206,
+        "closed before": 1.0
+      }
+    },
+    {
+      "column": "cwe",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.127,
+        "open": 0.0206,
+        "closed before": 0.0043
+      },
+      "filled": {
+        "yes": 0.0317,
+        "open": 0.0137,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "n_weaknesses",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.1905,
+        "open": 0.0349,
+        "closed before": 0.0431
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "n_products",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.4127,
+        "open": 0.0258,
+        "closed before": 0.0431
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "first_product",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.3333,
+        "open": 0.0299,
+        "closed before": 0.0194
+      },
+      "filled": {
+        "yes": 0.2698,
+        "open": 0.024,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "n_references",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.9841,
+        "open": 0.0495,
+        "closed before": 0.0496
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "n_exploit_references",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.2698,
+        "open": 0.0058,
+        "closed before": 0.0086
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "n_patch_references",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.127,
+        "open": 0.0095,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "n_advisory_references",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 0.6825,
+        "open": 0.0304,
+        "closed before": 0.0366
+      },
+      "filled": {
+        "yes": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cisa_exploit_add",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cisa_action_due",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cisa_required_action",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "cisa_vulnerability_name",
+      "verdict": "with_outcome",
+      "changed": {
+        "yes": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "yes": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    }
+  ],
+  "missing_rows": []
+}

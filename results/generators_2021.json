@@ -1,0 +1,433 @@
+{
+  "rows_in_old_copy": 27618,
+  "rows_in_new_copy": 31389,
+  "rows_without_unique_key": 16,
+  "broken_lines": 0,
+  "latin_1_copy": null,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [],
+  "rows_in_both": 27304,
+  "final_outcomes": [
+    "existing"
+  ],
+  "no_new_rows": [],
+  "not_final": [
+    "existing"
+  ],
+  "n_rows": {
+    "existing": 550,
+    "open": 203,
+    "closed before": 20881
+  },
+  "columns": [
+    {
+      "column": "plant_name_eia",
+      "verdict": "until_outcome",
+      "changed": {
+        "existing": 0.0873,
+        "open": 0.0443,
+        "closed before": 0.0256
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "utility_id_eia",
+      "verdict": "until_outcome",
+      "changed": {
+        "existing": 0.2164,
+        "open": 0.1182,
+        "closed before": 0.0644
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "utility_name_eia",
+      "verdict": "always",
+      "changed": {
+        "existing": 0.2618,
+        "open": 0.1429,
+        "closed before": 0.1076
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "balancing_authority_code_eia",
+      "verdict": "with_outcome",
+      "changed": {
+        "existing": 0.2673,
+        "open": 0.064,
+        "closed before": 0.0076
+      },
+      "filled": {
+        "existing": 0.2418,
+        "open": 0.0542,
+        "closed before": 0.0033
+      }
+    },
+    {
+      "column": "capacity_mw",
+      "verdict": "until_outcome",
+      "changed": {
+        "existing": 0.1636,
+        "open": 0.1429,
+        "closed before": 0.0236
+      },
+      "filled": {
+        "existing": 0.0036,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "county",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0109,
+        "open": 0.0099,
+        "closed before": 0.0024
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.002
+      }
+    },
+    {
+      "column": "current_planned_generator_operating_date",
+      "verdict": "with_outcome",
+      "changed": {
+        "existing": 1.0,
+        "open": 0.867,
+        "closed before": 0.0
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "energy_source_code_1",
+      "verdict": "always",
+      "changed": {
+        "existing": 0.0018,
+        "open": 0.0049,
+        "closed before": 0.0145
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "energy_storage_capacity_mwh",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "fuel_type_code_pudl",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0018,
+        "open": 0.0,
+        "closed before": 0.01
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "generator_operating_date",
+      "verdict": "with_outcome",
+      "changed": {
+        "existing": 1.0,
+        "open": 0.0,
+        "closed before": 0.0014
+      },
+      "filled": {
+        "existing": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "generator_retirement_date",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "latitude",
+      "verdict": "until_outcome",
+      "changed": {
+        "existing": 0.0527,
+        "open": 0.0049,
+        "closed before": 0.0015
+      },
+      "filled": {
+        "existing": 0.0018,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "longitude",
+      "verdict": "until_outcome",
+      "changed": {
+        "existing": 0.0527,
+        "open": 0.0049,
+        "closed before": 0.0015
+      },
+      "filled": {
+        "existing": 0.0018,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "net_capacity_mwdc",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "operational_status_code",
+      "verdict": "with_outcome",
+      "changed": {
+        "existing": 1.0,
+        "open": 0.3547,
+        "closed before": 0.0267
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "planned_derate_date",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0001
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "planned_generator_retirement_date",
+      "verdict": "always",
+      "changed": {
+        "existing": 0.0182,
+        "open": 0.0,
+        "closed before": 0.0199
+      },
+      "filled": {
+        "existing": 0.0182,
+        "open": 0.0,
+        "closed before": 0.0151
+      }
+    },
+    {
+      "column": "planned_net_summer_capacity_derate_mw",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0001
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "planned_net_summer_capacity_uprate_mw",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0076
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0035
+      }
+    },
+    {
+      "column": "planned_uprate_date",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0084
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0039
+      }
+    },
+    {
+      "column": "planned_repower_date",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "prime_mover_code",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0109,
+        "open": 0.0049,
+        "closed before": 0.0013
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "sector_id_eia",
+      "verdict": "always",
+      "changed": {
+        "existing": 0.0091,
+        "open": 0.0099,
+        "closed before": 0.0123
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "state",
+      "verdict": "stable",
+      "changed": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "summer_capacity_mw",
+      "verdict": "always",
+      "changed": {
+        "existing": 0.2273,
+        "open": 0.1478,
+        "closed before": 0.1153
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0023
+      }
+    },
+    {
+      "column": "technology_description",
+      "verdict": "always",
+      "changed": {
+        "existing": 0.0018,
+        "open": 0.0099,
+        "closed before": 0.0113
+      },
+      "filled": {
+        "existing": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "winter_capacity_mw",
+      "verdict": "always",
+      "changed": {
+        "existing": 0.2327,
+        "open": 0.1576,
+        "closed before": 0.1102
+      },
+      "filled": {
+        "existing": 0.0036,
+        "open": 0.0049,
+        "closed before": 0.0023
+      }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "proposed",
+      "n_rows": 991,
+      "missing": 238
+    },
+    {
+      "outcome": "existing",
+      "n_rows": 21939,
+      "missing": 66
+    },
+    {
+      "outcome": "retired",
+      "n_rows": 4680,
+      "missing": 2
+    }
+  ]
+}

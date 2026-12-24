@@ -1,0 +1,683 @@
+{
+  "rows_in_old_copy": 969,
+  "rows_in_new_copy": 969,
+  "rows_without_unique_key": 388,
+  "broken_lines": 0,
+  "latin_1_copy": null,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [],
+  "rows_in_both": 775,
+  "final_outcomes": [
+    "scheduled",
+    "shortened",
+    "overtime"
+  ],
+  "no_new_rows": [],
+  "not_final": [],
+  "n_rows": {
+    "scheduled": 63,
+    "shortened": 2,
+    "overtime": 32,
+    "open": 0,
+    "closed before": 678
+  },
+  "columns": [
+    {
+      "column": "series_id",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "race_season",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "race_name",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.3175,
+        "shortened": 0.0,
+        "overtime": 0.2188,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "race_type_id",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "restrictor_plate",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "track_id",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "track_name",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0159,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "date_scheduled",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0625,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "race_date",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0317,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifying_date",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 0.9688,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 0.9688,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "tunein_date",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0476,
+        "shortened": 0.0,
+        "overtime": 0.0312,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "scheduled_distance",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.3492,
+        "shortened": 0.0,
+        "overtime": 0.25,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "actual_distance",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.381,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "scheduled_laps",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0635,
+        "shortened": 0.0,
+        "overtime": 0.0625,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "actual_laps",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.0635,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "stage_1_laps",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0312,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "stage_2_laps",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0312,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "stage_3_laps",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.0635,
+        "shortened": 0.5,
+        "overtime": 0.9688,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "number_of_cars_in_field",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.5238,
+        "shortened": 0.0,
+        "overtime": 0.4062,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pole_winner_driver_id",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.9683,
+        "shortened": 1.0,
+        "overtime": 0.9062,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pole_winner_speed",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.9048,
+        "shortened": 1.0,
+        "overtime": 0.8438,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "number_of_lead_changes",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.9841,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "number_of_leaders",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "number_of_cautions",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "number_of_caution_laps",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "average_speed",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total_race_time",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "margin_of_victory",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "race_purse",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "attendance",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "radio_broadcaster",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "television_broadcaster",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.0952,
+        "shortened": 0.0,
+        "overtime": 0.1562,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "master_race_id",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0159,
+        "shortened": 0.0,
+        "overtime": 0.0312,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "inspection_complete",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "playoff_round",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "is_qualifying_race",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifying_race_no",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.7143,
+        "shortened": 1.0,
+        "overtime": 0.5312,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifying_race_id",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 0.7143,
+        "shortened": 1.0,
+        "overtime": 0.5312,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "has_qualifying",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "winner_driver_id",
+      "verdict": "with_outcome",
+      "changed": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 1.0,
+        "shortened": 1.0,
+        "overtime": 1.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pole_winner_laptime",
+      "verdict": "stable",
+      "changed": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "scheduled": 0.0,
+        "shortened": 0.0,
+        "overtime": 0.0,
+        "closed before": 0.0
+      }
+    }
+  ],
+  "missing_rows": []
+}

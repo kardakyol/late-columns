@@ -1,0 +1,526 @@
+{
+  "rows_in_old_copy": 1173,
+  "rows_in_new_copy": 1172,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "latin_1_copy": null,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [
+    "sprintRaceLaps",
+    "sprintRaceDistance",
+    "sprintRaceScheduledLaps",
+    "sprintRaceScheduledDistance"
+  ],
+  "rows_in_both": 1172,
+  "final_outcomes": [
+    "run"
+  ],
+  "no_new_rows": [],
+  "not_final": [],
+  "n_rows": {
+    "run": 23,
+    "open": 0,
+    "closed before": 1149
+  },
+  "columns": [
+    {
+      "column": "id",
+      "verdict": "with_outcome",
+      "changed": {
+        "run": 0.8696,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "round",
+      "verdict": "with_outcome",
+      "changed": {
+        "run": 0.8696,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "date",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0026
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "time",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.087,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "officialName",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifyingFormat",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "sprintQualifyingFormat",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "circuitId",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.007
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "circuitLayoutId",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.007
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "circuitType",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "direction",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "courseLength",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "turns",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "laps",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.087,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "distance",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.087,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "scheduledLaps",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.087,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.087,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "scheduledDistance",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.087,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.087,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "driversChampionshipDecider",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "constructorsChampionshipDecider",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "preQualifyingDate",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "preQualifyingTime",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "freePractice1Date",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0009
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "freePractice1Time",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.1304,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "freePractice2Date",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0009
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "freePractice2Time",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "freePractice3Date",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0009
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "freePractice3Time",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "freePractice4Date",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "freePractice4Time",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifying1Date",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifying1Time",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifying2Date",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifying2Time",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifyingDate",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0009
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "qualifyingTime",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0435,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "sprintQualifyingDate",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "sprintQualifyingTime",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "sprintRaceDate",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "sprintRaceTime",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "warmingUpDate",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "warmingUpTime",
+      "verdict": "stable",
+      "changed": {
+        "run": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "run": 0.0,
+        "closed before": 0.0
+      }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": null,
+      "n_rows": 24,
+      "missing": 1
+    }
+  ]
+}

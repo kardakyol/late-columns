@@ -1,0 +1,203 @@
+{
+  "n_rows": 380,
+  "n_bad": 218,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_old": [
+        0.495,
+        0.446,
+        0.561
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "deadline_time",
+        "deadline_time_formatted",
+        "kickoff_time",
+        "kickoff_time_formatted",
+        "stats",
+        "team_h_score"
+      ],
+      "test_new": [
+        0.791,
+        0.74,
+        0.833
+      ],
+      "test_old": [
+        0.599,
+        0.538,
+        0.657
+      ]
+    },
+    "open_rows": {
+      "columns": [],
+      "test_new": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_old": [
+        0.495,
+        0.446,
+        0.561
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "finished",
+        "finished_provisional",
+        "kickoff_time",
+        "minutes",
+        "started",
+        "stats",
+        "team_a_difficulty",
+        "team_a_score",
+        "team_h_difficulty",
+        "team_h_score"
+      ],
+      "test_new": [
+        0.627,
+        0.564,
+        0.682
+      ],
+      "test_old": [
+        0.628,
+        0.564,
+        0.682
+      ]
+    }
+  },
+  "old_values": [
+    0.646,
+    0.583,
+    0.697
+  ],
+  "single_columns": {
+    "finished": {
+      "old": [
+        0.484,
+        0.422,
+        0.53
+      ],
+      "new": [
+        0.484,
+        0.422,
+        0.53
+      ]
+    },
+    "finished_provisional": {
+      "old": [
+        0.484,
+        0.422,
+        0.53
+      ],
+      "new": [
+        0.484,
+        0.422,
+        0.53
+      ]
+    },
+    "kickoff_time": {
+      "old": [
+        0.509,
+        0.448,
+        0.572
+      ],
+      "new": [
+        0.547,
+        0.483,
+        0.604
+      ]
+    },
+    "minutes": {
+      "old": [
+        0.484,
+        0.422,
+        0.53
+      ],
+      "new": [
+        0.484,
+        0.422,
+        0.53
+      ]
+    },
+    "started": {
+      "old": [
+        0.484,
+        0.422,
+        0.53
+      ],
+      "new": [
+        0.484,
+        0.422,
+        0.53
+      ]
+    },
+    "stats": {
+      "old": [
+        0.484,
+        0.422,
+        0.53
+      ],
+      "new": [
+        0.484,
+        0.422,
+        0.53
+      ]
+    },
+    "team_a_difficulty": {
+      "old": [
+        0.539,
+        0.478,
+        0.604
+      ],
+      "new": [
+        0.613,
+        0.555,
+        0.668
+      ]
+    },
+    "team_a_score": {
+      "old": [
+        0.484,
+        0.422,
+        0.53
+      ],
+      "new": [
+        0.741,
+        0.693,
+        0.796
+      ]
+    },
+    "team_h_difficulty": {
+      "old": [
+        0.549,
+        0.497,
+        0.597
+      ],
+      "new": [
+        0.563,
+        0.507,
+        0.61
+      ]
+    },
+    "team_h_score": {
+      "old": [
+        0.484,
+        0.422,
+        0.53
+      ],
+      "new": [
+        0.864,
+        0.829,
+        0.898
+      ]
+    }
+  }
+}

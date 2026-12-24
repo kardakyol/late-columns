@@ -26,6 +26,15 @@ MAX_CORRELATION = 0.95
 N_BINS = 100
 
 
+# outcomes of the rows that a model is trained on
+# with keep_open the question is which open rows get the bad outcome, so the open rows belong to them
+def get_used_outcomes(dataset):
+    outcomes = dataset["good"] + dataset["bad"]
+    if dataset.get("keep_open"):
+        outcomes = outcomes + dataset["running"]
+    return outcomes
+
+
 # baseline with a single copy, targetleak 0.3.2 looks for columns that predict the outcome too well
 # it gets all closed rows of the new copy
 def run_targetleak(copies, dataset):
@@ -33,7 +42,7 @@ def run_targetleak(copies, dataset):
     names = ", ".join(quote_column(column) for column in copies["columns"])
     rows = f"(select {outcome} as is_bad, {names} from new_copy where list_contains(?, {outcome}))"
     query = f"select * from {rows} using sample {MAX_ROWS} rows (reservoir, 42)"
-    table = copies["con"].execute(query, [dataset["good"] + dataset["bad"]]).fetch_df()
+    table = copies["con"].execute(query, [get_used_outcomes(dataset)]).fetch_df()
     table["is_bad"] = table["is_bad"].isin(dataset["bad"]).astype(int)
 
     findings = targetleak.analyse(table, target="is_bad")
@@ -66,6 +75,10 @@ def run_open_rows_filter(copies, dataset):
         query = f"select * from {rows} using sample {MAX_ROWS} rows (reservoir, 42)"
         tables[name] = copies["con"].execute(query, [final]).fetch_df()
     closed_rows, open_rows = tables["closed"], tables["open"]
+
+    # a table like the power plants has more than open and final rows, retired ones for example
+    if dataset.get("keep_open"):
+        open_rows = open_rows[open_rows["is_bad"].isin(dataset["running"])]
     if len(open_rows) < MIN_OPEN_ROWS:
         return []
     is_bad = closed_rows["is_bad"].isin(dataset["bad"]).to_numpy()
@@ -101,7 +114,7 @@ def run_dataset(dataset, data_dir):
         "open_rows": run_open_rows_filter(copies, dataset),
         "late_columns": [column for column in copies["columns"] if column in get_late_columns(report)],
     }
-    features = load_features(copies, dataset["good"], dataset["bad"])
+    features = load_features(copies, dataset["good"], dataset["bad"], dataset.get("keep_open", False))
     copies["con"].close()
 
     n_rows = len(features["is_bad"])

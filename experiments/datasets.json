@@ -668,7 +668,8 @@
     ],
     "labels": "nfl",
     "question": "whether the home team wins an NFL game (home) or the away team (away)",
-    "moment": "on 1 September, a few days before the first game of the season"
+    "moment": "on 1 September, a few days before the first game of the season",
+    "first_run": true
   },
   "nfl_2024": {
     "title": "NFL games, season of 2024",
@@ -700,6 +701,527 @@
     ],
     "labels": "nfl",
     "question": "whether the home team wins an NFL game (home) or the away team (away)",
-    "moment": "on 1 September, a few days before the first game of the season"
+    "moment": "on 1 September, a few days before the first game of the season",
+    "first_run": true
+  },
+  "nascar_2025": {
+    "title": "NASCAR races, season of 2025",
+    "old": {
+      "date": "2025-02-15",
+      "file": "nascar_2025-02.parquet",
+      "sha256": "86092df86278cf0f0f9ff9b6f5d33748bef374c9102da9cd499c5d4e935163f7",
+      "urls": [
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2015_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2016_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2017_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2018_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2019_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2020_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2021_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2022_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2023_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2024_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/b9b2418175baba8d9e78dcd0f799ec42fe0c0645/nascar_api/schedule/2025_schedule.csv"
+      ]
+    },
+    "new": {
+      "date": "2025-11-13",
+      "file": "nascar_2025-11.parquet",
+      "sha256": "2b542e85df39d9a897fba8eff040315f29832d83cac4c3b2d2f4daa731ba992a",
+      "urls": [
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2015_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2016_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2017_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2018_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2019_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2020_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2021_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2022_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2023_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2024_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/17c28a87ccd23737c160cc65337b7544167aa730/nascar_api/schedule/2025_schedule.csv"
+      ]
+    },
+    "key": [
+      "race_id"
+    ],
+    "outcome": "finish",
+    "good": [
+      "scheduled",
+      "shortened"
+    ],
+    "bad": [
+      "overtime"
+    ],
+    "labels": "nascar",
+    "question": "whether a NASCAR race runs longer than its scheduled laps (overtime) or not (scheduled, shortened)",
+    "moment": "a few days before the Daytona 500, the first points race of the season",
+    "first_run": true
+  },
+  "nascar_2024": {
+    "title": "NASCAR races, season of 2024",
+    "old": {
+      "date": "2024-02-01",
+      "file": "nascar_2024-02.parquet",
+      "sha256": "c4ba7f2e9fa960048ceb8068ab9c90d49ce645c4f7c287e6f84bb505a8441c1a",
+      "urls": [
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2015_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2016_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2017_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2018_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2019_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2020_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2021_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2022_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2023_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/8923cdf5016492a380378bf88604f62967daba68/nascar_api/schedule/2024_schedule.csv"
+      ]
+    },
+    "new": {
+      "date": "2024-11-26",
+      "file": "nascar_2024-11.parquet",
+      "sha256": "7ac1ef071947ecee3ac8fb3212444e8c5dc6bc793228fa4881f7b195f567aaff",
+      "urls": [
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2015_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2016_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2017_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2018_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2019_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2020_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2021_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2022_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2023_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/7bb4bc49822b8d4409a7338fe619e1229f4369ab/nascar_api/schedule/2024_schedule.csv"
+      ]
+    },
+    "key": [
+      "race_id"
+    ],
+    "outcome": "finish",
+    "good": [
+      "scheduled",
+      "shortened"
+    ],
+    "bad": [
+      "overtime"
+    ],
+    "labels": "nascar",
+    "question": "whether a NASCAR race runs longer than its scheduled laps (overtime) or not (scheduled, shortened)",
+    "moment": "a few days before the Daytona 500, the first points race of the season",
+    "first_run": true
+  },
+  "nascar_2023": {
+    "title": "NASCAR races, season of 2023",
+    "old": {
+      "date": "2023-02-18",
+      "file": "nascar_2023-02.parquet",
+      "sha256": "27f64a6a84c7397f34f766b7fa32f8ef53470df10a0a51c03c93fdcd80cbecb1",
+      "urls": [
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2015_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2016_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2017_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2018_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2019_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2020_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2021_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2022_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/fbaae0ae31206fee180d02b036640867fd3da045/nascar_api/schedule/2023_schedule.csv"
+      ]
+    },
+    "new": {
+      "date": "2024-04-06",
+      "file": "nascar_2024-04.parquet",
+      "sha256": "09fb3347f4d786f7eeeaf968489a9c020143a3fd159e2c85e9d9be9f7919ab56",
+      "urls": [
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2015_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2016_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2017_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2018_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2019_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2020_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2021_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2022_schedule.csv",
+        "https://raw.githubusercontent.com/armstjc/racing-data-repository/a4756239b90325d04715616f5e6241ed0155c7c4/nascar_api/schedule/2023_schedule.csv"
+      ]
+    },
+    "key": [
+      "race_id"
+    ],
+    "outcome": "finish",
+    "good": [
+      "scheduled",
+      "shortened"
+    ],
+    "bad": [
+      "overtime"
+    ],
+    "labels": "nascar",
+    "question": "whether a NASCAR race runs longer than its scheduled laps (overtime) or not (scheduled, shortened)",
+    "moment": "a few days before the Daytona 500, the first points race of the season",
+    "first_run": true
+  },
+  "generators_2026": {
+    "title": "Planned power plants in the US, reports of 2023 and 2026",
+    "old": {
+      "date": "2023-10-01",
+      "file": "generators_2023-10.parquet",
+      "sha256": "138677b571df32873cf5d76e571199dc71047bc6ef40390d31487a8d915dfa77",
+      "urls": [
+        "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.12.0/core_eia860m__changelog_generators.parquet"
+      ]
+    },
+    "new": {
+      "date": "2026-10-01",
+      "file": "generators_2026-10.parquet",
+      "sha256": "138677b571df32873cf5d76e571199dc71047bc6ef40390d31487a8d915dfa77",
+      "urls": [
+        "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.12.0/core_eia860m__changelog_generators.parquet"
+      ]
+    },
+    "key": [
+      "plant_id_eia",
+      "generator_id"
+    ],
+    "outcome": "operational_status",
+    "running": [
+      "proposed"
+    ],
+    "good": [],
+    "bad": [
+      "existing"
+    ],
+    "keep_open": true,
+    "labels": "generators",
+    "question": "whether a planned generator is in operation three years later (existing) or still planned (proposed)",
+    "moment": "in October 2023, while the generator is planned or under construction",
+    "first_run": true
+  },
+  "generators_2021": {
+    "title": "Planned power plants in the US, reports of 2018 and 2021",
+    "old": {
+      "date": "2018-10-01",
+      "file": "generators_2018-10.parquet",
+      "sha256": "138677b571df32873cf5d76e571199dc71047bc6ef40390d31487a8d915dfa77",
+      "urls": [
+        "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.12.0/core_eia860m__changelog_generators.parquet"
+      ]
+    },
+    "new": {
+      "date": "2021-10-01",
+      "file": "generators_2021-10.parquet",
+      "sha256": "138677b571df32873cf5d76e571199dc71047bc6ef40390d31487a8d915dfa77",
+      "urls": [
+        "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.12.0/core_eia860m__changelog_generators.parquet"
+      ]
+    },
+    "key": [
+      "plant_id_eia",
+      "generator_id"
+    ],
+    "outcome": "operational_status",
+    "running": [
+      "proposed"
+    ],
+    "good": [],
+    "bad": [
+      "existing"
+    ],
+    "keep_open": true,
+    "labels": "generators",
+    "question": "whether a planned generator is in operation three years later (existing) or still planned (proposed)",
+    "moment": "in October 2018, while the generator is planned or under construction",
+    "first_run": true
+  },
+  "vulnerabilities": {
+    "title": "Software vulnerabilities, NVD records of 2023 to 2025",
+    "old": {
+      "date": "2026-01-01",
+      "file": "vulnerabilities_2026-01.parquet",
+      "repo": "https://github.com/fkie-cad/nvd-json-data-feeds",
+      "tag": "v2026.01.01-010002",
+      "commit": "ef869f494508446ddd3e7afc471b0df4c4552918",
+      "folders": [
+        "CVE-2023",
+        "CVE-2024",
+        "CVE-2025"
+      ]
+    },
+    "new": {
+      "date": "2026-12-24",
+      "file": "vulnerabilities_2026-12.parquet",
+      "repo": "https://github.com/fkie-cad/nvd-json-data-feeds",
+      "tag": "v2026.12.24-010015",
+      "commit": "bdb0996b629f7f0faa6b7232a94b3bb434eae514",
+      "folders": [
+        "CVE-2023",
+        "CVE-2024",
+        "CVE-2025"
+      ]
+    },
+    "key": [
+      "id"
+    ],
+    "outcome": "exploited",
+    "running": [
+      "no"
+    ],
+    "good": [],
+    "bad": [
+      "yes"
+    ],
+    "keep_open": true,
+    "question": "whether a published vulnerability is put on the list of known exploited vulnerabilities of CISA within the year (yes) or not (no)",
+    "moment": "on 1 January 2026, for vulnerabilities that were not on the list"
+  },
+  "football_2023": {
+    "title": "Premier League matches, season of 2023/24",
+    "old": {
+      "date": "2023-08-05",
+      "file": "football_2023-08.parquet",
+      "sha256": "fe57bd4ce0eb88d7b5e3fc3d58727a876f9c2d3565e2be2e11ff481c552ac3b9",
+      "urls": [
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/32dd0ebf7368002e034734060c9f546be6b26cc7/data/2018-19/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/32dd0ebf7368002e034734060c9f546be6b26cc7/data/2019-20/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/32dd0ebf7368002e034734060c9f546be6b26cc7/data/2020-21/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/32dd0ebf7368002e034734060c9f546be6b26cc7/data/2021-22/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/32dd0ebf7368002e034734060c9f546be6b26cc7/data/2022-23/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/32dd0ebf7368002e034734060c9f546be6b26cc7/data/2023-24/fixtures.csv"
+      ]
+    },
+    "new": {
+      "date": "2024-05-27",
+      "file": "football_2024-05.parquet",
+      "sha256": "870c617057e26a5413a01a9381ff8b3a09c98c5033001440a3fdb01c6950a7e0",
+      "urls": [
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/204c134d8e90e2b6e69ec252aa3ef6f10f21e73c/data/2018-19/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/204c134d8e90e2b6e69ec252aa3ef6f10f21e73c/data/2019-20/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/204c134d8e90e2b6e69ec252aa3ef6f10f21e73c/data/2020-21/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/204c134d8e90e2b6e69ec252aa3ef6f10f21e73c/data/2021-22/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/204c134d8e90e2b6e69ec252aa3ef6f10f21e73c/data/2022-23/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/204c134d8e90e2b6e69ec252aa3ef6f10f21e73c/data/2023-24/fixtures.csv"
+      ]
+    },
+    "key": [
+      "code"
+    ],
+    "outcome": "winner",
+    "good": [
+      "home"
+    ],
+    "bad": [
+      "draw",
+      "away"
+    ],
+    "labels": "football",
+    "question": "whether the home team wins a match of the Premier League (home) or not (draw, away)",
+    "moment": "a few days before the first match of the season",
+    "first_run": true
+  },
+  "football_2024": {
+    "title": "Premier League matches, season of 2024/25",
+    "old": {
+      "date": "2024-08-15",
+      "file": "football_2024-08.parquet",
+      "sha256": "31004bad2f066153842c7311f829dba23e917cfa0d092962fbea940168522173",
+      "urls": [
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/6c28dee476329c90d30b1a6e1fbacc82d645f5ef/data/2018-19/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/6c28dee476329c90d30b1a6e1fbacc82d645f5ef/data/2019-20/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/6c28dee476329c90d30b1a6e1fbacc82d645f5ef/data/2020-21/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/6c28dee476329c90d30b1a6e1fbacc82d645f5ef/data/2021-22/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/6c28dee476329c90d30b1a6e1fbacc82d645f5ef/data/2022-23/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/6c28dee476329c90d30b1a6e1fbacc82d645f5ef/data/2023-24/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/6c28dee476329c90d30b1a6e1fbacc82d645f5ef/data/2024-25/fixtures.csv"
+      ]
+    },
+    "new": {
+      "date": "2025-06-04",
+      "file": "football_2025-06.parquet",
+      "sha256": "938b5ab875b7b118d61a35a1fd6f53039221c5b51076a4442052adc14af25994",
+      "urls": [
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/59c767596750f554ba464de94cf4fce8664a6cbe/data/2018-19/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/59c767596750f554ba464de94cf4fce8664a6cbe/data/2019-20/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/59c767596750f554ba464de94cf4fce8664a6cbe/data/2020-21/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/59c767596750f554ba464de94cf4fce8664a6cbe/data/2021-22/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/59c767596750f554ba464de94cf4fce8664a6cbe/data/2022-23/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/59c767596750f554ba464de94cf4fce8664a6cbe/data/2023-24/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/59c767596750f554ba464de94cf4fce8664a6cbe/data/2024-25/fixtures.csv"
+      ]
+    },
+    "key": [
+      "code"
+    ],
+    "outcome": "winner",
+    "good": [
+      "home"
+    ],
+    "bad": [
+      "draw",
+      "away"
+    ],
+    "labels": "football",
+    "question": "whether the home team wins a match of the Premier League (home) or not (draw, away)",
+    "moment": "a few days before the first match of the season",
+    "first_run": true
+  },
+  "football_2025": {
+    "title": "Premier League matches, season of 2025/26",
+    "old": {
+      "date": "2025-08-01",
+      "file": "football_2025-08.parquet",
+      "sha256": "214954f1f97df606d4ac820c47ba661e9cdb010be95856fc228fa35018d9a654",
+      "urls": [
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/46277afda009b340e738336dabc4b0822dd80c57/data/2018-19/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/46277afda009b340e738336dabc4b0822dd80c57/data/2019-20/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/46277afda009b340e738336dabc4b0822dd80c57/data/2020-21/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/46277afda009b340e738336dabc4b0822dd80c57/data/2021-22/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/46277afda009b340e738336dabc4b0822dd80c57/data/2022-23/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/46277afda009b340e738336dabc4b0822dd80c57/data/2023-24/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/46277afda009b340e738336dabc4b0822dd80c57/data/2024-25/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/46277afda009b340e738336dabc4b0822dd80c57/data/2025-26/fixtures.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-06-17",
+      "file": "football_2026-06.parquet",
+      "sha256": "792d3d3682057f51d42007dc719887eed43ae0265962dc0a03be85df87b6fa2f",
+      "urls": [
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/f9ed3e8839b0f970e0d5d4a83c5628f6eaee755a/data/2018-19/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/f9ed3e8839b0f970e0d5d4a83c5628f6eaee755a/data/2019-20/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/f9ed3e8839b0f970e0d5d4a83c5628f6eaee755a/data/2020-21/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/f9ed3e8839b0f970e0d5d4a83c5628f6eaee755a/data/2021-22/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/f9ed3e8839b0f970e0d5d4a83c5628f6eaee755a/data/2022-23/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/f9ed3e8839b0f970e0d5d4a83c5628f6eaee755a/data/2023-24/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/f9ed3e8839b0f970e0d5d4a83c5628f6eaee755a/data/2024-25/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/f9ed3e8839b0f970e0d5d4a83c5628f6eaee755a/data/2025-26/fixtures.csv"
+      ]
+    },
+    "key": [
+      "code"
+    ],
+    "outcome": "winner",
+    "good": [
+      "home"
+    ],
+    "bad": [
+      "draw",
+      "away"
+    ],
+    "labels": "football",
+    "question": "whether the home team wins a match of the Premier League (home) or not (draw, away)",
+    "moment": "a few days before the first match of the season",
+    "first_run": true
+  },
+  "football_2026": {
+    "title": "Premier League matches, season of 2026/27 until November",
+    "old": {
+      "date": "2026-08-04",
+      "file": "football_2026-08.parquet",
+      "sha256": "a2b10c9c31005176b13f014e25260f6e638686b01c45c38372b03452052942ae",
+      "urls": [
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2018-19/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2019-20/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2020-21/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2021-22/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2022-23/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2023-24/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2024-25/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2025-26/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/8c97b2adb123863c3dd581e730f1360e89815ac2/data/2026-27/fixtures.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-11-24",
+      "file": "football_2026-11.parquet",
+      "sha256": "3084b9620fe4aebe691d87993dff81c2613b0f70d1c4d0a951700ff1927085e0",
+      "urls": [
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2018-19/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2019-20/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2020-21/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2021-22/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2022-23/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2023-24/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2024-25/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2025-26/fixtures.csv",
+        "https://raw.githubusercontent.com/vaastav/Fantasy-Premier-League/7ca01d3821a68ced454cd1f2195be40ed697629b/data/2026-27/fixtures.csv"
+      ]
+    },
+    "key": [
+      "code"
+    ],
+    "outcome": "winner",
+    "good": [
+      "home"
+    ],
+    "bad": [
+      "draw",
+      "away"
+    ],
+    "labels": "football",
+    "question": "whether the home team wins a match of the Premier League (home) or not (draw, away)",
+    "moment": "a few days before the first match of the season",
+    "first_run": true
+  },
+  "f1_2025": {
+    "title": "Formula 1 calendar, season of 2025",
+    "old": {
+      "date": "2025-03-10",
+      "file": "f1_v2025.0.5.parquet",
+      "sha256": "bc9fcad7c388d5f997572f3d6c2918e72a7734321516b498e75a447120714824",
+      "urls": [
+        "https://github.com/f1db/f1db/releases/download/v2025.0.5/f1db-csv.zip"
+      ]
+    },
+    "new": {
+      "date": "2025-12-19",
+      "file": "f1_v2025.24.2.parquet",
+      "sha256": "39e5cb05a8d4b39211b295afa3f72e21eb3dd41d285ac7457b14d34049eab7f0",
+      "urls": [
+        "https://github.com/f1db/f1db/releases/download/v2025.24.2/f1db-csv.zip"
+      ]
+    },
+    "key": [
+      "year",
+      "grandPrixId"
+    ],
+    "outcome": "race",
+    "good": [
+      "run"
+    ],
+    "bad": [],
+    "labels": "f1",
+    "question": "which values of the calendar are written or changed when a race is run",
+    "moment": "before the first race of the season",
+    "first_run": true
+  },
+  "f1_2026": {
+    "title": "Formula 1 calendar, season of 2026",
+    "old": {
+      "date": "2026-02-27",
+      "file": "f1_v2026.0.1.parquet",
+      "sha256": "18c53fe4111ba5ebf0ee8b23ba8f3db5a174dd36ce123c1da7317af2f0fc7e43",
+      "urls": [
+        "https://github.com/f1db/f1db/releases/download/v2026.0.1/f1db-csv.zip"
+      ]
+    },
+    "new": {
+      "date": "2026-12-06",
+      "file": "f1_v2026.23.0.parquet",
+      "sha256": "4507ecb6ccdaba59a65432bcf2645bee9473a5d7ee04e70295c420a57a353780",
+      "urls": [
+        "https://github.com/f1db/f1db/releases/download/v2026.23.0/f1db-csv.zip"
+      ]
+    },
+    "key": [
+      "year",
+      "grandPrixId"
+    ],
+    "outcome": "race",
+    "good": [
+      "run"
+    ],
+    "bad": [],
+    "labels": "f1",
+    "question": "which values of the calendar are written or changed when a race is run",
+    "moment": "before the first race of the season"
   }
 }

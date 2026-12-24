@@ -129,6 +129,12 @@ def evaluate_old_values(features):
 def evaluate_columns(features, columns):
     rng = np.random.default_rng(42)
     idx = np.sort(rng.permutation(len(features["is_bad"]))[:MAX_ROWS])
+
+    # a rare outcome is lost in a random sample, so all its rows stay
+    if features["is_bad"][idx].sum() < MIN_OUTCOMES:
+        bad_idx = np.flatnonzero(features["is_bad"])
+        other_idx = rng.permutation(np.flatnonzero(~features["is_bad"]))[:MAX_ROWS - len(bad_idx)]
+        idx = np.sort(np.concatenate([bad_idx, other_idx]))
     is_bad = features["is_bad"][idx]
 
     results = {}
