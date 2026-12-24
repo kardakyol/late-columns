@@ -1,0 +1,22 @@
+{
+  "found": [
+    "rowupdate"
+  ],
+  "missed": [],
+  "false_alarms": [],
+  "clean": [
+    "tid",
+    "toipfx",
+    "ctoi_alias",
+    "st_tmag",
+    "rastr",
+    "ra",
+    "decstr",
+    "dec",
+    "st_pmra",
+    "st_pmdec",
+    "toi_created"
+  ],
+  "unsure_and_found": [],
+  "no_label": []
+}

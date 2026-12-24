@@ -1,0 +1,60 @@
+{
+  "n_rows": 680,
+  "n_bad": 199,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        0.822,
+        0.786,
+        0.852
+      ],
+      "test_old": [
+        0.597,
+        0.548,
+        0.647
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "Enrollment",
+        "Start Date",
+        "Completion Date"
+      ],
+      "test_new": [
+        0.61,
+        0.568,
+        0.653
+      ],
+      "test_old": [
+        0.538,
+        0.497,
+        0.588
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "Conditions",
+        "Interventions",
+        "Enrollment",
+        "Start Date",
+        "Completion Date"
+      ],
+      "test_new": [
+        0.606,
+        0.56,
+        0.648
+      ],
+      "test_old": [
+        0.546,
+        0.506,
+        0.6
+      ]
+    }
+  },
+  "old_values": [
+    0.608,
+    0.56,
+    0.66
+  ]
+}

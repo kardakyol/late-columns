@@ -1,0 +1,79 @@
+{
+  "n_rows": 299,
+  "n_bad": 34,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_old": [
+        0.473,
+        0.385,
+        0.582
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "backers_count",
+        "blurb",
+        "category",
+        "converted_pledged_amount",
+        "creator",
+        "name",
+        "photo",
+        "pledged",
+        "profile",
+        "slug",
+        "source_url",
+        "spotlight",
+        "urls",
+        "usd_pledged"
+      ],
+      "test_new": [
+        0.84,
+        0.76,
+        0.913
+      ],
+      "test_old": [
+        0.844,
+        0.761,
+        0.919
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "backers_count",
+        "blurb",
+        "converted_pledged_amount",
+        "current_currency",
+        "is_starrable",
+        "name",
+        "photo",
+        "pledged",
+        "profile",
+        "spotlight",
+        "state_changed_at",
+        "usd_exchange_rate",
+        "usd_pledged"
+      ],
+      "test_new": [
+        0.946,
+        0.901,
+        0.986
+      ],
+      "test_old": [
+        0.947,
+        0.902,
+        0.987
+      ]
+    }
+  },
+  "old_values": [
+    0.978,
+    0.959,
+    0.993
+  ]
+}

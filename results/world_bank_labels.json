@@ -1,0 +1,42 @@
+{
+  "found": [
+    "Interest Rate",
+    "Undisbursed Amount (US$)",
+    "Disbursed Amount (US$)",
+    "Repaid to IBRD (US$)",
+    "Due to IBRD (US$)",
+    "Borrower's Obligation (US$)",
+    "Loans Held (US$)",
+    "Last Disbursement Date"
+  ],
+  "missed": [
+    "Cancelled Amount (US$)",
+    "Exchange Adjustment (US$)",
+    "Sold 3rd Party (US$)",
+    "Repaid 3rd Party (US$)",
+    "Due 3rd Party (US$)",
+    "Last Repayment Date",
+    "Closed Date (Most Recent)"
+  ],
+  "false_alarms": [],
+  "clean": [
+    "End of Period",
+    "Region",
+    "Country / Economy Code",
+    "Country / Economy",
+    "Borrower",
+    "Guarantor Country / Economy Code",
+    "Guarantor",
+    "Loan Type",
+    "Currency of Commitment",
+    "Project ID",
+    "Project Name",
+    "Original Principal Amount (US$)",
+    "First Repayment Date",
+    "Agreement Signing Date",
+    "Board Approval Date",
+    "Effective Date (Most Recent)"
+  ],
+  "unsure_and_found": [],
+  "no_label": []
+}

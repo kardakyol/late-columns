@@ -1,0 +1,584 @@
+{
+  "rows_in_old_copy": 8916,
+  "rows_in_new_copy": 9545,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [
+    "Board approval - Fiscal year",
+    "Board approval - Calendar year"
+  ],
+  "rows_in_both": 8916,
+  "final_outcomes": [
+    "Fully Repaid",
+    "Fully Cancelled",
+    "Terminated"
+  ],
+  "n_rows": {
+    "Fully Repaid": 298,
+    "Fully Cancelled": 7,
+    "Terminated": 9,
+    "open": 1774,
+    "closed before": 6618
+  },
+  "columns": [
+    {
+      "column": "End of Period",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 1.0,
+        "Fully Cancelled": 1.0,
+        "Terminated": 1.0,
+        "open": 1.0,
+        "closed before": 1.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Region",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 0.1242,
+        "Fully Cancelled": 0.1429,
+        "Terminated": 0.0,
+        "open": 0.1297,
+        "closed before": 0.1354
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Country / Economy Code",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Country / Economy",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0008
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Borrower",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 0.0201,
+        "Fully Cancelled": 0.1429,
+        "Terminated": 0.0,
+        "open": 0.084,
+        "closed before": 0.0765
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Guarantor Country / Economy Code",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Guarantor",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0008
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Loan Type",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Interest Rate",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Repaid": 0.3322,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0366,
+        "closed before": 0.002
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0011,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Currency of Commitment",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Project ID",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Project Name",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0101,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0271,
+        "closed before": 0.0027
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Original Principal Amount (US$)",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 0.047,
+        "Fully Cancelled": 0.0,
+        "Terminated": 1.0,
+        "open": 0.0051,
+        "closed before": 0.0272
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Cancelled Amount (US$)",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 0.0537,
+        "Fully Cancelled": 1.0,
+        "Terminated": 0.7778,
+        "open": 0.2148,
+        "closed before": 0.0233
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Undisbursed Amount (US$)",
+      "verdict": "until_outcome",
+      "changed": {
+        "Fully Repaid": 0.0403,
+        "Fully Cancelled": 1.0,
+        "Terminated": 1.0,
+        "open": 0.4008,
+        "closed before": 0.0045
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Disbursed Amount (US$)",
+      "verdict": "until_outcome",
+      "changed": {
+        "Fully Repaid": 0.0336,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.3952,
+        "closed before": 0.0047
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Repaid to IBRD (US$)",
+      "verdict": "until_outcome",
+      "changed": {
+        "Fully Repaid": 0.8423,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.7678,
+        "closed before": 0.0122
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Due to IBRD (US$)",
+      "verdict": "until_outcome",
+      "changed": {
+        "Fully Repaid": 0.8456,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.8963,
+        "closed before": 0.0151
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Exchange Adjustment (US$)",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 0.1644,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.2469,
+        "closed before": 0.0843
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Borrower's Obligation (US$)",
+      "verdict": "until_outcome",
+      "changed": {
+        "Fully Repaid": 0.8456,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.9166,
+        "closed before": 0.0762
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Sold 3rd Party (US$)",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Repaid 3rd Party (US$)",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Due 3rd Party (US$)",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Loans Held (US$)",
+      "verdict": "until_outcome",
+      "changed": {
+        "Fully Repaid": 0.8456,
+        "Fully Cancelled": 1.0,
+        "Terminated": 1.0,
+        "open": 0.8647,
+        "closed before": 0.0192
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "First Repayment Date",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0034,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Last Repayment Date",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0107,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Agreement Signing Date",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.2857,
+        "Terminated": 1.0,
+        "open": 0.0372,
+        "closed before": 0.0127
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.2857,
+        "Terminated": 1.0,
+        "open": 0.0372,
+        "closed before": 0.0127
+      }
+    },
+    {
+      "column": "Board Approval Date",
+      "verdict": "stable",
+      "changed": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Effective Date (Most Recent)",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 0.0034,
+        "Fully Cancelled": 0.5714,
+        "Terminated": 1.0,
+        "open": 0.0581,
+        "closed before": 0.0264
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.2857,
+        "Terminated": 0.8889,
+        "open": 0.0355,
+        "closed before": 0.0051
+      }
+    },
+    {
+      "column": "Closed Date (Most Recent)",
+      "verdict": "always",
+      "changed": {
+        "Fully Repaid": 0.0101,
+        "Fully Cancelled": 0.4286,
+        "Terminated": 0.3333,
+        "open": 0.2497,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Last Disbursement Date",
+      "verdict": "until_outcome",
+      "changed": {
+        "Fully Repaid": 0.0336,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.3952,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Repaid": 0.0,
+        "Fully Cancelled": 0.0,
+        "Terminated": 0.0,
+        "open": 0.0631,
+        "closed before": 0.0
+      }
+    }
+  ]
+}

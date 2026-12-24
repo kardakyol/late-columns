@@ -1,0 +1,71 @@
+{
+  "n_rows": 14048,
+  "n_bad": 1533,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        0.998,
+        0.997,
+        0.999
+      ],
+      "test_old": [
+        0.769,
+        0.759,
+        0.782
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "issue_d",
+        "url",
+        "earliest_cr_line",
+        "total_rec_prncp",
+        "last_pymnt_d",
+        "next_pymnt_d",
+        "last_credit_pull_d"
+      ],
+      "test_new": [
+        0.991,
+        0.989,
+        0.994
+      ],
+      "test_old": [
+        0.719,
+        0.706,
+        0.733
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "pymnt_plan",
+        "out_prncp",
+        "out_prncp_inv",
+        "total_pymnt",
+        "total_pymnt_inv",
+        "total_rec_prncp",
+        "total_rec_int",
+        "total_rec_late_fee",
+        "last_pymnt_d",
+        "last_pymnt_amnt",
+        "next_pymnt_d",
+        "last_credit_pull_d"
+      ],
+      "test_new": [
+        0.749,
+        0.737,
+        0.761
+      ],
+      "test_old": [
+        0.749,
+        0.737,
+        0.761
+      ]
+    }
+  },
+  "old_values": [
+    0.832,
+    0.822,
+    0.841
+  ]
+}

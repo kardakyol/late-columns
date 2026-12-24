@@ -1,0 +1,57 @@
+{
+  "found": [
+    "Master",
+    "SG1A",
+    "SG1B",
+    "SG2",
+    "SG3",
+    "SG4",
+    "SG5",
+    "Time Series Observations",
+    "Spectroscopy Observations",
+    "Imaging Observations",
+    "Date TOI Updated (UTC)",
+    "Comments"
+  ],
+  "missed": [
+    "Date Modified"
+  ],
+  "false_alarms": [
+    "Sectors"
+  ],
+  "clean": [
+    "TIC ID",
+    "Previous CTOI",
+    "TESS Mag",
+    "TESS Mag err",
+    "RA",
+    "Dec",
+    "PM RA (mas/yr)",
+    "PM RA err (mas/yr)",
+    "PM Dec (mas/yr)",
+    "PM Dec err (mas/yr)",
+    "Date TOI Alerted (UTC)"
+  ],
+  "unsure_and_found": [
+    "TSM",
+    "TESS Disposition",
+    "Source",
+    "Epoch (BJD) err",
+    "Period (days)",
+    "Period (days) err",
+    "Duration (hours)",
+    "Duration (hours) err",
+    "Depth (mmag)",
+    "Depth (mmag) err",
+    "Depth (ppm)",
+    "Depth (ppm) err",
+    "Planet Radius (R_Earth)",
+    "Planet Radius (R_Earth) err",
+    "Planet Insolation (Earth Flux)",
+    "Planet Equil Temp (K)",
+    "Planet SNR",
+    "Stellar log(g) (cm/s^2) err",
+    "Stellar Radius (R_Sun) err"
+  ],
+  "no_label": []
+}

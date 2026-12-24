@@ -1,0 +1,42 @@
+column,late,why
+state,yes,the outcome itself
+state_changed_at,yes,the day of the outcome
+pledged,yes,money so far
+usd_pledged,yes,money so far
+converted_pledged_amount,yes,money so far
+percent_funded,yes,money so far
+backers_count,yes,people so far
+spotlight,yes,only successful projects get a spotlight page
+profile,yes,the spotlight page and its state
+is_starrable,yes,only while the project is running
+is_in_post_campaign_pledging_phase,yes,late pledges start after a successful campaign
+disable_communication,yes,set when a project is suspended
+name,yes,Kickstarter adds (Canceled) to the name
+staff_pick,yes,Projects We Love can be given after the start
+goal,no,can not be changed after the start
+deadline,no,can not be changed after the start
+launched_at,no,the start
+created_at,no,before the start
+country,no,before the start
+country_displayable_name,no,before the start
+currency,no,before the start
+currency_symbol,no,before the start
+currency_trailing_code,no,before the start
+current_currency,no,depends on the crawler
+fx_rate,no,exchange rate on the day of the copy
+usd_exchange_rate,no,exchange rate on the day of the copy
+static_usd_rate,no,exchange rate at the start
+usd_type,no,depends on the country
+is_launched,no,yes for every project after the start
+prelaunch_activated,no,before the start
+is_liked,no,about the visitor of the page
+is_disliked,no,about the visitor of the page
+source_url,no,the page where the crawler found it
+photo,no,the link has a new signature every time
+video,no,the link has a new signature every time
+creator,no,links and badges of the person
+blurb,unsure,the creator can edit it
+category,unsure,the creator can edit it
+location,unsure,the creator can edit it
+slug,unsure,may follow the name
+urls,unsure,may follow the name

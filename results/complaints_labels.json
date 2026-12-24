@@ -1,0 +1,24 @@
+{
+  "found": [
+    "Consumer complaint narrative",
+    "Company public response",
+    "Timely response?",
+    "Consumer disputed?"
+  ],
+  "missed": [],
+  "false_alarms": [
+    "Company"
+  ],
+  "clean": [
+    "Date received",
+    "Product",
+    "Sub-product",
+    "Issue",
+    "Sub-issue",
+    "State",
+    "Submitted via",
+    "Date sent to company"
+  ],
+  "unsure_and_found": [],
+  "no_label": []
+}

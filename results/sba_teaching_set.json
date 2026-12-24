@@ -1,0 +1,48 @@
+{
+  "n_paid": 739609,
+  "n_failed": 157175,
+  "share_full_years_paid": 0.8657,
+  "share_full_years_failed": 0.1055,
+  "failure_rate_full_years": 0.0254,
+  "failure_rate_other_terms": 0.5863,
+  "share_near_usual_term": 0.4212,
+  "share_near_usual_term_shuffled": 0.0898,
+  "share_term_equals_lifetime": 0.0408,
+  "share_term_equals_lifetime_shuffled": 0.0495,
+  "correlation_term_lifetime": 0.0517,
+  "failure_rate_20_years": 0.0163,
+  "failure_rate_shorter": 0.2081,
+  "failure_rate_20_years_estimated": [
+    0.0279,
+    0.0505
+  ],
+  "all_columns": {
+    "test_new": [
+      0.976,
+      0.975,
+      0.977
+    ],
+    "test_old": [
+      0.602,
+      0.597,
+      0.606
+    ]
+  },
+  "without_term": {
+    "test_new": [
+      0.826,
+      0.823,
+      0.829
+    ],
+    "test_old": [
+      0.826,
+      0.823,
+      0.829
+    ]
+  },
+  "estimated_first_term": [
+    0.845,
+    0.842,
+    0.848
+  ]
+}

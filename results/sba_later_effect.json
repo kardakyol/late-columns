@@ -1,0 +1,56 @@
+{
+  "n_rows": 39982,
+  "n_bad": 4870,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        0.999,
+        0.999,
+        1.0
+      ],
+      "test_old": [
+        0.513,
+        0.504,
+        0.521
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "GrossChargeOffAmount",
+        "as_of"
+      ],
+      "test_new": [
+        0.921,
+        0.917,
+        0.925
+      ],
+      "test_old": [
+        0.814,
+        0.808,
+        0.819
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "TermInMonths",
+        "GrossChargeOffAmount"
+      ],
+      "test_new": [
+        0.792,
+        0.786,
+        0.799
+      ],
+      "test_old": [
+        0.786,
+        0.78,
+        0.792
+      ]
+    }
+  },
+  "old_values": [
+    0.839,
+    0.834,
+    0.844
+  ]
+}

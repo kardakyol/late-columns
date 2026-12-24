@@ -1,0 +1,33 @@
+column,late,why
+Loan Status,yes,the outcome itself
+Interest Rate,yes,the current rate
+Cancelled Amount (US$),yes,the part of the money not paid out that has been cancelled
+Undisbursed Amount (US$),yes,what is still available on the day of the copy
+Disbursed Amount (US$),yes,what has been paid out so far
+Repaid to IBRD (US$),yes,what has been paid back so far
+Due to IBRD (US$),yes,what is still owed on the day of the copy
+Exchange Adjustment (US$),yes,change of the amount that is still owed
+Borrower's Obligation (US$),yes,what is still owed on the day of the copy
+Sold 3rd Party (US$),yes,the part of the loan that was sold later
+Repaid 3rd Party (US$),yes,what has been paid back so far
+Due 3rd Party (US$),yes,what is still owed on the day of the copy
+Loans Held (US$),yes,what is still owed or available on the day of the copy
+Last Repayment Date,yes,from the agreement but amended when something is paid back early
+Closed Date (Most Recent),yes,from the agreement or the last extension
+Last Disbursement Date,yes,the last payment before the day of the copy
+End of Period,no,the day of the copy
+Region,no,where the project is
+Country / Economy Code,no,where the project is
+Country / Economy,no,where the project is
+Borrower,no,who got the loan
+Guarantor Country / Economy Code,no,who guarantees the loan
+Guarantor,no,who guarantees the loan
+Loan Type,no,the kind of loan
+Currency of Commitment,no,the currency of the agreement
+Project ID,no,the project behind the loan
+Project Name,no,the project behind the loan
+Original Principal Amount (US$),no,the amount that was approved
+First Repayment Date,no,from the agreement
+Agreement Signing Date,no,the day the agreement was signed
+Board Approval Date,no,the day the loan was approved
+Effective Date (Most Recent),no,the day the agreement became effective

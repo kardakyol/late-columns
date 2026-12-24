@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Please cite this software as below.
+title: late-columns
+abstract: Target leakage detection by comparing two dated copies of the same table.
+type: software
+authors:
+  - family-names: Akyol
+    given-names: Kaan Arda
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/kardakyol/late-columns

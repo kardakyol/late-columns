@@ -1,0 +1,63 @@
+column,late,why
+TFOPWG Disposition,yes,the outcome itself
+Planet Name,yes,only confirmed planets get a name
+Time Series Observations,yes,number of observations so far
+Spectroscopy Observations,yes,number of observations so far
+Imaging Observations,yes,number of observations so far
+Master,yes,priority for the telescopes and it goes down when a case is solved
+SG1A,yes,priority for the telescopes and it goes down when a case is solved
+SG1B,yes,priority for the telescopes and it goes down when a case is solved
+SG2,yes,priority for the telescopes and it goes down when a case is solved
+SG3,yes,priority for the telescopes and it goes down when a case is solved
+SG4,yes,priority for the telescopes and it goes down when a case is solved
+SG5,yes,priority for the telescopes and it goes down when a case is solved
+Comments,yes,the people who observe write here what they found
+Date TOI Updated (UTC),yes,the last change
+Date Modified,yes,the last change
+TIC ID,no,number of the star
+Previous CTOI,no,older name of the candidate
+RA,no,place in the sky
+Dec,no,place in the sky
+PM RA (mas/yr),no,measured by another mission before
+PM RA err (mas/yr),no,measured by another mission before
+PM Dec (mas/yr),no,measured by another mission before
+PM Dec err (mas/yr),no,measured by another mission before
+TESS Mag,no,brightness of the star in the input catalogue
+TESS Mag err,no,brightness of the star in the input catalogue
+Date TOI Alerted (UTC),no,the day on which the candidate was added
+Sectors,no,grows for every star that TESS looks at again
+Source,unsure,the software that found the candidate
+Detection,unsure,the software that found the candidate
+Pipeline Signal ID,unsure,the software that found the candidate
+TESS Disposition,unsure,first opinion of the TESS team
+ESM,unsure,calculated from the radius
+TSM,unsure,calculated from the radius
+Predicted Mass (M_Earth),unsure,calculated from the radius
+Predicted RV Semi-amplitude (m/s),unsure,calculated from the radius
+Epoch (BJD),unsure,can be measured again
+Epoch (BJD) err,unsure,can be measured again
+Period (days),unsure,can be measured again
+Period (days) err,unsure,can be measured again
+Duration (hours),unsure,can be measured again
+Duration (hours) err,unsure,can be measured again
+Depth (mmag),unsure,can be measured again
+Depth (mmag) err,unsure,can be measured again
+Depth (ppm),unsure,can be measured again
+Depth (ppm) err,unsure,can be measured again
+Planet Radius (R_Earth),unsure,can be measured again
+Planet Radius (R_Earth) err,unsure,can be measured again
+Planet Insolation (Earth Flux),unsure,can be measured again
+Planet Equil Temp (K),unsure,can be measured again
+Planet SNR,unsure,can be measured again
+Stellar Distance (pc),unsure,can be measured again
+Stellar Distance (pc) err,unsure,can be measured again
+Stellar Eff Temp (K),unsure,can be measured again
+Stellar Eff Temp (K) err,unsure,can be measured again
+Stellar log(g) (cm/s^2),unsure,can be measured again
+Stellar log(g) (cm/s^2) err,unsure,can be measured again
+Stellar Radius (R_Sun),unsure,can be measured again
+Stellar Radius (R_Sun) err,unsure,can be measured again
+Stellar Metallicity,unsure,can be measured again
+Stellar Metallicity err,unsure,can be measured again
+Stellar Mass (M_Sun),unsure,can be measured again
+Stellar Mass (M_Sun) err,unsure,can be measured again

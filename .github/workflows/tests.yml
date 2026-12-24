@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest google-cloud-bigquery==3.47.2
+      # emulator for the BigQuery tests
+      - run: |
+          curl -sSL -o emulator.tar.gz https://github.com/goccy/bigquery-emulator/releases/download/v0.8.1/bigquery-emulator_v0.8.1_linux_amd64.tar.gz
+          echo "8dbe6d3ebe3e8963523bada4a88a012d6a1bbc2ea779fbdc2e31d2e8c8c51c36  emulator.tar.gz" | sha256sum --check
+          tar xzf emulator.tar.gz bigquery-emulator
+          nohup ./bigquery-emulator --project=test --dataset=loans &
+      - run: python -m pytest -q
+        env:
+          BIGQUERY_EMULATOR_HOST: http://127.0.0.1:9050
+      # DuckDB version of Pyodide, used by the page
+      - run: |
+          pip install duckdb==1.5.1
+          python -m pytest -q --ignore tests/test_bigquery.py

@@ -1,0 +1,57 @@
+{
+  "wang": {
+    "n_train": 155048,
+    "n_test": 66450,
+    "majority_accuracy": 0.6934838224228743,
+    "recorded_term": {
+      "auc": 0.9860393996759694,
+      "accuracy": 0.9584048156508653
+    },
+    "first_term": {
+      "auc": 0.6255983705427529,
+      "accuracy": 0.6906094808126411
+    },
+    "without_term": {
+      "auc": 0.7850625484275392,
+      "accuracy": 0.756568848758465
+    }
+  },
+  "hoang": {
+    "n_train": 717733,
+    "n_test": 179434,
+    "majority_accuracy": 0.8247043481168563,
+    "recorded_term": {
+      "auc": 0.9675131795189051,
+      "accuracy": 0.9369963329134946
+    },
+    "first_term": {
+      "auc": 0.5284967350919386,
+      "accuracy": 0.8224416777199416
+    },
+    "without_term": {
+      "auc": 0.7693759893356431,
+      "accuracy": 0.834579845514228
+    }
+  },
+  "huang": {
+    "n_train": 102459,
+    "n_test": 39982,
+    "majority_accuracy": 0.8781951878345255,
+    "recorded_term": {
+      "auc": 0.8877888761244159,
+      "accuracy": 0.9208894002301036
+    },
+    "first_term": {
+      "auc": 0.7499927249521976,
+      "accuracy": 0.8749187134210394
+    },
+    "without_term": {
+      "auc": 0.7172575040597574,
+      "accuracy": 0.7903306487919564
+    },
+    "recorded_term_all_loans": {
+      "auc": 0.9175323612053878,
+      "accuracy": 0.9380912063529137
+    }
+  }
+}

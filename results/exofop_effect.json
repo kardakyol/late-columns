@@ -1,0 +1,95 @@
+{
+  "n_rows": 908,
+  "n_bad": 441,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        0.998,
+        0.994,
+        1.0
+      ],
+      "test_old": [
+        0.469,
+        0.434,
+        0.506
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "Master",
+        "SG2",
+        "SG3",
+        "SG4",
+        "SG5",
+        "TESS Disposition",
+        "RA",
+        "Stellar Eff Temp (K)",
+        "Date TOI Alerted (UTC)",
+        "Date TOI Updated (UTC)",
+        "Date Modified"
+      ],
+      "test_new": [
+        0.962,
+        0.948,
+        0.972
+      ],
+      "test_old": [
+        0.94,
+        0.924,
+        0.953
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "Master",
+        "SG1A",
+        "SG1B",
+        "SG2",
+        "SG3",
+        "SG4",
+        "SG5",
+        "TSM",
+        "Time Series Observations",
+        "Spectroscopy Observations",
+        "Imaging Observations",
+        "TESS Disposition",
+        "Source",
+        "Epoch (BJD) err",
+        "Period (days)",
+        "Period (days) err",
+        "Duration (hours)",
+        "Duration (hours) err",
+        "Depth (mmag)",
+        "Depth (mmag) err",
+        "Depth (ppm)",
+        "Depth (ppm) err",
+        "Planet Radius (R_Earth)",
+        "Planet Radius (R_Earth) err",
+        "Planet Insolation (Earth Flux)",
+        "Planet Equil Temp (K)",
+        "Planet SNR",
+        "Stellar log(g) (cm/s^2) err",
+        "Stellar Radius (R_Sun) err",
+        "Sectors",
+        "Date TOI Updated (UTC)",
+        "Comments"
+      ],
+      "test_new": [
+        0.889,
+        0.866,
+        0.909
+      ],
+      "test_old": [
+        0.865,
+        0.841,
+        0.885
+      ]
+    }
+  },
+  "old_values": [
+    0.956,
+    0.942,
+    0.967
+  ]
+}

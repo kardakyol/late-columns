@@ -1,0 +1,27 @@
+column,late,why
+tfopwg_disp,yes,the outcome itself
+rowupdate,yes,the last day on which somebody changed the row
+rowid,no,only the number of the row in the file
+toipfx,no,part of the name
+tid,no,number of the star
+ctoi_alias,no,older name of the candidate
+rastr,no,place in the sky
+ra,no,place in the sky
+decstr,no,place in the sky
+dec,no,place in the sky
+st_pmra,no,measured by another mission before
+st_pmdec,no,measured by another mission before
+st_tmag,no,brightness of the star in the input catalogue
+toi_created,no,the day on which the candidate was added
+pl_pnum,unsure,grows when a new candidate is found around the same star
+pl_tranmid,unsure,can be measured again
+pl_orbper,unsure,can be measured again
+pl_trandurh,unsure,can be measured again
+pl_trandep,unsure,can be measured again
+pl_rade,unsure,can be measured again
+pl_insol,unsure,can be measured again
+pl_eqt,unsure,can be measured again
+st_dist,unsure,can be measured again
+st_teff,unsure,can be measured again
+st_logg,unsure,can be measured again
+st_rad,unsure,can be measured again

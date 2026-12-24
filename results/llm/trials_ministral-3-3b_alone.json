@@ -1,0 +1,43 @@
+{
+  "late": [
+    "Interventions",
+    "Completion Date"
+  ],
+  "votes": {
+    "Conditions": 1,
+    "Interventions": 2,
+    "Sex": 0,
+    "Age": 0,
+    "Phases": 0,
+    "Enrollment": 0,
+    "Funder Type": 1,
+    "Study Type": 0,
+    "Start Date": 0,
+    "Completion Date": 3
+  },
+  "calls": [],
+  "seconds_per_round": 14.4,
+  "found": [
+    "Interventions",
+    "Completion Date"
+  ],
+  "missed": [
+    "Conditions",
+    "Enrollment",
+    "Start Date"
+  ],
+  "false_alarms": [],
+  "n_stable": 2,
+  "effect": {
+    "test_new": [
+      0.83,
+      0.795,
+      0.862
+    ],
+    "test_old": [
+      0.567,
+      0.521,
+      0.617
+    ]
+  }
+}

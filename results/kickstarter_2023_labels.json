@@ -1,0 +1,42 @@
+{
+  "found": [
+    "backers_count",
+    "converted_pledged_amount",
+    "is_starrable",
+    "name",
+    "pledged",
+    "profile",
+    "spotlight",
+    "state_changed_at",
+    "usd_pledged"
+  ],
+  "missed": [
+    "disable_communication",
+    "staff_pick"
+  ],
+  "false_alarms": [
+    "current_currency",
+    "photo",
+    "usd_exchange_rate"
+  ],
+  "clean": [
+    "country",
+    "country_displayable_name",
+    "created_at",
+    "creator",
+    "currency",
+    "currency_symbol",
+    "currency_trailing_code",
+    "deadline",
+    "fx_rate",
+    "goal",
+    "launched_at",
+    "source_url",
+    "static_usd_rate",
+    "usd_type"
+  ],
+  "unsure_and_found": [
+    "blurb"
+  ],
+  "no_label": []
+}

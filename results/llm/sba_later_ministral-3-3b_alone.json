@@ -1,0 +1,53 @@
+{
+  "late": [
+    "BankName",
+    "BankFDICNumber",
+    "BankNCUANumber",
+    "ApprovalFY",
+    "FranchiseCode",
+    "FranchiseName",
+    "GrossChargeOffAmount",
+    "JobsSupported",
+    "as_of"
+  ],
+  "votes": {
+    "BankName": 3,
+    "BankFDICNumber": 3,
+    "BankNCUANumber": 3,
+    "BankState": 0,
+    "ApprovalFY": 3,
+    "TermInMonths": 0,
+    "FranchiseCode": 3,
+    "FranchiseName": 3,
+    "GrossChargeOffAmount": 3,
+    "JobsSupported": 3,
+    "as_of": 2
+  },
+  "calls": [],
+  "seconds_per_round": 29.2,
+  "found": [
+    "GrossChargeOffAmount"
+  ],
+  "missed": [
+    "TermInMonths"
+  ],
+  "false_alarms": [
+    "BankNCUANumber",
+    "ApprovalFY",
+    "FranchiseCode",
+    "JobsSupported"
+  ],
+  "n_stable": 4,
+  "effect": {
+    "test_new": [
+      0.892,
+      0.887,
+      0.896
+    ],
+    "test_old": [
+      0.752,
+      0.744,
+      0.758
+    ]
+  }
+}

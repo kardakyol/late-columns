@@ -1,0 +1,600 @@
+{
+  "sba": {
+    "title": "SBA 7(a), loans of 2013 to 2019",
+    "old": {
+      "date": "2019-09-30",
+      "file": "sba_2019.csv",
+      "sha256": "9d32eaa8e3e25656339b9f0bdd097bde523a7f2905f693e7de462e4d7c4e5b2c",
+      "urls": [
+        "https://raw.githubusercontent.com/nehasawant327/loan_program_analysis/4191e64fa6bfa91f88b89cf7931cb3fd3a0f4348/7a_new_1.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-06-30",
+      "file": "sba_2026.parquet",
+      "urls": [
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2000sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2001sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2002sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2003sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2004sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2005sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2006sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2007sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2008sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2009sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2010sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2011sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2012sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2013sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2014sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2015sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2016sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2017sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2018sample.sas7bdat",
+        "https://raw.githubusercontent.com/blumjUNCW/SBA/6b46ea7c56e5333c679a6b69dcf92a9c708c9c84/sba2019sample.sas7bdat"
+      ]
+    },
+    "key": [
+      "BorrName",
+      "ApprovalDate",
+      "GrossApproval"
+    ],
+    "outcome": "LoanStatus",
+    "good": [
+      "PIF"
+    ],
+    "bad": [
+      "CHGOFF"
+    ],
+    "renamed": {
+      "ApprovalFiscalYear": "ApprovalFY",
+      "DeliveryMethod": "ProcessingMethod",
+      "subpgmdesc": "Subprogram"
+    },
+    "question": "whether a small business loan will be paid back (PIF) or charged off (CHGOFF)",
+    "moment": "right after the loan was approved"
+  },
+  "sba_later": {
+    "title": "SBA 7(a), loans of 2020 to 2024",
+    "old": {
+      "date": "2024-06-30",
+      "file": "sba_2024.csv",
+      "sha256": "208a137c6e28d033a4f84c60055c8c6634c20863956b97236ac3b531362ab498",
+      "urls": [
+        "https://raw.githubusercontent.com/profrobwells/Baltimore/e18d775695be6a8d331ade8b7d41caa1f5bb477a/data/sba_7a_6_30_2024.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-06-30",
+      "file": "sba_2026_panel.parquet",
+      "urls": [
+        "https://raw.githubusercontent.com/matthewgg22/SBA/1df2cc3048799174ab4013657d05d51a68cd3c5e/data/panel_fy2020_present.parquet"
+      ]
+    },
+    "key": [
+      "approval_date",
+      "GrossApproval",
+      "SBAGuaranteedApproval",
+      "BorrState",
+      "naics6"
+    ],
+    "outcome": "LoanStatus",
+    "good": [
+      "PIF"
+    ],
+    "bad": [
+      "CHGOFF"
+    ],
+    "renamed": {
+      "approvaldate": "approval_date",
+      "naicscode": "naics6",
+      "asofdate": "as_of",
+      "approvalfiscalyear": "ApprovalFY"
+    },
+    "question": "whether a small business loan will be paid back (PIF) or charged off (CHGOFF)",
+    "moment": "while the loan is still running"
+  },
+  "lendingclub": {
+    "title": "LendingClub, personal loans",
+    "old": {
+      "date": "2013-08",
+      "file": "lendingclub_2013.csv",
+      "sha256": "26438e352a789a9c7e6d59d4dbcb72b2c77933687c72fc413ebeb9e896e2baf6",
+      "urls": [
+        "https://raw.githubusercontent.com/yhat/demo-lending-club/22bf6734653963c9e2c06f2bebacaef7481b2882/model/LoanStats3a.csv"
+      ]
+    },
+    "new": {
+      "date": "2014-11",
+      "file": "lendingclub_2014.csv",
+      "sha256": "608d95dae59afc3638fb41222e8d32a0ddbbd8fee56b1fcb74898b4fbb9f057f",
+      "urls": [
+        "https://s3.amazonaws.com/h2o-public-test-data/bigdata/laptop/lending-club/LoanStats3a.csv"
+      ]
+    },
+    "key": [
+      "id"
+    ],
+    "outcome": "loan_status",
+    "good": [
+      "Fully Paid"
+    ],
+    "bad": [
+      "Charged Off"
+    ],
+    "labels": "lendingclub",
+    "question": "whether a personal loan will be paid back or charged off",
+    "moment": "while the loan is still running"
+  },
+  "lendingclub_later": {
+    "title": "LendingClub, personal loans, later copies",
+    "old": {
+      "date": "2015-07",
+      "file": "lendingclub_2015.csv",
+      "sha256": "2fc97959dc314739b24d47384e077cbcb63638bdbb8bd7d03a22f5bc7da15555",
+      "urls": [
+        "https://raw.githubusercontent.com/jananee009/Machine_Learning_Algorithms/59ed52e6cdea1cd178cfb2889bd8117d5ebfc101/Loans/LoanStats3a.csv"
+      ]
+    },
+    "new": {
+      "date": "2016-05",
+      "file": "lendingclub_2016.csv",
+      "sha256": "a57286c2a5f329930c875366790c8f5291be7525b7b4e2355dcbfb2e73af6f04",
+      "urls": [
+        "https://raw.githubusercontent.com/Alwin-K-Thomas/LendingClub_EDA/f322763c6441e5e22efabda22ef5a0d81c6cf81b/datasets/loan.csv"
+      ]
+    },
+    "key": [
+      "id"
+    ],
+    "outcome": "loan_status",
+    "good": [
+      "Fully Paid"
+    ],
+    "bad": [
+      "Charged Off"
+    ],
+    "labels": "lendingclub",
+    "question": "whether a personal loan will be paid back or charged off",
+    "moment": "while the loan is still running"
+  },
+  "kickstarter_2026": {
+    "title": "Kickstarter projects, winter 2026",
+    "old": {
+      "date": "2026-11-16",
+      "file": "kickstarter_2026-11-16.parquet",
+      "urls": [
+        "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2026-11-16T07_32_37_797Z.zip"
+      ]
+    },
+    "new": {
+      "date": "2026-12-14",
+      "file": "kickstarter_2026-12-14.parquet",
+      "urls": [
+        "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2026-12-14T09_30_40_630Z.zip"
+      ]
+    },
+    "key": [
+      "id"
+    ],
+    "outcome": "state",
+    "running": [
+      "live"
+    ],
+    "good": [
+      "successful"
+    ],
+    "bad": [
+      "failed",
+      "canceled"
+    ],
+    "labels": "kickstarter",
+    "question": "whether a Kickstarter project will reach its goal",
+    "moment": "while the campaign is still running"
+  },
+  "kickstarter_2025": {
+    "title": "Kickstarter projects, spring 2025",
+    "old": {
+      "date": "2025-05-12",
+      "file": "kickstarter_2025-05-12.parquet",
+      "urls": [
+        "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2025-05-12T06_38_32_514Z.zip"
+      ]
+    },
+    "new": {
+      "date": "2025-06-12",
+      "file": "kickstarter_2025-06-12.parquet",
+      "urls": [
+        "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2025-06-12T03_20_15_713Z.zip"
+      ]
+    },
+    "key": [
+      "id"
+    ],
+    "outcome": "state",
+    "running": [
+      "live"
+    ],
+    "good": [
+      "successful"
+    ],
+    "bad": [
+      "failed",
+      "canceled"
+    ],
+    "labels": "kickstarter",
+    "question": "whether a Kickstarter project will reach its goal",
+    "moment": "while the campaign is still running"
+  },
+  "kickstarter_2023": {
+    "title": "Kickstarter projects, winter 2023",
+    "old": {
+      "date": "2023-11-16",
+      "file": "kickstarter_2023-11-16.parquet",
+      "urls": [
+        "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2023-11-16T03_20_10_045Z.zip"
+      ]
+    },
+    "new": {
+      "date": "2023-12-14",
+      "file": "kickstarter_2023-12-14.parquet",
+      "urls": [
+        "https://s3.amazonaws.com/weruns/forfun/Kickstarter/Kickstarter_2023-12-14T03_20_06_766Z.zip"
+      ]
+    },
+    "key": [
+      "id"
+    ],
+    "outcome": "state",
+    "running": [
+      "live"
+    ],
+    "good": [
+      "successful"
+    ],
+    "bad": [
+      "failed",
+      "canceled"
+    ],
+    "labels": "kickstarter",
+    "question": "whether a Kickstarter project will reach its goal",
+    "moment": "while the campaign is still running"
+  },
+  "tess": {
+    "title": "NASA planet candidates, Exoplanet Archive",
+    "old": {
+      "date": "2025-10-04",
+      "file": "tess_2025.csv",
+      "sha256": "a0250263625c3b16375f7fbb393b1470f6a10ea1ca2cf91572b9e55ad72e4ab2",
+      "urls": [
+        "https://raw.githubusercontent.com/HiramZ04/NASA-SPACE-APPS-HACKATOON-2025/126f266f45265357799fccd36b2dcc6ffc560642/TOI_2025.10.04_12.47.41.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-11-16",
+      "file": "tess_2026.csv",
+      "sha256": "40c823cc4a4fc9ac65fa4046b29f97528c97f9ce350d2aa9491a9e282e665b78",
+      "urls": [
+        "https://raw.githubusercontent.com/Sebastian-hub777/TESS-Exoplanet-Optimization/c262fe0fe401ddda59eb50008954ce52bbbd2eab/data/raw/nasa_exoplanet_archive/toi_20261116T041825Z.csv"
+      ]
+    },
+    "key": [
+      "toi"
+    ],
+    "outcome": "tfopwg_disp",
+    "good": [
+      "CP",
+      "KP"
+    ],
+    "bad": [
+      "FP",
+      "FA"
+    ],
+    "labels": "tess",
+    "question": "whether a planet candidate is a real planet (CP, KP) or a false alarm (FP, FA)",
+    "moment": "while nobody knows yet what the candidate is"
+  },
+  "exofop": {
+    "title": "NASA planet candidates, ExoFOP table",
+    "old": {
+      "date": "2021-08-18",
+      "file": "exofop_2021.csv",
+      "sha256": "bd6a27bc8ef2925ad224fc4d5fb4fd2eb4baee1d04cdeefad583e1bfb5c275c5",
+      "urls": [
+        "https://raw.githubusercontent.com/Naimish240/ExoplanetSearch/9fd99db32108926bd390f235fb4388affb94b62b/Notebooks/exofop_tess_tois.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-11-26",
+      "file": "exofop_2026.csv",
+      "sha256": "40e2e4eb309c809b5dff569f8c85c4f72090ba931a4d4ff309fe7ff3316b3a4c",
+      "urls": [
+        "https://raw.githubusercontent.com/JulienRequa/exoplanet-search/9e6e816734b0caae26dbd4ce31e13c3f1943b6d7/data/toi_2026-11-26.csv"
+      ]
+    },
+    "key": [
+      "TOI"
+    ],
+    "outcome": "TFOPWG Disposition",
+    "good": [
+      "CP",
+      "KP"
+    ],
+    "bad": [
+      "FP",
+      "FA"
+    ],
+    "renamed": {
+      "CTOI": "Previous CTOI",
+      "ACWG ESM": "ESM",
+      "ACWG TSM": "TSM",
+      "TESS mag": "TESS Mag",
+      "TESS mag error": "TESS Mag err",
+      "RA (deg)": "RA",
+      "Dec (deg)": "Dec",
+      "PM RA error": "PM RA err (mas/yr)",
+      "PM Dec error": "PM Dec err (mas/yr)",
+      "Transit Epoch (BJD)": "Epoch (BJD)",
+      "Transit Epoch error": "Epoch (BJD) err",
+      "Period error": "Period (days) err",
+      "Duration error": "Duration (hours) err",
+      "Depth (mmag) error": "Depth (mmag) err",
+      "Depth (ppm) error": "Depth (ppm) err",
+      "Planet Radius error": "Planet Radius (R_Earth) err",
+      "Planet Insolation (Earth flux)": "Planet Insolation (Earth Flux)",
+      "Planet Eq Temp (K)": "Planet Equil Temp (K)",
+      "Stellar Distance error": "Stellar Distance (pc) err",
+      "Stellar Teff (K)": "Stellar Eff Temp (K)",
+      "Stellar Teff error": "Stellar Eff Temp (K) err",
+      "Stellar log(g) (cm/s2)": "Stellar log(g) (cm/s^2)",
+      "Stellar log(g) error": "Stellar log(g) (cm/s^2) err",
+      "Stellar Radius error": "Stellar Radius (R_Sun) err",
+      "Stellar Metallicity error": "Stellar Metallicity err",
+      "Date TOI Alerted (by TESS Project)": "Date TOI Alerted (UTC)",
+      "Date TOI Updated (by TESS Project)": "Date TOI Updated (UTC)",
+      "Date Modified (by ExoFOP-TESS)": "Date Modified",
+      "Master priority": "Master",
+      "SG1A priority": "SG1A",
+      "SG1B priority": "SG1B",
+      "SG2 priority": "SG2",
+      "SG3 priority": "SG3",
+      "SG4 priority": "SG4",
+      "SG5 priority": "SG5"
+    },
+    "labels": "exofop",
+    "question": "whether a planet candidate is a real planet (CP, KP) or a false alarm (FP, FA)",
+    "moment": "while nobody knows yet what the candidate is"
+  },
+  "trials": {
+    "title": "Clinical trials on COVID-19, ClinicalTrials.gov",
+    "old": {
+      "date": "2021-04-14",
+      "file": "trials_2021.csv",
+      "sha256": "08b9625f362b9b89c9af47ac416c153cb94f685b0f26f7d076b5f3d72c5fc2c2",
+      "urls": [
+        "https://raw.githubusercontent.com/sushantlalotra/COVID-19-Clinical-Trials-EDA/103d3951226fc397a27f3a058ce08313f45e53d3/COVID%20clinical%20trials.csv"
+      ]
+    },
+    "new": {
+      "date": "2024-03-10",
+      "file": "trials_2024.csv",
+      "sha256": "8a172dde31443693b750d8f3e175aad2bb44b11b4434b5028f4cdd30e5f42538",
+      "urls": [
+        "https://raw.githubusercontent.com/gtrentz/hda-p1/a405507245c24334404762e48be38365c3702efa/covid.csv"
+      ]
+    },
+    "key": [
+      "NCT Number"
+    ],
+    "outcome": "Status",
+    "good": [
+      "COMPLETED"
+    ],
+    "bad": [
+      "TERMINATED",
+      "WITHDRAWN"
+    ],
+    "renamed": {
+      "Gender": "Sex",
+      "Funded Bys": "Funder Type"
+    },
+    "question": "whether a clinical trial will be completed (COMPLETED) or stopped early (TERMINATED, WITHDRAWN)",
+    "moment": "while the trial is still running"
+  },
+  "bondora_2016": {
+    "title": "Bondora, P2P loans, 2016 to 2017",
+    "old": {
+      "date": "2016-07-28",
+      "file": "bondora_2016.parquet",
+      "sha256": "ffed66e0e1220d4f26a356a60fb272fef975b577d3d474e5481cb5f7eb88e2d9",
+      "urls": [
+        "https://raw.githubusercontent.com/aenikata/bondoradata/f778d55628896a46a00dcb3e20aaf3a950a53d3c/LoanData.csv"
+      ]
+    },
+    "new": {
+      "date": "2017-06-04",
+      "file": "bondora_2017.parquet",
+      "sha256": "5238cbf01beeff7972c2635f38cb120a081daa09b205fcef91e3db307c89d5e2",
+      "urls": [
+        "https://raw.githubusercontent.com/karlblum/bondora-autobidder/20fdd4e9bcbf7da2085c6237f125f54d26182858/input_data/LoanData.csv"
+      ]
+    },
+    "key": [
+      "LoanId"
+    ],
+    "outcome": "Outcome",
+    "good": [
+      "repaid"
+    ],
+    "bad": [
+      "defaulted"
+    ],
+    "labels": "bondora",
+    "question": "whether a personal loan of the platform Bondora will be repaid or default",
+    "moment": "while the loan is still running"
+  },
+  "bondora_2017": {
+    "title": "Bondora, P2P loans, 2017 to 2018",
+    "old": {
+      "date": "2017-06-04",
+      "file": "bondora_2017.parquet",
+      "sha256": "5238cbf01beeff7972c2635f38cb120a081daa09b205fcef91e3db307c89d5e2",
+      "urls": [
+        "https://raw.githubusercontent.com/karlblum/bondora-autobidder/20fdd4e9bcbf7da2085c6237f125f54d26182858/input_data/LoanData.csv"
+      ]
+    },
+    "new": {
+      "date": "2018-08-19",
+      "file": "bondora_2018.parquet",
+      "sha256": "6d19bc5692d9a23120335b189510d8cf11deb77d8f41c8a3844fc1359ae848cd",
+      "urls": [
+        "https://raw.githubusercontent.com/valeria-io/bias-in-credit-models/74bf08fcb3fd442e6b844faa9a26c4b4367bcb54/static/data/LoanData.csv"
+      ]
+    },
+    "key": [
+      "LoanId"
+    ],
+    "outcome": "Outcome",
+    "good": [
+      "repaid"
+    ],
+    "bad": [
+      "defaulted"
+    ],
+    "labels": "bondora",
+    "question": "whether a personal loan of the platform Bondora will be repaid or default",
+    "moment": "while the loan is still running"
+  },
+  "bondora_2018": {
+    "title": "Bondora, P2P loans, 2018 to 2021",
+    "old": {
+      "date": "2018-08-19",
+      "file": "bondora_2018.parquet",
+      "sha256": "6d19bc5692d9a23120335b189510d8cf11deb77d8f41c8a3844fc1359ae848cd",
+      "urls": [
+        "https://raw.githubusercontent.com/valeria-io/bias-in-credit-models/74bf08fcb3fd442e6b844faa9a26c4b4367bcb54/static/data/LoanData.csv"
+      ]
+    },
+    "new": {
+      "date": "2021-07-01",
+      "file": "bondora_2021.parquet",
+      "sha256": "a9e7726fa89bba922a0dcf44afe785e112d5634c58c27dba23230afd0ee312fb",
+      "urls": [
+        "https://raw.githubusercontent.com/ruivieira/benchmark-models/5787e6a027095b99243a66a1be3510c5fb932c58/credit-bias/data/raw/LoanData.zip"
+      ]
+    },
+    "key": [
+      "LoanId"
+    ],
+    "outcome": "Outcome",
+    "good": [
+      "repaid"
+    ],
+    "bad": [
+      "defaulted"
+    ],
+    "labels": "bondora",
+    "question": "whether a personal loan of the platform Bondora will be repaid or default",
+    "moment": "while the loan is still running"
+  },
+  "complaints": {
+    "title": "Complaints about banks and lenders, CFPB",
+    "old": {
+      "date": "2015-07-16",
+      "file": "complaints_2015-07.csv",
+      "sha256": "5221b49d1800284be4b81a59566490414cccbd343e3d7f6b5e3c8a9b81d56a33",
+      "urls": [
+        "https://raw.githubusercontent.com/ycchen/cfpb/36d88741fd1be3ed902bc476a06b4fd201ef518a/lib/tasks/Consumer_Complaints.csv"
+      ]
+    },
+    "new": {
+      "date": "2015-09-21",
+      "file": "complaints_2015-09.csv",
+      "sha256": "ea43822c932a3df93016b4fc418754b48c0320d43adfe0a8b83f328725eed609",
+      "urls": [
+        "https://raw.githubusercontent.com/JermaineKee/consumer-complaints/09f393c757db98300122a71d310d751d45261246/Consumer_Complaints.csv"
+      ]
+    },
+    "key": [
+      "Complaint ID"
+    ],
+    "outcome": "Company response to consumer",
+    "running": [
+      "In progress"
+    ],
+    "good": [
+      "Closed with monetary relief",
+      "Closed with relief"
+    ],
+    "bad": [
+      "Closed with explanation",
+      "Closed with non-monetary relief",
+      "Closed without relief",
+      "Closed",
+      "Untimely response"
+    ],
+    "labels": "complaints",
+    "question": "whether a complaint about a bank ends with money for the consumer (Closed with monetary relief)",
+    "moment": "on the day the complaint was sent to the company"
+  },
+  "world_bank": {
+    "title": "Loans of the World Bank, IBRD",
+    "old": {
+      "date": "2022-07-31",
+      "file": "world_bank_2022.csv",
+      "sha256": "93e8c900b4a05af9cc1af0b1fdffe7453d8e52dc521440c5c0e8e848015e497f",
+      "urls": [
+        "https://raw.githubusercontent.com/marT-06/Python--IBRD-Loan-Activity/13080e4f28a0ce4c57e4964107eb63bf9489fcd3/02%20DATA/Original%20Data/IBRD_Statement_of_Loans_-_Latest_Available_Snapshot.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-10-31",
+      "file": "world_bank_2026.csv",
+      "sha256": "48a069fdbd531318bb9d10370a76f32646f6e06d201ec1a23c64cedb708dbc72",
+      "urls": [
+        "https://raw.githubusercontent.com/Jasondaou1/ibrd-lending-risk/b489c865c6d5984cfe77c7652cac06e908423e41/1_data/raw/IBRD_Statement_of_Loans_and_Guarantees___Latest_Available_Snapshot.csv"
+      ]
+    },
+    "key": [
+      "Loan Number"
+    ],
+    "outcome": "Loan Status",
+    "running": [
+      "Approved",
+      "Signed",
+      "Effective",
+      "Disbursing",
+      "Fully Disbursed",
+      "Disbursing&Repaying",
+      "Repaying"
+    ],
+    "good": [
+      "Fully Repaid"
+    ],
+    "bad": [
+      "Fully Cancelled",
+      "Terminated"
+    ],
+    "renamed": {
+      "Country Code": "Country / Economy Code",
+      "Country": "Country / Economy",
+      "Guarantor Country Code": "Guarantor Country / Economy Code",
+      "Original Principal Amount": "Original Principal Amount (US$)",
+      "Cancelled Amount": "Cancelled Amount (US$)",
+      "Undisbursed Amount": "Undisbursed Amount (US$)",
+      "Disbursed Amount": "Disbursed Amount (US$)",
+      "Repaid to IBRD": "Repaid to IBRD (US$)",
+      "Due to IBRD": "Due to IBRD (US$)",
+      "Exchange Adjustment": "Exchange Adjustment (US$)",
+      "Borrower's Obligation": "Borrower's Obligation (US$)",
+      "Sold 3rd Party": "Sold 3rd Party (US$)",
+      "Repaid 3rd Party": "Repaid 3rd Party (US$)",
+      "Due 3rd Party": "Due 3rd Party (US$)",
+      "Loans Held": "Loans Held (US$)"
+    },
+    "labels": "world_bank",
+    "question": "whether a loan of the World Bank will be paid back (Fully Repaid) or cancelled (Fully Cancelled, Terminated)",
+    "moment": "while the loan is still running"
+  }
+}

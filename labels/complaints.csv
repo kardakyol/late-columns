@@ -1,0 +1,16 @@
+column,late,why
+Company response to consumer,yes,the outcome itself
+Consumer complaint narrative,yes,published 60 days after the complaint was sent to the company or together with its public response
+Company public response,yes,"comes with the response of the company or later, up to 180 days after the complaint was sent"
+Timely response?,yes,whether the company gave a timely response
+Consumer disputed?,yes,whether the consumer disputed the response of the company
+Date received,no,the day the complaint came in
+Product,no,chosen by the consumer in the complaint
+Sub-product,no,chosen by the consumer in the complaint
+Issue,no,chosen by the consumer in the complaint
+Sub-issue,no,chosen by the consumer in the complaint
+Company,no,the complaint is about this company
+State,no,given by the consumer
+ZIP code,unsure,"given by the consumer, but only three digits are shown if the narrative is published"
+Submitted via,no,how the complaint came in
+Date sent to company,no,the day the company got it

@@ -1,0 +1,99 @@
+{
+  "late": [
+    "blurb",
+    "category",
+    "creator",
+    "is_disliked",
+    "is_liked",
+    "location",
+    "percent_funded",
+    "photo",
+    "pledged",
+    "profile",
+    "source_url",
+    "urls",
+    "video"
+  ],
+  "votes": {
+    "backers_count": 1,
+    "blurb": 3,
+    "category": 2,
+    "converted_pledged_amount": 1,
+    "country": 1,
+    "country_displayable_name": 1,
+    "created_at": 1,
+    "creator": 2,
+    "currency": 1,
+    "currency_symbol": 1,
+    "currency_trailing_code": 1,
+    "current_currency": 1,
+    "deadline": 1,
+    "disable_communication": 1,
+    "fx_rate": 1,
+    "goal": 1,
+    "is_disliked": 2,
+    "is_in_post_campaign_pledging_phase": 1,
+    "is_launched": 1,
+    "is_liked": 2,
+    "is_starrable": 1,
+    "launched_at": 0,
+    "location": 2,
+    "name": 0,
+    "percent_funded": 2,
+    "photo": 2,
+    "pledged": 2,
+    "prelaunch_activated": 1,
+    "profile": 2,
+    "slug": 0,
+    "source_url": 2,
+    "spotlight": 1,
+    "staff_pick": 0,
+    "state_changed_at": 1,
+    "static_usd_rate": 1,
+    "urls": 2,
+    "usd_exchange_rate": 1,
+    "usd_pledged": 1,
+    "usd_type": 0,
+    "video": 3
+  },
+  "calls": [],
+  "seconds_per_round": 120.3,
+  "found": [
+    "blurb",
+    "percent_funded",
+    "photo",
+    "pledged",
+    "profile",
+    "source_url"
+  ],
+  "missed": [
+    "backers_count",
+    "converted_pledged_amount",
+    "is_in_post_campaign_pledging_phase",
+    "is_starrable",
+    "spotlight",
+    "staff_pick",
+    "state_changed_at",
+    "usd_exchange_rate",
+    "usd_pledged"
+  ],
+  "false_alarms": [
+    "category",
+    "is_disliked",
+    "is_liked",
+    "urls"
+  ],
+  "n_stable": 21,
+  "effect": {
+    "test_new": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "test_old": [
+      0.488,
+      0.434,
+      0.533
+    ]
+  }
+}

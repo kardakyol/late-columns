@@ -1,0 +1,240 @@
+{
+  "rows_in_old_copy": 249056,
+  "rows_in_new_copy": 338234,
+  "rows_without_unique_key": 5610,
+  "broken_lines": 0,
+  "only_in_old_copy": [
+    "program",
+    "borrname",
+    "borrstreet",
+    "borrcity",
+    "borrzip",
+    "bankstreet",
+    "bankcity",
+    "bankzip",
+    "firstdisbursementdate",
+    "deliverymethod",
+    "subprogram",
+    "initialinterestrate",
+    "fixedorvariableinterestind",
+    "naicsdescription",
+    "projectcounty",
+    "projectstate",
+    "sbadistrictoffice",
+    "congressionaldistrict",
+    "businesstype",
+    "businessage",
+    "paidinfulldate",
+    "chargeoffdate",
+    "revolverstatus",
+    "soldsecmrktind",
+    "catalog_month",
+    "catalog_year"
+  ],
+  "only_in_new_copy": [
+    "age",
+    "greenfield",
+    "sector",
+    "size_b",
+    "term_b",
+    "proc",
+    "resolved",
+    "chgoff",
+    "sold",
+    "depository",
+    "franchise",
+    "months_to_chgoff",
+    "months_to_pif",
+    "cause",
+    "duration"
+  ],
+  "rows_in_both": 213061,
+  "final_outcomes": [
+    "PIF",
+    "CHGOFF"
+  ],
+  "n_rows": {
+    "PIF": 35112,
+    "CHGOFF": 4870,
+    "open": 144477,
+    "closed before": 28440
+  },
+  "columns": [
+    {
+      "column": "BankName",
+      "verdict": "always",
+      "changed": {
+        "PIF": 0.0991,
+        "CHGOFF": 0.0887,
+        "open": 0.094,
+        "closed before": 0.1051
+      },
+      "filled": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "BankFDICNumber",
+      "verdict": "always",
+      "changed": {
+        "PIF": 0.06,
+        "CHGOFF": 0.0474,
+        "open": 0.0622,
+        "closed before": 0.0618
+      },
+      "filled": {
+        "PIF": 0.0022,
+        "CHGOFF": 0.0027,
+        "open": 0.0029,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "BankNCUANumber",
+      "verdict": "stable",
+      "changed": {
+        "PIF": 0.0036,
+        "CHGOFF": 0.0018,
+        "open": 0.0031,
+        "closed before": 0.0037
+      },
+      "filled": {
+        "PIF": 0.0023,
+        "CHGOFF": 0.0012,
+        "open": 0.0017,
+        "closed before": 0.0028
+      }
+    },
+    {
+      "column": "BankState",
+      "verdict": "always",
+      "changed": {
+        "PIF": 0.0436,
+        "CHGOFF": 0.0405,
+        "open": 0.0464,
+        "closed before": 0.0447
+      },
+      "filled": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ApprovalFY",
+      "verdict": "stable",
+      "changed": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "TermInMonths",
+      "verdict": "with_outcome",
+      "changed": {
+        "PIF": 0.0261,
+        "CHGOFF": 0.5357,
+        "open": 0.0564,
+        "closed before": 0.0004
+      },
+      "filled": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "FranchiseCode",
+      "verdict": "stable",
+      "changed": {
+        "PIF": 0.0001,
+        "CHGOFF": 0.0004,
+        "open": 0.0005,
+        "closed before": 0.0
+      },
+      "filled": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "FranchiseName",
+      "verdict": "always",
+      "changed": {
+        "PIF": 0.0438,
+        "CHGOFF": 0.0158,
+        "open": 0.0386,
+        "closed before": 0.0424
+      },
+      "filled": {
+        "PIF": 0.0009,
+        "CHGOFF": 0.001,
+        "open": 0.0019,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "GrossChargeOffAmount",
+      "verdict": "with_outcome",
+      "changed": {
+        "PIF": 0.0,
+        "CHGOFF": 0.9992,
+        "open": 0.0,
+        "closed before": 0.024
+      },
+      "filled": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "JobsSupported",
+      "verdict": "stable",
+      "changed": {
+        "PIF": 0.0002,
+        "CHGOFF": 0.0002,
+        "open": 0.0006,
+        "closed before": 0.0
+      },
+      "filled": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "as_of",
+      "verdict": "always",
+      "changed": {
+        "PIF": 1.0,
+        "CHGOFF": 1.0,
+        "open": 1.0,
+        "closed before": 1.0
+      },
+      "filled": {
+        "PIF": 0.0,
+        "CHGOFF": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    }
+  ]
+}

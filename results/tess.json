@@ -1,0 +1,523 @@
+{
+  "rows_in_old_copy": 7703,
+  "rows_in_new_copy": 8175,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "only_in_old_copy": [
+    "rowid"
+  ],
+  "only_in_new_copy": [
+    "toidisplay",
+    "st_tmagerr1",
+    "st_tmagerr2",
+    "st_tmagsymerr",
+    "st_tmaglim",
+    "raerr1",
+    "raerr2",
+    "rasymerr",
+    "decerr1",
+    "decerr2",
+    "decsymerr",
+    "st_pmraerr1",
+    "st_pmraerr2",
+    "st_pmrasymerr",
+    "st_pmralim",
+    "st_pmdecerr1",
+    "st_pmdecerr2",
+    "st_pmdecsymerr",
+    "st_pmdeclim",
+    "pl_tranmiderr1",
+    "pl_tranmiderr2",
+    "pl_tranmidsymerr",
+    "pl_tranmidlim",
+    "pl_orbpererr1",
+    "pl_orbpererr2",
+    "pl_orbpersymerr",
+    "pl_orbperlim",
+    "pl_trandurherr1",
+    "pl_trandurherr2",
+    "pl_trandurhsymerr",
+    "pl_trandurhlim",
+    "pl_trandeperr1",
+    "pl_trandeperr2",
+    "pl_trandepsymerr",
+    "pl_trandeplim",
+    "pl_radeerr1",
+    "pl_radeerr2",
+    "pl_radesymerr",
+    "pl_radelim",
+    "pl_insolerr1",
+    "pl_insolerr2",
+    "pl_insolsymerr",
+    "pl_insollim",
+    "pl_eqterr1",
+    "pl_eqterr2",
+    "pl_eqtsymerr",
+    "pl_eqtlim",
+    "st_disterr1",
+    "st_disterr2",
+    "st_distsymerr",
+    "st_distlim",
+    "st_tefferr1",
+    "st_tefferr2",
+    "st_teffsymerr",
+    "st_tefflim",
+    "st_loggerr1",
+    "st_loggerr2",
+    "st_loggsymerr",
+    "st_logglim",
+    "st_raderr1",
+    "st_raderr2",
+    "st_radsymerr",
+    "st_radlim",
+    "sectors",
+    "release_date"
+  ],
+  "rows_in_both": 7703,
+  "final_outcomes": [
+    "CP",
+    "FP",
+    "FA"
+  ],
+  "n_rows": {
+    "CP": 138,
+    "FP": 108,
+    "FA": 4,
+    "open": 4891,
+    "closed before": 2550
+  },
+  "columns": [
+    {
+      "column": "tid",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "toipfx",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ctoi_alias",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pl_pnum",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "st_tmag",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "rastr",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ra",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "decstr",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "dec",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "st_pmra",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "st_pmdec",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pl_tranmid",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.0507,
+        "FP": 0.1852,
+        "FA": 0.0,
+        "open": 0.0352,
+        "closed before": 0.0718
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pl_orbper",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.0435,
+        "FP": 0.1759,
+        "FA": 0.0,
+        "open": 0.0393,
+        "closed before": 0.08
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0002,
+        "closed before": 0.002
+      }
+    },
+    {
+      "column": "pl_trandurh",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.0507,
+        "FP": 0.1759,
+        "FA": 0.0,
+        "open": 0.0388,
+        "closed before": 0.0812
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pl_trandep",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.0507,
+        "FP": 0.1852,
+        "FA": 0.0,
+        "open": 0.0391,
+        "closed before": 0.0831
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pl_rade",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.0507,
+        "FP": 0.1667,
+        "FA": 0.0,
+        "open": 0.0378,
+        "closed before": 0.082
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0093,
+        "FA": 0.0,
+        "open": 0.0008,
+        "closed before": 0.0004
+      }
+    },
+    {
+      "column": "pl_insol",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.0507,
+        "FP": 0.1852,
+        "FA": 0.0,
+        "open": 0.038,
+        "closed before": 0.0812
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0093,
+        "FA": 0.0,
+        "open": 0.0006,
+        "closed before": 0.0024
+      }
+    },
+    {
+      "column": "pl_eqt",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.0507,
+        "FP": 0.1852,
+        "FA": 0.0,
+        "open": 0.0382,
+        "closed before": 0.0808
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0093,
+        "FA": 0.0,
+        "open": 0.0014,
+        "closed before": 0.0035
+      }
+    },
+    {
+      "column": "st_dist",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "st_teff",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "st_logg",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "st_rad",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0093,
+        "FA": 0.0,
+        "open": 0.0012,
+        "closed before": 0.0035
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "toi_created",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "rowupdate",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.913,
+        "FP": 1.0,
+        "FA": 1.0,
+        "open": 0.1811,
+        "closed before": 0.1125
+      },
+      "filled": {
+        "CP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    }
+  ]
+}

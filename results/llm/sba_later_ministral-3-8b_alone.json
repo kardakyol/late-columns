@@ -1,0 +1,44 @@
+{
+  "late": [
+    "GrossChargeOffAmount",
+    "JobsSupported",
+    "as_of"
+  ],
+  "votes": {
+    "BankName": 0,
+    "BankFDICNumber": 0,
+    "BankNCUANumber": 0,
+    "BankState": 0,
+    "ApprovalFY": 0,
+    "TermInMonths": 0,
+    "FranchiseCode": 0,
+    "FranchiseName": 0,
+    "GrossChargeOffAmount": 3,
+    "JobsSupported": 2,
+    "as_of": 3
+  },
+  "calls": [],
+  "seconds_per_round": 46.7,
+  "found": [
+    "GrossChargeOffAmount"
+  ],
+  "missed": [
+    "TermInMonths"
+  ],
+  "false_alarms": [
+    "JobsSupported"
+  ],
+  "n_stable": 4,
+  "effect": {
+    "test_new": [
+      0.92,
+      0.916,
+      0.925
+    ],
+    "test_old": [
+      0.812,
+      0.806,
+      0.818
+    ]
+  }
+}

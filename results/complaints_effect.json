@@ -1,0 +1,59 @@
+{
+  "n_rows": 3018,
+  "n_bad": 2902,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        0.749,
+        0.705,
+        0.785
+      ],
+      "test_old": [
+        0.732,
+        0.688,
+        0.772
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "Date received",
+        "Date sent to company"
+      ],
+      "test_new": [
+        0.742,
+        0.701,
+        0.781
+      ],
+      "test_old": [
+        0.722,
+        0.682,
+        0.762
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "Consumer complaint narrative",
+        "Company public response",
+        "Company",
+        "Timely response?",
+        "Consumer disputed?"
+      ],
+      "test_new": [
+        0.706,
+        0.659,
+        0.753
+      ],
+      "test_old": [
+        0.706,
+        0.659,
+        0.753
+      ]
+    }
+  },
+  "old_values": [
+    0.723,
+    0.676,
+    0.765
+  ]
+}

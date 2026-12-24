@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>late-columns</title>
+<meta name="description" content="Compares two dated copies of a table and finds the columns that changed with the outcome. Runs in the browser, the files are not uploaded.">
+<!-- link preview -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kardakyol.github.io/late-columns/">
+<meta property="og:title" content="late-columns">
+<meta property="og:description" content="Target leakage detection by comparing two dated copies of a table. Runs in the browser, the files are not uploaded.">
+<meta property="og:image" content="https://kardakyol.github.io/late-columns/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" type="module"></script>
+</head>
+<body>
+<header>
+  <p class="name">late-columns</p>
+  <a href="https://github.com/kardakyol/late-columns">GitHub</a>
+</header>
+
+<main>
+  <h1>Compare two copies of a table</h1>
+  <p class="intro">Finds the columns that were filled in or overwritten when the outcome was known, and measures their effect on a model. The files are not uploaded, Python runs in the browser.</p>
+
+  <section id="files">
+    <label class="file" id="old-file">
+      <input type="file" accept=".csv,.parquet">
+      <span class="title">Old copy</span>
+      <span class="selected">Select or drop a .csv or .parquet file</span>
+    </label>
+    <label class="file" id="new-file">
+      <input type="file" accept=".csv,.parquet">
+      <span class="title">New copy</span>
+      <span class="selected">Select or drop a .csv or .parquet file</span>
+    </label>
+  </section>
+  <p><button type="button" class="link" id="example">Load the example with 3,000 synthetic loans</button></p>
+  <p id="status" role="status"></p>
+
+  <form id="settings" hidden>
+    <fieldset>
+      <legend>Key columns</legend>
+      <div class="choices" id="key"></div>
+    </fieldset>
+    <label class="setting">Outcome column
+      <select id="outcome"></select>
+    </label>
+    <fieldset>
+      <legend>Good outcomes</legend>
+      <div class="choices" id="good"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Bad outcomes</legend>
+      <div class="choices" id="bad"></div>
+    </fieldset>
+    <button type="submit">Compare</button>
+  </form>
+
+  <section id="result" hidden>
+    <h2 id="summary"></h2>
+    <div id="columns"></div>
+
+    <h2>Effect on a model</h2>
+    <p>AUC of a model that is trained on the rows with a new outcome. The old values are the ones that are available before the outcome.</p>
+    <button type="button" id="measure">Train the models</button>
+    <div id="effect"></div>
+
+    <h2>Training table</h2>
+    <p>New outcomes with the old values.</p>
+    <button type="button" id="save">Download training.csv</button>
+  </section>
+</main>
+</body>
+</html>

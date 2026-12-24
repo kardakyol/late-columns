@@ -1,0 +1,64 @@
+{
+  "n_rows": 1732,
+  "n_bad": 406,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_old": [
+        0.494,
+        0.462,
+        0.524
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "Program",
+        "BorrStreet",
+        "FirstDisbursementDate",
+        "ChargeOffDate",
+        "TermInMonths",
+        "GrossChargeOffAmount"
+      ],
+      "test_new": [
+        0.719,
+        0.695,
+        0.747
+      ],
+      "test_old": [
+        0.706,
+        0.68,
+        0.735
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "BorrCity",
+        "BorrZip",
+        "FirstDisbursementDate",
+        "ChargeOffDate",
+        "TermInMonths",
+        "GrossChargeOffAmount"
+      ],
+      "test_new": [
+        0.721,
+        0.697,
+        0.747
+      ],
+      "test_old": [
+        0.705,
+        0.679,
+        0.731
+      ]
+    }
+  },
+  "old_values": [
+    0.718,
+    0.69,
+    0.744
+  ]
+}

@@ -1,0 +1,803 @@
+{
+  "rows_in_old_copy": 42535,
+  "rows_in_new_copy": 42535,
+  "rows_without_unique_key": 0,
+  "broken_lines": 3,
+  "only_in_old_copy": [
+    "apr",
+    "emp_name",
+    "is_inc_v",
+    "accept_d",
+    "exp_d",
+    "list_d",
+    "addr_city",
+    "acc_now_delinq",
+    "acc_open_past_24mths",
+    "bc_open_to_buy",
+    "percent_bc_gt_75",
+    "bc_util",
+    "delinq_amnt",
+    "fico_range_low",
+    "fico_range_high",
+    "mths_since_recent_inq",
+    "mths_since_recent_loan_delinq",
+    "mths_since_recent_revol_delinq",
+    "mths_since_recent_bc",
+    "mort_acc",
+    "pub_rec_gt_100",
+    "total_bal_ex_mort",
+    "total_bc_limit",
+    "last_fico_range_high",
+    "last_fico_range_low",
+    "total_il_high_credit_limit",
+    "mths_since_oldest_il_open",
+    "num_rev_accts",
+    "mths_since_recent_bc_dlq",
+    "pub_rec_bankruptcies",
+    "num_accts_ever_120_pd",
+    "chargeoff_within_12_mths",
+    "tax_liens",
+    "num_sats",
+    "num_tl_op_past_12m",
+    "mo_sin_rcnt_tl",
+    "tot_hi_cred_lim",
+    "tot_cur_bal",
+    "avg_cur_bal",
+    "num_bc_tl",
+    "num_actv_bc_tl",
+    "num_bc_sats",
+    "pct_tl_nvr_dlq",
+    "num_tl_90g_dpd_24m",
+    "num_tl_30dpd",
+    "num_tl_120dpd_2m",
+    "num_il_tl",
+    "mo_sin_old_il_acct",
+    "num_actv_rev_tl",
+    "mo_sin_old_rev_tl_op",
+    "mo_sin_rcnt_rev_tl_op",
+    "total_rev_hi_lim",
+    "num_rev_tl_bal_gt_0",
+    "num_op_rev_tl",
+    "tot_coll_amt"
+  ],
+  "only_in_new_copy": [
+    "emp_title",
+    "verification_status",
+    "zip_code",
+    "recoveries",
+    "collection_recovery_fee"
+  ],
+  "rows_in_both": 42535,
+  "final_outcomes": [
+    "Fully Paid",
+    "Charged Off"
+  ],
+  "n_rows": {
+    "Fully Paid": 12515,
+    "Charged Off": 1533,
+    "open": 6257,
+    "closed before": 22230
+  },
+  "columns": [
+    {
+      "column": "member_id",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "loan_amnt",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "funded_amnt",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "funded_amnt_inv",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0011,
+        "Charged Off": 0.0,
+        "open": 0.0003,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "term",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "int_rate",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0004,
+        "Charged Off": 0.0,
+        "open": 0.0003,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "installment",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0005,
+        "Charged Off": 0.0007,
+        "open": 0.0006,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "grade",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "sub_grade",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "emp_length",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_ownership",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "annual_inc",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "issue_d",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pymnt_plan",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 0.0078,
+        "Charged Off": 0.0359,
+        "open": 0.0072,
+        "closed before": 0.0002
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "url",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "desc",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "purpose",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "title",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "addr_state",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0002,
+        "Charged Off": 0.0007,
+        "open": 0.0002,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "dti",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "delinq_2yrs",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "earliest_cr_line",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "inq_last_6mths",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "mths_since_last_delinq",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "mths_since_last_record",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "open_acc",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pub_rec",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "revol_bal",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "revol_util",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total_acc",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "initial_list_status",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "out_prncp",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 1.0,
+        "Charged Off": 1.0,
+        "open": 0.6011,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "out_prncp_inv",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 1.0,
+        "Charged Off": 1.0,
+        "open": 0.6011,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total_pymnt",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 1.0,
+        "Charged Off": 0.9419,
+        "open": 0.6088,
+        "closed before": 0.0258
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total_pymnt_inv",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 1.0,
+        "Charged Off": 0.9419,
+        "open": 0.6086,
+        "closed before": 0.0257
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total_rec_prncp",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 1.0,
+        "Charged Off": 0.6595,
+        "open": 0.616,
+        "closed before": 0.0404
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total_rec_int",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 1.0,
+        "Charged Off": 0.6849,
+        "open": 0.6166,
+        "closed before": 0.0408
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total_rec_late_fee",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 0.0166,
+        "Charged Off": 0.062,
+        "open": 0.0171,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "last_pymnt_d",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 0.988,
+        "Charged Off": 0.683,
+        "open": 0.5987,
+        "closed before": 0.0001
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "last_pymnt_amnt",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 1.0,
+        "Charged Off": 0.3249,
+        "open": 0.0524,
+        "closed before": 0.0021
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "next_pymnt_d",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 1.0,
+        "Charged Off": 1.0,
+        "open": 0.6,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "last_credit_pull_d",
+      "verdict": "with_outcome",
+      "changed": {
+        "Fully Paid": 0.9994,
+        "Charged Off": 0.9909,
+        "open": 0.7195,
+        "closed before": 0.3991
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0011,
+        "closed before": 0.0018
+      }
+    },
+    {
+      "column": "collections_12_mths_ex_med",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "mths_since_last_major_derog",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "policy_code",
+      "verdict": "stable",
+      "changed": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Fully Paid": 0.0,
+        "Charged Off": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    }
+  ]
+}

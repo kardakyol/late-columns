@@ -1,0 +1,1693 @@
+{
+  "rows_in_old_copy": 26190,
+  "rows_in_new_copy": 36646,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [
+    "NextPaymentDate",
+    "NextPaymentNr",
+    "NrOfScheduledPayments",
+    "ReScheduledOn",
+    "PrincipalDebtServicingCost",
+    "InterestAndPenaltyDebtServicingCost",
+    "ActiveLateLastPaymentCategory"
+  ],
+  "rows_in_both": 26188,
+  "final_outcomes": [
+    "repaid",
+    "defaulted"
+  ],
+  "n_rows": {
+    "repaid": 1755,
+    "defaulted": 2840,
+    "open": 7529,
+    "closed before": 14064
+  },
+  "columns": [
+    {
+      "column": "ReportAsOfEOD",
+      "verdict": "always",
+      "changed": {
+        "repaid": 1.0,
+        "defaulted": 1.0,
+        "open": 1.0,
+        "closed before": 1.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "LoanNumber",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ListedOnUTC",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "BiddingStartedOn",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "BidsPortfolioManager",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "BidsApi",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "BidsManual",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "UserName",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "NewCreditCustomer",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "LoanApplicationStartedDate",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "LoanDate",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ContractEndDate",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.9983,
+        "defaulted": 0.213,
+        "open": 0.306,
+        "closed before": 0.041
+      },
+      "filled": {
+        "repaid": 0.9983,
+        "defaulted": 0.213,
+        "open": 0.306,
+        "closed before": 0.041
+      }
+    },
+    {
+      "column": "FirstPaymentDate",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "MaturityDate_Original",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "MaturityDate_Last",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.1886,
+        "defaulted": 0.237,
+        "open": 0.3201,
+        "closed before": 0.0028
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ApplicationSignedHour",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ApplicationSignedWeekday",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "VerificationType",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "LanguageCode",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Age",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "DateOfBirth",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Gender",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Country",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "AppliedAmount",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Amount",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Interest",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "LoanDuration",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "MonthlyPayment",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.0536,
+        "defaulted": 0.0137,
+        "open": 0.0599,
+        "closed before": 0.0009
+      },
+      "filled": {
+        "repaid": 0.0536,
+        "defaulted": 0.0137,
+        "open": 0.0599,
+        "closed before": 0.0009
+      }
+    },
+    {
+      "column": "County",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "City",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "UseOfLoan",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Education",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "MaritalStatus",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "NrOfDependants",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "EmploymentStatus",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0003,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0003,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "EmploymentDurationCurrentEmployer",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "EmploymentPosition",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "WorkExperience",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "OccupationArea",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "HomeOwnershipType",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "IncomeFromPrincipalEmployer",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "IncomeFromPension",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "IncomeFromFamilyAllowance",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "IncomeFromSocialWelfare",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "IncomeFromLeavePay",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "IncomeFromChildSupport",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "IncomeOther",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "IncomeTotal",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ExistingLiabilities",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.4558,
+        "defaulted": 0.6162,
+        "open": 0.4759,
+        "closed before": 0.1027
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "LiabilitiesTotal",
+      "verdict": "always",
+      "changed": {
+        "repaid": 0.5202,
+        "defaulted": 0.3352,
+        "open": 0.4767,
+        "closed before": 0.7793
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "RefinanceLiabilities",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0057,
+        "defaulted": 0.0137,
+        "open": 0.0157,
+        "closed before": 0.0026
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "DebtToIncome",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "FreeCash",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "MonthlyPaymentDay",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ActiveScheduleFirstPaymentReached",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.1117,
+        "defaulted": 0.1718,
+        "open": 0.1465,
+        "closed before": 0.0028
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PlannedPrincipalTillDate",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.9687,
+        "defaulted": 0.9799,
+        "open": 0.9777,
+        "closed before": 0.5355
+      },
+      "filled": {
+        "repaid": 0.09,
+        "defaulted": 0.1504,
+        "open": 0.1065,
+        "closed before": 0.0012
+      }
+    },
+    {
+      "column": "PlannedInterestTillDate",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.9687,
+        "defaulted": 0.9799,
+        "open": 0.9777,
+        "closed before": 0.5355
+      },
+      "filled": {
+        "repaid": 0.09,
+        "defaulted": 0.1504,
+        "open": 0.1065,
+        "closed before": 0.0012
+      }
+    },
+    {
+      "column": "LastPaymentOn",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.988,
+        "defaulted": 0.7923,
+        "open": 0.9789,
+        "closed before": 0.162
+      },
+      "filled": {
+        "repaid": 0.0889,
+        "defaulted": 0.1528,
+        "open": 0.1071,
+        "closed before": 0.0034
+      }
+    },
+    {
+      "column": "CurrentDebtDaysPrimary",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0285,
+        "defaulted": 0.9817,
+        "open": 0.1264,
+        "closed before": 0.4937
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.6863,
+        "open": 0.0926,
+        "closed before": 0.0041
+      }
+    },
+    {
+      "column": "DebtOccuredOn",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0285,
+        "defaulted": 0.7919,
+        "open": 0.1252,
+        "closed before": 0.0207
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.6863,
+        "open": 0.0926,
+        "closed before": 0.0041
+      }
+    },
+    {
+      "column": "CurrentDebtDaysSecondary",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0513,
+        "defaulted": 0.9894,
+        "open": 0.179,
+        "closed before": 0.5265
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.5954,
+        "open": 0.1222,
+        "closed before": 0.0037
+      }
+    },
+    {
+      "column": "DebtOccuredOnForSecondary",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0513,
+        "defaulted": 0.7042,
+        "open": 0.1765,
+        "closed before": 0.0119
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.5954,
+        "open": 0.1222,
+        "closed before": 0.0037
+      }
+    },
+    {
+      "column": "ExpectedLoss",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "LossGivenDefault",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ExpectedReturn",
+      "verdict": "always",
+      "changed": {
+        "repaid": 0.3442,
+        "defaulted": 0.1556,
+        "open": 0.2664,
+        "closed before": 0.5007
+      },
+      "filled": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ProbabilityOfDefault",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "DefaultDate",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.005
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PrincipalOverdueBySchedule",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.9581,
+        "open": 1.0,
+        "closed before": 0.4766
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.9581,
+        "open": 1.0,
+        "closed before": 0.0749
+      }
+    },
+    {
+      "column": "PlannedPrincipalPostDefault",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.4463
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0007
+      }
+    },
+    {
+      "column": "PlannedInterestPostDefault",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.4463
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0007
+      }
+    },
+    {
+      "column": "EAD1",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "EAD2",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PrincipalRecovery",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.1623
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0007
+      }
+    },
+    {
+      "column": "InterestRecovery",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0127
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 1.0,
+        "open": 0.0,
+        "closed before": 0.0007
+      }
+    },
+    {
+      "column": "RecoveryStage",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0296,
+        "defaulted": 0.9391,
+        "open": 0.1287,
+        "closed before": 0.4351
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.8732,
+        "open": 0.1009,
+        "closed before": 0.376
+      }
+    },
+    {
+      "column": "StageActiveSince",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0296,
+        "defaulted": 0.9581,
+        "open": 0.1349,
+        "closed before": 0.4679
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.8891,
+        "open": 0.1013,
+        "closed before": 0.3903
+      }
+    },
+    {
+      "column": "ModelVersion",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0006,
+        "defaulted": 0.0004,
+        "open": 0.0003,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Rating",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "EL_V0",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Rating_V0",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "EL_V1",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Rating_V1",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Rating_V2",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Status",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 1.0,
+        "defaulted": 0.7102,
+        "open": 0.1173,
+        "closed before": 0.0424
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Restructured",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.0701,
+        "defaulted": 0.132,
+        "open": 0.1877,
+        "closed before": 0.0007
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ActiveLateCategory",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0279,
+        "defaulted": 0.9806,
+        "open": 0.1238,
+        "closed before": 0.132
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.6923,
+        "open": 0.093,
+        "closed before": 0.0046
+      }
+    },
+    {
+      "column": "WorseLateCategory",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.1783,
+        "defaulted": 0.6676,
+        "open": 0.3335,
+        "closed before": 0.5741
+      },
+      "filled": {
+        "repaid": 0.1185,
+        "defaulted": 0.0,
+        "open": 0.2279,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "CreditScoreEsMicroL",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "CreditScoreEsEquifaxRisk",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "CreditScoreFiAsiakasTietoRiskGrade",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "CreditScoreEeMini",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PrincipalPaymentsMade",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.988,
+        "defaulted": 0.7923,
+        "open": 0.9789,
+        "closed before": 0.162
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "InterestAndPenaltyPaymentsMade",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.988,
+        "defaulted": 0.6254,
+        "open": 0.9971,
+        "closed before": 0.0299
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PrincipalWriteOffs",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0023,
+        "defaulted": 0.0144,
+        "open": 0.0001,
+        "closed before": 0.0109
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "InterestAndPenaltyWriteOffs",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0097,
+        "defaulted": 0.0532,
+        "open": 0.0141,
+        "closed before": 0.1144
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PrincipalBalance",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.988,
+        "defaulted": 0.7926,
+        "open": 0.9789,
+        "closed before": 0.1666
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "InterestAndPenaltyBalance",
+      "verdict": "with_outcome",
+      "changed": {
+        "repaid": 0.0598,
+        "defaulted": 0.9849,
+        "open": 0.1838,
+        "closed before": 0.5156
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "NoOfPreviousLoansBeforeLoan",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0007,
+        "open": 0.0,
+        "closed before": 0.0004
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0007,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "AmountOfPreviousLoansBeforeLoan",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0007,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0007,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PreviousRepaymentsBeforeLoan",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PreviousEarlyRepaymentsBefoleLoan",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PreviousEarlyRepaymentsCountBeforeLoan",
+      "verdict": "stable",
+      "changed": {
+        "repaid": 0.0,
+        "defaulted": 0.0004,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "repaid": 0.0,
+        "defaulted": 0.0004,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "GracePeriodStart",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.0672,
+        "defaulted": 0.1243,
+        "open": 0.1926,
+        "closed before": 0.0006
+      },
+      "filled": {
+        "repaid": 0.0416,
+        "defaulted": 0.0732,
+        "open": 0.1166,
+        "closed before": 0.0003
+      }
+    },
+    {
+      "column": "GracePeriodEnd",
+      "verdict": "until_outcome",
+      "changed": {
+        "repaid": 0.0781,
+        "defaulted": 0.1246,
+        "open": 0.1926,
+        "closed before": 0.0008
+      },
+      "filled": {
+        "repaid": 0.0416,
+        "defaulted": 0.0732,
+        "open": 0.1166,
+        "closed before": 0.0003
+      }
+    }
+  ]
+}

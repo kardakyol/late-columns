@@ -1,0 +1,624 @@
+{
+  "rows_in_old_copy": 24720,
+  "rows_in_new_copy": 24341,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [
+    "is_disliked",
+    "is_launched",
+    "is_liked",
+    "percent_funded",
+    "prelaunch_activated",
+    "video"
+  ],
+  "rows_in_both": 23812,
+  "final_outcomes": [
+    "successful",
+    "failed",
+    "canceled"
+  ],
+  "n_rows": {
+    "successful": 265,
+    "failed": 33,
+    "canceled": 1,
+    "open": 143,
+    "closed before": 22609
+  },
+  "columns": [
+    {
+      "column": "backers_count",
+      "verdict": "with_outcome",
+      "changed": {
+        "successful": 0.9245,
+        "failed": 0.6667,
+        "canceled": 1.0,
+        "open": 0.7552,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "blurb",
+      "verdict": "until_outcome",
+      "changed": {
+        "successful": 0.034,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0769,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "category",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "converted_pledged_amount",
+      "verdict": "with_outcome",
+      "changed": {
+        "successful": 0.966,
+        "failed": 0.6667,
+        "canceled": 1.0,
+        "open": 0.8042,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "country",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "country_displayable_name",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "created_at",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "creator",
+      "verdict": "always",
+      "changed": {
+        "successful": 1.0,
+        "failed": 1.0,
+        "canceled": 1.0,
+        "open": 1.0,
+        "closed before": 1.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "currency",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "currency_symbol",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "currency_trailing_code",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "current_currency",
+      "verdict": "until_outcome",
+      "changed": {
+        "successful": 0.0226,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0629,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "deadline",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.007,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "disable_communication",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "fx_rate",
+      "verdict": "always",
+      "changed": {
+        "successful": 0.4038,
+        "failed": 0.4545,
+        "canceled": 1.0,
+        "open": 0.4336,
+        "closed before": 0.3238
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "goal",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "is_starrable",
+      "verdict": "with_outcome",
+      "changed": {
+        "successful": 0.9887,
+        "failed": 1.0,
+        "canceled": 1.0,
+        "open": 0.021,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "launched_at",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "location",
+      "verdict": "always",
+      "changed": {
+        "successful": 1.0,
+        "failed": 1.0,
+        "canceled": 1.0,
+        "open": 1.0,
+        "closed before": 0.9983
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "name",
+      "verdict": "until_outcome",
+      "changed": {
+        "successful": 0.0264,
+        "failed": 0.0,
+        "canceled": 1.0,
+        "open": 0.0559,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "photo",
+      "verdict": "until_outcome",
+      "changed": {
+        "successful": 0.1208,
+        "failed": 0.0,
+        "canceled": 1.0,
+        "open": 0.1399,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pledged",
+      "verdict": "with_outcome",
+      "changed": {
+        "successful": 0.9547,
+        "failed": 0.6667,
+        "canceled": 1.0,
+        "open": 0.7832,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "profile",
+      "verdict": "with_outcome",
+      "changed": {
+        "successful": 0.4038,
+        "failed": 0.0,
+        "canceled": 1.0,
+        "open": 0.1399,
+        "closed before": 0.006
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "slug",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "source_url",
+      "verdict": "always",
+      "changed": {
+        "successful": 0.0113,
+        "failed": 0.0303,
+        "canceled": 0.0,
+        "open": 0.021,
+        "closed before": 0.0128
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "spotlight",
+      "verdict": "with_outcome",
+      "changed": {
+        "successful": 1.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "staff_pick",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0113,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.049,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "state_changed_at",
+      "verdict": "with_outcome",
+      "changed": {
+        "successful": 1.0,
+        "failed": 1.0,
+        "canceled": 1.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "static_usd_rate",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0038,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.007,
+        "closed before": 0.0001
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "urls",
+      "verdict": "stable",
+      "changed": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.007,
+        "closed before": 0.0003
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "usd_exchange_rate",
+      "verdict": "until_outcome",
+      "changed": {
+        "successful": 0.4,
+        "failed": 0.4545,
+        "canceled": 1.0,
+        "open": 0.3916,
+        "closed before": 0.0
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "usd_pledged",
+      "verdict": "with_outcome",
+      "changed": {
+        "successful": 0.9547,
+        "failed": 0.6667,
+        "canceled": 1.0,
+        "open": 0.7832,
+        "closed before": 0.0001
+      },
+      "filled": {
+        "successful": 0.0,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "usd_type",
+      "verdict": "always",
+      "changed": {
+        "successful": 0.0642,
+        "failed": 0.0909,
+        "canceled": 0.0,
+        "open": 0.1678,
+        "closed before": 0.1506
+      },
+      "filled": {
+        "successful": 0.0226,
+        "failed": 0.0,
+        "canceled": 0.0,
+        "open": 0.0629,
+        "closed before": 0.0
+      }
+    }
+  ]
+}

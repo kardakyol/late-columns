@@ -1,0 +1,1132 @@
+{
+  "rows_in_old_copy": 4436,
+  "rows_in_new_copy": 8175,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [
+    "Predicted Mass (M_Earth)",
+    "Predicted RV Semi-amplitude (m/s)",
+    "Planet Name",
+    "Detection",
+    "Stellar Mass (M_Sun)",
+    "Stellar Mass (M_Sun) err"
+  ],
+  "rows_in_both": 4436,
+  "final_outcomes": [
+    "CP",
+    "KP",
+    "FP",
+    "FA"
+  ],
+  "n_rows": {
+    "CP": 456,
+    "KP": 11,
+    "FP": 405,
+    "FA": 36,
+    "open": 2379,
+    "closed before": 1142
+  },
+  "columns": [
+    {
+      "column": "TIC ID",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Previous CTOI",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Master",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.1009,
+        "KP": 0.0,
+        "FP": 0.9136,
+        "FA": 1.0,
+        "open": 0.0261,
+        "closed before": 0.0201
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "SG1A",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.7829,
+        "KP": 1.0,
+        "FP": 0.8568,
+        "FA": 0.8611,
+        "open": 0.0605,
+        "closed before": 0.0324
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "SG1B",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.8421,
+        "KP": 1.0,
+        "FP": 0.8568,
+        "FA": 0.8889,
+        "open": 0.3607,
+        "closed before": 0.0394
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "SG2",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.9062,
+        "FA": 0.9722,
+        "open": 0.0004,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "SG3",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.5548,
+        "KP": 1.0,
+        "FP": 1.0,
+        "FA": 1.0,
+        "open": 0.4531,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "SG4",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.9037,
+        "FA": 0.9722,
+        "open": 0.0004,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "SG5",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.0,
+        "KP": 1.0,
+        "FP": 0.9037,
+        "FA": 1.0,
+        "open": 0.0004,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ESM",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.9693,
+        "KP": 1.0,
+        "FP": 0.9926,
+        "FA": 0.9167,
+        "open": 0.9634,
+        "closed before": 0.9746
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "TSM",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.9452,
+        "KP": 1.0,
+        "FP": 0.8543,
+        "FA": 0.6389,
+        "open": 0.8836,
+        "closed before": 0.8363
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Time Series Observations",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.7741,
+        "KP": 0.6364,
+        "FP": 0.5753,
+        "FA": 0.5556,
+        "open": 0.7205,
+        "closed before": 0.0963
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Spectroscopy Observations",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.7588,
+        "KP": 0.1818,
+        "FP": 0.3086,
+        "FA": 0.4444,
+        "open": 0.393,
+        "closed before": 0.2986
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Imaging Observations",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.5504,
+        "KP": 0.3636,
+        "FP": 0.521,
+        "FA": 0.6667,
+        "open": 0.5805,
+        "closed before": 0.19
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "TESS Disposition",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.4671,
+        "KP": 1.0,
+        "FP": 0.5852,
+        "FA": 0.5,
+        "open": 0.0097,
+        "closed before": 0.4352
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0004,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "TESS Mag",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "TESS Mag err",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Pipeline Signal ID",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0022,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Source",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.9123,
+        "KP": 1.0,
+        "FP": 0.9111,
+        "FA": 0.5833,
+        "open": 0.8974,
+        "closed before": 0.7373
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "RA",
+      "verdict": "always",
+      "changed": {
+        "CP": 1.0,
+        "KP": 1.0,
+        "FP": 1.0,
+        "FA": 1.0,
+        "open": 1.0,
+        "closed before": 1.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Dec",
+      "verdict": "always",
+      "changed": {
+        "CP": 1.0,
+        "KP": 1.0,
+        "FP": 1.0,
+        "FA": 1.0,
+        "open": 1.0,
+        "closed before": 1.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PM RA (mas/yr)",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PM RA err (mas/yr)",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PM Dec (mas/yr)",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "PM Dec err (mas/yr)",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Epoch (BJD)",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.6469,
+        "KP": 1.0,
+        "FP": 0.6815,
+        "FA": 0.1111,
+        "open": 0.6314,
+        "closed before": 0.4676
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Epoch (BJD) err",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.9605,
+        "KP": 1.0,
+        "FP": 0.9309,
+        "FA": 0.5278,
+        "open": 0.9403,
+        "closed before": 0.7329
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Period (days)",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8838,
+        "KP": 1.0,
+        "FP": 0.8049,
+        "FA": 0.3333,
+        "open": 0.7919,
+        "closed before": 0.6357
+      },
+      "filled": {
+        "CP": 0.0219,
+        "KP": 0.0,
+        "FP": 0.0148,
+        "FA": 0.0556,
+        "open": 0.0198,
+        "closed before": 0.0166
+      }
+    },
+    {
+      "column": "Period (days) err",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.9627,
+        "KP": 1.0,
+        "FP": 0.9111,
+        "FA": 0.5556,
+        "open": 0.942,
+        "closed before": 0.7373
+      },
+      "filled": {
+        "CP": 0.0263,
+        "KP": 0.0,
+        "FP": 0.0198,
+        "FA": 0.0556,
+        "open": 0.0244,
+        "closed before": 0.035
+      }
+    },
+    {
+      "column": "Duration (hours)",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8772,
+        "KP": 1.0,
+        "FP": 0.721,
+        "FA": 0.3611,
+        "open": 0.7377,
+        "closed before": 0.5998
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Duration (hours) err",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.9123,
+        "KP": 1.0,
+        "FP": 0.7309,
+        "FA": 0.5,
+        "open": 0.757,
+        "closed before": 0.6287
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Depth (mmag)",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8465,
+        "KP": 1.0,
+        "FP": 0.716,
+        "FA": 0.2222,
+        "open": 0.723,
+        "closed before": 0.5762
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Depth (mmag) err",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8509,
+        "KP": 1.0,
+        "FP": 0.7185,
+        "FA": 0.2778,
+        "open": 0.7238,
+        "closed before": 0.5779
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Depth (ppm)",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8465,
+        "KP": 1.0,
+        "FP": 0.716,
+        "FA": 0.1944,
+        "open": 0.723,
+        "closed before": 0.5727
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Depth (ppm) err",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8509,
+        "KP": 1.0,
+        "FP": 0.7185,
+        "FA": 0.2778,
+        "open": 0.7243,
+        "closed before": 0.5762
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Planet Radius (R_Earth)",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.8947,
+        "KP": 1.0,
+        "FP": 0.6296,
+        "FA": 0.3333,
+        "open": 0.6587,
+        "closed before": 0.5578
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0148,
+        "FA": 0.0,
+        "open": 0.0063,
+        "closed before": 0.0053
+      }
+    },
+    {
+      "column": "Planet Radius (R_Earth) err",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.8947,
+        "KP": 1.0,
+        "FP": 0.5852,
+        "FA": 0.4167,
+        "open": 0.5813,
+        "closed before": 0.5718
+      },
+      "filled": {
+        "CP": 0.0066,
+        "KP": 0.0909,
+        "FP": 0.0519,
+        "FA": 0.0,
+        "open": 0.0404,
+        "closed before": 0.0175
+      }
+    },
+    {
+      "column": "Planet Insolation (Earth Flux)",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8443,
+        "KP": 1.0,
+        "FP": 0.6988,
+        "FA": 0.2778,
+        "open": 0.715,
+        "closed before": 0.5657
+      },
+      "filled": {
+        "CP": 0.0066,
+        "KP": 0.0,
+        "FP": 0.0272,
+        "FA": 0.0,
+        "open": 0.0118,
+        "closed before": 0.0342
+      }
+    },
+    {
+      "column": "Planet Equil Temp (K)",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8465,
+        "KP": 1.0,
+        "FP": 0.6914,
+        "FA": 0.2222,
+        "open": 0.6948,
+        "closed before": 0.5552
+      },
+      "filled": {
+        "CP": 0.0066,
+        "KP": 0.0,
+        "FP": 0.0321,
+        "FA": 0.0,
+        "open": 0.0177,
+        "closed before": 0.0342
+      }
+    },
+    {
+      "column": "Planet SNR",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8487,
+        "KP": 1.0,
+        "FP": 0.6914,
+        "FA": 0.1667,
+        "open": 0.715,
+        "closed before": 0.5674
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Stellar Distance (pc)",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Stellar Distance (pc) err",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Stellar Eff Temp (K)",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Stellar Eff Temp (K) err",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Stellar log(g) (cm/s^2)",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Stellar log(g) (cm/s^2) err",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.2346,
+        "KP": 0.0,
+        "FP": 0.0519,
+        "FA": 0.25,
+        "open": 0.0656,
+        "closed before": 0.0727
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Stellar Radius (R_Sun)",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.3662,
+        "KP": 0.8182,
+        "FP": 0.2296,
+        "FA": 0.0278,
+        "open": 0.1942,
+        "closed before": 0.2872
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0123,
+        "FA": 0.0,
+        "open": 0.0055,
+        "closed before": 0.0053
+      }
+    },
+    {
+      "column": "Stellar Radius (R_Sun) err",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.6667,
+        "KP": 0.7273,
+        "FP": 0.242,
+        "FA": 0.25,
+        "open": 0.2661,
+        "closed before": 0.3669
+      },
+      "filled": {
+        "CP": 0.0022,
+        "KP": 0.0,
+        "FP": 0.0049,
+        "FA": 0.0,
+        "open": 0.0067,
+        "closed before": 0.0123
+      }
+    },
+    {
+      "column": "Stellar Metallicity",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Stellar Metallicity err",
+      "verdict": "stable",
+      "changed": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Sectors",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.8487,
+        "KP": 1.0,
+        "FP": 0.7309,
+        "FA": 0.2778,
+        "open": 0.7402,
+        "closed before": 0.5184
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Date TOI Alerted (UTC)",
+      "verdict": "always",
+      "changed": {
+        "CP": 0.1886,
+        "KP": 0.0,
+        "FP": 0.0938,
+        "FA": 0.1667,
+        "open": 0.1084,
+        "closed before": 0.317
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Date TOI Updated (UTC)",
+      "verdict": "until_outcome",
+      "changed": {
+        "CP": 0.9145,
+        "KP": 1.0,
+        "FP": 0.9259,
+        "FA": 0.6667,
+        "open": 0.9054,
+        "closed before": 0.7995
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Date Modified",
+      "verdict": "always",
+      "changed": {
+        "CP": 1.0,
+        "KP": 1.0,
+        "FP": 1.0,
+        "FA": 1.0,
+        "open": 1.0,
+        "closed before": 1.0
+      },
+      "filled": {
+        "CP": 0.0,
+        "KP": 0.0,
+        "FP": 0.0,
+        "FA": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Comments",
+      "verdict": "with_outcome",
+      "changed": {
+        "CP": 0.761,
+        "KP": 1.0,
+        "FP": 0.7111,
+        "FA": 0.5278,
+        "open": 0.4077,
+        "closed before": 0.4571
+      },
+      "filled": {
+        "CP": 0.1096,
+        "KP": 0.0,
+        "FP": 0.0642,
+        "FA": 0.0278,
+        "open": 0.0273,
+        "closed before": 0.0814
+      }
+    }
+  ]
+}

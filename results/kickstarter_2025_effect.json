@@ -1,0 +1,83 @@
+{
+  "n_rows": 1992,
+  "n_bad": 683,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_old": [
+        0.493,
+        0.469,
+        0.519
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "backers_count",
+        "blurb",
+        "converted_pledged_amount",
+        "creator",
+        "is_in_post_campaign_pledging_phase",
+        "name",
+        "percent_funded",
+        "photo",
+        "pledged",
+        "profile",
+        "slug",
+        "spotlight",
+        "urls",
+        "usd_pledged"
+      ],
+      "test_new": [
+        0.958,
+        0.951,
+        0.966
+      ],
+      "test_old": [
+        0.83,
+        0.812,
+        0.846
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "backers_count",
+        "blurb",
+        "category",
+        "converted_pledged_amount",
+        "is_in_post_campaign_pledging_phase",
+        "is_starrable",
+        "name",
+        "percent_funded",
+        "photo",
+        "pledged",
+        "profile",
+        "source_url",
+        "spotlight",
+        "staff_pick",
+        "state_changed_at",
+        "usd_exchange_rate",
+        "usd_pledged"
+      ],
+      "test_new": [
+        0.826,
+        0.805,
+        0.842
+      ],
+      "test_old": [
+        0.824,
+        0.805,
+        0.842
+      ]
+    }
+  },
+  "old_values": [
+    0.983,
+    0.976,
+    0.989
+  ]
+}

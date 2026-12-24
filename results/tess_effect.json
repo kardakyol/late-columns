@@ -1,0 +1,56 @@
+{
+  "n_rows": 250,
+  "n_bad": 112,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        0.922,
+        0.891,
+        0.952
+      ],
+      "test_old": [
+        0.898,
+        0.865,
+        0.931
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "st_teff",
+        "toi_created",
+        "rowupdate"
+      ],
+      "test_new": [
+        0.908,
+        0.874,
+        0.938
+      ],
+      "test_old": [
+        0.906,
+        0.871,
+        0.937
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "rowupdate"
+      ],
+      "test_new": [
+        0.907,
+        0.873,
+        0.94
+      ],
+      "test_old": [
+        0.905,
+        0.869,
+        0.939
+      ]
+    }
+  },
+  "old_values": [
+    0.907,
+    0.872,
+    0.94
+  ]
+}

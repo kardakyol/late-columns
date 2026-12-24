@@ -1,0 +1,130 @@
+{
+  "n_rows": 8009,
+  "n_bad": 5083,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_old": [
+        0.501,
+        0.488,
+        0.512
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "ReportAsOfEOD",
+        "ListedOnUTC",
+        "BiddingStartedOn",
+        "LoanApplicationStartedDate",
+        "LoanDate",
+        "ContractEndDate",
+        "FirstPaymentDate",
+        "MaturityDate_Original",
+        "MaturityDate_Last",
+        "DateOfBirth",
+        "LastPaymentOn",
+        "CurrentDebtDaysPrimary",
+        "DebtOccuredOn",
+        "CurrentDebtDaysSecondary",
+        "DebtOccuredOnForSecondary",
+        "DefaultDate",
+        "PrincipalOverdueBySchedule",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery",
+        "RecoveryStage",
+        "StageActiveSince",
+        "Status",
+        "ActiveLateCategory",
+        "WorseLateCategory",
+        "PrincipalPaymentsMade",
+        "InterestAndPenaltyPaymentsMade",
+        "PrincipalBalance",
+        "InterestAndPenaltyBalance",
+        "GracePeriodStart",
+        "GracePeriodEnd",
+        "NextPaymentDate",
+        "NextPaymentNr",
+        "NrOfScheduledPayments",
+        "ReScheduledOn",
+        "ActiveLateLastPaymentCategory"
+      ],
+      "test_new": [
+        0.985,
+        0.983,
+        0.987
+      ],
+      "test_old": [
+        0.737,
+        0.727,
+        0.75
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "ContractEndDate",
+        "MaturityDate_Last",
+        "ActiveScheduleFirstPaymentReached",
+        "PlannedPrincipalTillDate",
+        "PlannedInterestTillDate",
+        "LastPaymentOn",
+        "CurrentDebtDaysPrimary",
+        "DebtOccuredOn",
+        "CurrentDebtDaysSecondary",
+        "DebtOccuredOnForSecondary",
+        "DefaultDate",
+        "PrincipalOverdueBySchedule",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery",
+        "RecoveryStage",
+        "StageActiveSince",
+        "Status",
+        "Restructured",
+        "ActiveLateCategory",
+        "WorseLateCategory",
+        "PrincipalPaymentsMade",
+        "InterestAndPenaltyPaymentsMade",
+        "PrincipalWriteOffs",
+        "InterestAndPenaltyWriteOffs",
+        "PrincipalBalance",
+        "InterestAndPenaltyBalance",
+        "GracePeriodStart",
+        "GracePeriodEnd",
+        "NextPaymentDate",
+        "NextPaymentNr",
+        "NrOfScheduledPayments",
+        "ReScheduledOn",
+        "PrincipalDebtServicingCost",
+        "InterestAndPenaltyDebtServicingCost",
+        "ActiveLateLastPaymentCategory"
+      ],
+      "test_new": [
+        0.822,
+        0.813,
+        0.831
+      ],
+      "test_old": [
+        0.822,
+        0.813,
+        0.831
+      ]
+    }
+  },
+  "old_values": [
+    0.905,
+    0.898,
+    0.911
+  ]
+}

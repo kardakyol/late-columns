@@ -1,0 +1,129 @@
+# text output of the comparison
+
+import json
+
+from late_columns.verdict import LATE_VERDICTS, MIN_ROWS
+
+GROUP_INFO = {
+    "open": "no final outcome yet",
+    "closed before": "final outcome already in the old copy",
+}
+TITLES = {
+    "with_outcome": "Changed with the outcome (late, do not train on the new values)",
+    "until_outcome": "Changed until the outcome (late, use the value of the decision date)",
+    "always": "Changed in all groups (not caused by the outcome)",
+}
+
+
+def format_share(share):
+    if share is None:
+        return "-"
+    if 0 < share < 0.01:
+        return f"{100 * share:.1f}%"
+    return f"{100 * share:.0f}%"
+
+
+# short form of a cell for the examples
+def format_value(value, max_length=24):
+    if value is None:
+        return "empty"
+    value = value.replace(" 00:00:00", "")
+    if value != ".0":   # some exports write zero like this
+        value = value.removesuffix(".0")
+    if len(value) > max_length:
+        return value[:max_length - 3] + "..."
+    return value
+
+
+# highest change rate first
+def get_late_results(report):
+    late = [result for result in report["columns"] if result["verdict"] in LATE_VERDICTS]
+    return sorted(late, key=lambda result: -max(result["changed"][name] for name in report["final_outcomes"]))
+
+
+def get_late_columns(report):
+    return [result["column"] for result in get_late_results(report)]
+
+
+# one line per column, one change rate per group
+def format_table(results, names):
+    lines = [["Column"] + [format_value(name) for name in names] + ["Examples"]]
+    for result in results:
+        shares = [format_share(result["changed"].get(name)) for name in names]
+        examples = [f"{format_value(old)} -> {format_value(new)}" for old, new in result.get("examples", [])]
+        lines.append([result["column"]] + shares + [", ".join(examples[:2])])
+
+    # first column left-aligned, change rates right-aligned
+    widths = [max(len(line[i]) for line in lines) for i in range(len(names) + 1)]
+    text = []
+    for line in lines:
+        cells = [line[0].ljust(widths[0])]
+        for cell, width in zip(line[1:-1], widths[1:]):
+            cells.append(cell.rjust(width))
+        cells.append(line[-1])
+        text.append("  ".join(cells).rstrip())
+    return "\n".join(text)
+
+
+def format_report(report):
+    n_rows = report["n_rows"]
+    names = [name for name in report["final_outcomes"] + ["open", "closed before"] if n_rows[name] > 0]
+
+    # groups
+    text = [f"Rows in both copies: {report['rows_in_both']:,}"]
+    if "rows_in_old_copy" in report:
+        text[0] += f" (old copy {report['rows_in_old_copy']:,}, new copy {report['rows_in_new_copy']:,})"
+    for name in names:
+        info = GROUP_INFO.get(name, "outcome set between the copies")
+        if name in report["final_outcomes"] and n_rows[name] < MIN_ROWS:
+            info += ", too few rows for a verdict"
+        text.append(f"  {format_value(name):<24} {n_rows[name]:>9,}  {info}")
+
+    # changed columns
+    always = [result for result in report["columns"] if result["verdict"] == "always"]
+    for verdict in TITLES:
+        results = [result for result in get_late_results(report) + always if result["verdict"] == verdict]
+        if results:
+            text.append(f"\n{TITLES[verdict]}\n")
+            text.append(format_table(results, names))
+
+    # remaining columns and skipped rows
+    text.append("")
+    stable = [result["column"] for result in report["columns"] if result["verdict"] == "stable"]
+    if stable:
+        text.append(f"Stable columns: {', '.join(stable)}")
+    if report["only_in_new_copy"]:
+        text.append(f"Only in the new copy, not judged: {', '.join(report['only_in_new_copy'])}")
+    if report.get("not_compared"):   # lists and other types of a database
+        text.append(f"Not compared because of their type: {', '.join(report['not_compared'])}")
+    if report.get("rows_without_unique_key", 0) > 0:
+        text.append(f"Skipped rows with an empty or duplicate key: {report['rows_without_unique_key']:,}")
+    n_broken = report.get("broken_lines", 0)
+    if n_broken > 0:
+        text.append(f"Skipped broken lines: {n_broken}{' or more, check the files' if n_broken >= 1000 else ''}")
+
+    # as a list, easy to copy for a person or an agent
+    late = get_late_columns(report)
+    if late:
+        text.append("\nAll late columns\n")
+        text.append(json.dumps(late, ensure_ascii=False))
+    return "\n".join(text)
+
+
+def format_auc(scores):
+    auc, lower, upper = scores
+    return f"{auc:.3f} [{lower:.3f}-{upper:.3f}]"
+
+
+# output of measure_effect in effect.py
+def format_effect(effect, bad):
+    old_values = format_auc(effect["old_values"])
+    lines = [("trained on", "test on new values", "test on old values")]
+    for key, title in [("all_columns", "new values"), ("without_late", "new values, no late columns")]:
+        lines.append((title, format_auc(effect[key]["test_new"]), format_auc(effect[key]["test_old"])))
+    lines.append(("old values", "", old_values))
+
+    text = [f"\nModel effect, AUC with 95% interval ({effect['n_rows']:,} rows, {effect['n_bad']:,} {', '.join(bad)})\n"]
+    for title, test_new, test_old in lines:
+        text.append(f"{title:<30}{test_new:<23}{test_old}")
+    return "\n".join(text)

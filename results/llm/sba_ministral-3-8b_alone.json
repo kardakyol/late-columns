@@ -1,0 +1,72 @@
+{
+  "late": [
+    "BankName",
+    "AsOfDate",
+    "FirstDisbursementDate",
+    "ChargeOffDate",
+    "SBAGuaranteedApproval",
+    "GrossChargeOffAmount",
+    "JobsSupported"
+  ],
+  "votes": {
+    "SBADistrictOffice": 0,
+    "Program": 0,
+    "BorrStreet": 0,
+    "BorrCity": 0,
+    "BorrState": 0,
+    "BorrZip": 0,
+    "BankName": 2,
+    "BankStreet": 0,
+    "BankCity": 0,
+    "BankState": 0,
+    "BankZip": 0,
+    "ProcessingMethod": 0,
+    "NaicsCode": 0,
+    "NaicsDescription": 0,
+    "FranchiseCode": 0,
+    "FranchiseName": 1,
+    "ProjectCounty": 0,
+    "ProjectState": 0,
+    "CongressionalDistrict": 0,
+    "BusinessType": 0,
+    "RevolverStatus": 0,
+    "AsOfDate": 3,
+    "FirstDisbursementDate": 2,
+    "ChargeOffDate": 3,
+    "SBAGuaranteedApproval": 2,
+    "ApprovalFY": 0,
+    "InitialInterestRate": 0,
+    "TermInMonths": 0,
+    "GrossChargeOffAmount": 3,
+    "JobsSupported": 3
+  },
+  "calls": [],
+  "seconds_per_round": 127.2,
+  "found": [
+    "FirstDisbursementDate",
+    "ChargeOffDate",
+    "GrossChargeOffAmount"
+  ],
+  "missed": [
+    "BorrCity",
+    "BorrZip",
+    "TermInMonths"
+  ],
+  "false_alarms": [
+    "SBAGuaranteedApproval",
+    "JobsSupported"
+  ],
+  "n_stable": 10,
+  "effect": {
+    "test_new": [
+      0.923,
+      0.907,
+      0.94
+    ],
+    "test_old": [
+      0.622,
+      0.589,
+      0.654
+    ]
+  }
+}

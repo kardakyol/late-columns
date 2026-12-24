@@ -1,0 +1,99 @@
+{
+  "late": [
+    "funded_amnt",
+    "funded_amnt_inv",
+    "url",
+    "desc",
+    "title",
+    "addr_state",
+    "initial_list_status",
+    "next_pymnt_d"
+  ],
+  "votes": {
+    "member_id": 0,
+    "loan_amnt": 0,
+    "funded_amnt": 2,
+    "funded_amnt_inv": 2,
+    "term": 0,
+    "int_rate": 0,
+    "installment": 0,
+    "grade": 0,
+    "sub_grade": 0,
+    "emp_length": 1,
+    "home_ownership": 1,
+    "annual_inc": 1,
+    "issue_d": 1,
+    "pymnt_plan": 1,
+    "url": 3,
+    "desc": 3,
+    "purpose": 0,
+    "title": 2,
+    "addr_state": 2,
+    "dti": 0,
+    "delinq_2yrs": 0,
+    "earliest_cr_line": 1,
+    "inq_last_6mths": 0,
+    "mths_since_last_delinq": 0,
+    "mths_since_last_record": 0,
+    "open_acc": 0,
+    "pub_rec": 0,
+    "revol_bal": 0,
+    "revol_util": 0,
+    "total_acc": 0,
+    "initial_list_status": 3,
+    "out_prncp": 1,
+    "out_prncp_inv": 1,
+    "total_pymnt": 0,
+    "total_pymnt_inv": 0,
+    "total_rec_prncp": 0,
+    "total_rec_int": 0,
+    "total_rec_late_fee": 0,
+    "last_pymnt_d": 1,
+    "last_pymnt_amnt": 0,
+    "next_pymnt_d": 2,
+    "last_credit_pull_d": 1,
+    "collections_12_mths_ex_med": 0,
+    "mths_since_last_major_derog": 0,
+    "policy_code": 1
+  },
+  "calls": [],
+  "seconds_per_round": 170.8,
+  "found": [
+    "next_pymnt_d"
+  ],
+  "missed": [
+    "pymnt_plan",
+    "out_prncp",
+    "out_prncp_inv",
+    "total_pymnt",
+    "total_pymnt_inv",
+    "total_rec_prncp",
+    "total_rec_int",
+    "total_rec_late_fee",
+    "last_pymnt_d",
+    "last_pymnt_amnt",
+    "last_credit_pull_d"
+  ],
+  "false_alarms": [
+    "funded_amnt",
+    "funded_amnt_inv",
+    "url",
+    "desc",
+    "title",
+    "addr_state",
+    "initial_list_status"
+  ],
+  "n_stable": 33,
+  "effect": {
+    "test_new": [
+      0.999,
+      0.998,
+      0.999
+    ],
+    "test_old": [
+      0.772,
+      0.761,
+      0.784
+    ]
+  }
+}

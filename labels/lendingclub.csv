@@ -1,0 +1,56 @@
+column,late,why
+addr_state,no,The state provided by the borrower in the loan application
+annual_inc,no,The annual income provided by the borrower during registration.
+collection_recovery_fee,yes,post charge off collection fee
+collections_12_mths_ex_med,no,Number of collections in 12 months excluding medical collections
+delinq_2yrs,no,The number of 30+ days past-due incidences of delinquency in the borrower’s credit file for the past 2 years
+desc,no,Loan description provided by the borrower
+dti,no,"A ratio calculated using the borrower’s total monthly debt payments on the total debt obligations, excluding mortgage and the requested LC loan, divided by the borrower’s self-reported monthly income."
+earliest_cr_line,no,The month the borrower’s earliest reported credit line was opened
+emp_length,no,Employment length in years. Possible values are between 0 and 10 where 0 means less than one year and 10 means ten or more years.
+emp_title,no,The job title supplied by the Borrower when applying for the loan.
+fico_range_high,no,The upper boundary of range the borrower’s FICO belongs to.
+fico_range_low,no,The lower boundary of range the borrower’s FICO belongs to.
+funded_amnt,unsure,The total amount committed to that loan at that point in time.
+funded_amnt_inv,unsure,The total amount committed by investors for that loan at that point in time.
+grade,no,LC assigned loan grade
+home_ownership,no,"The home ownership status provided by the borrower during registration. Our values are: RENT, OWN, MORTGAGE, OTHER."
+id,unsure,A unique LC assigned ID for the loan listing.
+initial_list_status,no,"The initial listing status of the loan. Possible values are – W, F"
+inq_last_6mths,no,The number of inquiries by creditors during the past 6 months.
+installment,no,The monthly payment owed by the borrower if the loan originates.
+int_rate,no,Interest Rate on the loan
+is_inc_v,no,"Indicates if income was verified by LC, not verified, or if the income source was verified"
+issue_d,unsure,The month which the loan was funded
+last_credit_pull_d,yes,The most recent month LC pulled credit for this loan
+last_fico_range_high,yes,The last upper boundary of range the borrower’s FICO belongs to pulled.
+last_fico_range_low,yes,The last lower boundary of range the borrower’s FICO belongs to pulled.
+last_pymnt_amnt,yes,Last total payment amount received
+last_pymnt_d,yes,Last month payment was received
+loan_amnt,no,"The listed amount of the loan applied for by the borrower. If at some point in time, the credit department reduces the loan amount, then it will be reflected in this value."
+loan_status,yes,Current status of the loan
+member_id,unsure,A unique LC assigned Id for the borrower member.
+mths_since_last_delinq,no,The number of months since the borrower’s last delinquency.
+mths_since_last_major_derog,no,Months since most recent 90-day or worse rating
+mths_since_last_record,no,The number of months since the last public record.
+next_pymnt_d,yes,Next scheduled payment date
+open_acc,no,The number of open credit lines in the borrower’s credit file.
+out_prncp,yes,Remaining outstanding principal for total amount funded
+out_prncp_inv,yes,Remaining outstanding principal for portion of total amount funded by investors
+policy_code,no,"Publicly available policy_code=1, new products not publicly available policy_code=2"
+pub_rec,no,Number of derogatory public records
+purpose,no,A category provided by the borrower for the loan request.
+pymnt_plan,yes,Indicates if a payment plan has been put in place for the loan
+recoveries,yes,post charge off gross recovery
+revol_bal,no,Total credit revolving balance
+revol_util,no,"Revolving line utilization rate, or the amount of credit the borrower is using relative to all available revolving credit."
+sub_grade,no,LC assigned loan subgrade
+term,no,The number of payments on the loan. Values are in months and can be either 36 or 60.
+title,no,The loan title provided by the borrower
+total_acc,no,The total number of credit lines currently in the borrower’s credit file
+total_pymnt,yes,Payments received to date for total amount funded
+total_pymnt_inv,yes,Payments received to date for portion of total amount funded by investors
+total_rec_int,yes,Interest received to date
+total_rec_late_fee,yes,Late fees received to date
+total_rec_prncp,yes,Principal received to date
+url,unsure,URL for the LC page with listing data.

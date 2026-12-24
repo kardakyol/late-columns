@@ -1,0 +1,222 @@
+{
+  "rows_in_old_copy": 5783,
+  "rows_in_new_copy": 2622,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "only_in_old_copy": [
+    "Rank",
+    "Title",
+    "Acronym",
+    "Study Results",
+    "Outcome Measures",
+    "Sponsor/Collaborators",
+    "Study Designs",
+    "Other IDs",
+    "Primary Completion Date",
+    "First Posted",
+    "Results First Posted",
+    "Last Update Posted",
+    "Locations",
+    "Study Documents",
+    "URL"
+  ],
+  "only_in_new_copy": [
+    "Sponsor",
+    "Collaborators"
+  ],
+  "rows_in_both": 1405,
+  "final_outcomes": [
+    "COMPLETED",
+    "TERMINATED",
+    "WITHDRAWN"
+  ],
+  "n_rows": {
+    "COMPLETED": 481,
+    "TERMINATED": 146,
+    "WITHDRAWN": 53,
+    "open": 451,
+    "closed before": 271
+  },
+  "columns": [
+    {
+      "column": "Conditions",
+      "verdict": "with_outcome",
+      "changed": {
+        "COMPLETED": 0.0187,
+        "TERMINATED": 0.0548,
+        "WITHDRAWN": 0.0377,
+        "open": 0.0133,
+        "closed before": 0.0074
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Interventions",
+      "verdict": "until_outcome",
+      "changed": {
+        "COMPLETED": 0.1518,
+        "TERMINATED": 0.1164,
+        "WITHDRAWN": 0.1132,
+        "open": 0.0953,
+        "closed before": 0.0258
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0022,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Sex",
+      "verdict": "stable",
+      "changed": {
+        "COMPLETED": 0.0021,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Age",
+      "verdict": "always",
+      "changed": {
+        "COMPLETED": 0.9667,
+        "TERMINATED": 0.9863,
+        "WITHDRAWN": 0.9623,
+        "open": 0.9512,
+        "closed before": 0.9815
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Phases",
+      "verdict": "always",
+      "changed": {
+        "COMPLETED": 0.3139,
+        "TERMINATED": 0.1849,
+        "WITHDRAWN": 0.1887,
+        "open": 0.3282,
+        "closed before": 0.2915
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0068,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Enrollment",
+      "verdict": "with_outcome",
+      "changed": {
+        "COMPLETED": 0.6736,
+        "TERMINATED": 0.9795,
+        "WITHDRAWN": 1.0,
+        "open": 0.1197,
+        "closed before": 0.0775
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Funder Type",
+      "verdict": "always",
+      "changed": {
+        "COMPLETED": 0.262,
+        "TERMINATED": 0.2534,
+        "WITHDRAWN": 0.1509,
+        "open": 0.1596,
+        "closed before": 0.1697
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Study Type",
+      "verdict": "stable",
+      "changed": {
+        "COMPLETED": 0.0021,
+        "TERMINATED": 0.0068,
+        "WITHDRAWN": 0.0,
+        "open": 0.0022,
+        "closed before": 0.0
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Start Date",
+      "verdict": "with_outcome",
+      "changed": {
+        "COMPLETED": 0.0956,
+        "TERMINATED": 0.1507,
+        "WITHDRAWN": 0.434,
+        "open": 0.1197,
+        "closed before": 0.0037
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Completion Date",
+      "verdict": "with_outcome",
+      "changed": {
+        "COMPLETED": 0.8212,
+        "TERMINATED": 0.9178,
+        "WITHDRAWN": 0.6038,
+        "open": 0.2993,
+        "closed before": 0.0369
+      },
+      "filled": {
+        "COMPLETED": 0.0,
+        "TERMINATED": 0.0,
+        "WITHDRAWN": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    }
+  ]
+}

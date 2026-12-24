@@ -1,0 +1,78 @@
+column,late,why
+ActiveLateCategory,yes,"PaMIR takes it out, nobody knows it on the first day"
+ActiveLateLastPaymentCategory,yes,"PaMIR takes it out, nobody knows it on the first day"
+ActiveScheduleFirstPaymentReached,yes,"PaMIR takes it out, nobody knows it on the first day"
+Age,no,PaMIR keeps it
+Amount,no,PaMIR keeps it
+AmountOfPreviousLoansBeforeLoan,no,PaMIR keeps it
+ApplicationSignedHour,no,PaMIR keeps it
+ApplicationSignedWeekday,no,PaMIR keeps it
+AppliedAmount,no,PaMIR keeps it
+BidsApi,yes,"PaMIR takes it out, nobody knows it on the first day"
+BidsManual,yes,"PaMIR takes it out, nobody knows it on the first day"
+BidsPortfolioManager,yes,"PaMIR takes it out, nobody knows it on the first day"
+Country,no,PaMIR keeps it
+CreditScoreEeMini,no,PaMIR keeps it
+CreditScoreEsEquifaxRisk,no,PaMIR keeps it
+CreditScoreEsMicroL,no,PaMIR keeps it
+CreditScoreFiAsiakasTietoRiskGrade,no,PaMIR keeps it
+CurrentDebtDaysPrimary,yes,"PaMIR takes it out, nobody knows it on the first day"
+CurrentDebtDaysSecondary,yes,"PaMIR takes it out, nobody knows it on the first day"
+DebtToIncome,no,PaMIR keeps it
+EAD1,yes,"PaMIR takes it out, nobody knows it on the first day"
+EAD2,yes,"PaMIR takes it out, nobody knows it on the first day"
+Education,no,PaMIR keeps it
+EmploymentDurationCurrentEmployer,no,PaMIR keeps it
+ExistingLiabilities,no,PaMIR keeps it
+ExpectedLoss,no,PaMIR keeps it
+ExpectedReturn,no,PaMIR keeps it
+FreeCash,no,PaMIR keeps it
+Gender,no,PaMIR keeps it
+HomeOwnershipType,no,PaMIR keeps it
+IncomeFromChildSupport,no,PaMIR keeps it
+IncomeFromFamilyAllowance,no,PaMIR keeps it
+IncomeFromLeavePay,no,PaMIR keeps it
+IncomeFromPension,no,PaMIR keeps it
+IncomeFromPrincipalEmployer,no,PaMIR keeps it
+IncomeFromSocialWelfare,no,PaMIR keeps it
+IncomeOther,no,PaMIR keeps it
+IncomeTotal,no,PaMIR keeps it
+Interest,no,PaMIR keeps it
+InterestAndPenaltyBalance,yes,"PaMIR takes it out, nobody knows it on the first day"
+InterestAndPenaltyDebtServicingCost,yes,"PaMIR takes it out, nobody knows it on the first day"
+InterestAndPenaltyPaymentsMade,yes,"PaMIR takes it out, nobody knows it on the first day"
+InterestAndPenaltyWriteOffs,yes,"PaMIR takes it out, nobody knows it on the first day"
+InterestRecovery,yes,"PaMIR takes it out, nobody knows it on the first day"
+LanguageCode,no,PaMIR keeps it
+LiabilitiesTotal,no,PaMIR keeps it
+LoanCancelled,yes,"PaMIR takes it out, nobody knows it on the first day"
+LoanDuration,no,PaMIR keeps it
+LossGivenDefault,no,PaMIR keeps it
+ModelVersion,no,PaMIR keeps it
+MonthlyPayment,no,PaMIR keeps it
+MonthlyPaymentDay,no,PaMIR keeps it
+NewCreditCustomer,no,PaMIR keeps it
+NextPaymentNr,yes,"PaMIR takes it out, nobody knows it on the first day"
+NoOfPreviousLoansBeforeLoan,no,PaMIR keeps it
+NrOfScheduledPayments,yes,"PaMIR takes it out, nobody knows it on the first day"
+OccupationArea,no,PaMIR keeps it
+PlannedInterestPostDefault,yes,"PaMIR takes it out, nobody knows it on the first day"
+PlannedInterestTillDate,yes,"PaMIR takes it out, nobody knows it on the first day"
+PlannedPrincipalPostDefault,yes,"PaMIR takes it out, nobody knows it on the first day"
+PlannedPrincipalTillDate,yes,"PaMIR takes it out, nobody knows it on the first day"
+PreviousEarlyRepaymentsBeforeLoan,no,PaMIR keeps it
+PreviousEarlyRepaymentsCountBeforeLoan,no,PaMIR keeps it
+PreviousRepaymentsBeforeLoan,no,PaMIR keeps it
+PrincipalBalance,yes,"PaMIR takes it out, nobody knows it on the first day"
+PrincipalDebtServicingCost,yes,"PaMIR takes it out, nobody knows it on the first day"
+PrincipalOverdueBySchedule,yes,"PaMIR takes it out, nobody knows it on the first day"
+PrincipalPaymentsMade,yes,"PaMIR takes it out, nobody knows it on the first day"
+PrincipalRecovery,yes,"PaMIR takes it out, nobody knows it on the first day"
+PrincipalWriteOffs,yes,"PaMIR takes it out, nobody knows it on the first day"
+ProbabilityOfDefault,no,PaMIR keeps it
+Rating,no,PaMIR keeps it
+RecoveryStage,yes,"PaMIR takes it out, nobody knows it on the first day"
+RefinanceLiabilities,no,PaMIR keeps it
+Restructured,yes,"PaMIR takes it out, nobody knows it on the first day"
+VerificationType,no,PaMIR keeps it
+WorseLateCategory,yes,"PaMIR takes it out, nobody knows it on the first day"

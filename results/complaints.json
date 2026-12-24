@@ -1,0 +1,335 @@
+{
+  "rows_in_old_copy": 417887,
+  "rows_in_new_copy": 452414,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [],
+  "rows_in_both": 417784,
+  "final_outcomes": [
+    "Closed with monetary relief",
+    "Closed with explanation",
+    "Closed with non-monetary relief",
+    "Closed",
+    "Untimely response"
+  ],
+  "n_rows": {
+    "Closed with monetary relief": 116,
+    "Closed with explanation": 2397,
+    "Closed with non-monetary relief": 403,
+    "Closed": 89,
+    "Untimely response": 13,
+    "open": 4,
+    "closed before": 414516
+  },
+  "columns": [
+    {
+      "column": "Date received",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Product",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Sub-product",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Issue",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Sub-issue",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Consumer complaint narrative",
+      "verdict": "with_outcome",
+      "changed": {
+        "Closed with monetary relief": 0.4224,
+        "Closed with explanation": 0.3784,
+        "Closed with non-monetary relief": 0.397,
+        "Closed": 0.3483,
+        "Untimely response": 0.3846,
+        "open": 0.75,
+        "closed before": 0.0125
+      },
+      "filled": {
+        "Closed with monetary relief": 0.4224,
+        "Closed with explanation": 0.3784,
+        "Closed with non-monetary relief": 0.397,
+        "Closed": 0.3483,
+        "Untimely response": 0.3846,
+        "open": 0.75,
+        "closed before": 0.0124
+      }
+    },
+    {
+      "column": "Company public response",
+      "verdict": "with_outcome",
+      "changed": {
+        "Closed with monetary relief": 0.569,
+        "Closed with explanation": 0.4301,
+        "Closed with non-monetary relief": 0.6799,
+        "Closed": 0.3483,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0052
+      },
+      "filled": {
+        "Closed with monetary relief": 0.569,
+        "Closed with explanation": 0.4301,
+        "Closed with non-monetary relief": 0.6799,
+        "Closed": 0.3483,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0052
+      }
+    },
+    {
+      "column": "Company",
+      "verdict": "with_outcome",
+      "changed": {
+        "Closed with monetary relief": 0.069,
+        "Closed with explanation": 0.0805,
+        "Closed with non-monetary relief": 0.0571,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0195
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "State",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ZIP code",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0004,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Submitted via",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Date sent to company",
+      "verdict": "stable",
+      "changed": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0025,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0112,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Timely response?",
+      "verdict": "with_outcome",
+      "changed": {
+        "Closed with monetary relief": 0.0086,
+        "Closed with explanation": 0.0134,
+        "Closed with non-monetary relief": 0.0074,
+        "Closed": 0.236,
+        "Untimely response": 0.7692,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "Closed with monetary relief": 0.0,
+        "Closed with explanation": 0.0,
+        "Closed with non-monetary relief": 0.0,
+        "Closed": 0.0,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "Consumer disputed?",
+      "verdict": "with_outcome",
+      "changed": {
+        "Closed with monetary relief": 0.4397,
+        "Closed with explanation": 0.4606,
+        "Closed with non-monetary relief": 0.33,
+        "Closed": 0.382,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0523
+      },
+      "filled": {
+        "Closed with monetary relief": 0.4397,
+        "Closed with explanation": 0.4606,
+        "Closed with non-monetary relief": 0.33,
+        "Closed": 0.382,
+        "Untimely response": 0.0,
+        "open": 0.0,
+        "closed before": 0.0523
+      }
+    }
+  ]
+}

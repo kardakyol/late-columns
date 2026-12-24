@@ -1,0 +1,95 @@
+# command line
+# python -m late_columns old.csv new.csv --key id --outcome status
+
+import argparse
+import json
+import sys
+
+from late_columns.compare import compare_files
+from late_columns.report import format_effect, format_report, get_late_columns
+from late_columns.training_table import save_training_table
+from late_columns.verdict import MIN_ROWS
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(prog="late-columns")
+    parser.add_argument("old", help="old copy, .csv or .parquet")
+    parser.add_argument("new", help="new copy of the same table")
+    parser.add_argument("--key", nargs="+", required=True, help="columns that identify a row")
+    parser.add_argument("--outcome", required=True, help="outcome column")
+    parser.add_argument("--final", nargs="+", help="final outcomes, detected if not given")
+    parser.add_argument("--running", nargs="+", help="only rows with this outcome in the old copy")
+    parser.add_argument("--rename", nargs="+", default=[], metavar="OLD=NEW",
+                        help="columns with another name in the old copy")
+    parser.add_argument("--good", nargs="+", help="good outcomes, trains a small model together with --bad")
+    parser.add_argument("--bad", nargs="+", help="bad outcomes, the model predicts these")
+    parser.add_argument("--features", nargs="+", help="features of your model, exit code 1 if one of them is late")
+    parser.add_argument("--save", metavar="FILE", help="write the training table")
+    parser.add_argument("--json", metavar="FILE", help="write the report as json")
+    args = parser.parse_args()
+    if (args.good is None) != (args.bad is None):
+        parser.error("--good and --bad have to be used together")
+    return args
+
+
+# exit code for scripts, 1 for late features and 2 if they cannot be checked
+def check_features(report, features, final):
+    compared = [result["column"] for result in report["columns"]]
+    unknown = [column for column in features if column not in compared]
+    if unknown:
+        print(f"\nNot in both copies: {', '.join(unknown)}")
+        return 2
+
+    late = [column for column in features if column in get_late_columns(report)]
+    if late:
+        print(f"\nLate features: {', '.join(late)}")
+        return 1
+
+    too_few = [outcome for outcome in final if report["n_rows"].get(outcome, 0) < MIN_ROWS]
+    if too_few:
+        print(f"\nToo few new outcomes for a check: {', '.join(too_few)}")
+        return 2
+
+    print("\nNo late features")
+    return 0
+
+
+def main():
+    args = parse_args()
+    renamed = dict(pair.split("=", 1) for pair in args.rename)
+    final = args.final
+    if final is None and args.good is not None:
+        final = args.good + args.bad
+
+    # comparison
+    try:
+        report, copies = compare_files(args.old, args.new, args.key, args.outcome, final=final,
+                                       running=args.running, renamed=renamed)
+    except ValueError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        sys.exit(2)
+    print(format_report(report))
+
+    # model with and without the late columns
+    if args.good is not None:
+        from late_columns.effect import measure_effect   # scikit-learn is only needed here
+        try:
+            report["effect"] = measure_effect(copies, get_late_columns(report), args.good, args.bad)
+            print(format_effect(report["effect"], args.bad))
+        except ValueError as error:
+            print(f"\n{error}")
+
+    if args.save:
+        n_rows = save_training_table(copies, args.outcome, args.save)
+        print(f"\nSaved {n_rows:,} rows to {args.save}")
+
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as f:
+            json.dump(report, f, indent=2, ensure_ascii=False, default=str)
+
+    if args.features:
+        sys.exit(check_features(report, args.features, final or report["final_outcomes"]))
+
+
+if __name__ == "__main__":
+    main()
