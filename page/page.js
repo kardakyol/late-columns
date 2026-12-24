@@ -3,6 +3,7 @@
 const worker = new Worker("worker.js", { type: "module" });
 const files = { old: null, new: null };
 let columns = [];
+let lastStep = Promise.resolve();
 
 const TITLES = {
   with_outcome: ["Changed with the outcome", "Late columns, do not train on the new values."],
@@ -14,14 +15,17 @@ const MIN_AUC = 0.4;   // left end of the scale
 const get = (id) => document.getElementById(id);
 
 // run one step in the worker
+// a step waits for the step before it, otherwise it would receive the answer of that step
 function runStep(step, message = {}) {
-  return new Promise((resolve, reject) => {
+  const send = () => new Promise((resolve, reject) => {
     worker.onmessage = (event) => {
       if (event.data.error) reject(new Error(event.data.error));
       else resolve(event.data.result);
     };
     worker.postMessage({ step, ...message });
   });
+  lastStep = lastStep.then(send, send);
+  return lastStep;
 }
 
 function showStatus(text, isError = false) {
@@ -56,18 +60,23 @@ async function selectFile(side, file) {
 }
 
 async function inspectFiles() {
+  const [oldFile, newFile] = [files.old, files.new];
+  const isSelected = () => files.old === oldFile && files.new === newFile;
   get("settings").hidden = true;
   get("result").hidden = true;
   showStatus("Loading Python, about 30 MB on the first visit");
   try {
     columns = await runStep("inspect", {
-      oldName: getPath("old"), oldBytes: new Uint8Array(await files.old.arrayBuffer()),
-      newName: getPath("new"), newBytes: new Uint8Array(await files.new.arrayBuffer()),
+      oldName: getPath("old"), oldBytes: new Uint8Array(await oldFile.arrayBuffer()),
+      newName: getPath("new"), newBytes: new Uint8Array(await newFile.arrayBuffer()),
     });
   } catch (error) {
-    showStatus(error.message, true);
+    if (isSelected()) showStatus(error.message, true);
     return;
   }
+
+  // another file was selected in the meantime, its own inspection shows the settings
+  if (!isSelected()) return;
   if (columns.length === 0) {
     showStatus("The two files have no shared columns", true);
     return;
@@ -217,6 +226,13 @@ function showReport(report) {
   // changed columns
   const box = get("columns");
   box.replaceChildren(createElement("p", "Share of the rows with a different value in the new copy."));
+
+  // the closed rows show which changes have nothing to do with the outcome
+  if (report.n_rows["closed before"] < 20) {
+    const note = "Fewer than 20 rows had a final outcome in the old copy, " +
+      "so a column that changes in all rows is listed as late as well.";
+    box.append(createElement("p", note));
+  }
   for (const verdict in TITLES) {
     const results = report.columns.filter((result) => result.verdict === verdict);
     if (results.length === 0) continue;
@@ -240,6 +256,11 @@ function showReport(report) {
     box.append(createElement("p", `Skipped rows with an empty or duplicate key: ${nSkipped}`));
   }
   if (report.broken_lines > 0) box.append(createElement("p", `Skipped broken lines: ${report.broken_lines}`));
+  if (report.latin_1_copy) {
+    const note = `The ${report.latin_1_copy} copy is not UTF-8 and was read as Latin-1. ` +
+      "If texts with special characters look changed, save both copies with the same encoding.";
+    box.append(createElement("p", note));
+  }
 
   get("effect").replaceChildren();
   get("measure").hidden = false;
