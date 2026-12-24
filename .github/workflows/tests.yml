@@ -29,3 +29,21 @@ jobs:
       - run: |
           pip install duckdb==1.5.1
           python -m pytest -q --ignore tests/test_bigquery.py
+
+  # oldest and newest Python and Windows, installed like a user would
+  versions:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.11"}
+          - {os: ubuntu-latest, python: "3.15"}
+          - {os: windows-latest, python: "3.13"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ".[mcp]" pytest pyarrow
+      - run: python -m pytest -q --ignore tests/test_bigquery.py

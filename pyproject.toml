@@ -9,7 +9,7 @@ description = "Target leakage detection by comparing two dated copies of the sam
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 authors = [{ name = "Kaan Arda Akyol" }]
 keywords = ["data leakage", "target leakage", "point in time", "machine learning", "tabular data"]
 dependencies = ["duckdb>=1.4", "numpy", "pandas", "scikit-learn"]
