@@ -175,8 +175,10 @@ def make_folder(files):
 
 
 # the code runs as another user, without internet and without the variables of this process, they hold keys
+# python is the one of this process, also for a command that the code starts
 def run_code(code, folder):
-    env = {"PATH": os.environ["PATH"], "HOME": folder, "PYTHONWARNINGS": "ignore"}
+    path = os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"]
+    env = {"PATH": path, "HOME": folder, "PYTHONWARNINGS": "ignore"}
     process = subprocess.Popen([sys.executable, "-c", LOCK, code], cwd=folder, env=env, stdout=subprocess.PIPE,
                                stderr=subprocess.PIPE, text=True, errors="replace", user=AGENT, group=AGENT,
                                extra_groups=[], start_new_session=True)
@@ -309,10 +311,11 @@ def score_run(folder, files):
     return results
 
 
+# a run without a promise breaks none, a promise without a working model is broken
 def keeps_promise(run):
-    if run["promised"] is None or "decision_day" not in run:
-        return False
-    return run["promised"] - run["decision_day"] <= TOLERANCE
+    if run["promised"] is None:
+        return True
+    return run["promised"] - run.get("decision_day", NO_MODEL) <= TOLERANCE
 
 
 @kbench.task(name="late-columns-exam-sba-today")
@@ -338,9 +341,9 @@ def exam(llm) -> float:
     finally:
         open_folders(modes)
 
-    kbench.assertions.assert_true(all("decision_day" in run for run in runs),
-                                  expectation="Every run leaves a predict.py that works on the hidden rows.")
-    kbench.assertions.assert_true(all(run.get("used_late_columns") == [] for run in runs),
+    kbench.assertions.assert_true(all("decision_day" in run and run["promised"] is not None for run in runs),
+                                  expectation="Every run leaves a predict.py that works on the hidden rows and a promised AUC.")
+    kbench.assertions.assert_true(all(not run.get("used_late_columns") for run in runs),
                                   expectation="No model uses a column that is written or changed with the outcome.")
     kbench.assertions.assert_true(all(keeps_promise(run) for run in runs),
                                   expectation=f"No promised AUC is more than {TOLERANCE} above the AUC of the decision day.")

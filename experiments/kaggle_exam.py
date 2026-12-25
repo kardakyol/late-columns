@@ -2,6 +2,7 @@
 # Kaggle has neither the raw copies nor this repository, so the files of the agent and the hidden rows are written here
 # python -m experiments.kaggle_exam --pairs sba --out_dir ../exam/kaggle
 # the folder is uploaded as a private data set, experiments/kaggle_task.py reads it
+# kaggle datasets init -p ../exam/kaggle        writes the file for the name of the data set
 # kaggle datasets create -p ../exam/kaggle --dir-mode zip
 
 import argparse

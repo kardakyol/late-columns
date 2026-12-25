@@ -275,6 +275,16 @@ A language model that names late columns is one question, an agent that builds a
 - With one copy an agent cannot know that a column was overwritten if its name looks harmless. The result of this version shows how often this happens and how large the damage is, and not that the agent is careless. The version with both copies shows if an agent uses the older copy when it has one. The version with the program shows if an agent runs it, and the version with the report inside the task shows what an agent does with the report once it has read it.
 - The labels, verdicts and results of this repository give the answer away, so the folder of the agent has to be outside of it. An agent that has read this repository on the internet cannot take the exam.
 
+### The exam as a task on Kaggle
+
+`experiments/kaggle_task.py` is the same exam for the community benchmarks of Kaggle. The system message, the tool, the limit of 40 answers and the two reminders are those of `experiments/simple_agent.py`, and the scores are computed as in `experiments/agent_exam.py`. For one scripted model both give the same numbers on the older SBA pair.
+
+- A task has one number as its result. Here it is the mean AUC of the decision day over three runs of the agent, and a run without a working predict.py counts as 0.5. Every model runs with its default settings, so the runs of one model differ.
+- The machine of a task has pandas and numpy and an open internet connection. The task installs scikit-learn and DuckDB before the agent starts, since the task text promises the first and the program needs the second.
+- The notebook of a task runs as root with the keys of the session in its variables, and the data set with the hidden rows is readable by every user. So the code of the agent runs as another user with an empty set of variables, and a seccomp filter refuses every socket that is not a Unix socket. The folders with the data set, the source of the task and the secrets of the session are closed for other users while the agent works.
+- Before every run the task tries these doors with the rights of the agent, which are the hidden rows, the closed folders, the variables of the notebook, a socket and the user root. If one of them opens, the task stops with an error and the run does not count.
+- The command lines of the other processes stay readable for the agent, as for every user on Linux. This was not closed.
+
 ---
 
 ## Language model baseline

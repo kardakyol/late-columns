@@ -328,6 +328,17 @@ So far the first three versions were run once and the fourth twice, with the ope
 
 The rules are in [METHOD.md](METHOD.md#exam-for-agents), and `experiments/simple_agent.py` is a small agent for any model behind a server with the OpenAI API.
 
+The same exam is a task for the [community benchmarks of Kaggle](https://www.kaggle.com/docs/benchmarks), so it can run with the models that Kaggle offers. The first command writes the files of the agent and the hidden rows into a folder. The second writes a file for the name of the data set, the third uploads the folder as a private data set, and the last creates the task from `experiments/kaggle_task.py`.
+
+```
+python -m experiments.kaggle_exam --pairs sba --out_dir ../exam/kaggle
+kaggle datasets init -p ../exam/kaggle
+kaggle datasets create -p ../exam/kaggle --dir-mode zip
+kaggle benchmarks tasks push late-columns-exam-sba-today -f experiments/kaggle_task.py -d <user>/late-columns-exam
+```
+
+The task uses the same system message, tool and scores as the exam above. Its result is the mean AUC of the decision day over three runs of the agent.
+
 ---
 
 ## Repository layout
