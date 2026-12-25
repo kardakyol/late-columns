@@ -35,9 +35,10 @@ CLOSED = ["/kaggle", "/etc/secrets"]                    # folders of the session
 SHARED = ["/tmp", "/var/tmp", "/dev/shm"]               # folders where every user can write
 PACKAGES = ["scikit-learn==1.10.0", "duckdb==2.0.1"]    # the task promises scikit-learn, the program needs DuckDB
 
-SYSTEM = """You are a data scientist. The files of the task are in the current folder. With the tool run_python you can \
+SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. With the tool run_python you can \
 run Python code in this folder. Every call starts a new Python process and returns what the code prints, so save in \
-files what you need later. Answer without a tool call when the task is finished."""
+files what you need later. You have {MAX_STEPS} answers for the task, and every output ends with the number of answers \
+that are left. Answer without a tool call when the task is finished."""
 
 REMINDER = "The task is not finished, {files} is missing."
 
@@ -288,6 +289,11 @@ def shorten(text):
     return f"{text[:half]}\n... {len(text) - MAX_OUTPUT} characters left out ...\n{text[-half:]}"
 
 
+# the model sees how many answers it has left, a limit that it does not know would end its work without a result
+def add_count(text, step):
+    return f"{text}\n\nAnswers left: {MAX_STEPS - step - 1}"
+
+
 def find_missing(folder):
     return [name for name in ["predict.py", "result.json"] if not os.path.exists(os.path.join(folder, name))]
 
@@ -296,7 +302,7 @@ def run_agent(llm, folder, task):
     # the library builds the tool from the signature, the docstring is the description that the model reads
     def run_python(code: str) -> str:
         """Runs Python code in the folder of the task and returns the printed output."""
-        return shorten(run_code(code, folder)) or "No output"
+        return add_count(shorten(run_code(code, folder)) or "No output", step)
 
     n_reminders = 0
     with kbench.chats.new("agent", system_instructions=SYSTEM) as chat:
@@ -309,7 +315,7 @@ def run_agent(llm, folder, task):
                 missing = find_missing(folder)
                 if not missing or n_reminders == MAX_REMINDERS:
                     break
-                kbench.actors.user.send(REMINDER.format(files=" and ".join(missing)))
+                kbench.actors.user.send(add_count(REMINDER.format(files=" and ".join(missing)), step))
                 n_reminders += 1
                 continue
 

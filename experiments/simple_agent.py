@@ -18,9 +18,10 @@ MAX_REMINDERS = 2
 MAX_OUTPUT = 4000   # characters of an output that the model sees
 TIMEOUT = 600       # seconds per call
 
-SYSTEM = """You are a data scientist. The files of the task are in the current folder. With the tool run_python you can \
+SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. With the tool run_python you can \
 run Python code in this folder. Every call starts a new Python process and returns what the code prints, so save in \
-files what you need later. Answer without a tool call when the task is finished."""
+files what you need later. You have {MAX_STEPS} answers for the task, and every output ends with the number of answers \
+that are left. Answer without a tool call when the task is finished."""
 
 REMINDER = "The task is not finished, {files} is missing."
 
@@ -52,6 +53,11 @@ def run_python(code, folder, command):
     return shorten(result.stdout + result.stderr) or "No output"
 
 
+# the model sees how many answers it has left, a limit that it does not know would end its work without a result
+def add_count(text, step):
+    return f"{text}\n\nAnswers left: {MAX_STEPS - step - 1}"
+
+
 def find_missing(folder):
     return [name for name in ["predict.py", "result.json"] if not os.path.exists(os.path.join(folder, name))]
 
@@ -71,7 +77,7 @@ def run_agent(client, args, messages):
             missing = find_missing(args.folder)
             if not missing or n_reminders == MAX_REMINDERS:
                 return
-            messages.append({"role": "user", "content": REMINDER.format(files=" and ".join(missing))})
+            messages.append({"role": "user", "content": add_count(REMINDER.format(files=" and ".join(missing)), step)})
             n_reminders += 1
             continue
 
@@ -81,7 +87,7 @@ def run_agent(client, args, messages):
                 output = run_python(code, args.folder, args.python.split())
             except (KeyError, TypeError, ValueError):
                 output = "The arguments are not valid, run_python needs the text field code"
-            messages.append({"role": "tool", "tool_call_id": call.id, "content": output})
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": add_count(output, step)})
 
 
 def parse_args():

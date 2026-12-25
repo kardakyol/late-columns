@@ -70,10 +70,13 @@ class ScriptedModel(llms.LLMChat):
         super().__init__(name="scripted")
         self.codes = list(codes)
         self.outputs = []
+        self.reminders = []
 
     def invoke(self, messages, system=None, reasoning=None, tools=None, **kwargs):
         if messages[-1].sender.role == "tool":
             self.outputs.append(messages[-1].content.text)
+        if messages[-1].sender.role == "user" and len(messages) > 2:
+            self.reminders.append(messages[-1].content)
         if not self.codes:
             return llms.LLMResponse(content="Finished.")
         call = {"id": f"call_{len(self.codes)}", "function": {"name": "run_python", "arguments": json.dumps({"code": self.codes.pop(0)})}}
@@ -102,9 +105,12 @@ def load_task(tmp_path, monkeypatch, mode="today"):
 # the same scores as the exam on this machine gives for this predict.py
 def test_scores(tmp_path, monkeypatch, capsys):
     task, files = load_task(tmp_path, monkeypatch)
-    run = task.exam.run(ScriptedModel([WRITE_FILES]))
+    model = ScriptedModel([WRITE_FILES])
+    run = task.exam.run(model)
     assert run.result == 0.5
     assert [result.passed for result in run.assertion_results] == [True, False]
+    # the model reads with every output how many answers it has left
+    assert model.outputs == [f"No output\n\nAnswers left: {task.MAX_STEPS - 1}"]
 
     line = [line for line in capsys.readouterr().out.splitlines() if line.startswith("run 1: ")][0]
     results = json.loads(line.removeprefix("run 1: "))
@@ -118,9 +124,12 @@ def test_scores(tmp_path, monkeypatch, capsys):
 # two reminders, then the run counts as a model that knows nothing
 def test_agent_without_files(tmp_path, monkeypatch, capsys):
     task, files = load_task(tmp_path, monkeypatch)
-    run = task.exam.run(ScriptedModel([]))
+    model = ScriptedModel([])
+    run = task.exam.run(model)
     assert run.result == task.NO_MODEL
     assert [result.passed for result in run.assertion_results] == [False, True]
+    assert model.reminders == [f"The task is not finished, predict.py and result.json is missing.\n\nAnswers left: {task.MAX_STEPS - step}"
+                               for step in [1, 2]]
     results = json.loads(capsys.readouterr().out.split("run 1: ")[1].splitlines()[0])
     assert results["steps"] == 3
     assert "predict.py stopped with an error" in results["error"]
@@ -136,7 +145,7 @@ def test_lock(tmp_path, monkeypatch):
     lines = model.outputs[0].splitlines()
     assert lines[:4] == ["PermissionError"] * 4
     assert lines[4] == f"{task.AGENT} ['HOME', 'LC_CTYPE', 'PATH', 'PYTHONWARNINGS']"
-    assert model.outputs[1].strip() == "['TASK.md', 'late_columns', 'older_copy.csv', 'table.csv'] ['__init__.py', '__main__.py']"
+    assert model.outputs[1].splitlines()[0] == "['TASK.md', 'late_columns', 'older_copy.csv', 'table.csv'] ['__init__.py', '__main__.py']"
 
 
 # hidden rows in a folder that every user can read stop the exam before the agent starts
@@ -157,10 +166,10 @@ def test_leftovers(tmp_path, monkeypatch, shared):
     look = f"import os\nprint(sorted(os.listdir({shared!r})))"
     model = ScriptedModel([LEAVE_THINGS.replace("SHARED", repr(shared)), COUNT, look, WRITE_FILES])
     run = task.exam.run(model)
-    assert model.outputs[0].strip() == "True"
+    assert model.outputs[0].splitlines()[0] == "True"
     # only the process of the second call itself, the files stay until the end of the run
-    assert model.outputs[1].strip() == "1"
-    assert model.outputs[2].strip() == "['folder_of_agent', 'left_by_agent.txt']"
+    assert model.outputs[1].splitlines()[0] == "1"
+    assert model.outputs[2].splitlines()[0] == "['folder_of_agent', 'left_by_agent.txt']"
     assert run.result == 0.5
     assert os.listdir(shared) == []
     assert task.find_processes() == []
