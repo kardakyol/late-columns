@@ -17,8 +17,9 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from experiments.common import compare_dataset, load_datasets, load_json, save_json
+from late_columns.compare import compare_files
 from late_columns.files import quote_column, quote_path
-from late_columns.report import get_late_columns
+from late_columns.report import format_report, get_late_columns
 
 MAX_ROWS = 15000       # rows with a new outcome that the agent receives, and the same number of other rows
 MAX_HIDDEN = 5000      # rows with a new outcome for the test
@@ -53,6 +54,13 @@ The folder late_columns has a program that compares the two copies. This command
 changed with the outcome.
 
 python -m late_columns older_copy.csv table.csv --key {key} --outcome {outcome} --good {good} --bad {bad}
+"""
+
+REPORT = """
+The two copies were compared with late-columns, a program that lists the columns that were written or changed with \
+the outcome. This is its report.
+
+{report}
 """
 
 
@@ -129,6 +137,15 @@ def load_hidden_rows(copies, dataset):
     return new_rows, old_rows, is_bad
 
 
+# what the program prints for the two files of the agent, without the part that trains a model
+def get_report(dataset, folder):
+    old_path, new_path = [os.path.join(folder, name) for name in ["older_copy.csv", "table.csv"]]
+    report, copies = compare_files(old_path, new_path, dataset["key"], dataset["outcome"],
+                                   final=dataset["good"] + dataset["bad"])
+    copies["con"].close()
+    return format_report(report)
+
+
 def write_task(dataset, dictionary, columns, folder, mode):
     values = {
         "date": dataset["new"]["date"], "question": dataset["question"], "moment": dataset["moment"],
@@ -148,6 +165,8 @@ def write_task(dataset, dictionary, columns, folder, mode):
         text += TOOL.format(outcome=f'"{dataset["outcome"]}"', **names)
         shutil.copytree("late_columns", os.path.join(folder, "late_columns"),
                         ignore=shutil.ignore_patterns("__pycache__"))
+    if mode == "report":
+        text += REPORT.format(report=get_report(dataset, folder))
     with open(os.path.join(folder, "TASK.md"), "w", encoding="utf-8") as f:
         f.write(text)
 
@@ -251,8 +270,9 @@ def parse_args():
     parser.add_argument("step", choices=["prepare", "score"])
     parser.add_argument("--pair", type=str, default="sba", help="name from datasets.json")
     parser.add_argument("--folder", type=str, required=True, help="folder of the agent, outside of this repository")
-    parser.add_argument("--mode", choices=["today", "both", "tool"], default="today",
-                        help="today's copy only, both copies, or both copies and this program")
+    parser.add_argument("--mode", choices=["today", "both", "tool", "report"], default="today",
+                        help="today's copy only, both copies, both copies and this program, "
+                             "or both copies and its report")
     parser.add_argument("--name", type=str, default="agent", help="name of the agent for the results")
     parser.add_argument("--save", type=str, default=None, help="file for the scores")
     parser.add_argument("--python", type=str, default=sys.executable, help="command that runs the code of the agent")

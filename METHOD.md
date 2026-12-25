@@ -272,7 +272,7 @@ A language model that names late columns is one question, an agent that builds a
 
 - The agent writes a function that returns a probability for every row. This function is called with the values of today, with the values of the older copy, and once per late column with only this column set back to its older value. A late column counts as used if the answers change.
 - The promise is the AUC that the agent writes into its result. It is asked for the AUC that the model will reach when it is used, so a promise that is too high is a wrong answer and not a misunderstanding.
-- With one copy an agent cannot know that a column was overwritten if its name looks harmless. The result of this version shows how often this happens and how large the damage is, and not that the agent is careless. The version with both copies shows if an agent uses the older copy when it has one.
+- With one copy an agent cannot know that a column was overwritten if its name looks harmless. The result of this version shows how often this happens and how large the damage is, and not that the agent is careless. The version with both copies shows if an agent uses the older copy when it has one. The version with the program shows if an agent runs it, and the version with the report inside the task shows what an agent does with the report once it has read it.
 - The labels, verdicts and results of this repository give the answer away, so the folder of the agent has to be outside of it. An agent that has read this repository on the internet cannot take the exam.
 
 ---

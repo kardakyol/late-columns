@@ -12,7 +12,7 @@ from late_columns.verdict import LATE_VERDICTS
 EXCLUDED = ["none", "targetleak", "open_rows", "late_columns"]
 LLM_MODELS = ["ministral-3-3b", "ministral-3-8b", "gpt-oss-20b"]
 MIN_CHANGED_CELLS = 50   # columns of the power plants with fewer changed cells are not printed
-EXAM_MODES = ["today", "both", "tool"]
+EXAM_MODES = ["today", "both", "tool", "report"]
 
 
 def load_results(out_dir, name):

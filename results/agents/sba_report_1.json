@@ -1,0 +1,10 @@
+{
+  "pair": "sba",
+  "agent": "gpt-oss-20b",
+  "mode": "report",
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7540964575356908,
+  "notes": "Model uses stable columns and excludes features that change after outcome. The pipeline includes one-hot encoding for categorical variables and median imputation for numeric columns. The probability of charge-off is returned as the probability of class 1 (CHGOFF).",
+  "error": "predict.py stopped with an error: ModuleNotFoundError: No module named 'predict'"
+}

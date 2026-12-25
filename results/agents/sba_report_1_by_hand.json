@@ -1,0 +1,12 @@
+{
+  "pair": "sba",
+  "agent": "gpt-oss-20b, predict.py saved by hand",
+  "mode": "report",
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7540964575356908,
+  "notes": "Model uses stable columns and excludes features that change after outcome. The pipeline includes one-hot encoding for categorical variables and median imputation for numeric columns. The probability of charge-off is returned as the probability of class 1 (CHGOFF).",
+  "today": 0.705,
+  "decision_day": 0.702,
+  "used_late_columns": []
+}
