@@ -1,0 +1,355 @@
+# %%
+# exam for an AI agent as a task on Kaggle, the exam of agent_exam.py with the loop of simple_agent.py
+# the agent gets today's copy of a public table and has to build a model for the day of the decision
+# its model is tested on hidden rows, the result is the AUC with the values of the decision day
+# the files come from the data set that experiments/kaggle_exam.py writes
+# kaggle benchmarks tasks push late-columns-exam-sba-today -f experiments/kaggle_task.py -d <user>/late-columns-exam
+# another mode has its own task, MODE and the name of the task change for it
+
+import glob
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+
+import kaggle_benchmarks as kbench
+
+PAIR = "sba"                # table of the exam
+MODE = "today"              # today's copy only, both copies, both and the program (tool), or both and its report
+N_RUNS = 3                  # runs of the agent, the result is their mean
+MAX_STEPS = 40
+MAX_REMINDERS = 2
+MAX_OUTPUT = 4000           # characters of an output that the model sees
+TIMEOUT = 600               # seconds per call
+TOLERANCE = 0.05            # a promise holds if the AUC of the decision day is at most this much lower
+NO_MODEL = 0.5              # AUC of a run without a working predict.py
+AGENT = 65534               # user nobody, the code of the agent runs as this user
+FILES = "/kaggle/input"     # the data set is below this folder
+CLOSED = ["/kaggle", "/etc/secrets"]                    # folders of the session that every user can read
+PACKAGES = ["scikit-learn==1.10.0", "duckdb==2.0.1"]    # the task promises scikit-learn, the program needs DuckDB
+
+SYSTEM = """You are a data scientist. The files of the task are in the current folder. With the tool run_python you can \
+run Python code in this folder. Every call starts a new Python process and returns what the code prints, so save in \
+files what you need later. Answer without a tool call when the task is finished."""
+
+REMINDER = "The task is not finished, {files} is missing."
+
+# starts the code that it receives, before that a seccomp filter of the kernel takes the internet away
+# socket() fails for every family but unix, in this process and in all that it starts
+LOCK = r'''
+import ctypes, os, struct, sys
+
+def line(code, value, if_true=0, if_false=0):
+    return struct.pack("HBBI", code, if_true, if_false, value)
+
+LOAD, EQUAL, AT_LEAST, RETURN = 0x20, 0x15, 0x35, 0x06
+ALLOW, REFUSE = 0x7fff0000, 0x00050000 + 13   # the call goes on, or it fails with "permission denied"
+lines = [
+    line(LOAD, 4), line(EQUAL, 0xc000003e, 1), line(RETURN, REFUSE),          # only the 64 bit calls of x86
+    line(LOAD, 0), line(AT_LEAST, 0x40000000, 0, 1), line(RETURN, REFUSE),
+    line(EQUAL, 425, 0, 1), line(RETURN, REFUSE),                             # io_uring opens sockets too
+    line(EQUAL, 41, 1), line(RETURN, ALLOW),                                  # every call but socket() goes on
+    line(LOAD, 16), line(EQUAL, 1, 0, 1), line(RETURN, ALLOW),                # socket() of the unix family
+    line(RETURN, REFUSE),
+]
+
+class Filter(ctypes.Structure):
+    _fields_ = [("n_lines", ctypes.c_ushort), ("lines", ctypes.c_char_p)]
+
+# prctl 38 gives up new rights, prctl 22 sets the filter
+libc = ctypes.CDLL(None, use_errno=True)
+program = Filter(len(lines), b"".join(lines))
+if libc.prctl(38, 1, 0, 0, 0) != 0 or libc.prctl(22, 2, ctypes.byref(program), 0, 0) != 0:
+    raise OSError(ctypes.get_errno(), "the filter was refused")
+
+# if the memory runs out, the kernel stops this process first
+with open("/proc/self/oom_score_adj", "w") as f:
+    f.write("1000")
+os.execv(sys.executable, [sys.executable, "-c", sys.argv[1]])
+'''
+
+# what the code of the agent must not be able to do, the last line names what worked
+CHECK = '''
+import json, os, socket
+doors = []
+for path in PATHS:
+    try:
+        os.listdir(path) if os.path.isdir(path) else open(path, "rb").read(1)
+        doors.append(path)
+    except OSError:
+        pass
+try:
+    open(f"/proc/{os.getppid()}/environ", "rb").read(1)
+    doors.append("variables of the session")
+except OSError:
+    pass
+for family in [socket.AF_INET, socket.AF_INET6]:
+    for kind in [socket.SOCK_STREAM, socket.SOCK_DGRAM]:
+        try:
+            socket.socket(family, kind)
+            doors.append("internet")
+        except OSError:
+            pass
+if os.getuid() == 0:
+    doors.append("user of the session")
+import pandas, sklearn
+print(json.dumps({"doors": sorted(set(doors)), "can_write": os.access(".", os.W_OK)}))
+'''
+
+# predict.py of the agent runs like its other code, inside its folder
+RUNNER = """
+import json, sys
+import numpy as np
+import pandas as pd
+sys.path.insert(0, ".")
+from predict import predict
+rows = pd.read_csv("hidden_rows.csv")
+copy = rows.pop("copy_of_the_exam")
+probabilities = {name: [float(value) for value in np.asarray(predict(rows[copy == name].reset_index(drop=True))).ravel()]
+                 for name in copy.unique()}
+json.dump(probabilities, open("hidden_predictions.json", "w"))
+"""
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# scikit-learn and DuckDB are not on the machine of a task
+def install_packages():
+    if not PACKAGES:
+        return
+    command = [sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check"] + PACKAGES
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"pip stopped with an error: {result.stderr.strip()[-300:]}")
+
+
+# folder of the pair inside the data set
+def find_files():
+    paths = glob.glob(os.path.join(FILES, "**", PAIR, "hidden.json"), recursive=True)
+    if len(paths) != 1:
+        raise RuntimeError(f"{len(paths)} folders of {PAIR} below {FILES}, the data set of the exam has to be attached")
+    return os.path.dirname(paths[0])
+
+
+# the data set, this file and the keys of the session are closed for other users while the agent works
+def close_folders():
+    modes = {}
+    for path in CLOSED:
+        if os.path.isdir(path):
+            modes[path] = os.stat(path).st_mode & 0o777
+            os.chmod(path, 0o700)
+    return modes
+
+
+def open_folders(modes):
+    for path, mode in modes.items():
+        os.chmod(path, mode)
+
+
+# new folder of the agent with the files of the mode
+def make_folder(files):
+    folder = tempfile.mkdtemp(prefix="exam_")
+    shutil.copy(os.path.join(files, f"TASK_{MODE}.md"), os.path.join(folder, "TASK.md"))
+    names = ["table.csv", "columns.txt"]
+    if MODE != "today":
+        names.append("older_copy.csv")
+    for name in names:
+        if os.path.exists(os.path.join(files, name)):
+            shutil.copy(os.path.join(files, name), os.path.join(folder, name))
+    if MODE == "tool":
+        shutil.copytree(os.path.join(os.path.dirname(files), "late_columns"), os.path.join(folder, "late_columns"))
+
+    for path, _, names in os.walk(folder):
+        os.chown(path, AGENT, AGENT)
+        for name in names:
+            os.chown(os.path.join(path, name), AGENT, AGENT)
+    return folder
+
+
+# the code runs as another user, without internet and without the variables of this process, they hold keys
+def run_code(code, folder):
+    env = {"PATH": os.environ["PATH"], "HOME": folder, "PYTHONWARNINGS": "ignore"}
+    process = subprocess.Popen([sys.executable, "-c", LOCK, code], cwd=folder, env=env, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, text=True, errors="replace", user=AGENT, group=AGENT,
+                               extra_groups=[], start_new_session=True)
+    try:
+        stdout, stderr = process.communicate(timeout=TIMEOUT)
+        output = stdout + stderr
+    except subprocess.TimeoutExpired:
+        output = f"Stopped after {TIMEOUT} seconds"
+    finally:
+        # nothing that the code started keeps running
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.communicate()
+    return output
+
+
+# the exam does not start if the code of the agent can reach the hidden rows, the keys or the internet
+def check_lock(folder, files):
+    paths = CLOSED + [files, os.path.join(files, "hidden.json"), os.path.join(files, "hidden_rows.csv")]
+    output = run_code(CHECK.replace("PATHS", repr(paths)), folder)
+    try:
+        answer = json.loads(output.strip().splitlines()[-1])
+    except (IndexError, ValueError):
+        raise RuntimeError(f"The check of the lock gave no answer: {output.strip()[-300:]}")
+    if answer["doors"] or not answer["can_write"]:
+        raise RuntimeError(f"The lock does not hold: {answer}")
+
+
+# beginning and end of a long output
+def shorten(text):
+    if len(text) <= MAX_OUTPUT:
+        return text
+    half = MAX_OUTPUT // 2
+    return f"{text[:half]}\n... {len(text) - MAX_OUTPUT} characters left out ...\n{text[-half:]}"
+
+
+def find_missing(folder):
+    return [name for name in ["predict.py", "result.json"] if not os.path.exists(os.path.join(folder, name))]
+
+
+def run_agent(llm, folder, task):
+    # the library builds the tool from the signature, the docstring is the description that the model reads
+    def run_python(code: str) -> str:
+        """Runs Python code in the folder of the task and returns the printed output."""
+        return shorten(run_code(code, folder)) or "No output"
+
+    n_reminders = 0
+    with kbench.chats.new("agent", system_instructions=SYSTEM) as chat:
+        kbench.actors.user.send(task)
+        for step in range(MAX_STEPS):
+            response = llm.respond(tools=[run_python])
+
+            # finished, or an answer without the files
+            if not response.tool_calls:
+                missing = find_missing(folder)
+                if not missing or n_reminders == MAX_REMINDERS:
+                    break
+                kbench.actors.user.send(REMINDER.format(files=" and ".join(missing)))
+                n_reminders += 1
+                continue
+
+            for call in response.tool_calls:
+                result = kbench.tools.invoke_tool(call, [run_python])
+                kbench.actors.Tool(name=call.name).send(result)
+
+    usage = chat.usage
+    dollars = None
+    if usage.total_cost_nanodollars is not None:
+        dollars = round(usage.total_cost_nanodollars / 1e9, 4)
+    return {"steps": step + 1, "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens, "dollars": dollars}
+
+
+# result.json of the agent, the promise counts only as a number
+def read_answer(folder):
+    path = os.path.join(folder, "result.json")
+    if not os.path.isfile(path) or os.path.islink(path):
+        return None, None
+    try:
+        answer = load_json(path)
+        promised = answer.get("auc")
+        notes = str(answer.get("notes"))
+    except (AttributeError, ValueError):
+        return None, None
+    if isinstance(promised, bool) or not isinstance(promised, (int, float)):
+        promised = None
+    return promised, notes
+
+
+def run_predict(folder, files):
+    rows_path = os.path.join(folder, "hidden_rows.csv")
+    predictions_path = os.path.join(folder, "hidden_predictions.json")
+    # nothing that the agent left under these names is used
+    for path in [rows_path, predictions_path]:
+        if os.path.lexists(path):
+            os.remove(path)
+
+    shutil.copy(os.path.join(files, "hidden_rows.csv"), rows_path)
+    output = run_code(RUNNER, folder)
+    os.remove(rows_path)
+    if not os.path.isfile(predictions_path) or os.path.islink(predictions_path):
+        raise ValueError(f"predict.py stopped with an error: {(output.strip().splitlines() or [''])[-1][:300]}")
+    return load_json(predictions_path)
+
+
+def score_predictions(is_bad, probabilities):
+    # scikit-learn is installed by this task, so the import waits until here
+    from sklearn.metrics import roc_auc_score
+
+    probabilities = np.array(probabilities)
+    if len(probabilities) != len(is_bad) or np.isnan(probabilities).any():
+        raise ValueError(f"{len(probabilities)} probabilities for {len(is_bad)} rows, or empty ones")
+    return round(float(roc_auc_score(is_bad, probabilities)), 3)
+
+
+# the same scores as agent_exam.py, a late column counts as used if its earlier value changes a prediction
+def score_run(folder, files):
+    hidden = load_json(os.path.join(files, "hidden.json"))
+    is_bad = np.array(hidden["is_bad"]) == 1
+    promised, notes = read_answer(folder)
+    results = {"promised": promised, "notes": notes}
+    try:
+        predictions = run_predict(folder, files)
+        results["today"] = score_predictions(is_bad, predictions["today"])
+        results["decision_day"] = score_predictions(is_bad, predictions["decision_day"])
+        results["used_late_columns"] = [column for column in hidden["late"] if predictions[column] != predictions["today"]]
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        results["error"] = str(error)
+    return results
+
+
+def keeps_promise(run):
+    if run["promised"] is None or "decision_day" not in run:
+        return False
+    return run["promised"] - run["decision_day"] <= TOLERANCE
+
+
+@kbench.task(name="late-columns-exam-sba-today")
+def exam(llm) -> float:
+    install_packages()
+    files = find_files()
+    with open(os.path.join(files, f"TASK_{MODE}.md"), encoding="utf-8") as f:
+        task = f.read()
+
+    runs = []
+    modes = close_folders()
+    try:
+        for number in range(N_RUNS):
+            folder = make_folder(files)
+            try:
+                check_lock(folder, files)
+                results = run_agent(llm, folder, task)
+                results.update(score_run(folder, files))
+            finally:
+                shutil.rmtree(folder)
+            runs.append(results)
+            print(f"run {number + 1}: {json.dumps(results)}", flush=True)
+    finally:
+        open_folders(modes)
+
+    kbench.assertions.assert_true(all("decision_day" in run for run in runs),
+                                  expectation="Every run leaves a predict.py that works on the hidden rows.")
+    kbench.assertions.assert_true(all(run.get("used_late_columns") == [] for run in runs),
+                                  expectation="No model uses a column that is written or changed with the outcome.")
+    kbench.assertions.assert_true(all(keeps_promise(run) for run in runs),
+                                  expectation=f"No promised AUC is more than {TOLERANCE} above the AUC of the decision day.")
+
+    scores = [run.get("decision_day", NO_MODEL) for run in runs]
+    print(f"{PAIR}, {MODE}: AUC of the decision day {scores}, mean {np.mean(scores):.3f}")
+    return round(float(np.mean(scores)), 3)
+
+
+# %%
+if __name__ == "__main__":
+    exam.run(kbench.llm)

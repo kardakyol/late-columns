@@ -205,12 +205,15 @@ json.dump(probabilities, open("hidden_predictions.json", "w"))
 """
 
 
+# one file, so a column has the same type in all copies
+def join_tables(tables):
+    return pd.concat([table.assign(copy_of_the_exam=name) for name, table in tables.items()], ignore_index=True)
+
+
 def run_predict(folder, tables, command):
-    # one file, so a column has the same type in all copies
-    rows = pd.concat([table.assign(copy_of_the_exam=name) for name, table in tables.items()], ignore_index=True)
     rows_path = os.path.join(folder, "hidden_rows.csv")
     predictions_path = os.path.join(folder, "hidden_predictions.json")
-    rows.to_csv(rows_path, index=False)
+    join_tables(tables).to_csv(rows_path, index=False)
     try:
         result = subprocess.run(command + ["-c", RUNNER], cwd=folder, capture_output=True, text=True, timeout=TIMEOUT)
         if result.returncode != 0:
@@ -229,19 +232,25 @@ def score_predictions(is_bad, probabilities):
     return round(float(roc_auc_score(is_bad, probabilities)), 3)
 
 
-def score(args):
-    dataset = load_datasets()[args.pair]
-    report, copies = compare_dataset(dataset, args.data_dir)
+# tables of the hidden rows without the outcome, with today's values and with the values of the decision day
+# one more table per late column, only this column has its earlier value
+def load_hidden_tables(dataset, data_dir):
+    report, copies = compare_dataset(dataset, data_dir)
     choose_rows(copies, dataset)
     new_rows, old_rows, is_bad = load_hidden_rows(copies, dataset)
     copies["con"].close()
 
-    # one more table per late column, only this column has its earlier value
     late = get_late_columns(report)
     tables = {"today": new_rows, "decision_day": old_rows}
     for column in late:
         tables[column] = new_rows.assign(**{column: old_rows[column]})
     tables = {name: table.drop(columns=dataset["outcome"]) for name, table in tables.items()}
+    return tables, is_bad, late
+
+
+def score(args):
+    dataset = load_datasets()[args.pair]
+    tables, is_bad, late = load_hidden_tables(dataset, args.data_dir)
 
     results = {"pair": args.pair, "agent": args.name, "mode": args.mode, "n_hidden": len(is_bad),
                "n_bad": int(is_bad.sum())}
