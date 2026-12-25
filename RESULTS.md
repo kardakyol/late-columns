@@ -508,7 +508,7 @@ A language model may recognise late columns from their names. Ministral 3 3B, an
 
 ## Exam for agents
 
-The exam gives an agent the table of today and asks for a model and for the AUC that it promises. So far the first three versions of the exam were run once and the fourth twice. All runs used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy, in the third it had both copies, this program and the command that compares them, and in the fourth it had both copies and the report of this program inside the task.
+The exam gives an agent the table of today and asks for a model and for the AUC that it promises. So far the first three versions of the exam were run once and the fourth twice. All runs used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy, in the third it had both copies, this program and the command that compares them, and in the last two it had both copies and the report of this program inside the task.
 
 | Agent | Table | Mode | Promised AUC | AUC today | AUC on the decision day | Late columns used |
 |---|---|---|---|---|---|---|
