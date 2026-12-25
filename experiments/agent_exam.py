@@ -24,8 +24,10 @@ from late_columns.query import changed_condition
 from late_columns.report import format_report, get_late_columns
 
 # rules of the exam, written into every score, scores of different rules are not compared
-# 1 the table had the columns that only today's copy has, the test took the older cells as the older copy writes them
-# 2 only the columns of both copies, older values written as today's copy writes them, hidden rows with the types of the table
+# 1 the table had the columns that only today's copy has, the test took the older cells as the older copy writes them,
+#   the agent ran its code only with a tool
+# 2 only the columns of both copies, older values written as today's copy writes them, hidden rows with the types of the table,
+#   the agent runs one piece of code per answer, with a tool or from a block of the answer
 RULES = 2
 
 MAX_ROWS = 15000       # rows with a new outcome that the agent receives, and the same number of other rows

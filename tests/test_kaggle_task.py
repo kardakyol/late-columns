@@ -121,9 +121,14 @@ class ScriptedModel(llms.LLMChat):
         code = self.codes.pop(0)
         if code is None:
             return llms.LLMResponse(content="")
-        if self.calls:
-            call = {"id": f"call_{len(self.codes)}", "function": {"name": "run_python", "arguments": json.dumps({"code": code})}}
-            return llms.LLMResponse(content="", tool_calls=[call])
+        if self.calls and tools:
+            # a list is an answer with several calls
+            codes = code if isinstance(code, list) else [code]
+            calls = []
+            for number, code in enumerate(codes):
+                function = {"name": "run_python", "arguments": json.dumps({"code": code})}
+                calls.append({"id": f"call_{len(self.codes)}_{number}", "function": function})
+            return llms.LLMResponse(content="", tool_calls=calls)
         return llms.LLMResponse(content=f"The next step.\n```python\n{code}\n```")
 
 
@@ -206,10 +211,26 @@ def test_calls_that_are_not_valid(tmp_path, monkeypatch):
              task.kbench.tools.ToolInvocation(name="python", arguments={"code": "1"}, call_id="b"),
              task.kbench.tools.ToolInvocation(name="run_python", arguments={"source": "1"}, call_id="c"),
              task.kbench.tools.ToolInvocation(name="run_python", arguments="{not json", call_id="d")]
-    results = [task.answer_call(call, run_python, 0) for call in calls]
+    results = [task.answer_call(call, run_python, 0, True) for call in calls]
     assert results[0].text == "ran 1"
     assert [result.text for result in results[1:]] == [f"{task.BAD_CALL}\n\nAnswers left: {task.MAX_STEPS - 1}"] * 3
     assert [result.call_id for result in results] == ["a", "b", "c", "d"]
+
+
+# an answer runs one piece of code, a later call of the same answer is not run and gets an answer that says so
+def test_two_calls_in_an_answer(tmp_path, monkeypatch, capsys):
+    task, files = load_task(tmp_path, monkeypatch)
+    leave_file = 'open("second.txt", "w").write("x")'
+    look = 'import os\nprint(os.path.exists("second.txt"))\n'
+    model = ScriptedModel([['print("first")', leave_file], look + WRITE_FILES], calls=True)
+    run = task.exam.run(model)
+    assert run.result == 0.5
+    # the model of the test keeps the last message before each of its answers
+    assert model.outputs == [f"{task.ONE_CALL}\n\nAnswers left: {task.MAX_STEPS - 1}",
+                             f"False\n\n\nAnswers left: {task.MAX_STEPS - 2}"]
+    results = json.loads(capsys.readouterr().out.split("run 1: ")[1].splitlines()[0])
+    assert results["answers_with_calls"] == 2
+    assert results["steps"] == 3
 
 
 # two reminders, then the run counts as a model that knows nothing
@@ -241,17 +262,65 @@ def test_empty_answers(tmp_path, monkeypatch, capsys):
     assert results["decision_day"] == 0.5
 
 
-# three empty answers in a row end the run
+# three empty answers in a row end a start, with the tool and then without it
 def test_only_empty_answers(tmp_path, monkeypatch, capsys):
     task, files = load_task(tmp_path, monkeypatch)
-    model = ScriptedModel([None, None, None, WRITE_FILES])
+    model = ScriptedModel([None] * 6 + [WRITE_FILES])
     run = task.exam.run(model)
     assert run.result == task.NO_MODEL
-    assert len(model.empty) == task.MAX_EMPTY - 1
+    assert model.with_tool == [True] * 3 + [False] * 3
+    assert len(model.empty) == 2 * (task.MAX_EMPTY - 1)
     assert model.codes == [WRITE_FILES]
     results = json.loads(capsys.readouterr().out.split("run 1: ")[1].splitlines()[0])
+    assert results["starts"] == 2
     assert results["steps"] == 3
     assert results["empty_answers"] == 3
+    assert "decision_day" not in results
+
+
+# a run with the tool that ends with empty answers and without the files starts again without the tool, in a new folder
+def test_second_start(tmp_path, monkeypatch, capsys):
+    task, files = load_task(tmp_path, monkeypatch)
+    leave_file = 'open("left.txt", "w").write("x")'
+    look = 'import os\nprint(os.path.exists("left.txt"))\n'
+    model = ScriptedModel([leave_file, None, None, None, look + WRITE_FILES], calls=True)
+    run = task.exam.run(model)
+    assert run.result == 0.5
+    assert model.with_tool == [True] * 4 + [False] * 2
+    # the second start begins with the task, and the file of the first start is gone
+    assert model.outputs[1] == model.task
+    assert model.outputs[2] == f"False\n\n\nAnswers left: {task.MAX_STEPS - 1}"
+    printed = capsys.readouterr().out
+    assert "starts again without the tool" in printed
+    results = json.loads(printed.split("run 1: ")[1].splitlines()[0])
+    assert results["starts"] == 2
+    assert results["with_tool"] is False
+    assert "lost_answers" not in results
+    assert results["steps"] == 2
+    assert results["answers_with_blocks"] == 1
+    assert results["empty_answers"] == 0
+    assert results["decision_day"] == 0.5
+
+
+# empty answers after the files are written do not start the run again, and a run without the tool has one start
+def test_no_second_start(tmp_path, monkeypatch, capsys):
+    task, files = load_task(tmp_path, monkeypatch)
+    model = ScriptedModel([WRITE_FILES, None, None, None, "never run"], calls=True)
+    run = task.exam.run(model)
+    assert run.result == 0.5
+    assert model.with_tool == [True] * 4
+    results = json.loads(capsys.readouterr().out.split("run 1: ")[1].splitlines()[0])
+    assert results["starts"] == 1
+    assert results["with_tool"] is True
+    assert results["decision_day"] == 0.5
+
+    model = ScriptedModel([None, None, None, "never run"], takes_tool=False)
+    run = task.exam.run(model)
+    assert run.result == task.NO_MODEL
+    assert model.with_tool == [True] + [False] * 3
+    results = json.loads(capsys.readouterr().out.split("run 1: ")[1].splitlines()[0])
+    assert results["starts"] == 1
+    assert results["with_tool"] is False
 
 
 # the code of the agent reaches neither the hidden rows nor the internet, the variables of the session or root

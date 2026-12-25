@@ -70,7 +70,7 @@ class ScriptedClient:
 def run_agent(tmp_path, answers, client=None):
     args = types.SimpleNamespace(model="scripted", folder=str(tmp_path), python=sys.executable)
     messages = [{"role": "system", "content": simple_agent.SYSTEM}, {"role": "user", "content": "task"}]
-    simple_agent.run_agent(client or ScriptedClient(answers), args, messages)
+    simple_agent.run_agent(client or ScriptedClient(answers), args, messages, True)
     return messages[2:]
 
 
@@ -117,16 +117,31 @@ def test_code_in_a_call(tmp_path):
     assert json.loads((tmp_path / "result.json").read_text())["auc"] == 0.5
 
 
-# every call of an answer gets an answer, also one with another name or without the code
+# a call with another name or without the code gets an answer that says so
 @ON_LINUX
 def test_calls_that_are_not_valid(tmp_path):
-    calls = [make_call("print(1)", name="python"), make_call('{"source": "print(2)"}', number=2),
-             make_call("{not json", number=3), make_call(WRITE_FILES, number=4)]
-    messages = run_agent(tmp_path, [calls, "Finished."])
-    bad_call = f"{simple_agent.BAD_CALL}\n\nAnswers left: {simple_agent.MAX_STEPS - 1}"
-    assert [message["content"] for message in messages[1:4]] == [bad_call] * 3
+    answers = [[make_call("print(1)", name="python")], [make_call('{"source": "print(2)"}', number=2)],
+               [make_call("{not json", number=3)], [make_call(WRITE_FILES, number=4)], "Finished."]
+    messages = [message for message in run_agent(tmp_path, answers) if message["role"] == "tool"]
+    bad_calls = [f"{simple_agent.BAD_CALL}\n\nAnswers left: {simple_agent.MAX_STEPS - step}" for step in [1, 2, 3]]
+    assert [message["content"] for message in messages[:3]] == bad_calls
+    assert messages[3]["content"].startswith("written")
+    assert [message["tool_call_id"] for message in messages] == ["call_1", "call_2", "call_3", "call_4"]
+
+
+# an answer runs one piece of code, a later call of the same answer is not run and gets an answer that says so
+@ON_LINUX
+def test_two_calls_in_an_answer(tmp_path):
+    leave_file = 'open("second.txt", "w").write("x")'
+    answers = [[make_call("print(1)"), make_call(leave_file, number=2)], [make_call(WRITE_FILES, number=3)], "Finished."]
+    messages = run_agent(tmp_path, answers)
+    assert [message["role"] for message in messages] == ["assistant", "tool", "tool", "assistant", "tool", "assistant"]
+    assert messages[1] == {"role": "tool", "tool_call_id": "call_1",
+                           "content": f"1\n\n\nAnswers left: {simple_agent.MAX_STEPS - 1}"}
+    assert messages[2] == {"role": "tool", "tool_call_id": "call_2",
+                           "content": f"{simple_agent.ONE_CALL}\n\nAnswers left: {simple_agent.MAX_STEPS - 1}"}
     assert messages[4]["content"].startswith("written")
-    assert [message["tool_call_id"] for message in messages[1:5]] == ["call_1", "call_2", "call_3", "call_4"]
+    assert not (tmp_path / "second.txt").exists()
 
 
 # a server that refuses the tool gets the same request without it, and the model writes its code into the answer
@@ -196,6 +211,46 @@ def test_empty_answers_not_in_a_row(tmp_path):
     # with the files written the run still goes on after an empty answer, a sentence ends it
     assert messages[-2]["content"].startswith(simple_agent.EMPTY)
     assert messages[-1]["content"] == "Finished."
+
+
+# a run with the tool that ends with empty answers and without the files starts again without the tool
+@ON_LINUX
+def test_second_start(tmp_path, capsys):
+    folder = tmp_path / "exam"
+    folder.mkdir()
+    (folder / "table.csv").write_text("a\n1\n")
+    leave_file = 'open("left.txt", "w").write("x")\nopen("table.csv", "w").write("changed")'
+    client = ScriptedClient([[make_call(leave_file)], "", "", "", f"```python\n{WRITE_FILES}```", "Finished."])
+    args = types.SimpleNamespace(model="scripted", folder=str(folder), python=sys.executable)
+    starts = []
+    simple_agent.run_exam(client, args, "task", starts)
+    assert client.with_tool == [True] * 4 + [False] * 2
+    assert [len(messages) for messages in starts] == [9, 5]
+    assert [message["role"] for message in starts[1]] == ["system", "user", "assistant", "user", "assistant"]
+    # the second start gets the folder as it was
+    assert not (folder / "left.txt").exists()
+    assert (folder / "table.csv").read_text() == "a\n1\n"
+    assert (folder / "predict.py").exists()
+    assert "starts again without the tool" in capsys.readouterr().out
+
+
+# empty answers after the files are written do not start the run again, and a run without the tool has one start
+@ON_LINUX
+def test_no_second_start(tmp_path):
+    args = types.SimpleNamespace(model="scripted", folder=str(tmp_path), python=sys.executable)
+    client = ScriptedClient([[make_call(WRITE_FILES)], "", "", "", "never asked"])
+    starts = []
+    simple_agent.run_exam(client, args, "task", starts)
+    assert len(starts) == 1
+    assert client.with_tool == [True] * 4
+
+    os.remove(tmp_path / "predict.py")
+    client = ScriptedClient(["", "", "", "never asked"], takes_tool=False)
+    starts = []
+    simple_agent.run_exam(client, args, "task", starts)
+    assert len(starts) == 1
+    assert client.with_tool == [True] + [False] * 3
+    assert client.answers == ["never asked"]
 
 
 # the code gets no variables of the session

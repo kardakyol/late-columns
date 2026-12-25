@@ -7,8 +7,10 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 
 from openai import BadRequestError, OpenAI, UnprocessableEntityError
@@ -24,10 +26,10 @@ REFUSED = (BadRequestError, UnprocessableEntityError)    # answers of a server t
 
 SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. You work by running Python \
 code in this folder. If you have the tool run_python, call it with the code. If you do not have this tool, write the \
-code into your answer, in a block that starts with ```python and ends with ```, and only the first block of an answer \
-is run. The next message is what the code printed. Every piece of code runs in a new Python process, so save in files \
-what you need later. You have {MAX_STEPS} answers for the task, and every output ends with the number of answers that \
-are left. Answer without code when the task is finished."""
+code into your answer, in a block that starts with ```python and ends with ```. An answer runs one piece of code, only \
+its first call or its first block. The next message is what the code printed. Every piece of code runs in a new Python \
+process, so save in files what you need later. You have {MAX_STEPS} answers for the task, and every output ends with \
+the number of answers that are left. Answer without code when the task is finished."""
 
 REMINDER = "The task is not finished, {files} is missing. The answer ran no code, it had no call of run_python and no \
 block that starts with ```python."
@@ -35,6 +37,7 @@ EMPTY = "The answer was empty. Run code with a call of run_python or with a bloc
 with ```, or say in a sentence that the task is finished."
 NO_ANSWER = "(empty answer)"
 BAD_CALL = "The call is not valid, the tool is run_python and it needs the text field code."
+ONE_CALL = "This call was not run, an answer runs only its first call."
 TOOL_TEXT = "Runs Python code in the folder of the task and returns the printed output."
 
 THOUGHTS = re.compile(r"<think>.*?</think>", re.DOTALL)
@@ -103,8 +106,10 @@ def ask(client, args, messages, with_tool, step):
     return client.chat.completions.create(model=args.model, messages=messages), False
 
 
-# output of one call of the tool, or what is wrong with the call
-def answer_call(call, args, step):
+# output of the first call of an answer, or what is wrong with the call, a later call is not run
+def answer_call(call, args, step, is_first):
+    if not is_first:
+        return add_count(ONE_CALL, step)
     try:
         code = json.loads(call.function.arguments)["code"]
     except (KeyError, TypeError, ValueError):
@@ -114,8 +119,8 @@ def answer_call(call, args, step):
     return add_count(run_python(code, args.folder, args.python.split()), step)
 
 
-def run_agent(client, args, messages):
-    with_tool = True
+# one start of a run, the answer says if the server lost what the model wrote with the tool
+def run_agent(client, args, messages, with_tool):
     n_reminders = 0
     n_empty = 0
     for step in range(MAX_STEPS):
@@ -133,16 +138,18 @@ def run_agent(client, args, messages):
             messages.append({"role": "assistant", "content": NO_ANSWER})
             n_empty += 1
             if n_empty == MAX_EMPTY:
-                return
+                # with the tool, a run that ends with empty answers and without the files did not get what the model wrote
+                return with_tool and len(find_missing(args.folder)) > 0
             messages.append({"role": "user", "content": add_count(EMPTY, step)})
             continue
         n_empty = 0
 
-        # code as calls of the tool, every call gets its output
+        # code as a call of the tool, every call gets an answer and only the first one is run
         if calls:
             messages.append(message.model_dump(exclude_none=True))
-            for call in calls:
-                messages.append({"role": "tool", "tool_call_id": call.id, "content": answer_call(call, args, step)})
+            for number, call in enumerate(calls):
+                content = answer_call(call, args, step, number == 0)
+                messages.append({"role": "tool", "tool_call_id": call.id, "content": content})
             continue
         messages.append({"role": "assistant", "content": answer})
 
@@ -151,13 +158,32 @@ def run_agent(client, args, messages):
         if code is None:
             missing = find_missing(args.folder)
             if not missing or n_reminders == MAX_REMINDERS:
-                return
+                return False
             messages.append({"role": "user", "content": add_count(REMINDER.format(files=" and ".join(missing)), step)})
             n_reminders += 1
             continue
 
         output = run_python(code, args.folder, args.python.split())
         messages.append({"role": "user", "content": add_count(output, step)})
+    return False
+
+
+# a run starts with the tool, and once more from the beginning without it if the server lost the answers of the model
+# the conversations go into the given list, so they are there if a request stops the run
+def run_exam(client, args, task, starts):
+    with tempfile.TemporaryDirectory() as backup:
+        # the folder as the agent gets it, for a second start
+        fresh = os.path.join(backup, "folder")
+        shutil.copytree(args.folder, fresh)
+        for with_tool in [True, False]:
+            messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task}]
+            starts.append(messages)
+            if not run_agent(client, args, messages, with_tool):
+                break
+            if with_tool:
+                print("the run with the tool ended with empty answers, it starts again without the tool", flush=True)
+                shutil.rmtree(args.folder)
+                shutil.copytree(fresh, args.folder)
 
 
 def parse_args():
@@ -176,12 +202,12 @@ def main():
     with open(os.path.join(args.folder, "TASK.md"), encoding="utf-8") as f:
         task = f.read()
 
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task}]
+    starts = []
     try:
-        run_agent(client, args, messages)
+        run_exam(client, args, task, starts)
     finally:
-        # next to the folder, the transcript shows cells of the table
-        save_json(messages, args.folder.rstrip("/") + "_transcript.json")
+        # next to the folder, the transcript shows cells of the table, a run with a second start has two conversations
+        save_json(starts, args.folder.rstrip("/") + "_transcript.json")
 
 
 if __name__ == "__main__":

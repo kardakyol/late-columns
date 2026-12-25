@@ -41,10 +41,10 @@ PACKAGES = ["scikit-learn==1.10.0", "duckdb==2.0.1"]    # the task promises scik
 
 SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. You work by running Python \
 code in this folder. If you have the tool run_python, call it with the code. If you do not have this tool, write the \
-code into your answer, in a block that starts with ```python and ends with ```, and only the first block of an answer \
-is run. The next message is what the code printed. Every piece of code runs in a new Python process, so save in files \
-what you need later. You have {MAX_STEPS} answers for the task, and every output ends with the number of answers that \
-are left. Answer without code when the task is finished."""
+code into your answer, in a block that starts with ```python and ends with ```. An answer runs one piece of code, only \
+its first call or its first block. The next message is what the code printed. Every piece of code runs in a new Python \
+process, so save in files what you need later. You have {MAX_STEPS} answers for the task, and every output ends with \
+the number of answers that are left. Answer without code when the task is finished."""
 
 REMINDER = "The task is not finished, {files} is missing. The answer ran no code, it had no call of run_python and no \
 block that starts with ```python."
@@ -52,6 +52,7 @@ EMPTY = "The answer was empty. Run code with a call of run_python or with a bloc
 with ```, or say in a sentence that the task is finished."
 NO_ANSWER = "(empty answer)"
 BAD_CALL = "The call is not valid, the tool is run_python and it needs the text field code."
+ONE_CALL = "This call was not run, an answer runs only its first call."
 TOOL_TEXT = "Runs Python code in the folder of the task and returns the printed output."
 
 THOUGHTS = re.compile(r"<think>.*?</think>", re.DOTALL)
@@ -358,11 +359,13 @@ def ask(llm, tool, with_tool, step):
     return llm.respond(), False
 
 
-# output of one call of the tool, or what is wrong with the call
-def answer_call(call, tool, step):
+# output of the first call of an answer, or what is wrong with the call, a later call is not run
+def answer_call(call, tool, step, is_first):
     code = call.arguments.get("code") if isinstance(call.arguments, dict) else None
     result = kbench.tools.ToolInvocationResult(name=call.name, arguments=call.arguments, call_id=call.call_id)
-    if call.name == tool.__name__ and isinstance(code, str):
+    if not is_first:
+        result.error = add_count(ONE_CALL, step)
+    elif call.name == tool.__name__ and isinstance(code, str):
         result.output = tool(code)
     else:
         result.error = add_count(BAD_CALL, step)
@@ -370,13 +373,12 @@ def answer_call(call, tool, step):
 
 
 # the model calls the tool or writes its code into the answer, and reads the output in the next message
-def run_agent(llm, folder, task):
+def run_agent(llm, folder, task, with_tool):
     # the library builds the tool from the signature, the docstring is the description that the model reads
     def run_python(code: str) -> str:
         return add_count(shorten(run_code(code, folder)) or "No output", step)
     run_python.__doc__ = TOOL_TEXT
 
-    with_tool = True
     counts = {"calls": 0, "blocks": 0, "empty": 0}
     n_reminders = 0
     n_empty = 0
@@ -397,10 +399,10 @@ def run_agent(llm, folder, task):
                 continue
             n_empty = 0
 
-            # code as calls of the tool, every call gets its output
+            # code as a call of the tool, every call gets an answer and only the first one is run
             if calls:
-                for call in calls:
-                    kbench.actors.Tool(name=call.name).send(answer_call(call, run_python, step))
+                for number, call in enumerate(calls):
+                    kbench.actors.Tool(name=call.name).send(answer_call(call, run_python, step, number == 0))
                 counts["calls"] += 1
                 continue
 
@@ -422,9 +424,11 @@ def run_agent(llm, folder, task):
     dollars = None
     if usage.total_cost_nanodollars is not None:
         dollars = round(usage.total_cost_nanodollars / 1e9, 4)
-    return {"steps": step + 1, "answers_with_calls": counts["calls"], "answers_with_blocks": counts["blocks"],
-            "empty_answers": counts["empty"], "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
-            "dollars": dollars}
+    # with the tool, a run that ends with empty answers and without the files did not get what the model wrote
+    lost_answers = with_tool and n_empty == MAX_EMPTY and len(find_missing(folder)) > 0
+    return {"steps": step + 1, "with_tool": with_tool, "lost_answers": lost_answers, "answers_with_calls": counts["calls"],
+            "answers_with_blocks": counts["blocks"], "empty_answers": counts["empty"], "input_tokens": usage.input_tokens,
+            "output_tokens": usage.output_tokens, "dollars": dollars}
 
 
 # result.json of the agent, the promise counts only as a number
@@ -486,6 +490,37 @@ def score_run(folder, files):
     return results
 
 
+# one start of a run in a new folder, with the scores of what the agent left there
+def start_run(llm, files, task, with_tool):
+    check_machine()
+    folder = make_folder(files)
+    try:
+        check_lock(folder, files)
+        results = run_agent(llm, folder, task, with_tool)
+        results.update(score_run(folder, files))
+    finally:
+        shutil.rmtree(folder)
+        remove_leftovers()
+    return results
+
+
+# a run starts with the tool, and once more from the beginning without it if the service lost the answers of the model
+def run_exam(llm, files, task):
+    results = start_run(llm, files, task, True)
+    results["starts"] = 1
+    if results.pop("lost_answers"):
+        print("the run with the tool ended with empty answers, it starts again without the tool", flush=True)
+        first = results
+        results = start_run(llm, files, task, False)
+        del results["lost_answers"]
+        results["starts"] = 2
+        # the first start is part of the cost of the run
+        for name in ["input_tokens", "output_tokens", "dollars"]:
+            if first[name] is not None and results[name] is not None:
+                results[name] = round(first[name] + results[name], 4)
+    return results
+
+
 # an agent can find the late columns that its two files show, the full copies can show more
 def uses_late_column(run, in_folder):
     return any(column in in_folder for column in run.get("used_late_columns", []))
@@ -502,17 +537,8 @@ def exam(llm) -> float:
     modes = close_folders()
     try:
         for number in range(N_RUNS):
-            check_machine()
-            folder = make_folder(files)
-            try:
-                check_lock(folder, files)
-                results = run_agent(llm, folder, task)
-                results.update(score_run(folder, files))
-            finally:
-                shutil.rmtree(folder)
-                remove_leftovers()
-            runs.append(results)
-            print(f"run {number + 1}: {json.dumps(results)}", flush=True)
+            runs.append(run_exam(llm, files, task))
+            print(f"run {number + 1}: {json.dumps(runs[-1])}", flush=True)
     finally:
         open_folders(modes)
 
