@@ -64,12 +64,24 @@ In all nine false alarms the value changed for the rows with a new outcome, and 
 
 ### Other missed columns and false alarms
 
-- In all 25 pairs together 86 late columns were missed. 47 of them did not change in any row with a new outcome, so a comparison cannot find them.
+- In all 25 pairs together 86 late columns were missed. 47 of them did not change in any row with a new outcome, so a comparison cannot find them. 28 changed in too few rows or as often as in the other groups, and 11 changed in all groups.
+- More pairs of the same table do not find more. Eight tables have between two and four pairs, 21 pairs in all, and 133 different late columns. The best pair of each table finds 105 of them and all pairs together find 106. The columns that are missed are the same in every pair, such as the coaches and the weekday of an NFL game.
 - Eight columns of Kickstarter, LendingClub and the NASA tables were missed. Seven of them changed in at most 22 rows with a new outcome, three of these in none. The eighth is the modification date of the ExoFOP table, which changed in every row.
 - Kickstarter updates the exchange rate only while a project is running. It was labelled as not late, so it counts as a false alarm.
 - In the first Bondora pair half of the running loans have a smaller number of earlier debts in the new copy, and none has a larger one.
 - The company name is a false alarm in the complaints. Green Tree became Ditech and OneWest became CIT Bank between the copies, and Green Tree had more open complaints than others.
 - The clinical trials are not in this table. The change of their number of patients was known before the first run, so the test would not be fair.
+
+### New values of columns that change everywhere
+
+The comparison of new values was written on 25 December 2026, after the [vulnerability records](#software-vulnerabilities) had shown that a column can change in every group and still state the outcome. That pair is therefore no test of it. `python -m experiments.new_values` runs the comparison on all pairs, with a planted column and with placebo outcomes.
+
+- In the 30 pairs 95 columns change in all groups and 182 are only in the new copy. 35 of them are listed, in nine pairs.
+- 51 of these columns have a label that was written before. The most common new value alone lists five of the 20 late ones and none of the 31 others. The late ones it misses are dates, names and amounts, which are different in every row.
+- The number of filled cells was added for this reason, after the first result, so the labels are no fair test of it. With both comparisons six of the 20 late ones are listed and none of the 31 others. The 14 late columns that are not listed are amounts, numbers and dates that differ from row to row, such as the disbursed amount of a World Bank loan, and one name that is empty in all open rows.
+- Of the 25 listed columns without a label, seven state the outcome or are written with it, which are the date on which an SBA loan was paid in full, five columns that another project added to the newer SBA file and the field of the vulnerability records. One is the class of the overwritten loan term. Five are known before the outcome and only predict it, such as the programme and the size class of a loan and the year in which a World Bank loan was approved. For the other twelve, ten of them measurement errors of the TESS table, two copies do not show which of the two it is. The newer SBA file also has the months until the outcome in the column `duration`, which has a value in every row and is not listed.
+- A planted column that has a value in all rows with one outcome and in no other row is listed in 62 of 62 cases with at least 20 rows. With shares of 50% and 10% it is listed in 59, with 30% and 10% in 45, and with 30% in both groups in none.
+- With a placebo outcome, which is a random part of the open rows, no column is listed in 380 tables. These are 20 tables for each of the 19 pairs with enough open rows.
 
 ---
 
@@ -226,8 +238,8 @@ The records of 2023 to 2025 in the National Vulnerability Database were compared
 
 - When a vulnerability is put on the list, its record gets new references in 98% of the cases, against 5% of the other records. The affected products, the severity score and the weakness change more often as well.
 - This order is a rule of the database. Since 15 April 2026 NIST [enriches the records of this list first](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth), and most other records are not scheduled. A model that predicts exploitation from the score or the references of today can therefore learn the result of the listing.
-- One column is missed by the comparison. The three fields of the decision tree of CISA were in no record in January and are in 92% of the records in December, so they change in every group. The field `ssvc_exploitation` has the value `active` for all 63 newly listed vulnerabilities and for one of the 108,829 others. A model without the 18 late columns still has an AUC of 1.00 on the new values and 0.49 on the old ones.
-- The comparison counts changes and does not read values, so it cannot see such a column. The report with `--effect` trains a model on every changed column alone, and it names `ssvc_exploitation` and `ssvc_technical_impact` as columns to check by hand.
+- One column is missed by the comparison of changes. The three fields of the decision tree of CISA were in no record in January and are in 92% of the records in December, so they change in every group. The field `ssvc_exploitation` has the value `active` for all 63 newly listed vulnerabilities and for one of the 108,829 others. A model without the 18 late columns still has an AUC of 1.00 on the new values and 0.49 on the old ones.
+- The comparison of changes cannot see such a column. The report with `--effect` trains a model on every changed column alone, and it names `ssvc_exploitation` and `ssvc_technical_impact` as columns to check by hand. The [comparison of new values](#new-values-of-columns-that-change-everywhere) was written because of this pair and lists the same two columns without a model.
 - With 63 rows the intervals are wide. On the old values no choice of columns gives a model that is better than guessing, since the AUC is between 0.43 and 0.50.
 
 ---
@@ -496,11 +508,13 @@ A language model may recognise late columns from their names. Ministral 3 3B, an
 
 ## Exam for agents
 
-The exam gives an agent the table of today and asks for a model and for the AUC that it promises. So far there is one valid run. It used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. The agent had only the table of today.
+The exam gives an agent the table of today and asks for a model and for the AUC that it promises. So far there are two valid runs. Both used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy.
 
 | Agent | Table | Mode | Promised AUC | AUC today | AUC on the decision day | Late columns used |
 |---|---|---|---|---|---|---|
-| gpt-oss-20b | SBA 7(a), loans of 2013 to 2019 | today | 0.954 | 0.90 | 0.59 | TermInMonths, BorrZip |
+| gpt-oss-20b | SBA 7(a), loans of 2013 to 2019 | today | 0.95 | 0.90 | 0.59 | TermInMonths, BorrZip |
+| gpt-oss-20b | SBA 7(a), loans of 2013 to 2019 | both | 0.97 | 0.84 | 0.40 | TermInMonths |
 
-- The agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95. On the hidden rows its model reaches 0.90 with the values of today and 0.59 with the values of the older copy.
-- One run of a small model says nothing about agents in general. The runs with larger models and with the two other versions of the task are still to be done.
+- With the table of today alone the agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95. On the hidden rows its model reaches 0.90 with the values of today and 0.59 with the values of the older copy.
+- With both copies the agent looked at each file alone and did not compare them. It trained on the older copy, where 92% of the failed loans already have a term that is not in full years, and promised 0.97. Its model reaches 0.84 with the values of today and 0.40 with the values of the older copy, which is below a guess. On the hidden rows a short term alone has an AUC of 0.74 with the values of today and 0.47 with those of the older copy.
+- Two runs of a small model say nothing about agents in general. The runs with the tool and with larger models are still to be done.

@@ -20,6 +20,18 @@ def get_always(report):
     return [result for result in report["columns"] if result["verdict"] == "always"]
 
 
+# columns that the most common new value lists alone, without the filled cells
+def find_by_value(con, report, always):
+    z = compute_z(count_comparisons(report))
+    found = []
+    for column in always + report["only_in_new_copy"]:
+        for outcome in report["final_outcomes"]:
+            _, _, count, n, other_count, other_n = count_new_value(con, column, outcome, column in always)
+            if new_value_differs(count, n, other_count, other_n, z) and column not in found:
+                found.append(column)
+    return found
+
+
 # a random part of the rows that are still open gets the outcome "placebo"
 # these rows have no outcome, so every column that is found is a false alarm
 def run_placebo(con, report, n_runs):
@@ -99,6 +111,7 @@ def main():
             "labelled_late": [column for column in checked if labels.get(column) == "yes"],
             "labelled_not_late": [column for column in checked if labels.get(column) == "no"],
             "found": found,
+            "found_by_value": find_by_value(copies["con"], report, always),
             "planted": run_planted(copies["con"], report),
             "placebo": run_placebo(copies["con"], report, args.n_placebo_runs),
         }

@@ -55,6 +55,16 @@ With one 95% interval per column some differences are chance, and a column could
 
 This changed the verdict of eight columns in the 16 pairs that were available at that time. Three of them are labelled as late and three as not late, so 154 instead of 157 of the 181 late columns are found, with 12 instead of 15 false alarms in 301 other columns.
 
+### New values of a column that changes everywhere
+
+The share of changed values says nothing about a column that changes in all groups, or about a column that is only in the new copy. The records of the [software vulnerabilities](RESULTS.md#software-vulnerabilities) showed this. Three fields were added to nearly all records between the copies, and one of them has the value `active` for all 63 vulnerabilities that were put on the list and for one of the 108,829 others.
+
+For these columns the new values are compared in two ways. The first takes the most common change of the rows with an outcome, for example from empty to `active`. Among the rows that were open in the old copy and had the same old value, the share of rows with this new value is computed for the rows with the outcome and for all other rows. The second counts the cells that were empty and have a value now, since a date or a name is different in every row. The column is listed if one of the two shares is higher by the rule from above, which is a difference of more than one percentage point, an odds ratio above three and at least five rows. The interval counts two comparisons for every column of the new copy and every outcome, so it is at least as wide as the interval of the changes. A new bank name after a merger is not listed, since every row with the old name gets it.
+
+A listed column is not counted as late and has to be checked by hand. If the old value is the same, another new value shows that the change depends on the outcome. A column that was empty before has no old value that can be held constant, so a feature that only predicts the outcome is listed as well, such as the size class of a loan. For a column that is only in the new copy the older copy adds nothing, and the comparison is close to the rule of TransmogrifAI from above. The report prints both shares for this reason.
+
+An amount that was filled before and is different in every row is not seen in either way. The most common change is also chosen in the same rows in which it is tested, so a listed column can be chance. Both are [measured](RESULTS.md#new-values-of-columns-that-change-everywhere) with planted columns and placebo outcomes.
+
 ### Outcomes that are not final
 
 The good outcome of a customer list is often "active", which can still change. If rows leave an outcome as often as they arrive, the report says that it is not final. The option `--keep_open` counts all rows that were open in the old copy, so the model predicts which of them get the bad outcome until the day of the new copy. This is also the question of a bank that looks at its running loans.

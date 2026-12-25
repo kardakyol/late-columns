@@ -12,6 +12,7 @@ from late_columns.verdict import LATE_VERDICTS
 EXCLUDED = ["none", "targetleak", "open_rows", "late_columns"]
 LLM_MODELS = ["ministral-3-3b", "ministral-3-8b", "gpt-oss-20b"]
 MIN_CHANGED_CELLS = 50   # columns of the power plants with fewer changed cells are not printed
+EXAM_MODES = ["today", "both", "tool"]
 
 
 def load_results(out_dir, name):
@@ -226,17 +227,21 @@ def print_llm_table(datasets, out_dir, model):
                   f"{counts['false_alarms']} false alarms in {counts['stable']} stable columns")
 
 
-# exam for agents, one line per run
+# exam for agents, one line per run, the task with the fewest files first
 def print_exam_table(datasets, out_dir):
     print_header(["Agent", "Table", "Mode", "Promised AUC", "AUC today", "AUC on the decision day", "Late columns used"])
     folder = os.path.join(out_dir, "agents")
-    for name in sorted(os.listdir(folder)) if os.path.exists(folder) else []:
-        run = load_results(folder, name)
+    names = sorted(os.listdir(folder)) if os.path.exists(folder) else []
+    runs = [load_results(folder, name) for name in names]
+    for run in sorted(runs, key=lambda run: (run["pair"], EXAM_MODES.index(run["mode"]))):
+        promised = run["promised"]
+        if isinstance(promised, float):
+            promised = f"{promised:.2f}"
         if "error" in run:
             scores = [run["error"], "-", "-"]
         else:
             scores = [f"{run['today']:.2f}", f"{run['decision_day']:.2f}", ", ".join(run["used_late_columns"]) or "none"]
-        print(f"| {run['agent']} | {datasets[run['pair']]['title']} | {run['mode']} | {run['promised']} | {' | '.join(scores)} |")
+        print(f"| {run['agent']} | {datasets[run['pair']]['title']} | {run['mode']} | {promised} | {' | '.join(scores)} |")
 
 
 def parse_args():

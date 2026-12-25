@@ -63,7 +63,7 @@ The method was tested on 30 pairs of copies from 16 public tables, and on the bu
 - An AUC of 0.50 on the old values is the worst case. One column that reveals the outcome is enough for it, such as the amount charged off or the score of a game, and most people would remove it because of its name. Others do not look late, such as the loan term, the founding date of a start-up or the number of patients in a trial.
 - The effect is not always large. For the complaints and one of the NASA tables the AUC on the old values is only 0.02 lower.
 - Training on the old values gives the best AUC in 21 of 27 pairs, since a removed column also takes away what was already known.
-- In the vulnerabilities the AUC stays at 1.00 without the late columns. One column was added to all records between the copies and gives the outcome away, and only `--effect` shows it.
+- In the vulnerabilities the AUC stays at 1.00 without the late columns. One column was added to all records between the copies and gives the outcome away. It changes in all groups, so the report lists it for a check by hand.
 - The numbers of the bug reports are the means of 20 years.
 
 ---
@@ -127,7 +127,7 @@ Column                PIF  CHGOFF  open  closed before  Examples
 GrossChargeOffAmount   0%    100%    0%             2%  0 -> 25000, 0 -> 100000
 TermInMonths           3%     54%    6%           0.0%  60 -> 59, 120 -> 95
 
-Changed in all groups (the change is not caused by the outcome, --effect checks the new values)
+Changed in all groups (the change is not caused by the outcome)
 
 Column           PIF  CHGOFF  open  closed before  Examples
 BankName         10%      9%    9%            11%
@@ -136,7 +136,19 @@ BankState         4%      4%    5%             4%
 FranchiseName     4%      2%    4%             4%
 as_of           100%    100%  100%           100%
 
+New value depends on the outcome (changed in all groups or only in the new copy, check these by hand)
+
+chgoff            empty -> true in 100% of the rows with CHGOFF, in 0% of the other rows
+months_to_pif     empty -> any value in 100% of the rows with PIF, in 0% of the other rows
+cause             empty -> 2 in 100% of the rows with PIF, in 0% of the other rows
+months_to_chgoff  empty -> any value in 100% of the rows with CHGOFF, in 0% of the other rows
+resolved          empty -> true in 100% of the rows with PIF, in 3% of the other rows
+proc              empty -> SBA Express Program in 66% of the rows with CHGOFF, in 39% of the other rows
+size_b            empty -> (0.0, 50000.0] in 50% of the rows with CHGOFF, in 24% of the other rows
+term_b            empty -> any value in 100% of the rows with CHGOFF, in 98% of the other rows
+
 Stable columns: BankNCUANumber, ApprovalFY, FranchiseCode, JobsSupported
+Only in the new copy, no old values to compare: age, greenfield, sector, size_b, term_b, proc, resolved, chgoff, sold, depository, franchise, months_to_chgoff, months_to_pif, cause, duration
 Rows of the old copy that are not in the new copy: 32,515 of 249,056, by old outcome: CANCLD 21,960 of 22,095, ...
 ...
 
@@ -154,6 +166,8 @@ No difference: BankName, BankFDICNumber, BankState, FranchiseName, as_of
 
 Saved 39,982 rows to training.csv
 ```
+
+The project that prepared the newer file added 15 columns, and eight of them are listed for a check by hand. `chgoff`, `cause`, `resolved`, `months_to_chgoff` and `months_to_pif` describe the outcome itself, and `term_b` is the class of the term that is overwritten. `proc` and `size_b` are known at approval and only predict the outcome. `duration` counts the months until the outcome and is not listed, because it has a value in every row.
 
 A clone also has two small synthetic copies for a first run without a download.
 
@@ -195,7 +209,7 @@ python -m late_columns.bigquery my-project.loans.june my-project.loans.today \
   --key id --outcome status --save my-project.loans.training
 ```
 
-The comparison is a single SQL query, so the rows stay inside BigQuery.
+The comparison is a single SQL query, so the rows stay inside BigQuery. The new values of the columns that changed in all groups or exist only in the new table are compared for files only, and the report says so.
 
 ### MCP server
 
@@ -218,6 +232,8 @@ create snapshot table loans.last_week clone loans.today
 for system_time as of timestamp_sub(current_timestamp(), interval 6 day)
 ```
 
+A public table often keeps its history where it is published. The commits of a Git repository are read by `late_columns.git_copies`. An older version of a Kaggle dataset is downloaded with `kaggle datasets download owner/dataset/3` ([documentation](https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets.md)), a record of Zenodo lists [all its versions](https://zenodo.org/help/versioning), and the Wayback Machine [returns the capture](https://archive.org/help/wayback_api.php) of a file that is closest to a date.
+
 Without an older copy, a copy of today can be compared in a few months.
 
 ---
@@ -227,7 +243,7 @@ Without an older copy, a copy of today can be compared in a few months.
 1. Rows that are in both copies are divided into groups. There is one group per final outcome that was set between the copies, one for the open rows and one for the rows that were closed before.
 2. For every column the share of changed values is computed in every group. Different formats of the same value, such as `$1,250.0` and `1250`, do not count as a change.
 3. A column is late if it changes much more often in rows with a new outcome than in the open rows and in the closed rows. It is also late if it changes in the open rows and stops with the outcome, such as the amount paid so far.
-4. A column that changes in all groups does not change because of the outcome, such as a bank name after a merger. Its new values can still know the outcome, for example if the column was added for all rows at once. The comparison counts changes and does not read the values, so this is tested with `--effect`.
+4. A column that changes in all groups does not change because of the outcome, such as a bank name after a merger. Its new values can still know the outcome, for example if the column was added for all rows at once. For such a column, and for a column that is only in the new copy, the new values are compared. The report lists the column if the rows with an outcome got one new value much more often than the other rows with the same old value, or if their empty cells were filled much more often. A listed column is checked by hand and is not counted as late.
 
 Much more often means a difference of more than one percentage point and an odds ratio above three, with at least five changed rows. The confidence interval gets wider with the number of columns, so a table with 100 columns does not have more false alarms than one with 10. The reasons are in [METHOD.md](METHOD.md).
 
@@ -243,8 +259,10 @@ The columns of twelve tables were labelled as late or not before the first run, 
 - For the complaints about banks and the loans of the World Bank the labels were written from the official descriptions and committed before the first run, which found 4 of 4 and 8 of 15 late columns.
 - Five tables were added after the last change of the method, again with labels that were committed before the first run. These are the NFL games, the NASCAR races, the planned power plants, the matches of the Premier League and the calendar of Formula 1. In their twelve pairs 129 of 182 late columns were found, with 9 false alarms in 120 other columns. Nothing was corrected after these runs.
 - The result is different from table to table. It is 45 of 56 for the NFL, 41 of 54 for NASCAR, 33 of 36 for the Premier League, 10 of 30 for the power plants and 0 of 6 for Formula 1, where a season has only 24 races.
-- 86 late columns were missed. 47 of them did not change in any row with a new outcome, so a comparison cannot find them. Most of the others changed for a few rows only, such as the date of a game that was moved.
-- In 26 of 27 pairs no column that was not called late knows more about the outcome in its new value. The exception are two columns of the vulnerabilities, which were added to all records between the copies. `--effect` names them.
+- 86 late columns were missed. 47 of them did not change in any row with a new outcome, so a comparison cannot find them. 28 changed for a few rows only, such as the date of a game that was moved, and 11 changed in all groups.
+- More pairs of the same table do not find more. In the eight tables with several pairs the best pair of each table finds 105 of the 133 late columns, and all pairs together find 106.
+- In 26 of 27 pairs no column that was not called late knows more about the outcome in its new value. The exception are two columns of the vulnerabilities, which were added to all records between the copies. The comparison of new values lists both.
+- This comparison lists 35 columns in nine of the 30 pairs. Of the columns with a label it lists six of the 20 late ones and none of the 31 others. A planted column that names the outcome is listed in all 62 cases with at least 20 rows, and with a placebo outcome no column is listed in 380 tables.
 
 ### Model of the whole table
 
@@ -306,7 +324,7 @@ python -m experiments.agent_exam score --pair sba --folder ../exam/sba_1 --name 
 
 Between the two commands the agent works in the folder, where the file TASK.md has the task. There are three versions. The agent gets only the table of today (`--mode today`), both copies (`--mode both`), or both copies and this program (`--mode tool`). The folder has to be outside of this repository, since the results here give the answer away.
 
-So far there is one valid run, with the open model gpt-oss-20b on the older SBA pair and only the table of today. The agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95. On the hidden rows its model has 0.90 with the values of today and 0.59 with those of the older copy. One run of a small model says nothing about agents in general.
+So far there are two valid runs, with the open model gpt-oss-20b on the older SBA pair. With only the table of today the agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95, and on the hidden rows its model has 0.90 with the values of today and 0.59 with those of the older copy. With both copies the agent did not compare them and trained on the older one, where the term of the failed loans is overwritten as well. It promised 0.97 and has 0.84 and 0.40. Two runs of a small model say nothing about agents in general.
 
 The rules are in [METHOD.md](METHOD.md#exam-for-agents), and `experiments/simple_agent.py` is a small agent for any model behind a server with the OpenAI API.
 
@@ -344,6 +362,7 @@ python -m experiments.download
 | results/\<dataset\>_whole_table.json | python -m experiments.whole_table |
 | results/generators_moments.json | python -m experiments.generators |
 | results/placebo.json | python -m experiments.placebo |
+| results/new_values.json | python -m experiments.new_values |
 | results/bug_reports.json, images/next_year.png | python -m experiments.bug_reports |
 | results/sba_teaching_set.json, images/teaching_set_terms.png | python -m experiments.sba_teaching_set |
 | results/sba_first_term.json | python -m experiments.sba_first_term |
@@ -390,11 +409,11 @@ A row that is only in the old copy cannot be compared. The report counts these r
 
 ### Some columns cannot be judged
 
-At least 20 rows per outcome are needed, and a column that exists only in the new copy cannot be judged. Both are reported. If the formats of the two exports are too different, a column seems to change in all groups, such as the age groups of the clinical trials.
+At least 20 rows per outcome are needed, and the report names the smaller groups. A column that exists only in the new copy has no old values, so only its new values are compared. If the formats of the two exports are too different, a column seems to change in all groups, such as the age groups of the clinical trials.
 
-### Changes are counted and values are not read
+### New values are compared in two ways only
 
-A column that changes in every group is not called late. If it was added for all rows at once, its new value can still depend on the outcome, as one field of the vulnerability records does. `--effect` trains a model on every changed column alone and names such a column.
+For a column that changes in every group or exists only in the new copy, the report compares the most common new value and the number of filled cells. An amount or a date that is different in every row is not seen in either way, and 14 of the 20 labelled late columns of this kind are not listed. If such a column is in both copies, `--effect` trains a model on it alone and measures what its new values know. If it exists only in the new copy and has a value in every row, it is only named, as `duration` in the example above. A listed column can also be an ordinary feature that predicts the outcome, such as the size class of a loan, so the list is for a check by hand.
 
 ### Closed rows are the reference
 

@@ -66,7 +66,7 @@ The tables below have one line per column and one column per pair of copies.
 | until the outcome | late, the value changes while a row is open and stops with the outcome |
 | in all groups | the value changes without a relation to the outcome |
 | stable | the value changes in 1% of all rows or fewer |
-| only in the new copy | not judged, since there is no old value |
+| only in the new copy | no old value, the report compares only the new values |
 | only in the old copy, not in these copies | not compared |
 
 The percentage is the highest share of changed values among the new outcomes. A table lists every column that is late in at least one pair.
@@ -542,7 +542,7 @@ python -m experiments.show_pair vulnerabilities
 - The mirror has one tag for every day, so there is a pair for any two days. The copies have the records of 2023 to 2025.
 - The table has no labels, so it is not a test of the method.
 - Since 15 April 2026 NIST [enriches the records of this list first](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth), so a record also changes because it was listed.
-- Three fields of CISA were added to nearly all records between the copies. They change in all groups and are not in this table, but `ssvc_exploitation` gives the outcome away, see [RESULTS.md](RESULTS.md#software-vulnerabilities).
+- Three fields of CISA were added to nearly all records between the copies. They change in all groups and are not in this table, but `ssvc_exploitation` gives the outcome away. The report lists it for a check by hand, see [RESULTS.md](RESULTS.md#software-vulnerabilities).
 - Only 63 records got the outcome, so the scores of the models have wide intervals.
 
 ---
@@ -614,7 +614,7 @@ The same column can be late in one pair and stable in another one, since the ver
 
 ### Columns that keep their value are not found
 
-A column that is unknown at the decision but already has its final value in the old copy does not change between the copies, such as the amounts that investors offered for a Bondora loan. A column that exists only in the new copy cannot be judged either.
+A column that is unknown at the decision but already has its final value in the old copy does not change between the copies, such as the amounts that investors offered for a Bondora loan. A column that exists only in the new copy has no old values, so only its new values are compared.
 
 ### The AUC belongs to all columns together
 
