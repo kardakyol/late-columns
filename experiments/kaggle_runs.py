@@ -3,7 +3,7 @@
 # the log is the text of the log page of the task run on Kaggle, saved as a file
 # python -m experiments.kaggle_runs --log ../exam/logs/388042006.txt --task late-columns-exam-sba-today --task_version 1 \
 #     --run_id 388042006
-# the files go to results/agents, print_tables.py reads them
+# the files go to results/agents, print_tables.py reads them, a task run that ended with an error can be given too
 
 import argparse
 import json
@@ -37,9 +37,10 @@ def read_runs(text):
 
 
 # anthropic/claude-haiku-5-5 becomes claude-haiku-5-5
-def get_file_name(run, number):
+# a model can have two task runs on a task, if the first one ended with an error, so the name has the number of the task run
+def get_file_name(run, run_id, number):
     model = re.sub(r"[^a-z0-9.]+", "-", run["agent"].split("/")[-1].lower()).strip("-")
-    return f"{run['pair']}_{run['mode']}_{model}_{number}.json"
+    return f"{run['pair']}_{run['mode']}_{model}_{run_id}_{number}.json"
 
 
 def parse_args():
@@ -62,9 +63,9 @@ def main():
         # a trial on another task is no result
         if not args.task.endswith(f"-{run['pair']}-{run['mode']}"):
             raise ValueError(f"Run {number} is from the table {run['pair']} and the mode {run['mode']}, not from {args.task}")
-        paths[number] = os.path.join(args.out_dir, "agents", get_file_name(run, number))
+        paths[number] = os.path.join(args.out_dir, "agents", get_file_name(run, args.run_id, number))
         if os.path.exists(paths[number]):
-            raise ValueError(f"{paths[number]} already exists, the runs of a model on a task are written once")
+            raise ValueError(f"{paths[number]} already exists, the runs of a task run are written once")
 
     for number, run in sorted(runs.items()):
         run["where"] = {"site": "kaggle", "task": args.task, "version": args.task_version, "run_id": args.run_id, "run": number}

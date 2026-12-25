@@ -13,6 +13,7 @@ EXCLUDED = ["none", "targetleak", "open_rows", "late_columns"]
 LLM_MODELS = ["ministral-3-3b", "ministral-3-8b", "gpt-oss-20b"]
 MIN_CHANGED_CELLS = 50   # columns of the power plants with fewer changed cells are not printed
 EXAM_MODES = ["today", "both", "tool", "report"]
+NO_MODEL = 0.5           # AUC of a run of the exam without a working predict.py, as in the task on Kaggle
 
 
 def load_results(out_dir, name):
@@ -194,7 +195,8 @@ def print_change_table(out_dir, name):
     print_header(["Late column"] + [f"{group}, {report['n_rows'][group]:,} rows" for group in groups])
     late = [result for result in report["columns"] if result["verdict"] in LATE_VERDICTS]
     for result in sorted(late, key=lambda result: -result["changed"][groups[0]]):
-        print(f"| {result['column']} | {' | '.join(f'{100 * result['changed'][group]:.0f}%' for group in groups)} |")
+        rates = [f"{100 * result['changed'][group]:.0f}%" for group in groups]
+        print(f"| {result['column']} | {' | '.join(rates)} |")
 
 
 # language model alone and with the tool
@@ -227,20 +229,69 @@ def print_llm_table(datasets, out_dir, model):
                   f"{counts['false_alarms']} false alarms in {counts['stable']} stable columns")
 
 
-# exam for agents, one line per run, the task with the fewest files first
+# of a task on Kaggle only the runs of its newest version count
+def keep_newest(runs):
+    newest = {}
+    for run in runs:
+        if "where" in run:
+            task = run["where"]["task"]
+            newest[task] = max(newest.get(task, 0), run["where"]["version"])
+    return [run for run in runs if "where" not in run or run["where"]["version"] == newest[run["where"]["task"]]]
+
+
+# how many runs of an agent used each late column, and in how many the test could not tell
+def count_used_columns(group):
+    counts = {}
+    for run in group:
+        if "error" in run:
+            continue
+        names = run["used_late_columns"]
+        if names is None:
+            names = ["cannot be told"]
+        for name in names:
+            counts[name] = counts.get(name, 0) + 1
+    return ", ".join(f"{name} {count}" for name, count in counts.items()) or "none"
+
+
+# exam for agents on Kaggle, one line per agent and mode with the means of its runs
+def print_exam_summary(datasets, runs):
+    print_header(["Agent", "Table", "Mode", "Runs", "Promised AUC", "AUC today", "AUC on the decision day", "Lowest and highest",
+                  "Late columns used, with the number of runs", "Runs without a model"])
+    groups = {}
+    for run in runs:
+        groups.setdefault((run["pair"], EXAM_MODES.index(run["mode"]), run["agent"]), []).append(run)
+    for (pair, mode, agent), group in sorted(groups.items()):
+        promised = [run["promised"] for run in group if isinstance(run["promised"], (int, float))]
+        today = [run["today"] for run in group if "error" not in run]
+        # a run without a working predict.py counts as 0.5, as in the result of the task on Kaggle
+        decision_day = [run["decision_day"] if "error" not in run else NO_MODEL for run in group]
+        means = [f"{np.mean(values):.2f}" if values else "-" for values in [promised, today, decision_day]]
+        limits = f"{min(decision_day):.2f} to {max(decision_day):.2f}"
+        n_errors = sum("error" in run for run in group)
+        print(f"| {agent} | {datasets[pair]['title']} | {EXAM_MODES[mode]} | {len(group)} | {' | '.join(means)} | {limits} | "
+              f"{count_used_columns(group)} | {n_errors} |")
+
+
+# exam for agents, the means and one line per run, the task with the fewest files first
 # one table per version of the rules, the newest first, a score without the number is from the first version
 def print_exam_table(datasets, out_dir):
     folder = os.path.join(out_dir, "agents")
     names = sorted(os.listdir(folder)) if os.path.exists(folder) else []
-    runs = [load_results(folder, name) for name in names]
+    runs = keep_newest([load_results(folder, name) for name in names])
     for rules in sorted({run.get("rules", 1) for run in runs}, reverse=True):
         print(f"\nRules of the exam, version {rules}")
-        print_header(["Agent", "Table", "Mode", "Promised AUC", "AUC today", "AUC on the decision day", "Late columns used"])
         same_rules = [run for run in runs if run.get("rules", 1) == rules]
+        # the runs on Kaggle are three or more per agent and mode, so they get their means first
+        on_kaggle = [run for run in same_rules if "where" in run]
+        if on_kaggle:
+            print_exam_summary(datasets, on_kaggle)
+        print_header(["Agent", "Table", "Mode", "Promised AUC", "AUC today", "AUC on the decision day", "Late columns used"])
         for run in sorted(same_rules, key=lambda run: (run["pair"], EXAM_MODES.index(run["mode"]))):
             promised = run["promised"]
             if isinstance(promised, float):
                 promised = f"{promised:.2f}"
+            if promised is None:
+                promised = "-"
             if "error" in run:
                 scores = [run["error"], "-", "-"]
             else:

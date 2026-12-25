@@ -22,8 +22,8 @@ def write_log(tmp_path, runs):
     return str(path)
 
 
-def run_main(monkeypatch, tmp_path, log, task="late-columns-exam-sba-tool"):
-    monkeypatch.setattr("sys.argv", ["kaggle_runs", "--log", log, "--task", task, "--task_version", "3", "--run_id", "388042006",
+def run_main(monkeypatch, tmp_path, log, task="late-columns-exam-sba-tool", run_id="388042006"):
+    monkeypatch.setattr("sys.argv", ["kaggle_runs", "--log", log, "--task", task, "--task_version", "3", "--run_id", run_id,
                                      "--out_dir", str(tmp_path / "results")])
     kaggle_runs.main()
 
@@ -34,17 +34,24 @@ def test_files_of_the_runs(tmp_path, monkeypatch):
     run_main(monkeypatch, tmp_path, write_log(tmp_path, [(1, RUN), (2, without_model)]))
 
     folder = tmp_path / "results" / "agents"
-    assert sorted(path.name for path in folder.iterdir()) == ["sba_tool_claude-haiku-5.5_1.json", "sba_tool_claude-haiku-5.5_2.json"]
-    first = json.loads((folder / "sba_tool_claude-haiku-5.5_1.json").read_text(encoding="utf-8"))
+    names = ["sba_tool_claude-haiku-5.5_388042006_1.json", "sba_tool_claude-haiku-5.5_388042006_2.json"]
+    assert sorted(path.name for path in folder.iterdir()) == names
+    first = json.loads((folder / names[0]).read_text(encoding="utf-8"))
     where = {"site": "kaggle", "task": "late-columns-exam-sba-tool", "version": 3, "run_id": 388042006, "run": 1}
     assert first == {**RUN, "where": where}
-    second = json.loads((folder / "sba_tool_claude-haiku-5.5_2.json").read_text(encoding="utf-8"))
+    second = json.loads((folder / names[1]).read_text(encoding="utf-8"))
     assert second["error"] == "predict.py stopped with an error"
     assert second["where"]["run"] == 2
 
-    # the runs of a model on a task are written once
+    # the runs of a task run are written once
     with pytest.raises(ValueError, match="already exists"):
         run_main(monkeypatch, tmp_path, write_log(tmp_path, [(1, RUN)]))
+
+    # a task run that ended with an error after its first run, and the task run that repeated it
+    run_main(monkeypatch, tmp_path, write_log(tmp_path, [(1, RUN)]), run_id="388050000")
+    assert len(list(folder.iterdir())) == 3
+    third = json.loads((folder / "sba_tool_claude-haiku-5.5_388050000_1.json").read_text(encoding="utf-8"))
+    assert third["where"]["run_id"] == 388050000
 
 
 def test_logs_that_are_no_result(tmp_path, monkeypatch):
