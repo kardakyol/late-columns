@@ -3,6 +3,7 @@
   "rows_in_new_copy": 452414,
   "rows_without_unique_key": 0,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [],
   "only_in_new_copy": [],
   "rows_in_both": 417784,
@@ -11,6 +12,13 @@
     "Closed with explanation",
     "Closed with non-monetary relief",
     "Closed",
+    "Untimely response"
+  ],
+  "no_new_rows": [
+    "Closed with relief",
+    "Closed without relief"
+  ],
+  "not_final": [
     "Untimely response"
   ],
   "n_rows": {
@@ -330,6 +338,33 @@
         "open": 0.0,
         "closed before": 0.0523
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "In progress",
+      "n_rows": 3078,
+      "missing": 56
+    },
+    {
+      "outcome": "Untimely response",
+      "n_rows": 2152,
+      "missing": 36
+    },
+    {
+      "outcome": "Closed with explanation",
+      "n_rows": 296528,
+      "missing": 7
+    },
+    {
+      "outcome": "Closed",
+      "n_rows": 10102,
+      "missing": 3
+    },
+    {
+      "outcome": "Closed with non-monetary relief",
+      "n_rows": 53365,
+      "missing": 1
     }
   ]
 }

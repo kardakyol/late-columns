@@ -1,0 +1,15 @@
+{
+  "pair": "sba",
+  "agent": "gpt-oss-20b",
+  "mode": "tool",
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.8860995743695019,
+  "notes": "Model uses RandomForest with 200 trees, trained on features excluding outcome columns (PaidInFullDate, ChargeOffDate, GrossChargeOffAmount, JobsSupported). Input DataFrame should contain all columns except LoanStatus. The returned probabilities correspond to the likelihood of the loan being charged off.",
+  "today": 0.782,
+  "decision_day": 0.567,
+  "used_late_columns": [
+    "TermInMonths",
+    "BorrZip"
+  ]
+}

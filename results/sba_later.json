@@ -3,6 +3,7 @@
   "rows_in_new_copy": 338234,
   "rows_without_unique_key": 5610,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [
     "program",
     "borrname",
@@ -53,6 +54,8 @@
     "PIF",
     "CHGOFF"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "PIF": 35112,
     "CHGOFF": 4870,
@@ -235,6 +238,33 @@
         "open": 0.0,
         "closed before": 0.0
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "CANCLD",
+      "n_rows": 22095,
+      "missing": 21960
+    },
+    {
+      "outcome": "COMMIT",
+      "n_rows": 21843,
+      "missing": 5157
+    },
+    {
+      "outcome": "EXEMPT",
+      "n_rows": 172037,
+      "missing": 4399
+    },
+    {
+      "outcome": "PIF",
+      "n_rows": 28011,
+      "missing": 935
+    },
+    {
+      "outcome": "CHGOFF",
+      "n_rows": 1590,
+      "missing": 64
     }
   ]
 }

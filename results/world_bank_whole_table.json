@@ -1,0 +1,85 @@
+{
+  "n_closed": 6618,
+  "n_new_outcomes": 314,
+  "n_bad": 16,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "Interest Rate",
+        "Cancelled Amount (US$)",
+        "Undisbursed Amount (US$)",
+        "Disbursed Amount (US$)",
+        "Repaid to IBRD (US$)",
+        "Due to IBRD (US$)",
+        "Exchange Adjustment (US$)",
+        "Borrower's Obligation (US$)",
+        "Sold 3rd Party (US$)",
+        "Repaid 3rd Party (US$)",
+        "Due 3rd Party (US$)",
+        "Loans Held (US$)",
+        "Last Repayment Date",
+        "Closed Date (Most Recent)",
+        "Last Disbursement Date"
+      ],
+      "paper": [
+        0.913,
+        0.889,
+        0.935
+      ],
+      "new_values": [
+        0.987,
+        0.96,
+        1.0
+      ],
+      "old_values": [
+        0.865,
+        0.79,
+        0.925
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "Undisbursed Amount (US$)",
+        "Loans Held (US$)",
+        "Due to IBRD (US$)",
+        "Borrower's Obligation (US$)",
+        "Repaid to IBRD (US$)",
+        "Interest Rate",
+        "Last Disbursement Date"
+      ],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

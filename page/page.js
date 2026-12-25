@@ -3,25 +3,29 @@
 const worker = new Worker("worker.js", { type: "module" });
 const files = { old: null, new: null };
 let columns = [];
+let lastStep = Promise.resolve();
 
 const TITLES = {
   with_outcome: ["Changed with the outcome", "Late columns, do not train on the new values."],
   until_outcome: ["Changed until the outcome", "Late columns, use the value of the decision date."],
-  always: ["Changed in all groups", "Not caused by the outcome."],
+  always: ["Changed in all groups", "The change is not caused by the outcome."],
 };
 const MIN_AUC = 0.4;   // left end of the scale
 
 const get = (id) => document.getElementById(id);
 
 // run one step in the worker
+// a step waits for the step before it, otherwise it would receive the answer of that step
 function runStep(step, message = {}) {
-  return new Promise((resolve, reject) => {
+  const send = () => new Promise((resolve, reject) => {
     worker.onmessage = (event) => {
       if (event.data.error) reject(new Error(event.data.error));
       else resolve(event.data.result);
     };
     worker.postMessage({ step, ...message });
   });
+  lastStep = lastStep.then(send, send);
+  return lastStep;
 }
 
 function showStatus(text, isError = false) {
@@ -56,18 +60,23 @@ async function selectFile(side, file) {
 }
 
 async function inspectFiles() {
+  const [oldFile, newFile] = [files.old, files.new];
+  const isSelected = () => files.old === oldFile && files.new === newFile;
   get("settings").hidden = true;
   get("result").hidden = true;
   showStatus("Loading Python, about 30 MB on the first visit");
   try {
     columns = await runStep("inspect", {
-      oldName: getPath("old"), oldBytes: new Uint8Array(await files.old.arrayBuffer()),
-      newName: getPath("new"), newBytes: new Uint8Array(await files.new.arrayBuffer()),
+      oldName: getPath("old"), oldBytes: new Uint8Array(await oldFile.arrayBuffer()),
+      newName: getPath("new"), newBytes: new Uint8Array(await newFile.arrayBuffer()),
     });
   } catch (error) {
-    showStatus(error.message, true);
+    if (isSelected()) showStatus(error.message, true);
     return;
   }
+
+  // another file was selected in the meantime, its own inspection shows the settings
+  if (!isSelected()) return;
   if (columns.length === 0) {
     showStatus("The two files have no shared columns", true);
     return;
@@ -217,6 +226,19 @@ function showReport(report) {
   // changed columns
   const box = get("columns");
   box.replaceChildren(createElement("p", "Share of the rows with a different value in the new copy."));
+
+  // a customer that is still active has no outcome yet
+  if (report.not_final.length > 0) {
+    const names = report.not_final.join(", ");
+    box.append(createElement("p", `Rows still leave these outcomes, so they are not final: ${names}`));
+  }
+
+  // the closed rows show which changes have nothing to do with the outcome
+  if (report.n_rows["closed before"] < 20) {
+    const note = "Fewer than 20 rows had a final outcome in the old copy, " +
+      "so a column that changes in all rows is listed as late as well.";
+    box.append(createElement("p", note));
+  }
   for (const verdict in TITLES) {
     const results = report.columns.filter((result) => result.verdict === verdict);
     if (results.length === 0) continue;
@@ -225,12 +247,24 @@ function showReport(report) {
     box.append(createTable(results, groups, verdict === "always" ? "calm" : ""));
   }
 
+  // the number of changes says nothing about these columns, their new values do
+  if (report.new_values.length > 0) {
+    box.append(createElement("h3", "New value depends on the outcome"),
+      createElement("p", "Changed in all groups or only in the new copy. Check these by hand."));
+    for (const value of report.new_values) {
+      const change = `${value.old ?? "empty"} \u2192 ${value.any_value ? "any value" : value.new ?? "empty"}`;
+      const note = `${value.column}: ${change} in ${formatShare(value.share)} of the rows with ${value.outcome}, ` +
+        `in ${formatShare(value.other_share)} of the other rows`;
+      box.append(createElement("p", note));
+    }
+  }
+
   // remaining columns and skipped rows
   const stable = report.columns.filter((result) => result.verdict === "stable").map((result) => result.column);
   const lists = [
     ["Stable columns", stable],
     ["Only in the old copy", report.only_in_old_copy],
-    ["Only in the new copy, not judged", report.only_in_new_copy],
+    ["Only in the new copy, no old values to compare", report.only_in_new_copy],
   ];
   for (const [title, names] of lists) {
     if (names.length > 0) box.append(createElement("h3", title), createElement("p", names.join(", ")));
@@ -240,6 +274,21 @@ function showReport(report) {
     box.append(createElement("p", `Skipped rows with an empty or duplicate key: ${nSkipped}`));
   }
   if (report.broken_lines > 0) box.append(createElement("p", `Skipped broken lines: ${report.broken_lines}`));
+  if (report.latin_1_copy) {
+    const note = `The ${report.latin_1_copy} copy is not UTF-8 and was read as Latin-1, special characters were ` +
+      "ignored. Save both copies as UTF-8 if the texts are in another alphabet.";
+    box.append(createElement("p", note));
+  }
+
+  // a loan table without the failed loans looks better than it was
+  if (report.missing_rows.length > 0) {
+    const nMissing = report.missing_rows.reduce((sum, row) => sum + row.missing, 0);
+    const groups = report.missing_rows.slice(0, 5).map(
+      (row) => `${row.outcome ?? "empty"} ${formatNumber(row.missing)} of ${formatNumber(row.n_rows)}`);
+    const note = `Rows of the old copy that are not in the new copy: ${formatNumber(nMissing)} of ` +
+      `${formatNumber(report.rows_in_old_copy)}, by old outcome: ${groups.join(", ")}`;
+    box.append(createElement("p", note));
+  }
 
   get("effect").replaceChildren();
   get("measure").hidden = false;

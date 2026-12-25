@@ -1,0 +1,43 @@
+column,late,why
+race_id,no,id of the race in the schedule
+series_id,no,Cup or Xfinity or Truck series
+race_season,no,year of the season
+race_name,unsure,the sponsor in the name is sometimes announced during the season
+race_type_id,no,points race or exhibition
+restrictor_plate,no,kind of track
+track_id,no,known from the schedule
+track_name,no,known from the schedule
+date_scheduled,no,date in the schedule
+race_date,yes,date on which the race was run and rain moves races
+qualifying_date,unsure,one race was seen before these labels and this cell was filled during the season there
+tunein_date,yes,start of the broadcast and it moves with the race
+scheduled_distance,unsure,planned distance but one race was seen before these labels and the value had changed there
+actual_distance,yes,distance that was run
+scheduled_laps,unsure,planned laps but one race was seen before these labels and the value had changed there
+actual_laps,yes,laps that were run
+stage_1_laps,no,length of the first stage and part of the format
+stage_2_laps,no,length of the second stage and part of the format
+stage_3_laps,unsure,the last stage ends with the race and one race was seen before these labels where the value had changed
+number_of_cars_in_field,yes,cars that started
+pole_winner_driver_id,yes,known after qualifying
+pole_winner_speed,yes,known after qualifying
+number_of_lead_changes,yes,counted during the race
+number_of_leaders,yes,counted during the race
+number_of_cautions,yes,counted during the race
+number_of_caution_laps,yes,counted during the race
+average_speed,yes,known at the end of the race
+total_race_time,yes,known at the end of the race
+margin_of_victory,yes,known at the end of the race
+race_purse,unsure,prize money and the feed does not say when it is published
+attendance,yes,counted at the race
+radio_broadcaster,no,broadcast contracts are fixed before the season
+television_broadcaster,no,broadcast contracts are fixed before the season
+master_race_id,no,id of the event over the years
+inspection_complete,yes,inspection of the cars after the race
+playoff_round,no,known from the schedule
+is_qualifying_race,no,kind of race
+qualifying_race_no,no,kind of race
+qualifying_race_id,no,kind of race
+has_qualifying,unsure,rain can cancel qualifying and the feed does not say when the cell is written
+winner_driver_id,yes,winner of the race
+pole_winner_laptime,yes,known after qualifying

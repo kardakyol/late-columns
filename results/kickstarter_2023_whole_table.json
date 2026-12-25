@@ -1,0 +1,85 @@
+{
+  "n_closed": 20000,
+  "n_new_outcomes": 299,
+  "n_bad": 34,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "backers_count",
+        "converted_pledged_amount",
+        "disable_communication",
+        "is_starrable",
+        "name",
+        "pledged",
+        "profile",
+        "spotlight",
+        "staff_pick",
+        "state_changed_at",
+        "usd_pledged"
+      ],
+      "paper": [
+        0.908,
+        0.904,
+        0.912
+      ],
+      "new_values": [
+        0.958,
+        0.937,
+        0.976
+      ],
+      "old_values": [
+        0.96,
+        0.94,
+        0.977
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "backers_count",
+        "converted_pledged_amount",
+        "is_starrable",
+        "photo",
+        "pledged",
+        "profile",
+        "spotlight",
+        "state_changed_at",
+        "usd_exchange_rate",
+        "usd_pledged",
+        "blurb"
+      ],
+      "paper": [
+        0.931,
+        0.928,
+        0.935
+      ],
+      "new_values": [
+        0.969,
+        0.951,
+        0.985
+      ],
+      "old_values": [
+        0.971,
+        0.954,
+        0.985
+      ]
+    }
+  }
+}

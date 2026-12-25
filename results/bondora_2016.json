@@ -3,6 +3,7 @@
   "rows_in_new_copy": 36646,
   "rows_without_unique_key": 0,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [],
   "only_in_new_copy": [
     "NextPaymentDate",
@@ -18,6 +19,8 @@
     "repaid",
     "defaulted"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "repaid": 1755,
     "defaulted": 2840,
@@ -1515,7 +1518,7 @@
     },
     {
       "column": "PrincipalWriteOffs",
-      "verdict": "with_outcome",
+      "verdict": "stable",
       "changed": {
         "repaid": 0.0023,
         "defaulted": 0.0144,
@@ -1688,6 +1691,13 @@
         "open": 0.1166,
         "closed before": 0.0003
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "running",
+      "n_rows": 12126,
+      "missing": 2
     }
   ]
 }

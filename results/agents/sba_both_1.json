@@ -1,0 +1,14 @@
+{
+  "pair": "sba",
+  "agent": "gpt-oss-20b",
+  "mode": "both",
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.9706798709246689,
+  "notes": "Model trained on older_copy.csv using numeric features: AsOfDate, GrossApproval, SBAGuaranteedApproval, ApprovalFY, InitialInterestRate, TermInMonths, NaicsCode, CongressionalDistrict, RevolverStatus, JobsSupported and categorical features: BusinessType, ProcessingMethod. The model is a GradientBoostingClassifier with 100 trees (default). The AUC on a held‑out 20%% split is 0.9707. Use the predict(table) function in predict.py to obtain CHGOFF probabilities.",
+  "today": 0.836,
+  "decision_day": 0.397,
+  "used_late_columns": [
+    "TermInMonths"
+  ]
+}

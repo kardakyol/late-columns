@@ -1,0 +1,30 @@
+{
+  "found": [
+    "event",
+    "finished",
+    "finished_provisional",
+    "kickoff_time",
+    "minutes",
+    "started",
+    "stats",
+    "team_a_score",
+    "team_h_score"
+  ],
+  "missed": [],
+  "false_alarms": [],
+  "clean": [
+    "id",
+    "team_a",
+    "team_h"
+  ],
+  "unsure_and_found": [
+    "team_a_difficulty",
+    "team_h_difficulty"
+  ],
+  "no_label": [
+    "deadline_time",
+    "deadline_time_formatted",
+    "event_day",
+    "kickoff_time_formatted"
+  ]
+}

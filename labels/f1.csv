@@ -1,0 +1,44 @@
+column,late,why
+id,unsure,running number of all races and it may move when a race is cancelled
+year,no,season
+round,unsure,number of the race in the season and it may move when a race is cancelled
+date,no,fixed by the calendar
+time,unsure,start time and the releases do not say when it is entered
+grandPrixId,no,name of the race
+officialName,unsure,the sponsor in the name is sometimes announced during the season
+qualifyingFormat,no,part of the rules
+sprintQualifyingFormat,no,part of the rules
+circuitId,no,known from the calendar
+circuitLayoutId,no,known from the calendar
+circuitType,no,kind of track
+direction,no,kind of track
+courseLength,no,length of the track
+turns,no,kind of track
+laps,yes,laps that were run and fewer than planned if a race is stopped early
+distance,yes,distance that was run
+scheduledLaps,yes,written only if a race was shorter than planned
+scheduledDistance,yes,written only if a race was shorter than planned
+driversChampionshipDecider,yes,known when the title is decided
+constructorsChampionshipDecider,yes,known when the title is decided
+preQualifyingDate,no,session that does not exist any more
+preQualifyingTime,no,session that does not exist any more
+freePractice1Date,unsure,timetable of the weekend and the releases do not say when it is entered
+freePractice1Time,unsure,timetable of the weekend and the releases do not say when it is entered
+freePractice2Date,unsure,timetable of the weekend and the releases do not say when it is entered
+freePractice2Time,unsure,timetable of the weekend and the releases do not say when it is entered
+freePractice3Date,unsure,timetable of the weekend and the releases do not say when it is entered
+freePractice3Time,unsure,timetable of the weekend and the releases do not say when it is entered
+freePractice4Date,no,session that does not exist any more
+freePractice4Time,no,session that does not exist any more
+qualifying1Date,no,session that does not exist any more
+qualifying1Time,no,session that does not exist any more
+qualifying2Date,no,session that does not exist any more
+qualifying2Time,no,session that does not exist any more
+qualifyingDate,unsure,timetable of the weekend and the releases do not say when it is entered
+qualifyingTime,unsure,timetable of the weekend and the releases do not say when it is entered
+sprintQualifyingDate,unsure,timetable of the weekend and the releases do not say when it is entered
+sprintQualifyingTime,unsure,timetable of the weekend and the releases do not say when it is entered
+sprintRaceDate,unsure,timetable of the weekend and the releases do not say when it is entered
+sprintRaceTime,unsure,timetable of the weekend and the releases do not say when it is entered
+warmingUpDate,no,session that does not exist any more
+warmingUpTime,no,session that does not exist any more

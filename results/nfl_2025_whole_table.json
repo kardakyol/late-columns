@@ -1,0 +1,119 @@
+{
+  "n_closed": 6977,
+  "n_new_outcomes": 271,
+  "n_bad": 125,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.506,
+        0.488,
+        0.524
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "gameday",
+        "weekday",
+        "gametime",
+        "away_score",
+        "home_score",
+        "result",
+        "total",
+        "overtime",
+        "away_rest",
+        "home_rest",
+        "away_moneyline",
+        "home_moneyline",
+        "spread_line",
+        "away_spread_odds",
+        "home_spread_odds",
+        "total_line",
+        "under_odds",
+        "over_odds",
+        "roof",
+        "temp",
+        "wind",
+        "away_qb_id",
+        "home_qb_id",
+        "away_qb_name",
+        "home_qb_name",
+        "away_coach",
+        "home_coach",
+        "referee"
+      ],
+      "paper": [
+        0.623,
+        0.61,
+        0.637
+      ],
+      "new_values": [
+        0.543,
+        0.473,
+        0.612
+      ],
+      "old_values": [
+        0.534,
+        0.464,
+        0.597
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "away_score",
+        "home_score",
+        "result",
+        "total",
+        "overtime",
+        "gsis",
+        "pff",
+        "ftn",
+        "referee",
+        "away_moneyline",
+        "home_moneyline",
+        "spread_line",
+        "home_qb_id",
+        "home_qb_name",
+        "away_qb_name",
+        "away_qb_id",
+        "total_line",
+        "away_spread_odds",
+        "home_spread_odds",
+        "under_odds",
+        "over_odds",
+        "temp",
+        "wind",
+        "old_game_id",
+        "pfr",
+        "gametime",
+        "away_rest",
+        "home_rest"
+      ],
+      "paper": [
+        0.624,
+        0.611,
+        0.636
+      ],
+      "new_values": [
+        0.548,
+        0.479,
+        0.628
+      ],
+      "old_values": [
+        0.55,
+        0.48,
+        0.628
+      ]
+    }
+  }
+}

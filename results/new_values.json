@@ -1,0 +1,3270 @@
+{
+  "sba": {
+    "n_always": 14,
+    "n_only_in_new_copy": 8,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [
+      {
+        "column": "PaidInFullDate",
+        "outcome": "PIF",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 1.0,
+        "other_share": 0.0,
+        "label": null
+      },
+      {
+        "column": "RevolverStatus",
+        "outcome": "PIF",
+        "old": "1",
+        "new": "Y",
+        "any_value": false,
+        "share": 0.9676,
+        "other_share": 0.7765,
+        "label": null
+      }
+    ],
+    "found_by_value": [
+      "RevolverStatus",
+      "PaidInFullDate"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "PIF",
+        "n_rows": 1326,
+        "n_other_rows": 2686,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "CHGOFF",
+        "n_rows": 406,
+        "n_other_rows": 3606,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "PIF",
+        "n_rows": 1326,
+        "n_other_rows": 2686,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "CHGOFF",
+        "n_rows": 406,
+        "n_other_rows": 3606,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "PIF",
+        "n_rows": 1326,
+        "n_other_rows": 2686,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "CHGOFF",
+        "n_rows": 406,
+        "n_other_rows": 3606,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "PIF",
+        "n_rows": 1326,
+        "n_other_rows": 2686,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "CHGOFF",
+        "n_rows": 406,
+        "n_other_rows": 3606,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 1140,
+      "n_open_rows": 2280,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "sba_later": {
+    "n_always": 5,
+    "n_only_in_new_copy": 15,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [
+      {
+        "column": "chgoff",
+        "outcome": "CHGOFF",
+        "old": null,
+        "new": "true",
+        "any_value": false,
+        "share": 1.0,
+        "other_share": 0.0,
+        "label": null
+      },
+      {
+        "column": "months_to_pif",
+        "outcome": "PIF",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 1.0,
+        "other_share": 0.0,
+        "label": null
+      },
+      {
+        "column": "cause",
+        "outcome": "PIF",
+        "old": null,
+        "new": "2",
+        "any_value": false,
+        "share": 1.0,
+        "other_share": 0.0,
+        "label": null
+      },
+      {
+        "column": "months_to_chgoff",
+        "outcome": "CHGOFF",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9992,
+        "other_share": 0.0,
+        "label": null
+      },
+      {
+        "column": "resolved",
+        "outcome": "PIF",
+        "old": null,
+        "new": "true",
+        "any_value": false,
+        "share": 1.0,
+        "other_share": 0.0326,
+        "label": null
+      },
+      {
+        "column": "proc",
+        "outcome": "CHGOFF",
+        "old": null,
+        "new": "SBA Express Program",
+        "any_value": false,
+        "share": 0.6637,
+        "other_share": 0.3937,
+        "label": null
+      },
+      {
+        "column": "size_b",
+        "outcome": "CHGOFF",
+        "old": null,
+        "new": "(0.0, 50000.0]",
+        "any_value": false,
+        "share": 0.5012,
+        "other_share": 0.2394,
+        "label": null
+      },
+      {
+        "column": "term_b",
+        "outcome": "CHGOFF",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9988,
+        "other_share": 0.9788,
+        "label": null
+      }
+    ],
+    "found_by_value": [
+      "size_b",
+      "proc",
+      "resolved",
+      "chgoff",
+      "cause"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "PIF",
+        "n_rows": 35112,
+        "n_other_rows": 149347,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "CHGOFF",
+        "n_rows": 4870,
+        "n_other_rows": 179589,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "PIF",
+        "n_rows": 35112,
+        "n_other_rows": 149347,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "CHGOFF",
+        "n_rows": 4870,
+        "n_other_rows": 179589,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "PIF",
+        "n_rows": 35112,
+        "n_other_rows": 149347,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "CHGOFF",
+        "n_rows": 4870,
+        "n_other_rows": 179589,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "PIF",
+        "n_rows": 35112,
+        "n_other_rows": 149347,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "CHGOFF",
+        "n_rows": 4870,
+        "n_other_rows": 179589,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 39982,
+      "n_open_rows": 144477,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "lendingclub": {
+    "n_always": 0,
+    "n_only_in_new_copy": 5,
+    "labelled_late": [
+      "recoveries",
+      "collection_recovery_fee"
+    ],
+    "labelled_not_late": [
+      "emp_title"
+    ],
+    "found": [
+      {
+        "column": "recoveries",
+        "outcome": "Fully Paid",
+        "old": null,
+        "new": "0.0",
+        "any_value": false,
+        "share": 1.0,
+        "other_share": 0.7881,
+        "label": "yes"
+      },
+      {
+        "column": "collection_recovery_fee",
+        "outcome": "Fully Paid",
+        "old": null,
+        "new": "0.0",
+        "any_value": false,
+        "share": 1.0,
+        "other_share": 0.8267,
+        "label": "yes"
+      }
+    ],
+    "found_by_value": [
+      "recoveries",
+      "collection_recovery_fee"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Fully Paid",
+        "n_rows": 12515,
+        "n_other_rows": 7790,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Charged Off",
+        "n_rows": 1533,
+        "n_other_rows": 18772,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Fully Paid",
+        "n_rows": 12515,
+        "n_other_rows": 7790,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Charged Off",
+        "n_rows": 1533,
+        "n_other_rows": 18772,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Fully Paid",
+        "n_rows": 12515,
+        "n_other_rows": 7790,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Charged Off",
+        "n_rows": 1533,
+        "n_other_rows": 18772,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Fully Paid",
+        "n_rows": 12515,
+        "n_other_rows": 7790,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Charged Off",
+        "n_rows": 1533,
+        "n_other_rows": 18772,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 3128,
+      "n_open_rows": 6257,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "lendingclub_later": {
+    "n_always": 1,
+    "n_only_in_new_copy": 60,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Fully Paid",
+        "n_rows": 4060,
+        "n_other_rows": 1567,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Charged Off",
+        "n_rows": 427,
+        "n_other_rows": 5200,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Fully Paid",
+        "n_rows": 4060,
+        "n_other_rows": 1567,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Charged Off",
+        "n_rows": 427,
+        "n_other_rows": 5200,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Fully Paid",
+        "n_rows": 4060,
+        "n_other_rows": 1567,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Charged Off",
+        "n_rows": 427,
+        "n_other_rows": 5200,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Fully Paid",
+        "n_rows": 4060,
+        "n_other_rows": 1567,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Charged Off",
+        "n_rows": 427,
+        "n_other_rows": 5200,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 570,
+      "n_open_rows": 1140,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "kickstarter_2026": {
+    "n_always": 4,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [
+      "creator",
+      "fx_rate",
+      "video"
+    ],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "successful",
+        "n_rows": 965,
+        "n_other_rows": 489,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "failed",
+        "n_rows": 140,
+        "n_other_rows": 1314,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "canceled",
+        "n_rows": 9,
+        "n_other_rows": 1445,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "successful",
+        "n_rows": 965,
+        "n_other_rows": 489,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "failed",
+        "n_rows": 140,
+        "n_other_rows": 1314,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "canceled",
+        "n_rows": 9,
+        "n_other_rows": 1445,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "successful",
+        "n_rows": 965,
+        "n_other_rows": 489,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "failed",
+        "n_rows": 140,
+        "n_other_rows": 1314,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "canceled",
+        "n_rows": 9,
+        "n_other_rows": 1445,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "successful",
+        "n_rows": 965,
+        "n_other_rows": 489,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "failed",
+        "n_rows": 140,
+        "n_other_rows": 1314,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "canceled",
+        "n_rows": 9,
+        "n_other_rows": 1445,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 170,
+      "n_open_rows": 340,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "kickstarter_2025": {
+    "n_always": 4,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [
+      "creator",
+      "fx_rate",
+      "video"
+    ],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "successful",
+        "n_rows": 1309,
+        "n_other_rows": 1131,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "failed",
+        "n_rows": 632,
+        "n_other_rows": 1808,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "canceled",
+        "n_rows": 51,
+        "n_other_rows": 2389,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "successful",
+        "n_rows": 1309,
+        "n_other_rows": 1131,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "failed",
+        "n_rows": 632,
+        "n_other_rows": 1808,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "canceled",
+        "n_rows": 51,
+        "n_other_rows": 2389,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "successful",
+        "n_rows": 1309,
+        "n_other_rows": 1131,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "failed",
+        "n_rows": 632,
+        "n_other_rows": 1808,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "canceled",
+        "n_rows": 51,
+        "n_other_rows": 2389,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "successful",
+        "n_rows": 1309,
+        "n_other_rows": 1131,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "failed",
+        "n_rows": 632,
+        "n_other_rows": 1808,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "canceled",
+        "n_rows": 51,
+        "n_other_rows": 2389,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 224,
+      "n_open_rows": 448,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "kickstarter_2023": {
+    "n_always": 4,
+    "n_only_in_new_copy": 6,
+    "labelled_late": [
+      "percent_funded"
+    ],
+    "labelled_not_late": [
+      "creator",
+      "fx_rate",
+      "usd_type",
+      "is_disliked",
+      "is_launched",
+      "is_liked",
+      "prelaunch_activated",
+      "video"
+    ],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "successful",
+        "n_rows": 265,
+        "n_other_rows": 177,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "failed",
+        "n_rows": 33,
+        "n_other_rows": 409,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "canceled",
+        "n_rows": 1,
+        "n_other_rows": 441,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "successful",
+        "n_rows": 265,
+        "n_other_rows": 177,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "failed",
+        "n_rows": 33,
+        "n_other_rows": 409,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "canceled",
+        "n_rows": 1,
+        "n_other_rows": 441,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "successful",
+        "n_rows": 265,
+        "n_other_rows": 177,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "failed",
+        "n_rows": 33,
+        "n_other_rows": 409,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "canceled",
+        "n_rows": 1,
+        "n_other_rows": 441,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "successful",
+        "n_rows": 265,
+        "n_other_rows": 177,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "failed",
+        "n_rows": 33,
+        "n_other_rows": 409,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "canceled",
+        "n_rows": 1,
+        "n_other_rows": 441,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 71,
+      "n_open_rows": 143,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "tess": {
+    "n_always": 7,
+    "n_only_in_new_copy": 65,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [
+      {
+        "column": "st_loggerr1",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9275,
+        "other_share": 0.6708,
+        "label": null
+      },
+      {
+        "column": "st_loggerr2",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9275,
+        "other_share": 0.6708,
+        "label": null
+      },
+      {
+        "column": "st_raderr1",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9493,
+        "other_share": 0.6984,
+        "label": null
+      },
+      {
+        "column": "st_raderr2",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9493,
+        "other_share": 0.6984,
+        "label": null
+      },
+      {
+        "column": "pl_radeerr1",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9638,
+        "other_share": 0.7428,
+        "label": null
+      },
+      {
+        "column": "pl_radeerr2",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9638,
+        "other_share": 0.7428,
+        "label": null
+      },
+      {
+        "column": "st_tefferr1",
+        "outcome": "CP",
+        "old": null,
+        "new": "157.0000000",
+        "any_value": false,
+        "share": 0.1957,
+        "other_share": 0.0504,
+        "label": null
+      },
+      {
+        "column": "st_tefferr2",
+        "outcome": "CP",
+        "old": null,
+        "new": "-157.0000000",
+        "any_value": false,
+        "share": 0.1957,
+        "other_share": 0.0504,
+        "label": null
+      },
+      {
+        "column": "st_disterr1",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 1.0,
+        "other_share": 0.8875,
+        "label": null
+      },
+      {
+        "column": "st_disterr2",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 1.0,
+        "other_share": 0.8875,
+        "label": null
+      }
+    ],
+    "found_by_value": [
+      "st_tefferr1",
+      "st_tefferr2"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "CP",
+        "n_rows": 138,
+        "n_other_rows": 5003,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "FP",
+        "n_rows": 108,
+        "n_other_rows": 5033,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "FA",
+        "n_rows": 4,
+        "n_other_rows": 5137,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "CP",
+        "n_rows": 138,
+        "n_other_rows": 5003,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "FP",
+        "n_rows": 108,
+        "n_other_rows": 5033,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "FA",
+        "n_rows": 4,
+        "n_other_rows": 5137,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "CP",
+        "n_rows": 138,
+        "n_other_rows": 5003,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "FP",
+        "n_rows": 108,
+        "n_other_rows": 5033,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "FA",
+        "n_rows": 4,
+        "n_other_rows": 5137,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "CP",
+        "n_rows": 138,
+        "n_other_rows": 5003,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "FP",
+        "n_rows": 108,
+        "n_other_rows": 5033,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "FA",
+        "n_rows": 4,
+        "n_other_rows": 5137,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 250,
+      "n_open_rows": 4891,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "exofop": {
+    "n_always": 7,
+    "n_only_in_new_copy": 6,
+    "labelled_late": [
+      "Date Modified",
+      "Planet Name"
+    ],
+    "labelled_not_late": [
+      "RA",
+      "Dec",
+      "Date TOI Alerted (UTC)"
+    ],
+    "found": [
+      {
+        "column": "Stellar Mass (M_Sun) err",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9781,
+        "other_share": 0.6521,
+        "label": "unsure"
+      },
+      {
+        "column": "Detection",
+        "outcome": "FA",
+        "old": null,
+        "new": "SPOC",
+        "any_value": false,
+        "share": 0.5556,
+        "other_share": 0.2347,
+        "label": "unsure"
+      },
+      {
+        "column": "Stellar Mass (M_Sun)",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.989,
+        "other_share": 0.8043,
+        "label": "unsure"
+      },
+      {
+        "column": "Predicted RV Semi-amplitude (m/s)",
+        "outcome": "CP",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9934,
+        "other_share": 0.9265,
+        "label": "unsure"
+      }
+    ],
+    "found_by_value": [
+      "Detection"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "CP",
+        "n_rows": 456,
+        "n_other_rows": 2831,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "KP",
+        "n_rows": 11,
+        "n_other_rows": 3276,
+        "found": false
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "FP",
+        "n_rows": 405,
+        "n_other_rows": 2882,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "FA",
+        "n_rows": 36,
+        "n_other_rows": 3251,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "CP",
+        "n_rows": 456,
+        "n_other_rows": 2831,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "KP",
+        "n_rows": 11,
+        "n_other_rows": 3276,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "FP",
+        "n_rows": 405,
+        "n_other_rows": 2882,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "FA",
+        "n_rows": 36,
+        "n_other_rows": 3251,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "CP",
+        "n_rows": 456,
+        "n_other_rows": 2831,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "KP",
+        "n_rows": 11,
+        "n_other_rows": 3276,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "FP",
+        "n_rows": 405,
+        "n_other_rows": 2882,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "FA",
+        "n_rows": 36,
+        "n_other_rows": 3251,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "CP",
+        "n_rows": 456,
+        "n_other_rows": 2831,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "KP",
+        "n_rows": 11,
+        "n_other_rows": 3276,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "FP",
+        "n_rows": 405,
+        "n_other_rows": 2882,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "FA",
+        "n_rows": 36,
+        "n_other_rows": 3251,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 908,
+      "n_open_rows": 2379,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "trials": {
+    "n_always": 4,
+    "n_only_in_new_copy": 2,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "COMPLETED",
+        "n_rows": 481,
+        "n_other_rows": 650,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "TERMINATED",
+        "n_rows": 146,
+        "n_other_rows": 985,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "WITHDRAWN",
+        "n_rows": 53,
+        "n_other_rows": 1078,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "COMPLETED",
+        "n_rows": 481,
+        "n_other_rows": 650,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "TERMINATED",
+        "n_rows": 146,
+        "n_other_rows": 985,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "WITHDRAWN",
+        "n_rows": 53,
+        "n_other_rows": 1078,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "COMPLETED",
+        "n_rows": 481,
+        "n_other_rows": 650,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "TERMINATED",
+        "n_rows": 146,
+        "n_other_rows": 985,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "WITHDRAWN",
+        "n_rows": 53,
+        "n_other_rows": 1078,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "COMPLETED",
+        "n_rows": 481,
+        "n_other_rows": 650,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "TERMINATED",
+        "n_rows": 146,
+        "n_other_rows": 985,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "WITHDRAWN",
+        "n_rows": 53,
+        "n_other_rows": 1078,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 225,
+      "n_open_rows": 451,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "bondora_2016": {
+    "n_always": 3,
+    "n_only_in_new_copy": 7,
+    "labelled_late": [
+      "NextPaymentNr",
+      "NrOfScheduledPayments",
+      "PrincipalDebtServicingCost",
+      "InterestAndPenaltyDebtServicingCost",
+      "ActiveLateLastPaymentCategory"
+    ],
+    "labelled_not_late": [
+      "LiabilitiesTotal",
+      "ExpectedReturn"
+    ],
+    "found": [
+      {
+        "column": "NextPaymentNr",
+        "outcome": "defaulted",
+        "old": null,
+        "new": "0",
+        "any_value": false,
+        "share": 1.0,
+        "other_share": 0.0,
+        "label": "yes"
+      },
+      {
+        "column": "ActiveLateLastPaymentCategory",
+        "outcome": "defaulted",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9627,
+        "other_share": 0.12,
+        "label": "yes"
+      },
+      {
+        "column": "NrOfScheduledPayments",
+        "outcome": "defaulted",
+        "old": null,
+        "new": null,
+        "any_value": true,
+        "share": 0.9419,
+        "other_share": 0.8065,
+        "label": "yes"
+      },
+      {
+        "column": "InterestAndPenaltyDebtServicingCost",
+        "outcome": "repaid",
+        "old": null,
+        "new": "0",
+        "any_value": false,
+        "share": 0.9664,
+        "other_share": 0.8715,
+        "label": "yes"
+      }
+    ],
+    "found_by_value": [
+      "NextPaymentNr",
+      "InterestAndPenaltyDebtServicingCost",
+      "ActiveLateLastPaymentCategory"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "repaid",
+        "n_rows": 1755,
+        "n_other_rows": 10369,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "defaulted",
+        "n_rows": 2840,
+        "n_other_rows": 9284,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "repaid",
+        "n_rows": 1755,
+        "n_other_rows": 10369,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "defaulted",
+        "n_rows": 2840,
+        "n_other_rows": 9284,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "repaid",
+        "n_rows": 1755,
+        "n_other_rows": 10369,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "defaulted",
+        "n_rows": 2840,
+        "n_other_rows": 9284,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "repaid",
+        "n_rows": 1755,
+        "n_other_rows": 10369,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "defaulted",
+        "n_rows": 2840,
+        "n_other_rows": 9284,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 3764,
+      "n_open_rows": 7529,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "bondora_2017": {
+    "n_always": 2,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [
+      "MonthlyPayment"
+    ],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "repaid",
+        "n_rows": 2926,
+        "n_other_rows": 12729,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "defaulted",
+        "n_rows": 5083,
+        "n_other_rows": 10572,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "repaid",
+        "n_rows": 2926,
+        "n_other_rows": 12729,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "defaulted",
+        "n_rows": 5083,
+        "n_other_rows": 10572,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "repaid",
+        "n_rows": 2926,
+        "n_other_rows": 12729,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "defaulted",
+        "n_rows": 5083,
+        "n_other_rows": 10572,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "repaid",
+        "n_rows": 2926,
+        "n_other_rows": 12729,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "defaulted",
+        "n_rows": 5083,
+        "n_other_rows": 10572,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 3823,
+      "n_open_rows": 7646,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "bondora_2018": {
+    "n_always": 5,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "repaid",
+        "n_rows": 8459,
+        "n_other_rows": 17573,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "defaulted",
+        "n_rows": 11199,
+        "n_other_rows": 14833,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "repaid",
+        "n_rows": 8459,
+        "n_other_rows": 17573,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "defaulted",
+        "n_rows": 11199,
+        "n_other_rows": 14833,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "repaid",
+        "n_rows": 8459,
+        "n_other_rows": 17573,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "defaulted",
+        "n_rows": 11199,
+        "n_other_rows": 14833,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "repaid",
+        "n_rows": 8459,
+        "n_other_rows": 17573,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "defaulted",
+        "n_rows": 11199,
+        "n_other_rows": 14833,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 3187,
+      "n_open_rows": 6374,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "complaints": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Closed with monetary relief",
+        "n_rows": 116,
+        "n_other_rows": 2906,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Closed with explanation",
+        "n_rows": 2397,
+        "n_other_rows": 625,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Closed with non-monetary relief",
+        "n_rows": 403,
+        "n_other_rows": 2619,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Closed",
+        "n_rows": 89,
+        "n_other_rows": 2933,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Untimely response",
+        "n_rows": 13,
+        "n_other_rows": 3009,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Closed with monetary relief",
+        "n_rows": 116,
+        "n_other_rows": 2906,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Closed with explanation",
+        "n_rows": 2397,
+        "n_other_rows": 625,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Closed with non-monetary relief",
+        "n_rows": 403,
+        "n_other_rows": 2619,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Closed",
+        "n_rows": 89,
+        "n_other_rows": 2933,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Untimely response",
+        "n_rows": 13,
+        "n_other_rows": 3009,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Closed with monetary relief",
+        "n_rows": 116,
+        "n_other_rows": 2906,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Closed with explanation",
+        "n_rows": 2397,
+        "n_other_rows": 625,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Closed with non-monetary relief",
+        "n_rows": 403,
+        "n_other_rows": 2619,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Closed",
+        "n_rows": 89,
+        "n_other_rows": 2933,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Untimely response",
+        "n_rows": 13,
+        "n_other_rows": 3009,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Closed with monetary relief",
+        "n_rows": 116,
+        "n_other_rows": 2906,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Closed with explanation",
+        "n_rows": 2397,
+        "n_other_rows": 625,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Closed with non-monetary relief",
+        "n_rows": 403,
+        "n_other_rows": 2619,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Closed",
+        "n_rows": 89,
+        "n_other_rows": 2933,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Untimely response",
+        "n_rows": 13,
+        "n_other_rows": 3009,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "world_bank": {
+    "n_always": 10,
+    "n_only_in_new_copy": 2,
+    "labelled_late": [
+      "Cancelled Amount (US$)",
+      "Disbursed Amount (US$)",
+      "Exchange Adjustment (US$)",
+      "Closed Date (Most Recent)"
+    ],
+    "labelled_not_late": [
+      "End of Period",
+      "Region",
+      "Borrower",
+      "Original Principal Amount (US$)",
+      "Agreement Signing Date",
+      "Effective Date (Most Recent)"
+    ],
+    "found": [
+      {
+        "column": "Board approval - Fiscal year",
+        "outcome": "Fully Repaid",
+        "old": null,
+        "new": "2007",
+        "any_value": false,
+        "share": 0.1779,
+        "other_share": 0.0145,
+        "label": null
+      },
+      {
+        "column": "Board approval - Calendar year",
+        "outcome": "Fully Repaid",
+        "old": null,
+        "new": "2007",
+        "any_value": false,
+        "share": 0.1779,
+        "other_share": 0.0179,
+        "label": null
+      }
+    ],
+    "found_by_value": [
+      "Board approval - Fiscal year",
+      "Board approval - Calendar year"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Fully Repaid",
+        "n_rows": 298,
+        "n_other_rows": 1790,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Fully Cancelled",
+        "n_rows": 7,
+        "n_other_rows": 2081,
+        "found": false
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "Terminated",
+        "n_rows": 9,
+        "n_other_rows": 2079,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Fully Repaid",
+        "n_rows": 298,
+        "n_other_rows": 1790,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Fully Cancelled",
+        "n_rows": 7,
+        "n_other_rows": 2081,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "Terminated",
+        "n_rows": 9,
+        "n_other_rows": 2079,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Fully Repaid",
+        "n_rows": 298,
+        "n_other_rows": 1790,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Fully Cancelled",
+        "n_rows": 7,
+        "n_other_rows": 2081,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "Terminated",
+        "n_rows": 9,
+        "n_other_rows": 2079,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Fully Repaid",
+        "n_rows": 298,
+        "n_other_rows": 1790,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Fully Cancelled",
+        "n_rows": 7,
+        "n_other_rows": 2081,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "Terminated",
+        "n_rows": 9,
+        "n_other_rows": 2079,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 314,
+      "n_open_rows": 1774,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "crunchbase": {
+    "n_always": 6,
+    "n_only_in_new_copy": 2,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [
+      {
+        "column": "category_list",
+        "outcome": "ipo",
+        "old": null,
+        "new": "Biotechnology",
+        "any_value": false,
+        "share": 0.3262,
+        "other_share": 0.0944,
+        "label": null
+      }
+    ],
+    "found_by_value": [
+      "category_list"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "acquired",
+        "n_rows": 1271,
+        "n_other_rows": 13047,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "ipo",
+        "n_rows": 374,
+        "n_other_rows": 13944,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "closed",
+        "n_rows": 1298,
+        "n_other_rows": 13020,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "acquired",
+        "n_rows": 1271,
+        "n_other_rows": 13047,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "ipo",
+        "n_rows": 374,
+        "n_other_rows": 13944,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "closed",
+        "n_rows": 1298,
+        "n_other_rows": 13020,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "acquired",
+        "n_rows": 1271,
+        "n_other_rows": 13047,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "ipo",
+        "n_rows": 374,
+        "n_other_rows": 13944,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "closed",
+        "n_rows": 1298,
+        "n_other_rows": 13020,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "acquired",
+        "n_rows": 1271,
+        "n_other_rows": 13047,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "ipo",
+        "n_rows": 374,
+        "n_other_rows": 13944,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "closed",
+        "n_rows": 1298,
+        "n_other_rows": 13020,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 2943,
+      "n_open_rows": 11375,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "nfl_2025": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "home",
+        "n_rows": 146,
+        "n_other_rows": 140,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "away",
+        "n_rows": 125,
+        "n_other_rows": 161,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 146,
+        "n_other_rows": 140,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 125,
+        "n_other_rows": 161,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 146,
+        "n_other_rows": 140,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 125,
+        "n_other_rows": 161,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "home",
+        "n_rows": 146,
+        "n_other_rows": 140,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "away",
+        "n_rows": 125,
+        "n_other_rows": 161,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "nfl_2024": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "home",
+        "n_rows": 145,
+        "n_other_rows": 141,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "away",
+        "n_rows": 127,
+        "n_other_rows": 159,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 145,
+        "n_other_rows": 141,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 127,
+        "n_other_rows": 159,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 145,
+        "n_other_rows": 141,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 127,
+        "n_other_rows": 159,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "home",
+        "n_rows": 145,
+        "n_other_rows": 141,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "away",
+        "n_rows": 127,
+        "n_other_rows": 159,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "nascar_2025": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "scheduled",
+        "n_rows": 65,
+        "n_other_rows": 30,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "shortened",
+        "n_rows": 1,
+        "n_other_rows": 94,
+        "found": false
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "overtime",
+        "n_rows": 29,
+        "n_other_rows": 66,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "scheduled",
+        "n_rows": 65,
+        "n_other_rows": 30,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "shortened",
+        "n_rows": 1,
+        "n_other_rows": 94,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "overtime",
+        "n_rows": 29,
+        "n_other_rows": 66,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "scheduled",
+        "n_rows": 65,
+        "n_other_rows": 30,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "shortened",
+        "n_rows": 0,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "overtime",
+        "n_rows": 29,
+        "n_other_rows": 66,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "scheduled",
+        "n_rows": 65,
+        "n_other_rows": 30,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "shortened",
+        "n_rows": 0,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "overtime",
+        "n_rows": 29,
+        "n_other_rows": 66,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "nascar_2024": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "scheduled",
+        "n_rows": 63,
+        "n_other_rows": 34,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "shortened",
+        "n_rows": 2,
+        "n_other_rows": 95,
+        "found": false
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "overtime",
+        "n_rows": 32,
+        "n_other_rows": 65,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "scheduled",
+        "n_rows": 63,
+        "n_other_rows": 34,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "shortened",
+        "n_rows": 0,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "overtime",
+        "n_rows": 32,
+        "n_other_rows": 65,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "scheduled",
+        "n_rows": 63,
+        "n_other_rows": 34,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "shortened",
+        "n_rows": 0,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "overtime",
+        "n_rows": 32,
+        "n_other_rows": 65,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "scheduled",
+        "n_rows": 63,
+        "n_other_rows": 34,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "shortened",
+        "n_rows": 0,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "overtime",
+        "n_rows": 32,
+        "n_other_rows": 65,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "nascar_2023": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "scheduled",
+        "n_rows": 59,
+        "n_other_rows": 34,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "shortened",
+        "n_rows": 6,
+        "n_other_rows": 87,
+        "found": false
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "overtime",
+        "n_rows": 28,
+        "n_other_rows": 65,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "scheduled",
+        "n_rows": 59,
+        "n_other_rows": 34,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "shortened",
+        "n_rows": 6,
+        "n_other_rows": 87,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "overtime",
+        "n_rows": 28,
+        "n_other_rows": 65,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "scheduled",
+        "n_rows": 59,
+        "n_other_rows": 34,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "shortened",
+        "n_rows": 0,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "overtime",
+        "n_rows": 28,
+        "n_other_rows": 65,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "scheduled",
+        "n_rows": 59,
+        "n_other_rows": 34,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "shortened",
+        "n_rows": 0,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "overtime",
+        "n_rows": 28,
+        "n_other_rows": 65,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "generators_2026": {
+    "n_always": 6,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [
+      "planned_generator_retirement_date",
+      "summer_capacity_mw",
+      "winter_capacity_mw"
+    ],
+    "labelled_not_late": [
+      "energy_source_code_1"
+    ],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "existing",
+        "n_rows": 914,
+        "n_other_rows": 437,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "existing",
+        "n_rows": 914,
+        "n_other_rows": 437,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "existing",
+        "n_rows": 914,
+        "n_other_rows": 437,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "existing",
+        "n_rows": 914,
+        "n_other_rows": 437,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 218,
+      "n_open_rows": 437,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "generators_2021": {
+    "n_always": 7,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [
+      "planned_generator_retirement_date",
+      "summer_capacity_mw",
+      "winter_capacity_mw"
+    ],
+    "labelled_not_late": [
+      "energy_source_code_1",
+      "sector_id_eia",
+      "technology_description"
+    ],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "existing",
+        "n_rows": 550,
+        "n_other_rows": 203,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "existing",
+        "n_rows": 550,
+        "n_other_rows": 203,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "existing",
+        "n_rows": 550,
+        "n_other_rows": 203,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "existing",
+        "n_rows": 550,
+        "n_other_rows": 203,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 101,
+      "n_open_rows": 203,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "vulnerabilities": {
+    "n_always": 6,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [
+      {
+        "column": "ssvc_exploitation",
+        "outcome": "yes",
+        "old": null,
+        "new": "active",
+        "any_value": false,
+        "share": 1.0,
+        "other_share": 0.0,
+        "label": null
+      },
+      {
+        "column": "ssvc_technical_impact",
+        "outcome": "yes",
+        "old": null,
+        "new": "total",
+        "any_value": false,
+        "share": 0.746,
+        "other_share": 0.302,
+        "label": null
+      }
+    ],
+    "found_by_value": [
+      "ssvc_exploitation",
+      "ssvc_technical_impact"
+    ],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "yes",
+        "n_rows": 63,
+        "n_other_rows": 108829,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "yes",
+        "n_rows": 63,
+        "n_other_rows": 108829,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "yes",
+        "n_rows": 63,
+        "n_other_rows": 108829,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "yes",
+        "n_rows": 63,
+        "n_other_rows": 108829,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 63,
+      "n_open_rows": 108829,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "football_2023": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "home",
+        "n_rows": 175,
+        "n_other_rows": 205,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "draw",
+        "n_rows": 82,
+        "n_other_rows": 298,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "away",
+        "n_rows": 123,
+        "n_other_rows": 257,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 175,
+        "n_other_rows": 205,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "draw",
+        "n_rows": 82,
+        "n_other_rows": 298,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 123,
+        "n_other_rows": 257,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 175,
+        "n_other_rows": 205,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "draw",
+        "n_rows": 82,
+        "n_other_rows": 298,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 123,
+        "n_other_rows": 257,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "home",
+        "n_rows": 175,
+        "n_other_rows": 205,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "draw",
+        "n_rows": 82,
+        "n_other_rows": 298,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "away",
+        "n_rows": 123,
+        "n_other_rows": 257,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "football_2024": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "home",
+        "n_rows": 155,
+        "n_other_rows": 225,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "draw",
+        "n_rows": 93,
+        "n_other_rows": 287,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "away",
+        "n_rows": 132,
+        "n_other_rows": 248,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 155,
+        "n_other_rows": 225,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "draw",
+        "n_rows": 93,
+        "n_other_rows": 287,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 132,
+        "n_other_rows": 248,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 155,
+        "n_other_rows": 225,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "draw",
+        "n_rows": 93,
+        "n_other_rows": 287,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 132,
+        "n_other_rows": 248,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "home",
+        "n_rows": 155,
+        "n_other_rows": 225,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "draw",
+        "n_rows": 93,
+        "n_other_rows": 287,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "away",
+        "n_rows": 132,
+        "n_other_rows": 248,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "football_2025": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "home",
+        "n_rows": 162,
+        "n_other_rows": 218,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "draw",
+        "n_rows": 104,
+        "n_other_rows": 276,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "away",
+        "n_rows": 114,
+        "n_other_rows": 266,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 162,
+        "n_other_rows": 218,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "draw",
+        "n_rows": 104,
+        "n_other_rows": 276,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 114,
+        "n_other_rows": 266,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 162,
+        "n_other_rows": 218,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "draw",
+        "n_rows": 104,
+        "n_other_rows": 276,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 114,
+        "n_other_rows": 266,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "home",
+        "n_rows": 162,
+        "n_other_rows": 218,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "draw",
+        "n_rows": 104,
+        "n_other_rows": 276,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "away",
+        "n_rows": 114,
+        "n_other_rows": 266,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "football_2026": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "home",
+        "n_rows": 42,
+        "n_other_rows": 338,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "draw",
+        "n_rows": 27,
+        "n_other_rows": 353,
+        "found": true
+      },
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "away",
+        "n_rows": 31,
+        "n_other_rows": 349,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 42,
+        "n_other_rows": 338,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "draw",
+        "n_rows": 27,
+        "n_other_rows": 353,
+        "found": true
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 31,
+        "n_other_rows": 349,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "home",
+        "n_rows": 42,
+        "n_other_rows": 338,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "draw",
+        "n_rows": 27,
+        "n_other_rows": 353,
+        "found": true
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "away",
+        "n_rows": 31,
+        "n_other_rows": 349,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "home",
+        "n_rows": 42,
+        "n_other_rows": 338,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "draw",
+        "n_rows": 27,
+        "n_other_rows": 353,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "away",
+        "n_rows": 31,
+        "n_other_rows": 349,
+        "found": false
+      }
+    ],
+    "placebo": {
+      "n_runs": 20,
+      "n_placebo_rows": 100,
+      "n_open_rows": 280,
+      "found": [],
+      "runs_with_a_column": 0
+    }
+  },
+  "f1_2025": {
+    "n_always": 0,
+    "n_only_in_new_copy": 0,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "run",
+        "n_rows": 24,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "run",
+        "n_rows": 24,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "run",
+        "n_rows": 24,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "run",
+        "n_rows": 24,
+        "n_other_rows": 0,
+        "found": false
+      }
+    ],
+    "placebo": null
+  },
+  "f1_2026": {
+    "n_always": 0,
+    "n_only_in_new_copy": 4,
+    "labelled_late": [],
+    "labelled_not_late": [],
+    "found": [],
+    "found_by_value": [],
+    "planted": [
+      {
+        "share": 1.0,
+        "other_share": 0.0,
+        "outcome": "run",
+        "n_rows": 23,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.5,
+        "other_share": 0.1,
+        "outcome": "run",
+        "n_rows": 23,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.1,
+        "outcome": "run",
+        "n_rows": 23,
+        "n_other_rows": 0,
+        "found": false
+      },
+      {
+        "share": 0.3,
+        "other_share": 0.3,
+        "outcome": "run",
+        "n_rows": 23,
+        "n_other_rows": 0,
+        "found": false
+      }
+    ],
+    "placebo": null
+  }
+}

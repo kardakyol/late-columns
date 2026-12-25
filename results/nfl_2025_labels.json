@@ -1,0 +1,55 @@
+{
+  "found": [
+    "gametime",
+    "away_score",
+    "home_score",
+    "result",
+    "total",
+    "overtime",
+    "away_rest",
+    "home_rest",
+    "away_moneyline",
+    "home_moneyline",
+    "spread_line",
+    "away_spread_odds",
+    "home_spread_odds",
+    "total_line",
+    "under_odds",
+    "over_odds",
+    "temp",
+    "wind",
+    "away_qb_id",
+    "home_qb_id",
+    "away_qb_name",
+    "home_qb_name",
+    "referee"
+  ],
+  "missed": [
+    "gameday",
+    "weekday",
+    "roof",
+    "away_coach",
+    "home_coach"
+  ],
+  "false_alarms": [],
+  "clean": [
+    "season",
+    "game_type",
+    "week",
+    "away_team",
+    "home_team",
+    "location",
+    "div_game",
+    "surface",
+    "stadium_id",
+    "stadium"
+  ],
+  "unsure_and_found": [
+    "old_game_id",
+    "gsis",
+    "pfr",
+    "pff",
+    "ftn"
+  ],
+  "no_label": []
+}

@@ -2,8 +2,10 @@
 
 from late_columns.verdict import (
     build_groups,
+    compute_z,
     find_final_outcomes,
     get_verdict,
+    new_value_differs,
     newcombe_lower_bound,
     odds_ratio,
     wilson_interval,
@@ -28,9 +30,26 @@ def test_newcombe_lower_bound():
     assert round(newcombe_lower_bound(56, 70, 48, 80), 4) == 0.0524
 
 
+def test_compute_z():
+    assert round(compute_z(1), 2) == 1.96
+    assert round(compute_z(300), 2) == 3.76
+
+
 def test_odds_ratio():
     assert odds_ratio(26, 100, 23, 100) < 2
     assert odds_ratio(87, 100, 8, 100) > 50
+
+
+# count of n rows with the outcome got the new value, and other_count of other_n other rows
+def test_new_value_differs():
+    z = compute_z(10)
+    assert new_value_differs(60, 60, 0, 900, z)
+    assert new_value_differs(30, 60, 90, 900, z)
+    assert not new_value_differs(60, 60, 890, 900, z)   # nearly all other rows got it too
+    assert not new_value_differs(12, 60, 90, 900, z)    # odds ratio below three
+    assert not new_value_differs(4, 60, 0, 900, z)      # fewer than five rows
+    assert not new_value_differs(19, 19, 0, 900, z)     # too few rows with the outcome
+    assert not new_value_differs(0, 0, 0, 0, z)         # column without a change
 
 
 def test_final_outcomes():
@@ -62,9 +81,9 @@ def test_running_filter():
     assert groups["paid"]["n_rows"] == 90
 
 
-def get_verdict_of(rows):
+def get_verdict_of(rows, n_comparisons=2):
     groups = build_groups(rows, ["failed", "paid"], None, 1)
-    return get_verdict(groups, ["failed", "paid"], 0)
+    return get_verdict(groups, ["failed", "paid"], 0, compute_z(n_comparisons))
 
 
 # recovery costs go on after the outcome
@@ -99,3 +118,25 @@ def test_too_few_closed_rows():
         make_row("paid", "paid", 5),
     ]
     assert get_verdict_of(rows) == "always"
+
+
+# two of 51 projects were cancelled with another currency, no reason to call the column late
+def test_two_changed_rows():
+    rows = [
+        make_row("live", "failed", 51, changed=2),
+        make_row("live", "paid", 900),
+        make_row("live", "live", 900),
+        make_row("paid", "paid", 20000),
+    ]
+    assert get_verdict_of(rows) == "stable"
+
+
+# 6 of 50 against 3% is enough for one column, but one of a thousand columns can look like this by chance
+def test_many_columns():
+    rows = [
+        make_row("live", "failed", 50, changed=6),
+        make_row("live", "live", 5000, changed=150),
+        make_row("paid", "paid", 5000, changed=150),
+    ]
+    assert get_verdict_of(rows) == "with_outcome"
+    assert get_verdict_of(rows, n_comparisons=2000) == "always"

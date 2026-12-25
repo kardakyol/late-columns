@@ -1,0 +1,87 @@
+{
+  "n_closed": 20000,
+  "n_new_outcomes": 14048,
+  "n_bad": 1533,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        0.999,
+        0.999,
+        1.0
+      ],
+      "new_values": [
+        0.991,
+        0.988,
+        0.993
+      ],
+      "old_values": [
+        0.755,
+        0.743,
+        0.769
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "pymnt_plan",
+        "out_prncp",
+        "out_prncp_inv",
+        "total_pymnt",
+        "total_pymnt_inv",
+        "total_rec_prncp",
+        "total_rec_int",
+        "total_rec_late_fee",
+        "last_pymnt_d",
+        "last_pymnt_amnt",
+        "next_pymnt_d",
+        "last_credit_pull_d"
+      ],
+      "paper": [
+        0.728,
+        0.721,
+        0.736
+      ],
+      "new_values": [
+        0.72,
+        0.709,
+        0.733
+      ],
+      "old_values": [
+        0.72,
+        0.709,
+        0.733
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "out_prncp",
+        "out_prncp_inv",
+        "total_pymnt",
+        "total_pymnt_inv",
+        "total_rec_prncp",
+        "total_rec_int",
+        "last_pymnt_amnt",
+        "next_pymnt_d",
+        "last_credit_pull_d",
+        "last_pymnt_d",
+        "total_rec_late_fee",
+        "pymnt_plan"
+      ],
+      "paper": [
+        0.728,
+        0.721,
+        0.736
+      ],
+      "new_values": [
+        0.72,
+        0.709,
+        0.733
+      ],
+      "old_values": [
+        0.72,
+        0.709,
+        0.733
+      ]
+    }
+  }
+}

@@ -3,6 +3,7 @@
   "rows_in_new_copy": 9545,
   "rows_without_unique_key": 0,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [],
   "only_in_new_copy": [
     "Board approval - Fiscal year",
@@ -14,6 +15,8 @@
     "Fully Cancelled",
     "Terminated"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "Fully Repaid": 298,
     "Fully Cancelled": 7,
@@ -294,7 +297,7 @@
     },
     {
       "column": "Disbursed Amount (US$)",
-      "verdict": "until_outcome",
+      "verdict": "always",
       "changed": {
         "Fully Repaid": 0.0336,
         "Fully Cancelled": 0.0,
@@ -580,5 +583,6 @@
         "closed before": 0.0
       }
     }
-  ]
+  ],
+  "missing_rows": []
 }

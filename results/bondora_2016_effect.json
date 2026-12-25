@@ -64,6 +64,27 @@
         0.834
       ]
     },
+    "open_rows": {
+      "columns": [
+        "DefaultDate",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery"
+      ],
+      "test_new": [
+        0.999,
+        0.998,
+        1.0
+      ],
+      "test_old": [
+        0.707,
+        0.692,
+        0.72
+      ]
+    },
     "late_columns": {
       "columns": [
         "ContractEndDate",
@@ -94,7 +115,6 @@
         "WorseLateCategory",
         "PrincipalPaymentsMade",
         "InterestAndPenaltyPaymentsMade",
-        "PrincipalWriteOffs",
         "InterestAndPenaltyWriteOffs",
         "PrincipalBalance",
         "InterestAndPenaltyBalance",
@@ -102,14 +122,14 @@
         "GracePeriodEnd"
       ],
       "test_new": [
-        0.816,
-        0.804,
-        0.828
+        0.82,
+        0.808,
+        0.832
       ],
       "test_old": [
         0.815,
         0.803,
-        0.828
+        0.827
       ]
     }
   },
@@ -117,5 +137,439 @@
     0.902,
     0.893,
     0.91
-  ]
+  ],
+  "single_columns": {
+    "ReportAsOfEOD": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ContractEndDate": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        0.986,
+        0.982,
+        0.989
+      ]
+    },
+    "MaturityDate_Last": {
+      "old": [
+        0.754,
+        0.738,
+        0.769
+      ],
+      "new": [
+        0.798,
+        0.783,
+        0.811
+      ]
+    },
+    "MonthlyPayment": {
+      "old": [
+        0.619,
+        0.604,
+        0.637
+      ],
+      "new": [
+        0.62,
+        0.605,
+        0.64
+      ]
+    },
+    "ExistingLiabilities": {
+      "old": [
+        0.5,
+        0.482,
+        0.516
+      ],
+      "new": [
+        0.513,
+        0.5,
+        0.532
+      ]
+    },
+    "LiabilitiesTotal": {
+      "old": [
+        0.594,
+        0.577,
+        0.609
+      ],
+      "new": [
+        0.562,
+        0.543,
+        0.58
+      ]
+    },
+    "ActiveScheduleFirstPaymentReached": {
+      "old": [
+        0.526,
+        0.508,
+        0.543
+      ],
+      "new": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "PlannedPrincipalTillDate": {
+      "old": [
+        0.662,
+        0.647,
+        0.678
+      ],
+      "new": [
+        0.69,
+        0.675,
+        0.705
+      ]
+    },
+    "PlannedInterestTillDate": {
+      "old": [
+        0.559,
+        0.542,
+        0.578
+      ],
+      "new": [
+        0.579,
+        0.564,
+        0.599
+      ]
+    },
+    "LastPaymentOn": {
+      "old": [
+        0.713,
+        0.696,
+        0.728
+      ],
+      "new": [
+        0.756,
+        0.74,
+        0.768
+      ]
+    },
+    "CurrentDebtDaysPrimary": {
+      "old": [
+        0.628,
+        0.612,
+        0.643
+      ],
+      "new": [
+        0.981,
+        0.977,
+        0.985
+      ]
+    },
+    "DebtOccuredOn": {
+      "old": [
+        0.628,
+        0.612,
+        0.643
+      ],
+      "new": [
+        0.981,
+        0.977,
+        0.985
+      ]
+    },
+    "CurrentDebtDaysSecondary": {
+      "old": [
+        0.665,
+        0.65,
+        0.679
+      ],
+      "new": [
+        0.984,
+        0.979,
+        0.987
+      ]
+    },
+    "DebtOccuredOnForSecondary": {
+      "old": [
+        0.665,
+        0.65,
+        0.679
+      ],
+      "new": [
+        0.984,
+        0.979,
+        0.987
+      ]
+    },
+    "ExpectedReturn": {
+      "old": [
+        0.614,
+        0.596,
+        0.629
+      ],
+      "new": [
+        0.62,
+        0.603,
+        0.634
+      ]
+    },
+    "DefaultDate": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "PrincipalOverdueBySchedule": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        0.976,
+        0.971,
+        0.98
+      ]
+    },
+    "PlannedPrincipalPostDefault": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "PlannedInterestPostDefault": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "EAD1": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "EAD2": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "PrincipalRecovery": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "InterestRecovery": {
+      "old": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "RecoveryStage": {
+      "old": [
+        0.516,
+        0.5,
+        0.533
+      ],
+      "new": [
+        0.967,
+        0.962,
+        0.972
+      ]
+    },
+    "StageActiveSince": {
+      "old": [
+        0.521,
+        0.504,
+        0.537
+      ],
+      "new": [
+        0.974,
+        0.969,
+        0.979
+      ]
+    },
+    "Status": {
+      "old": [
+        0.628,
+        0.613,
+        0.645
+      ],
+      "new": [
+        0.976,
+        0.971,
+        0.98
+      ]
+    },
+    "Restructured": {
+      "old": [
+        0.532,
+        0.513,
+        0.55
+      ],
+      "new": [
+        0.571,
+        0.553,
+        0.588
+      ]
+    },
+    "ActiveLateCategory": {
+      "old": [
+        0.622,
+        0.607,
+        0.638
+      ],
+      "new": [
+        0.981,
+        0.976,
+        0.985
+      ]
+    },
+    "WorseLateCategory": {
+      "old": [
+        0.649,
+        0.635,
+        0.664
+      ],
+      "new": [
+        0.779,
+        0.765,
+        0.794
+      ]
+    },
+    "PrincipalPaymentsMade": {
+      "old": [
+        0.707,
+        0.691,
+        0.723
+      ],
+      "new": [
+        0.961,
+        0.956,
+        0.967
+      ]
+    },
+    "InterestAndPenaltyPaymentsMade": {
+      "old": [
+        0.589,
+        0.57,
+        0.606
+      ],
+      "new": [
+        0.579,
+        0.564,
+        0.594
+      ]
+    },
+    "InterestAndPenaltyWriteOffs": {
+      "old": [
+        0.511,
+        0.494,
+        0.526
+      ],
+      "new": [
+        0.503,
+        0.486,
+        0.52
+      ]
+    },
+    "PrincipalBalance": {
+      "old": [
+        0.676,
+        0.661,
+        0.692
+      ],
+      "new": [
+        0.975,
+        0.97,
+        0.979
+      ]
+    },
+    "InterestAndPenaltyBalance": {
+      "old": [
+        0.676,
+        0.661,
+        0.69
+      ],
+      "new": [
+        0.975,
+        0.97,
+        0.979
+      ]
+    },
+    "GracePeriodStart": {
+      "old": [
+        0.533,
+        0.517,
+        0.551
+      ],
+      "new": [
+        0.55,
+        0.532,
+        0.566
+      ]
+    },
+    "GracePeriodEnd": {
+      "old": [
+        0.535,
+        0.517,
+        0.553
+      ],
+      "new": [
+        0.56,
+        0.544,
+        0.574
+      ]
+    }
+  }
 }

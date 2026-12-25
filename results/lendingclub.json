@@ -3,6 +3,7 @@
   "rows_in_new_copy": 42535,
   "rows_without_unique_key": 0,
   "broken_lines": 3,
+  "latin_1_copy": null,
   "only_in_old_copy": [
     "apr",
     "emp_name",
@@ -72,6 +73,8 @@
     "Fully Paid",
     "Charged Off"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "Fully Paid": 12515,
     "Charged Off": 1533,
@@ -799,5 +802,6 @@
         "closed before": 0.0
       }
     }
-  ]
+  ],
+  "missing_rows": []
 }

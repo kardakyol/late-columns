@@ -1,0 +1,52 @@
+{
+  "found": [
+    "actual_distance",
+    "actual_laps",
+    "number_of_cars_in_field",
+    "pole_winner_driver_id",
+    "pole_winner_speed",
+    "number_of_lead_changes",
+    "number_of_leaders",
+    "number_of_cautions",
+    "number_of_caution_laps",
+    "average_speed",
+    "total_race_time",
+    "margin_of_victory",
+    "winner_driver_id"
+  ],
+  "missed": [
+    "race_date",
+    "tunein_date",
+    "attendance",
+    "inspection_complete",
+    "pole_winner_laptime"
+  ],
+  "false_alarms": [
+    "radio_broadcaster"
+  ],
+  "clean": [
+    "series_id",
+    "race_season",
+    "race_type_id",
+    "restrictor_plate",
+    "track_id",
+    "track_name",
+    "date_scheduled",
+    "stage_1_laps",
+    "stage_2_laps",
+    "television_broadcaster",
+    "master_race_id",
+    "playoff_round",
+    "is_qualifying_race",
+    "qualifying_race_no",
+    "qualifying_race_id"
+  ],
+  "unsure_and_found": [
+    "race_name",
+    "qualifying_date",
+    "scheduled_distance",
+    "scheduled_laps",
+    "stage_3_laps"
+  ],
+  "no_label": []
+}

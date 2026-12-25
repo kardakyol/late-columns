@@ -3,6 +3,7 @@
   "rows_in_new_copy": 446302,
   "rows_without_unique_key": 2708,
   "broken_lines": 0,
+  "latin_1_copy": "old",
   "only_in_old_copy": [
     "Subprogram"
   ],
@@ -16,16 +17,18 @@
     "SoldSecMrktInd",
     "PaidInFullDate"
   ],
-  "rows_in_both": 50541,
+  "rows_in_both": 50566,
   "final_outcomes": [
     "PIF",
     "CHGOFF"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "PIF": 1326,
     "CHGOFF": 406,
-    "open": 2279,
-    "closed before": 46169
+    "open": 2280,
+    "closed before": 46193
   },
   "columns": [
     {
@@ -35,7 +38,7 @@
         "PIF": 0.0626,
         "CHGOFF": 0.0591,
         "open": 0.0715,
-        "closed before": 0.0748
+        "closed before": 0.075
       },
       "filled": {
         "PIF": 0.0,
@@ -66,7 +69,7 @@
       "changed": {
         "PIF": 0.1207,
         "CHGOFF": 0.202,
-        "open": 0.1492,
+        "open": 0.1491,
         "closed before": 0.1023
       },
       "filled": {
@@ -83,7 +86,7 @@
         "PIF": 0.0068,
         "CHGOFF": 0.0542,
         "open": 0.011,
-        "closed before": 0.0056
+        "closed before": 0.0055
       },
       "filled": {
         "PIF": 0.0,
@@ -130,8 +133,8 @@
       "changed": {
         "PIF": 0.1976,
         "CHGOFF": 0.17,
-        "open": 0.262,
-        "closed before": 0.2454
+        "open": 0.2623,
+        "closed before": 0.2453
       },
       "filled": {
         "PIF": 0.0,
@@ -146,7 +149,7 @@
       "changed": {
         "PIF": 0.4027,
         "CHGOFF": 0.3596,
-        "open": 0.409,
+        "open": 0.4088,
         "closed before": 0.4014
       },
       "filled": {
@@ -162,7 +165,7 @@
       "changed": {
         "PIF": 0.1833,
         "CHGOFF": 0.1232,
-        "open": 0.233,
+        "open": 0.2329,
         "closed before": 0.2212
       },
       "filled": {
@@ -179,7 +182,7 @@
         "PIF": 0.0837,
         "CHGOFF": 0.0493,
         "open": 0.1259,
-        "closed before": 0.1299
+        "closed before": 0.1298
       },
       "filled": {
         "PIF": 0.0,
@@ -194,7 +197,7 @@
       "changed": {
         "PIF": 0.2127,
         "CHGOFF": 0.1355,
-        "open": 0.276,
+        "open": 0.2759,
         "closed before": 0.2542
       },
       "filled": {
@@ -242,8 +245,8 @@
       "changed": {
         "PIF": 0.1056,
         "CHGOFF": 0.0542,
-        "open": 0.0926,
-        "closed before": 0.0679
+        "open": 0.0925,
+        "closed before": 0.0677
       },
       "filled": {
         "PIF": 0.006,
@@ -272,9 +275,9 @@
       "column": "FranchiseName",
       "verdict": "always",
       "changed": {
-        "PIF": 0.0528,
+        "PIF": 0.052,
         "CHGOFF": 0.0714,
-        "open": 0.0873,
+        "open": 0.0864,
         "closed before": 0.0332
       },
       "filled": {
@@ -290,7 +293,7 @@
       "changed": {
         "PIF": 0.0445,
         "CHGOFF": 0.0493,
-        "open": 0.0641,
+        "open": 0.064,
         "closed before": 0.034
       },
       "filled": {
@@ -322,7 +325,7 @@
       "changed": {
         "PIF": 0.0611,
         "CHGOFF": 0.0468,
-        "open": 0.0619,
+        "open": 0.0618,
         "closed before": 0.0377
       },
       "filled": {
@@ -338,7 +341,7 @@
       "changed": {
         "PIF": 0.0143,
         "CHGOFF": 0.0172,
-        "open": 0.0176,
+        "open": 0.0175,
         "closed before": 0.0086
       },
       "filled": {
@@ -466,7 +469,7 @@
       "changed": {
         "PIF": 0.0777,
         "CHGOFF": 0.8744,
-        "open": 0.165,
+        "open": 0.1649,
         "closed before": 0.0012
       },
       "filled": {
@@ -507,6 +510,23 @@
         "open": 0.0,
         "closed before": 0.0
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "PIF",
+      "n_rows": 186610,
+      "missing": 152956
+    },
+    {
+      "outcome": "COMMIT",
+      "n_rows": 17076,
+      "missing": 13064
+    },
+    {
+      "outcome": "CHGOFF",
+      "n_rows": 17659,
+      "missing": 4759
     }
   ]
 }

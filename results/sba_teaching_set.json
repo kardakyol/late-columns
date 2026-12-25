@@ -16,6 +16,13 @@
     0.0279,
     0.0505
   ],
+  "one_line": {
+    "accuracy": 0.8706,
+    "auc": 0.8798,
+    "found": 0.8939,
+    "false_alarms": 0.1343,
+    "accuracy_always_paid": 0.8244
+  },
   "all_columns": {
     "test_new": [
       0.976,

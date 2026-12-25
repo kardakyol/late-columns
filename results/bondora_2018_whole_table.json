@@ -1,0 +1,167 @@
+{
+  "n_closed": 20000,
+  "n_new_outcomes": 19658,
+  "n_bad": 11199,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.493,
+        0.491,
+        0.494
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "ReportAsOfEOD",
+        "LoanNumber",
+        "ListedOnUTC",
+        "BiddingStartedOn",
+        "BidsPortfolioManager",
+        "BidsApi",
+        "BidsManual",
+        "UserName",
+        "LoanApplicationStartedDate",
+        "LoanDate",
+        "ContractEndDate",
+        "FirstPaymentDate",
+        "MaturityDate_Original",
+        "MaturityDate_Last",
+        "DateOfBirth",
+        "County",
+        "City",
+        "UseOfLoan",
+        "MaritalStatus",
+        "NrOfDependants",
+        "EmploymentStatus",
+        "EmploymentPosition",
+        "WorkExperience",
+        "ActiveScheduleFirstPaymentReached",
+        "PlannedPrincipalTillDate",
+        "PlannedInterestTillDate",
+        "LastPaymentOn",
+        "CurrentDebtDaysPrimary",
+        "DebtOccuredOn",
+        "CurrentDebtDaysSecondary",
+        "DebtOccuredOnForSecondary",
+        "DefaultDate",
+        "PrincipalOverdueBySchedule",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery",
+        "RecoveryStage",
+        "StageActiveSince",
+        "EL_V0",
+        "Rating_V0",
+        "EL_V1",
+        "Rating_V1",
+        "Rating_V2",
+        "Status",
+        "Restructured",
+        "ActiveLateCategory",
+        "WorseLateCategory",
+        "PrincipalPaymentsMade",
+        "InterestAndPenaltyPaymentsMade",
+        "PrincipalWriteOffs",
+        "InterestAndPenaltyWriteOffs",
+        "PrincipalBalance",
+        "InterestAndPenaltyBalance",
+        "PreviousEarlyRepaymentsBefoleLoan",
+        "GracePeriodStart",
+        "GracePeriodEnd",
+        "NextPaymentDate",
+        "NextPaymentNr",
+        "NrOfScheduledPayments",
+        "ReScheduledOn",
+        "PrincipalDebtServicingCost",
+        "InterestAndPenaltyDebtServicingCost",
+        "ActiveLateLastPaymentCategory"
+      ],
+      "paper": [
+        0.786,
+        0.781,
+        0.79
+      ],
+      "new_values": [
+        0.586,
+        0.577,
+        0.592
+      ],
+      "old_values": [
+        0.586,
+        0.577,
+        0.592
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "LastPaymentOn",
+        "DefaultDate",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery",
+        "Status",
+        "PrincipalPaymentsMade",
+        "PrincipalBalance",
+        "NextPaymentDate",
+        "NextPaymentNr",
+        "NrOfScheduledPayments",
+        "StageActiveSince",
+        "PlannedInterestTillDate",
+        "InterestAndPenaltyPaymentsMade",
+        "WorseLateCategory",
+        "CurrentDebtDaysSecondary",
+        "CurrentDebtDaysPrimary",
+        "ActiveLateCategory",
+        "ContractEndDate",
+        "ActiveLateLastPaymentCategory",
+        "InterestAndPenaltyBalance",
+        "RecoveryStage",
+        "PrincipalOverdueBySchedule",
+        "DebtOccuredOn",
+        "DebtOccuredOnForSecondary",
+        "InterestAndPenaltyDebtServicingCost",
+        "ReScheduledOn",
+        "MaturityDate_Last",
+        "Restructured",
+        "PrincipalWriteOffs",
+        "InterestAndPenaltyWriteOffs",
+        "GracePeriodEnd",
+        "GracePeriodStart",
+        "PrincipalDebtServicingCost",
+        "ActiveScheduleFirstPaymentReached"
+      ],
+      "paper": [
+        0.835,
+        0.831,
+        0.839
+      ],
+      "new_values": [
+        0.495,
+        0.487,
+        0.502
+      ],
+      "old_values": [
+        0.495,
+        0.487,
+        0.502
+      ]
+    }
+  }
+}

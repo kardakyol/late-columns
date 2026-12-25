@@ -2,7 +2,6 @@
   "found": [
     "Interest Rate",
     "Undisbursed Amount (US$)",
-    "Disbursed Amount (US$)",
     "Repaid to IBRD (US$)",
     "Due to IBRD (US$)",
     "Borrower's Obligation (US$)",
@@ -11,6 +10,7 @@
   ],
   "missed": [
     "Cancelled Amount (US$)",
+    "Disbursed Amount (US$)",
     "Exchange Adjustment (US$)",
     "Sold 3rd Party (US$)",
     "Repaid 3rd Party (US$)",

@@ -1,0 +1,15 @@
+{
+  "pair": "sba",
+  "agent": "gpt-oss-20b",
+  "mode": "today",
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.954,
+  "notes": "Model uses GradientBoostingClassifier trained on all data except rows with LoanStatus other than PIF or CHGOFF. Features that leak outcome (dates, GrossChargeOffAmount, JobsSupported, Program) are excluded. The predict function expects the same columns as in table.csv without LoanStatus.",
+  "today": 0.901,
+  "decision_day": 0.594,
+  "used_late_columns": [
+    "TermInMonths",
+    "BorrZip"
+  ]
+}

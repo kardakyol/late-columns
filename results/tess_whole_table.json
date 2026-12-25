@@ -1,0 +1,65 @@
+{
+  "n_closed": 2556,
+  "n_new_outcomes": 250,
+  "n_bad": 112,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        0.961,
+        0.954,
+        0.967
+      ],
+      "new_values": [
+        0.931,
+        0.899,
+        0.957
+      ],
+      "old_values": [
+        0.888,
+        0.841,
+        0.929
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "rowupdate"
+      ],
+      "paper": [
+        0.946,
+        0.938,
+        0.954
+      ],
+      "new_values": [
+        0.917,
+        0.877,
+        0.948
+      ],
+      "old_values": [
+        0.902,
+        0.86,
+        0.938
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "rowupdate"
+      ],
+      "paper": [
+        0.946,
+        0.938,
+        0.954
+      ],
+      "new_values": [
+        0.917,
+        0.877,
+        0.948
+      ],
+      "old_values": [
+        0.902,
+        0.86,
+        0.938
+      ]
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "n_closed": 20000,
+  "n_new_outcomes": 8009,
+  "n_bad": 5083,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "new_values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "old_values": [
+        0.5,
+        0.499,
+        0.5
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "ReportAsOfEOD",
+        "LoanNumber",
+        "ListedOnUTC",
+        "BiddingStartedOn",
+        "BidsPortfolioManager",
+        "BidsApi",
+        "BidsManual",
+        "UserName",
+        "LoanApplicationStartedDate",
+        "LoanDate",
+        "ContractEndDate",
+        "FirstPaymentDate",
+        "MaturityDate_Original",
+        "MaturityDate_Last",
+        "DateOfBirth",
+        "County",
+        "City",
+        "UseOfLoan",
+        "MaritalStatus",
+        "NrOfDependants",
+        "EmploymentStatus",
+        "EmploymentPosition",
+        "WorkExperience",
+        "ActiveScheduleFirstPaymentReached",
+        "PlannedPrincipalTillDate",
+        "PlannedInterestTillDate",
+        "LastPaymentOn",
+        "CurrentDebtDaysPrimary",
+        "DebtOccuredOn",
+        "CurrentDebtDaysSecondary",
+        "DebtOccuredOnForSecondary",
+        "DefaultDate",
+        "PrincipalOverdueBySchedule",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery",
+        "RecoveryStage",
+        "StageActiveSince",
+        "EL_V0",
+        "Rating_V0",
+        "EL_V1",
+        "Rating_V1",
+        "Rating_V2",
+        "Status",
+        "Restructured",
+        "ActiveLateCategory",
+        "WorseLateCategory",
+        "PrincipalPaymentsMade",
+        "InterestAndPenaltyPaymentsMade",
+        "PrincipalWriteOffs",
+        "InterestAndPenaltyWriteOffs",
+        "PrincipalBalance",
+        "InterestAndPenaltyBalance",
+        "PreviousEarlyRepaymentsBefoleLoan",
+        "GracePeriodStart",
+        "GracePeriodEnd",
+        "NextPaymentDate",
+        "NextPaymentNr",
+        "NrOfScheduledPayments",
+        "ReScheduledOn",
+        "PrincipalDebtServicingCost",
+        "InterestAndPenaltyDebtServicingCost",
+        "ActiveLateLastPaymentCategory"
+      ],
+      "paper": [
+        0.839,
+        0.834,
+        0.844
+      ],
+      "new_values": [
+        0.643,
+        0.63,
+        0.656
+      ],
+      "old_values": [
+        0.67,
+        0.659,
+        0.683
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "DefaultDate",
+        "PlannedPrincipalPostDefault",
+        "PlannedInterestPostDefault",
+        "EAD1",
+        "EAD2",
+        "PrincipalRecovery",
+        "InterestRecovery",
+        "Status",
+        "LastPaymentOn",
+        "PlannedInterestTillDate",
+        "PlannedPrincipalTillDate",
+        "PrincipalPaymentsMade",
+        "PrincipalBalance",
+        "InterestAndPenaltyPaymentsMade",
+        "NextPaymentDate",
+        "NextPaymentNr",
+        "NrOfScheduledPayments",
+        "CurrentDebtDaysSecondary",
+        "WorseLateCategory",
+        "ContractEndDate",
+        "CurrentDebtDaysPrimary",
+        "StageActiveSince",
+        "ActiveLateCategory",
+        "InterestAndPenaltyBalance",
+        "ActiveLateLastPaymentCategory",
+        "PrincipalOverdueBySchedule",
+        "RecoveryStage",
+        "DebtOccuredOn",
+        "DebtOccuredOnForSecondary",
+        "ReScheduledOn",
+        "MaturityDate_Last",
+        "InterestAndPenaltyDebtServicingCost",
+        "ActiveScheduleFirstPaymentReached",
+        "Restructured",
+        "GracePeriodEnd",
+        "GracePeriodStart",
+        "InterestAndPenaltyWriteOffs",
+        "PrincipalDebtServicingCost",
+        "PrincipalWriteOffs"
+      ],
+      "paper": [
+        0.844,
+        0.838,
+        0.849
+      ],
+      "new_values": [
+        0.527,
+        0.515,
+        0.54
+      ],
+      "old_values": [
+        0.544,
+        0.533,
+        0.557
+      ]
+    }
+  }
+}

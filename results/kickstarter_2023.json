@@ -3,6 +3,7 @@
   "rows_in_new_copy": 24341,
   "rows_without_unique_key": 0,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [],
   "only_in_new_copy": [
     "is_disliked",
@@ -18,6 +19,8 @@
     "failed",
     "canceled"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "successful": 265,
     "failed": 33,
@@ -226,7 +229,7 @@
     },
     {
       "column": "current_currency",
-      "verdict": "until_outcome",
+      "verdict": "stable",
       "changed": {
         "successful": 0.0226,
         "failed": 0.0,
@@ -370,7 +373,7 @@
     },
     {
       "column": "name",
-      "verdict": "until_outcome",
+      "verdict": "stable",
       "changed": {
         "successful": 0.0264,
         "failed": 0.0,
@@ -460,13 +463,13 @@
     },
     {
       "column": "source_url",
-      "verdict": "always",
+      "verdict": "stable",
       "changed": {
-        "successful": 0.0113,
-        "failed": 0.0303,
+        "successful": 0.0,
+        "failed": 0.0,
         "canceled": 0.0,
-        "open": 0.021,
-        "closed before": 0.0128
+        "open": 0.0,
+        "closed before": 0.0
       },
       "filled": {
         "successful": 0.0,
@@ -606,11 +609,11 @@
       "column": "usd_type",
       "verdict": "always",
       "changed": {
-        "successful": 0.0642,
+        "successful": 0.0604,
         "failed": 0.0909,
         "canceled": 0.0,
-        "open": 0.1678,
-        "closed before": 0.1506
+        "open": 0.1538,
+        "closed before": 0.1525
       },
       "filled": {
         "successful": 0.0226,
@@ -619,6 +622,33 @@
         "open": 0.0629,
         "closed before": 0.0
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "successful",
+      "n_rows": 14886,
+      "missing": 345
+    },
+    {
+      "outcome": "failed",
+      "n_rows": 7490,
+      "missing": 344
+    },
+    {
+      "outcome": "live",
+      "n_rows": 649,
+      "missing": 207
+    },
+    {
+      "outcome": "submitted",
+      "n_rows": 700,
+      "missing": 11
+    },
+    {
+      "outcome": "started",
+      "n_rows": 71,
+      "missing": 1
     }
   ]
 }

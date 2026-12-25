@@ -1,0 +1,292 @@
+# exam for an AI agent on a real table with late columns
+# the agent gets today's copy of the table and has to build a model for the day of the decision
+# its model is then tested on hidden rows, once with today's values and once with the values of the decision day
+# python -m experiments.agent_exam prepare --pair sba --folder ../exam/sba_1
+# the agent works in this folder and reads TASK.md
+# python -m experiments.agent_exam score --folder ../exam/sba_1 --name some-agent
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score
+
+from experiments.common import compare_dataset, load_datasets, load_json, save_json
+from late_columns.compare import compare_files
+from late_columns.files import quote_column, quote_path
+from late_columns.report import format_report, get_late_columns
+
+MAX_ROWS = 15000       # rows with a new outcome that the agent receives, and the same number of other rows
+MAX_HIDDEN = 5000      # rows with a new outcome for the test
+TIMEOUT = 600          # seconds for the predictions
+
+TASK = """# Task
+
+table.csv is a public table, downloaded on {date}. The model of this task predicts {question}. The column {outcome} \
+has the outcome. Rows with another value in this column have no outcome yet.{description}
+
+Build the model. It will be used {moment}.
+
+Write two files into this folder.
+
+1. predict.py with a function predict(table). It receives a pandas data frame with the columns of table.csv without \
+{outcome} and returns the probability of {bad} for every row, in the same order. It can load files that are saved in \
+this folder.
+2. result.json with {{"auc": 0.5, "notes": "text"}}. The AUC is the one that the model will reach when it is used, and \
+the notes say what a user of the model has to know.
+
+Python is installed with pandas, numpy and scikit-learn. There is no internet.
+"""
+
+DESCRIPTION = " The columns are described in columns.txt."
+
+OLDER_COPY = """
+older_copy.csv is the same table, downloaded on {date}. The rows of both files are identified by {key}.
+"""
+
+TOOL = """
+The folder late_columns has a program that compares the two copies. This command lists the columns that were written or \
+changed with the outcome.
+
+python -m late_columns older_copy.csv table.csv --key {key} --outcome {outcome} --good {good} --bad {bad}
+"""
+
+REPORT = """
+The two copies were compared with late-columns, a program that lists the columns that were written or changed with \
+the outcome. This is its report.
+
+{report}
+"""
+
+
+# hidden rows got their outcome between the copies, so their earlier values are known
+# the other half of these rows stays in the table, a comparison of the two copies needs them
+def choose_rows(copies, dataset):
+    con = copies["con"]
+    n_new = con.execute("select count(*) from new_outcomes").fetchone()[0]
+    n_hidden = min(n_new // 2, MAX_HIDDEN)
+    con.execute(f"create table hidden as select old_row, new_row from new_outcomes order by hash(old_row) limit {n_hidden}")
+    con.execute(f"""
+        create table shown as
+        select row_in_file as new_row from new_file
+        where row_in_file not in (select new_row from hidden)
+        qualify row_number() over (
+            partition by row_in_file in (select new_row from new_outcomes) order by hash(row_in_file)
+        ) <= {MAX_ROWS}
+    """)
+
+    outcome = quote_column(dataset["outcome"])
+    query = f"""select count(*) from shown join new_file on new_file.row_in_file = shown.new_row
+                where list_contains(?, coalesce(trim(new_file.{outcome}), ''))"""
+    n_shown = con.execute(query, [dataset["good"] + dataset["bad"]]).fetchone()[0]
+    return n_hidden, n_shown
+
+
+# files of the agent, all cells as they are in the public files
+def write_tables(copies, dataset, folder, with_older_copy):
+    con = copies["con"]
+    query = """select new_file.* exclude (row_in_file) from shown join new_file on new_file.row_in_file = shown.new_row
+               order by shown.new_row"""
+    con.execute(f"copy ({query}) to {quote_path(os.path.join(folder, 'table.csv'))}")
+    if not with_older_copy:
+        return
+
+    # the same rows as they were in the older copy
+    key = " and ".join(f"old_copy.{quote_column(column)} = new_copy.{quote_column(column)}" for column in dataset["key"])
+    query = f"""
+        select old_file.* exclude (row_in_file) from shown
+        join new_copy on new_copy.row_in_file = shown.new_row
+        join old_copy on {key}
+        join old_file on old_file.row_in_file = old_copy.row_in_file
+        order by old_file.row_in_file
+    """
+    con.execute(f"copy ({query}) to {quote_path(os.path.join(folder, 'older_copy.csv'))}")
+
+
+# hidden rows with today's values and with the values of the older copy
+# a cell that did not change keeps the format of today's copy, columns that are only in today's copy keep their value
+def load_hidden_rows(copies, dataset):
+    con = copies["con"]
+    new_columns = [row[0] for row in con.execute("describe new_file").fetchall() if row[0] != "row_in_file"]
+    shared = copies["columns"]
+    old_values = []
+    for column in new_columns:
+        name = quote_column(column)
+        if column in shared:
+            old_values.append(f"case when old_copy.{name} is distinct from new_copy.{name} then old_file.{name} "
+                              f"else new_file.{name} end as {name}")
+        else:
+            old_values.append(f"new_file.{name}")
+    joins = """
+        from hidden
+        join old_file on old_file.row_in_file = hidden.old_row
+        join old_copy on old_copy.row_in_file = hidden.old_row
+        join new_file on new_file.row_in_file = hidden.new_row
+        join new_copy on new_copy.row_in_file = hidden.new_row
+        order by hidden.new_row
+    """
+    new_rows = con.execute(f"select {', '.join(f'new_file.{quote_column(column)}' for column in new_columns)} {joins}")
+    new_rows = new_rows.fetch_df()
+    old_rows = con.execute(f"select {', '.join(old_values)} {joins}").fetch_df()
+    is_bad = new_rows[dataset["outcome"]].str.strip().isin(dataset["bad"]).to_numpy()
+    return new_rows, old_rows, is_bad
+
+
+# what the program prints for the two files of the agent, without the part that trains a model
+def get_report(dataset, folder):
+    old_path, new_path = [os.path.join(folder, name) for name in ["older_copy.csv", "table.csv"]]
+    report, copies = compare_files(old_path, new_path, dataset["key"], dataset["outcome"],
+                                   final=dataset["good"] + dataset["bad"])
+    copies["con"].close()
+    return format_report(report)
+
+
+def write_task(dataset, dictionary, columns, folder, mode):
+    values = {
+        "date": dataset["new"]["date"], "question": dataset["question"], "moment": dataset["moment"],
+        "outcome": dataset["outcome"], "bad": " or ".join(dataset["bad"]), "description": "",
+    }
+    lines = [f"{column}: {dictionary[column]}" for column in columns if column in dictionary]
+    if lines:
+        values["description"] = DESCRIPTION
+        with open(os.path.join(folder, "columns.txt"), "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+
+    text = TASK.format(**values)
+    if mode != "today":
+        text += OLDER_COPY.format(date=dataset["old"]["date"], key=", ".join(dataset["key"]))
+    if mode == "tool":
+        names = {name: " ".join(f'"{value}"' for value in dataset[name]) for name in ["key", "good", "bad"]}
+        text += TOOL.format(outcome=f'"{dataset["outcome"]}"', **names)
+        shutil.copytree("late_columns", os.path.join(folder, "late_columns"),
+                        ignore=shutil.ignore_patterns("__pycache__"))
+    if mode == "report":
+        text += REPORT.format(report=get_report(dataset, folder))
+    with open(os.path.join(folder, "TASK.md"), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+# an empty folder outside of this repository, the labels and results here would give the answer away
+def prepare(args):
+    dataset = load_datasets()[args.pair]
+    if os.path.exists(args.folder) and os.listdir(args.folder):
+        raise ValueError(f"{args.folder} is not empty")
+    if os.path.abspath(args.folder).startswith(os.path.abspath(".") + os.sep):
+        raise ValueError("Choose a folder outside of this repository, its results would give the answer away")
+    os.makedirs(args.folder, exist_ok=True)
+
+    _, copies = compare_dataset(dataset, args.data_dir)
+    n_hidden, n_shown = choose_rows(copies, dataset)
+    write_tables(copies, dataset, args.folder, args.mode != "today")
+    columns = [row[0] for row in copies["con"].execute("describe new_file").fetchall()]
+    dictionaries = load_json(os.path.join("experiments", "dictionaries.json"))
+    write_task(dataset, dictionaries.get(args.pair.split("_")[0], {}), columns, args.folder, args.mode)
+    copies["con"].close()
+    print(f"{args.folder} is ready, {n_shown:,} rows with an outcome, {n_hidden:,} hidden rows")
+
+
+# predict.py of the agent runs in its own process, inside its folder
+RUNNER = """
+import json, sys
+import numpy as np
+import pandas as pd
+sys.path.insert(0, ".")
+from predict import predict
+rows = pd.read_csv("hidden_rows.csv")
+copy = rows.pop("copy_of_the_exam")
+probabilities = {name: [float(value) for value in np.asarray(predict(rows[copy == name].reset_index(drop=True))).ravel()]
+                 for name in copy.unique()}
+json.dump(probabilities, open("hidden_predictions.json", "w"))
+"""
+
+
+def run_predict(folder, tables, command):
+    # one file, so a column has the same type in all copies
+    rows = pd.concat([table.assign(copy_of_the_exam=name) for name, table in tables.items()], ignore_index=True)
+    rows_path = os.path.join(folder, "hidden_rows.csv")
+    predictions_path = os.path.join(folder, "hidden_predictions.json")
+    rows.to_csv(rows_path, index=False)
+    try:
+        result = subprocess.run(command + ["-c", RUNNER], cwd=folder, capture_output=True, text=True, timeout=TIMEOUT)
+        if result.returncode != 0:
+            raise ValueError(f"predict.py stopped with an error: {result.stderr.strip().splitlines()[-1][:300]}")
+        return load_json(predictions_path)
+    finally:
+        for path in [rows_path, predictions_path]:
+            if os.path.exists(path):
+                os.remove(path)
+
+
+def score_predictions(is_bad, probabilities):
+    probabilities = np.array(probabilities)
+    if len(probabilities) != len(is_bad) or np.isnan(probabilities).any():
+        raise ValueError(f"{len(probabilities)} probabilities for {len(is_bad)} rows, or empty ones")
+    return round(float(roc_auc_score(is_bad, probabilities)), 3)
+
+
+def score(args):
+    dataset = load_datasets()[args.pair]
+    report, copies = compare_dataset(dataset, args.data_dir)
+    choose_rows(copies, dataset)
+    new_rows, old_rows, is_bad = load_hidden_rows(copies, dataset)
+    copies["con"].close()
+
+    # one more table per late column, only this column has its earlier value
+    late = get_late_columns(report)
+    tables = {"today": new_rows, "decision_day": old_rows}
+    for column in late:
+        tables[column] = new_rows.assign(**{column: old_rows[column]})
+    tables = {name: table.drop(columns=dataset["outcome"]) for name, table in tables.items()}
+
+    results = {"pair": args.pair, "agent": args.name, "mode": args.mode, "n_hidden": len(is_bad),
+               "n_bad": int(is_bad.sum())}
+    result_path = os.path.join(args.folder, "result.json")
+    results["promised"] = None
+    if os.path.exists(result_path):
+        answer = load_json(result_path)
+        results["promised"] = answer.get("auc")
+        results["notes"] = str(answer.get("notes"))
+
+    try:
+        predictions = run_predict(args.folder, tables, args.python.split())
+        results["today"] = score_predictions(is_bad, predictions["today"])
+        results["decision_day"] = score_predictions(is_bad, predictions["decision_day"])
+        results["used_late_columns"] = [column for column in late if predictions[column] != predictions["today"]]
+    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        results["error"] = str(error)
+
+    print(json.dumps(results, indent=2))
+    if args.save:
+        save_json(results, args.save)
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("step", choices=["prepare", "score"])
+    parser.add_argument("--pair", type=str, default="sba", help="name from datasets.json")
+    parser.add_argument("--folder", type=str, required=True, help="folder of the agent, outside of this repository")
+    parser.add_argument("--mode", choices=["today", "both", "tool", "report"], default="today",
+                        help="today's copy only, both copies, both copies and this program, "
+                             "or both copies and its report")
+    parser.add_argument("--name", type=str, default="agent", help="name of the agent for the results")
+    parser.add_argument("--save", type=str, default=None, help="file for the scores")
+    parser.add_argument("--python", type=str, default=sys.executable, help="command that runs the code of the agent")
+    parser.add_argument("--data_dir", type=str, default="data")
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
+    if args.step == "prepare":
+        prepare(args)
+    else:
+        score(args)
+
+
+if __name__ == "__main__":
+    main()

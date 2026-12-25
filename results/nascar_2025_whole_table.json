@@ -1,0 +1,100 @@
+{
+  "n_closed": 779,
+  "n_new_outcomes": 95,
+  "n_bad": 29,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "paper": [
+        0.938,
+        0.92,
+        0.957
+      ],
+      "new_values": [
+        0.937,
+        0.875,
+        0.981
+      ],
+      "old_values": [
+        0.313,
+        0.214,
+        0.43
+      ]
+    },
+    "labelled_late": {
+      "columns": [
+        "race_date",
+        "tunein_date",
+        "actual_distance",
+        "actual_laps",
+        "number_of_cars_in_field",
+        "pole_winner_driver_id",
+        "pole_winner_speed",
+        "number_of_lead_changes",
+        "number_of_leaders",
+        "number_of_cautions",
+        "number_of_caution_laps",
+        "average_speed",
+        "total_race_time",
+        "margin_of_victory",
+        "attendance",
+        "inspection_complete",
+        "winner_driver_id",
+        "pole_winner_laptime"
+      ],
+      "paper": [
+        0.751,
+        0.71,
+        0.787
+      ],
+      "new_values": [
+        0.774,
+        0.669,
+        0.867
+      ],
+      "old_values": [
+        0.503,
+        0.369,
+        0.613
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "qualifying_date",
+        "actual_distance",
+        "actual_laps",
+        "stage_3_laps",
+        "pole_winner_driver_id",
+        "pole_winner_speed",
+        "number_of_lead_changes",
+        "number_of_leaders",
+        "number_of_cautions",
+        "number_of_caution_laps",
+        "average_speed",
+        "total_race_time",
+        "margin_of_victory",
+        "winner_driver_id",
+        "number_of_cars_in_field",
+        "race_name",
+        "radio_broadcaster",
+        "scheduled_distance",
+        "scheduled_laps"
+      ],
+      "paper": [
+        0.595,
+        0.551,
+        0.636
+      ],
+      "new_values": [
+        0.637,
+        0.524,
+        0.739
+      ],
+      "old_values": [
+        0.627,
+        0.519,
+        0.73
+      ]
+    }
+  }
+}

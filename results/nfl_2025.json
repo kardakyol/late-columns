@@ -1,0 +1,745 @@
+{
+  "rows_in_old_copy": 7263,
+  "rows_in_new_copy": 7276,
+  "rows_without_unique_key": 0,
+  "broken_lines": 0,
+  "latin_1_copy": null,
+  "only_in_old_copy": [],
+  "only_in_new_copy": [],
+  "rows_in_both": 7263,
+  "final_outcomes": [
+    "home",
+    "away"
+  ],
+  "no_new_rows": [],
+  "not_final": [],
+  "n_rows": {
+    "home": 146,
+    "away": 125,
+    "open": 15,
+    "closed before": 6977
+  },
+  "columns": [
+    {
+      "column": "season",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "game_type",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "week",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "gameday",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0137,
+        "away": 0.032,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "weekday",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0137,
+        "away": 0.032,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "gametime",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.0753,
+        "away": 0.08,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "away_team",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "away_score",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_team",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_score",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "location",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "result",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "overtime",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "old_game_id",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.137,
+        "away": 0.152,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "gsis",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "nfl_detail_id",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pfr",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.089,
+        "away": 0.056,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "pff",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "espn",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "ftn",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "away_rest",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.0753,
+        "away": 0.064,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_rest",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.0685,
+        "away": 0.056,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "away_moneyline",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.9863,
+        "away": 0.952,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_moneyline",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.9863,
+        "away": 0.952,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "spread_line",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.9247,
+        "away": 0.904,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "away_spread_odds",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.8151,
+        "away": 0.872,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_spread_odds",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.8151,
+        "away": 0.872,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "total_line",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.8836,
+        "away": 0.872,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0479,
+        "away": 0.016,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "under_odds",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.8082,
+        "away": 0.808,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0479,
+        "away": 0.016,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "over_odds",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.8082,
+        "away": 0.808,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0479,
+        "away": 0.016,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "div_game",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "roof",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "surface",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0137,
+        "away": 0.008,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "temp",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.6575,
+        "away": 0.648,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.6575,
+        "away": 0.648,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "wind",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.6575,
+        "away": 0.648,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.6575,
+        "away": 0.648,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "away_qb_id",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.8904,
+        "away": 0.888,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.8904,
+        "away": 0.872,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_qb_id",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.9041,
+        "away": 0.888,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.8904,
+        "away": 0.888,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "away_qb_name",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.8973,
+        "away": 0.888,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.8904,
+        "away": 0.872,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_qb_name",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 0.9041,
+        "away": 0.896,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.8904,
+        "away": 0.888,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "away_coach",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "home_coach",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "referee",
+      "verdict": "with_outcome",
+      "changed": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 1.0,
+        "away": 1.0,
+        "open": 0.0667,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "stadium_id",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    },
+    {
+      "column": "stadium",
+      "verdict": "stable",
+      "changed": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      },
+      "filled": {
+        "home": 0.0,
+        "away": 0.0,
+        "open": 0.0,
+        "closed before": 0.0
+      }
+    }
+  ],
+  "missing_rows": []
+}

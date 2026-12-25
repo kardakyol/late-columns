@@ -1,0 +1,253 @@
+{
+  "n_rows": 1351,
+  "n_bad": 914,
+  "excluded": {
+    "none": {
+      "columns": [],
+      "test_new": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "test_old": [
+        0.493,
+        0.457,
+        0.527
+      ]
+    },
+    "targetleak": {
+      "columns": [
+        "current_planned_generator_operating_date",
+        "energy_storage_capacity_mwh",
+        "generator_operating_date",
+        "generator_retirement_date",
+        "net_capacity_mwdc",
+        "operational_status_code",
+        "planned_derate_date",
+        "planned_generator_retirement_date",
+        "planned_uprate_date",
+        "planned_repower_date"
+      ],
+      "test_new": [
+        0.893,
+        0.874,
+        0.91
+      ],
+      "test_old": [
+        0.878,
+        0.856,
+        0.897
+      ]
+    },
+    "open_rows": {
+      "columns": [
+        "current_planned_generator_operating_date",
+        "energy_storage_capacity_mwh",
+        "generator_operating_date",
+        "generator_retirement_date",
+        "net_capacity_mwdc",
+        "operational_status_code",
+        "planned_derate_date",
+        "planned_generator_retirement_date",
+        "planned_net_summer_capacity_derate_mw",
+        "planned_net_summer_capacity_uprate_mw",
+        "planned_uprate_date",
+        "planned_repower_date"
+      ],
+      "test_new": [
+        0.893,
+        0.874,
+        0.91
+      ],
+      "test_old": [
+        0.878,
+        0.856,
+        0.897
+      ]
+    },
+    "late_columns": {
+      "columns": [
+        "plant_name_eia",
+        "capacity_mw",
+        "current_planned_generator_operating_date",
+        "energy_storage_capacity_mwh",
+        "generator_operating_date",
+        "net_capacity_mwdc",
+        "operational_status_code"
+      ],
+      "test_new": [
+        0.891,
+        0.872,
+        0.909
+      ],
+      "test_old": [
+        0.875,
+        0.851,
+        0.893
+      ]
+    }
+  },
+  "old_values": [
+    0.96,
+    0.948,
+    0.97
+  ],
+  "single_columns": {
+    "plant_name_eia": {
+      "old": [
+        0.491,
+        0.455,
+        0.523
+      ],
+      "new": [
+        0.491,
+        0.455,
+        0.523
+      ]
+    },
+    "utility_id_eia": {
+      "old": [
+        0.81,
+        0.781,
+        0.833
+      ],
+      "new": [
+        0.806,
+        0.783,
+        0.829
+      ]
+    },
+    "utility_name_eia": {
+      "old": [
+        0.596,
+        0.563,
+        0.624
+      ],
+      "new": [
+        0.612,
+        0.581,
+        0.643
+      ]
+    },
+    "capacity_mw": {
+      "old": [
+        0.669,
+        0.641,
+        0.697
+      ],
+      "new": [
+        0.662,
+        0.633,
+        0.69
+      ]
+    },
+    "current_planned_generator_operating_date": {
+      "old": [
+        0.878,
+        0.859,
+        0.899
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "energy_source_code_1": {
+      "old": [
+        0.613,
+        0.58,
+        0.648
+      ],
+      "new": [
+        0.621,
+        0.589,
+        0.654
+      ]
+    },
+    "energy_storage_capacity_mwh": {
+      "old": [
+        0.491,
+        0.455,
+        0.523
+      ],
+      "new": [
+        0.599,
+        0.567,
+        0.628
+      ]
+    },
+    "generator_operating_date": {
+      "old": [
+        0.491,
+        0.455,
+        0.523
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "net_capacity_mwdc": {
+      "old": [
+        0.491,
+        0.455,
+        0.523
+      ],
+      "new": [
+        0.765,
+        0.74,
+        0.789
+      ]
+    },
+    "operational_status_code": {
+      "old": [
+        0.832,
+        0.811,
+        0.855
+      ],
+      "new": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "planned_generator_retirement_date": {
+      "old": [
+        0.491,
+        0.455,
+        0.523
+      ],
+      "new": [
+        0.491,
+        0.455,
+        0.523
+      ]
+    },
+    "summer_capacity_mw": {
+      "old": [
+        0.653,
+        0.622,
+        0.683
+      ],
+      "new": [
+        0.641,
+        0.61,
+        0.67
+      ]
+    },
+    "winter_capacity_mw": {
+      "old": [
+        0.656,
+        0.626,
+        0.683
+      ],
+      "new": [
+        0.661,
+        0.633,
+        0.692
+      ]
+    }
+  }
+}

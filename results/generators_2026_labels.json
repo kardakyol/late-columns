@@ -1,0 +1,38 @@
+{
+  "found": [
+    "capacity_mw",
+    "current_planned_generator_operating_date",
+    "energy_storage_capacity_mwh",
+    "generator_operating_date",
+    "net_capacity_mwdc",
+    "operational_status_code"
+  ],
+  "missed": [
+    "generator_retirement_date",
+    "planned_derate_date",
+    "planned_generator_retirement_date",
+    "planned_net_summer_capacity_derate_mw",
+    "planned_net_summer_capacity_uprate_mw",
+    "planned_uprate_date",
+    "planned_repower_date",
+    "summer_capacity_mw",
+    "winter_capacity_mw"
+  ],
+  "false_alarms": [
+    "plant_name_eia"
+  ],
+  "clean": [
+    "balancing_authority_code_eia",
+    "county",
+    "energy_source_code_1",
+    "fuel_type_code_pudl",
+    "latitude",
+    "longitude",
+    "prime_mover_code",
+    "sector_id_eia",
+    "state",
+    "technology_description"
+  ],
+  "unsure_and_found": [],
+  "no_label": []
+}

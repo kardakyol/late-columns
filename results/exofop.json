@@ -3,6 +3,7 @@
   "rows_in_new_copy": 8175,
   "rows_without_unique_key": 0,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [],
   "only_in_new_copy": [
     "Predicted Mass (M_Earth)",
@@ -19,6 +20,8 @@
     "FP",
     "FA"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "CP": 456,
     "KP": 11,
@@ -1128,5 +1131,6 @@
         "closed before": 0.0814
       }
     }
-  ]
+  ],
+  "missing_rows": []
 }

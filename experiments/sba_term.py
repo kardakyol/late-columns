@@ -24,6 +24,8 @@ CHARGE_OFF_DATE = {
     "sba_later": f"new_copy.approval_date + to_days({DAYS_LIVED})",
 }
 
+MIN_FAILED = 20   # failed loans of a bank or a programme needed for a share
+
 PERIODS = [
     ("until June 2025", "2000-01-01", "2025-07-01"),
     ("July to December 2025", "2025-07-01", "2026-01-01"),
@@ -161,6 +163,26 @@ def print_full_years(con):
           f"{failure_rate[False]:.0%} with other terms")
 
 
+# does the change depend on the bank, the programme, the amount or the sale of the loan?
+# a share is printed for groups with enough failed loans
+def print_groups(con):
+    failed = con.execute("""
+        select old_copy.BankName as bank, new_file.proc as programme, new_file.size_b as amount, new_file.sold as sold,
+               old_copy.TermInMonths is distinct from new_copy.TermInMonths as is_changed
+        from new_outcomes
+        join old_copy on old_copy.row_in_file = old_row
+        join new_copy on new_copy.row_in_file = new_row
+        join new_file on new_file.rowid = new_row
+        where new_outcomes.outcome = 'CHGOFF'
+    """).fetch_df()
+    for column in ["bank", "programme", "amount", "sold"]:
+        groups = failed.groupby(column)["is_changed"].agg(["size", "mean"])
+        groups = groups[groups["size"] >= MIN_FAILED]
+        print(f"  changed terms by {column:<25}{len(groups)} groups with {MIN_FAILED} failed loans or more, "
+              f"from {groups['mean'].min():.0%} to {groups['mean'].max():.0%}, "
+              f"they have {groups['size'].sum():,} of the {len(failed):,} failed loans")
+
+
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data_dir", type=str, default="data")
@@ -185,6 +207,7 @@ def main():
         if name == "sba_later":
             print_running_loans(con, dataset["key"], loans)
             print_full_years(con)
+            print_groups(con)
         con.close()
 
 

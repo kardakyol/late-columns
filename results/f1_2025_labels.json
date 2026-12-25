@@ -1,0 +1,34 @@
+{
+  "found": [],
+  "missed": [
+    "laps",
+    "distance",
+    "scheduledLaps",
+    "scheduledDistance",
+    "driversChampionshipDecider",
+    "constructorsChampionshipDecider"
+  ],
+  "false_alarms": [],
+  "clean": [
+    "date",
+    "qualifyingFormat",
+    "sprintQualifyingFormat",
+    "circuitId",
+    "circuitType",
+    "direction",
+    "courseLength",
+    "turns",
+    "preQualifyingDate",
+    "preQualifyingTime",
+    "freePractice4Date",
+    "freePractice4Time",
+    "qualifying1Date",
+    "qualifying1Time",
+    "qualifying2Date",
+    "qualifying2Time",
+    "warmingUpDate",
+    "warmingUpTime"
+  ],
+  "unsure_and_found": [],
+  "no_label": []
+}

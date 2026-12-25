@@ -3,6 +3,7 @@
   "rows_in_new_copy": 2622,
   "rows_without_unique_key": 0,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [
     "Rank",
     "Title",
@@ -30,6 +31,8 @@
     "TERMINATED",
     "WITHDRAWN"
   ],
+  "no_new_rows": [],
+  "not_final": [],
   "n_rows": {
     "COMPLETED": 481,
     "TERMINATED": 146,
@@ -40,7 +43,7 @@
   "columns": [
     {
       "column": "Conditions",
-      "verdict": "with_outcome",
+      "verdict": "always",
       "changed": {
         "COMPLETED": 0.0187,
         "TERMINATED": 0.0548,
@@ -217,6 +220,68 @@
         "open": 0.0,
         "closed before": 0.0
       }
+    }
+  ],
+  "missing_rows": [
+    {
+      "outcome": "RECRUITING",
+      "n_rows": 2805,
+      "missing": 2148
+    },
+    {
+      "outcome": "COMPLETED",
+      "n_rows": 1025,
+      "missing": 842
+    },
+    {
+      "outcome": "NOT_YET_RECRUITING",
+      "n_rows": 1004,
+      "missing": 748
+    },
+    {
+      "outcome": "ACTIVE_NOT_RECRUITING",
+      "n_rows": 526,
+      "missing": 353
+    },
+    {
+      "outcome": "ENROLLING_BY_INVITATION",
+      "n_rows": 181,
+      "missing": 151
+    },
+    {
+      "outcome": "WITHDRAWN",
+      "n_rows": 107,
+      "missing": 56
+    },
+    {
+      "outcome": "TERMINATED",
+      "n_rows": 74,
+      "missing": 34
+    },
+    {
+      "outcome": "Available",
+      "n_rows": 19,
+      "missing": 19
+    },
+    {
+      "outcome": "No longer available",
+      "n_rows": 12,
+      "missing": 12
+    },
+    {
+      "outcome": "SUSPENDED",
+      "n_rows": 27,
+      "missing": 12
+    },
+    {
+      "outcome": "Approved for marketing",
+      "n_rows": 2,
+      "missing": 2
+    },
+    {
+      "outcome": "Temporarily not available",
+      "n_rows": 1,
+      "missing": 1
     }
   ]
 }

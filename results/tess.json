@@ -3,6 +3,7 @@
   "rows_in_new_copy": 8175,
   "rows_without_unique_key": 0,
   "broken_lines": 0,
+  "latin_1_copy": null,
   "only_in_old_copy": [
     "rowid"
   ],
@@ -78,6 +79,12 @@
     "CP",
     "FP",
     "FA"
+  ],
+  "no_new_rows": [
+    "KP"
+  ],
+  "not_final": [
+    "KP"
   ],
   "n_rows": {
     "CP": 138,
@@ -519,5 +526,6 @@
         "closed before": 0.0
       }
     }
-  ]
+  ],
+  "missing_rows": []
 }
