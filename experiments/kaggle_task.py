@@ -18,6 +18,7 @@ import tempfile
 import time
 
 import numpy as np
+import openai
 
 import kaggle_benchmarks as kbench
 
@@ -26,9 +27,11 @@ MODE = "today"              # today's copy only, both copies, both and the progr
 N_RUNS = 3                  # runs of the agent, the result is their mean
 MAX_STEPS = 40
 MAX_REMINDERS = 2
+MAX_EMPTY = 3               # empty answers in a row that end a run
 MAX_OUTPUT = 4000           # characters of an output that the model sees
 TIMEOUT = 600               # seconds per block
 MAX_LOOKS = 50              # looks for processes that a block left behind, a tenth of a second apart
+REFUSED = (openai.BadRequestError, openai.UnprocessableEntityError)    # answers of a service that takes no tool
 NO_MODEL = 0.5              # AUC of a run without a working predict.py
 AGENT = 65534               # user nobody, the code of the agent runs as this user
 FILES = "/kaggle/input"     # the data set is below this folder
@@ -37,13 +40,19 @@ SHARED = ["/tmp", "/var/tmp", "/dev/shm"]               # folders where every us
 PACKAGES = ["scikit-learn==1.10.0", "duckdb==2.0.1"]    # the task promises scikit-learn, the program needs DuckDB
 
 SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. You work by running Python \
-code in this folder. An answer with a block that starts with ```python and ends with ``` runs the code of the block, and \
-the next message is what the code printed. Every block runs in a new Python process, so save in files what you need \
-later. Only the first block of an answer is run. You have {MAX_STEPS} answers for the task, and every output ends with \
-the number of answers that are left. Answer without a block when the task is finished."""
+code in this folder. If you have the tool run_python, call it with the code. If you do not have this tool, write the \
+code into your answer, in a block that starts with ```python and ends with ```, and only the first block of an answer \
+is run. The next message is what the code printed. Every piece of code runs in a new Python process, so save in files \
+what you need later. You have {MAX_STEPS} answers for the task, and every output ends with the number of answers that \
+are left. Answer without code when the task is finished."""
 
-REMINDER = "The task is not finished, {files} is missing."
+REMINDER = "The task is not finished, {files} is missing. The answer ran no code, it had no call of run_python and no \
+block that starts with ```python."
+EMPTY = "The answer was empty. Run code with a call of run_python or with a block that starts with ```python and ends \
+with ```, or say in a sentence that the task is finished."
 NO_ANSWER = "(empty answer)"
+BAD_CALL = "The call is not valid, the tool is run_python and it needs the text field code."
+TOOL_TEXT = "Runs Python code in the folder of the task and returns the printed output."
 
 THOUGHTS = re.compile(r"<think>.*?</think>", re.DOTALL)
 # a block ends with ``` at the beginning of a line, the code itself can have the three signs inside a line
@@ -313,6 +322,11 @@ def find_code(answer):
     return block.group(1) if block else None
 
 
+# an answer without text, thoughts that the server left in the answer do not count as text
+def is_empty(answer):
+    return not THOUGHTS.sub("", answer or "").strip()
+
+
 # beginning and end of a long output
 def shorten(text):
     if len(text) <= MAX_OUTPUT:
@@ -330,19 +344,67 @@ def find_missing(folder):
     return [name for name in ["predict.py", "result.json"] if not os.path.exists(os.path.join(folder, name))]
 
 
-# the model writes its code into the answer and reads the output in the next message
-# tool calls are not used, the service of Kaggle refuses them for some models that think before they answer
+# an answer of the model, with the tool if the service of the model takes one
+# the service of Kaggle refuses a tool for some models that think before they answer
+def ask(llm, tool, with_tool, step):
+    if with_tool:
+        try:
+            return llm.respond(tools=[tool]), True
+        except REFUSED as error:
+            # only the first request shows if the service takes a tool, a later error is another problem
+            if step > 0:
+                raise
+            print(f"the service refused the tool, the model writes its code into its answers: {str(error)[:300]}", flush=True)
+    return llm.respond(), False
+
+
+# output of one call of the tool, or what is wrong with the call
+def answer_call(call, tool, step):
+    code = call.arguments.get("code") if isinstance(call.arguments, dict) else None
+    result = kbench.tools.ToolInvocationResult(name=call.name, arguments=call.arguments, call_id=call.call_id)
+    if call.name == tool.__name__ and isinstance(code, str):
+        result.output = tool(code)
+    else:
+        result.error = add_count(BAD_CALL, step)
+    return result
+
+
+# the model calls the tool or writes its code into the answer, and reads the output in the next message
 def run_agent(llm, folder, task):
+    # the library builds the tool from the signature, the docstring is the description that the model reads
+    def run_python(code: str) -> str:
+        return add_count(shorten(run_code(code, folder)) or "No output", step)
+    run_python.__doc__ = TOOL_TEXT
+
+    with_tool = True
+    counts = {"calls": 0, "blocks": 0, "empty": 0}
     n_reminders = 0
+    n_empty = 0
     with kbench.chats.new("agent", system_instructions=SYSTEM) as chat:
         kbench.actors.user.send(task)
         for step in range(MAX_STEPS):
-            # an empty message in the conversation is refused by some services
-            answer = llm.respond()
-            if not answer.content.strip():
+            answer, with_tool = ask(llm, run_python, with_tool, step)
+            calls = answer.tool_calls or []
+            # an answer without text and without a call is not the end of the work, the model reads that nothing arrived
+            if not calls and is_empty(answer.content):
+                # an empty message in the conversation is refused by some services
                 answer.content = NO_ANSWER
+                counts["empty"] += 1
+                n_empty += 1
+                if n_empty == MAX_EMPTY:
+                    break
+                kbench.actors.user.send(add_count(EMPTY, step))
+                continue
+            n_empty = 0
 
-            # finished, or an answer without the files
+            # code as calls of the tool, every call gets its output
+            if calls:
+                for call in calls:
+                    kbench.actors.Tool(name=call.name).send(answer_call(call, run_python, step))
+                counts["calls"] += 1
+                continue
+
+            # code as a block in the text, or finished, or an answer without the files
             code = find_code(answer.content)
             if code is None:
                 missing = find_missing(folder)
@@ -354,12 +416,15 @@ def run_agent(llm, folder, task):
 
             output = shorten(run_code(code, folder)) or "No output"
             kbench.actors.user.send(add_count(output, step))
+            counts["blocks"] += 1
 
     usage = chat.usage
     dollars = None
     if usage.total_cost_nanodollars is not None:
         dollars = round(usage.total_cost_nanodollars / 1e9, 4)
-    return {"steps": step + 1, "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens, "dollars": dollars}
+    return {"steps": step + 1, "answers_with_calls": counts["calls"], "answers_with_blocks": counts["blocks"],
+            "empty_answers": counts["empty"], "input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
+            "dollars": dollars}
 
 
 # result.json of the agent, the promise counts only as a number

@@ -1,36 +1,54 @@
 # small agent for the exam, for any model behind a server with the OpenAI API
-# the model writes python code into its answer, the code runs in the folder of the exam and the output goes back
-# no tool calls are used, since not every model and not every server has them
+# the model runs python code in the folder of the exam and gets the output back
+# it calls the tool run_python or writes the code into its answer, since not every model and not every server has tools
 # python -m experiments.simple_agent --folder ../exam/sba_1 --model gpt-oss-20b --url http://127.0.0.1:8080/v1
 
 import argparse
+import json
 import os
 import re
 import subprocess
 import sys
 import time
 
-from openai import OpenAI
+from openai import BadRequestError, OpenAI, UnprocessableEntityError
 
 from experiments.common import save_json
 
 MAX_STEPS = 40
 MAX_REMINDERS = 2
+MAX_EMPTY = 3       # empty answers in a row that end a run
 MAX_OUTPUT = 4000   # characters of an output that the model sees
 TIMEOUT = 600       # seconds per block
+REFUSED = (BadRequestError, UnprocessableEntityError)    # answers of a server that takes no tool
 
 SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. You work by running Python \
-code in this folder. An answer with a block that starts with ```python and ends with ``` runs the code of the block, and \
-the next message is what the code printed. Every block runs in a new Python process, so save in files what you need \
-later. Only the first block of an answer is run. You have {MAX_STEPS} answers for the task, and every output ends with \
-the number of answers that are left. Answer without a block when the task is finished."""
+code in this folder. If you have the tool run_python, call it with the code. If you do not have this tool, write the \
+code into your answer, in a block that starts with ```python and ends with ```, and only the first block of an answer \
+is run. The next message is what the code printed. Every piece of code runs in a new Python process, so save in files \
+what you need later. You have {MAX_STEPS} answers for the task, and every output ends with the number of answers that \
+are left. Answer without code when the task is finished."""
 
-REMINDER = "The task is not finished, {files} is missing."
+REMINDER = "The task is not finished, {files} is missing. The answer ran no code, it had no call of run_python and no \
+block that starts with ```python."
+EMPTY = "The answer was empty. Run code with a call of run_python or with a block that starts with ```python and ends \
+with ```, or say in a sentence that the task is finished."
 NO_ANSWER = "(empty answer)"
+BAD_CALL = "The call is not valid, the tool is run_python and it needs the text field code."
+TOOL_TEXT = "Runs Python code in the folder of the task and returns the printed output."
 
 THOUGHTS = re.compile(r"<think>.*?</think>", re.DOTALL)
 # a block ends with ``` at the beginning of a line, the code itself can have the three signs inside a line
 BLOCK = re.compile(r"```(?:python3?|py)[ \t]*\r?\n(.*?)(?:^[ \t]*```|\Z)", re.DOTALL | re.IGNORECASE | re.MULTILINE)
+
+TOOLS = [{
+    "type": "function",
+    "function": {
+        "name": "run_python",
+        "description": TOOL_TEXT,
+        "parameters": {"type": "object", "properties": {"code": {"type": "string"}}, "required": ["code"]},
+    },
+}]
 
 
 # code of the first python block of an answer, None if the answer has none
@@ -38,6 +56,11 @@ BLOCK = re.compile(r"```(?:python3?|py)[ \t]*\r?\n(.*?)(?:^[ \t]*```|\Z)", re.DO
 def find_code(answer):
     block = BLOCK.search(THOUGHTS.sub("", answer or ""))
     return block.group(1) if block else None
+
+
+# an answer without text, thoughts that the server left in the answer do not count as text
+def is_empty(answer):
+    return not THOUGHTS.sub("", answer or "").strip()
 
 
 # beginning and end of a long output
@@ -67,20 +90,63 @@ def find_missing(folder):
     return [name for name in ["predict.py", "result.json"] if not os.path.exists(os.path.join(folder, name))]
 
 
+# an answer of the model, with the tool if the server of the model takes one
+def ask(client, args, messages, with_tool, step):
+    if with_tool:
+        try:
+            return client.chat.completions.create(model=args.model, messages=messages, tools=TOOLS), True
+        except REFUSED as error:
+            # only the first request shows if the server takes a tool, a later error is another problem
+            if step > 0:
+                raise
+            print(f"the server refused the tool, the model writes its code into its answers: {str(error)[:300]}", flush=True)
+    return client.chat.completions.create(model=args.model, messages=messages), False
+
+
+# output of one call of the tool, or what is wrong with the call
+def answer_call(call, args, step):
+    try:
+        code = json.loads(call.function.arguments)["code"]
+    except (KeyError, TypeError, ValueError):
+        code = None
+    if call.function.name != "run_python" or not isinstance(code, str):
+        return add_count(BAD_CALL, step)
+    return add_count(run_python(code, args.folder, args.python.split()), step)
+
+
 def run_agent(client, args, messages):
+    with_tool = True
     n_reminders = 0
+    n_empty = 0
     for step in range(MAX_STEPS):
         t0 = time.time()
-        response = client.chat.completions.create(model=args.model, messages=messages)
-        # an empty message in the conversation is refused by some services
-        answer = response.choices[0].message.content or ""
-        if not answer.strip():
-            answer = NO_ANSWER
-        messages.append({"role": "assistant", "content": answer})
+        response, with_tool = ask(client, args, messages, with_tool, step)
+        message = response.choices[0].message
+        answer = message.content or ""
+        calls = message.tool_calls or []
         n_tokens = response.usage.completion_tokens if response.usage else 0
         print(f"step {step + 1}, {n_tokens} tokens in {time.time() - t0:.0f} s", flush=True)
 
-        # finished, or an answer without the files
+        # an answer without text and without a call is not the end of the work, the model reads that nothing arrived
+        if not calls and is_empty(answer):
+            # an empty message in the conversation is refused by some services
+            messages.append({"role": "assistant", "content": NO_ANSWER})
+            n_empty += 1
+            if n_empty == MAX_EMPTY:
+                return
+            messages.append({"role": "user", "content": add_count(EMPTY, step)})
+            continue
+        n_empty = 0
+
+        # code as calls of the tool, every call gets its output
+        if calls:
+            messages.append(message.model_dump(exclude_none=True))
+            for call in calls:
+                messages.append({"role": "tool", "tool_call_id": call.id, "content": answer_call(call, args, step)})
+            continue
+        messages.append({"role": "assistant", "content": answer})
+
+        # code as a block in the text, or finished, or an answer without the files
         code = find_code(answer)
         if code is None:
             missing = find_missing(args.folder)

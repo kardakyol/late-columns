@@ -228,20 +228,24 @@ def print_llm_table(datasets, out_dir, model):
 
 
 # exam for agents, one line per run, the task with the fewest files first
+# one table per version of the rules, the newest first, a score without the number is from the first version
 def print_exam_table(datasets, out_dir):
-    print_header(["Agent", "Table", "Mode", "Promised AUC", "AUC today", "AUC on the decision day", "Late columns used"])
     folder = os.path.join(out_dir, "agents")
     names = sorted(os.listdir(folder)) if os.path.exists(folder) else []
     runs = [load_results(folder, name) for name in names]
-    for run in sorted(runs, key=lambda run: (run["pair"], EXAM_MODES.index(run["mode"]))):
-        promised = run["promised"]
-        if isinstance(promised, float):
-            promised = f"{promised:.2f}"
-        if "error" in run:
-            scores = [run["error"], "-", "-"]
-        else:
-            scores = [f"{run['today']:.2f}", f"{run['decision_day']:.2f}", ", ".join(run["used_late_columns"]) or "none"]
-        print(f"| {run['agent']} | {datasets[run['pair']]['title']} | {run['mode']} | {promised} | {' | '.join(scores)} |")
+    for rules in sorted({run.get("rules", 1) for run in runs}, reverse=True):
+        print(f"\nRules of the exam, version {rules}")
+        print_header(["Agent", "Table", "Mode", "Promised AUC", "AUC today", "AUC on the decision day", "Late columns used"])
+        same_rules = [run for run in runs if run.get("rules", 1) == rules]
+        for run in sorted(same_rules, key=lambda run: (run["pair"], EXAM_MODES.index(run["mode"]))):
+            promised = run["promised"]
+            if isinstance(promised, float):
+                promised = f"{promised:.2f}"
+            if "error" in run:
+                scores = [run["error"], "-", "-"]
+            else:
+                scores = [f"{run['today']:.2f}", f"{run['decision_day']:.2f}", ", ".join(run["used_late_columns"]) or "none"]
+            print(f"| {run['agent']} | {datasets[run['pair']]['title']} | {run['mode']} | {promised} | {' | '.join(scores)} |")
 
 
 def parse_args():

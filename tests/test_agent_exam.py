@@ -77,6 +77,8 @@ def test_score(tmp_path, monkeypatch):
     run_exam(tmp_path, monkeypatch, "score", "today", ["--name", "test", "--save", str(scores_path)])
     scores = json.loads(scores_path.read_text(encoding="utf-8"))
     assert scores["n_hidden"] == 100
+    # the version of the rules is in every score, the results table keeps the versions apart
+    assert scores["rules"] == agent_exam.RULES
     assert scores["promised"] == 0.99
     assert scores["today"] == 1
     assert scores["decision_day"] == 0.5

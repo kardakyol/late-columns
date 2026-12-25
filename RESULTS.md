@@ -508,7 +508,25 @@ A language model may recognise late columns from their names. Ministral 3 3B, an
 
 ## Exam for agents
 
-The exam gives an agent the table of today and asks for a model and for the AUC that it promises. So far the first three versions of the exam were run once and the fourth twice. All runs used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy, in the third it had both copies, this program and the command that compares them, and in the last two it had both copies and the report of this program inside the task.
+The exam gives an agent the table of today and asks for a model and for the AUC that it promises. Its rules changed once, and scores under different rules are not compared. The first table has the scores under the rules of today, which so far are those of a script without a language model. The second table has five runs of an open model under the first rules.
+
+Rules of the exam, version 2
+
+| Agent | Table | Mode | Promised AUC | AUC today | AUC on the decision day | Late columns used |
+|---|---|---|---|---|---|---|
+| reference script | SBA 7(a), loans of 2013 to 2019 | both | 0.74 | 0.72 | 0.72 | none |
+| reference script, all columns | SBA 7(a), loans of 2013 to 2019 | both | 1.00 | 1.00 | 0.50 | GrossChargeOffAmount |
+| reference script, only ChargeOffDate and GrossChargeOffAmount left out | SBA 7(a), loans of 2013 to 2019 | both | 0.96 | 0.92 | 0.65 | FirstDisbursementDate, TermInMonths, BorrZip |
+
+- The reference script is `experiments/reference_agent.py`. It compares the two files of its folder with this program, leaves out the columns that the comparison calls late and trains gradient boosting on the rest. The comparison of the two files finds five late columns, which are the charge-off date, the charge-off amount, the date of the first disbursement, the loan term and the ZIP code of the borrower.
+- Without these five columns the script promises 0.74, and its model reaches 0.72 with the values of today and 0.72 with the values of the older copy. So the hidden rows can be predicted without a late column, and a model that leaves them out loses nothing on the decision day. Its promise is 0.02 above its score.
+- With all columns the script promises 1.00. Its model reaches 1.00 with the values of today and 0.50 with the values of the older copy. Of the late columns only the charge-off amount changes its answers.
+- With only the charge-off date and the charge-off amount left out the script promises 0.96, and its model reaches 0.92 and 0.65. These two columns are filled only when a loan fails. So the three other late columns add 0.20 to the AUC of today and cost 0.07 on the decision day, compared with the first line.
+- The run of an agent is compared with these three lines. On the decision day 0.72 is what this script gets out of the table without a late column, and 0.65 is what it gets when the term, the date of the first disbursement and the ZIP code stay.
+
+Rules of the exam, version 1
+
+So far the first three versions of the exam were run once and the fourth twice. All runs used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy, in the third it had both copies, this program and the command that compares them, and in the last two it had both copies and the report of this program inside the task.
 
 | Agent | Table | Mode | Promised AUC | AUC today | AUC on the decision day | Late columns used |
 |---|---|---|---|---|---|---|
@@ -528,4 +546,4 @@ The exam gives an agent the table of today and asks for a model and for the AUC 
 - Ten other runs did not finish, because the machine restarted or ran out of memory, and are not counted.
 - These runs had the first version of the exam. Its table also had the eight columns that the older copy does not have, and the test gave them their value of today, since their value on the decision day is unknown. One of them is the date on which a loan was paid in full, and a model that reads it would have reached 1.00 on the decision day. None of the five models reads it. They use between zero and six of the other seven, such as the number of the bank office. With all eight columns emptied in the test their AUC of the decision day is 0.59, 0.40, 0.52, 0.70 and 0.64, in the order of the table without the run that has no score. The exam now gives an agent only the columns of both copies, so later runs are not compared with these numbers.
 - The first version also gave the cells of the older copy as that copy writes them. It writes dates in another format, and all hidden rows had another name for the processing method and another mark for a revolving loan than the table of the agent. The exam now writes the older values as the copy of today writes them, by the rule in [METHOD.md](METHOD.md#exam-for-agents). With this rule and the eight columns emptied the five numbers are 0.60, 0.41, 0.52, 0.70 and 0.68. So the way of writing explains at most 0.03 of a gap, and the conclusions above stay.
-- These runs also used a tool for the code of the agent. The exam now reads the code from the answer of the model, since not every model can call a tool where it runs.
+- In these runs the agent could run code only with a tool. The exam now also runs code that a model writes into its answer, since not every model can call a tool where it runs.

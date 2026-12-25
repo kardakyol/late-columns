@@ -330,6 +330,8 @@ These five runs had the first version of the exam, where the table also had the 
 
 The rules are in [METHOD.md](METHOD.md#exam-for-agents), and `experiments/simple_agent.py` is a small agent for any model behind a server with the OpenAI API.
 
+`experiments/reference_agent.py` is an agent without a language model. It compares the two files of its folder with this program, leaves out the late columns and trains gradient boosting on the rest. On the older SBA pair it promises an AUC of 0.74 and reaches 0.72 with the values of today and 0.72 with those of the older copy. With all columns it promises 1.00 and reaches 1.00 and 0.50. The run of an agent is compared with these numbers.
+
 The same exam is a task for the [community benchmarks of Kaggle](https://www.kaggle.com/docs/benchmarks), so it can run with the models that Kaggle offers. The first command writes the files of the agent and the hidden rows into a folder. The second writes a file for the name of the data set, the third uploads the folder as a private data set, and the last creates the task from `experiments/kaggle_task.py`.
 
 ```
@@ -384,6 +386,7 @@ python -m experiments.download
 | results/llm/\*_alone.json | python -m experiments.llm_baseline --datasets sba |
 | results/llm/\*_with_tool.json | python -m experiments.llm_baseline --with_tool --datasets sba |
 | results/agents/\*.json | python -m experiments.agent_exam, see above |
+| results/agents/sba_both_reference\*.json | python -m experiments.reference_agent between the two commands of the exam, with `--mode both` |
 | data/sba_running_loans.parquet | python -m experiments.sba_running_loans |
 | analysis of the loan term, printed | python -m experiments.sba_term |
 | open questions about Bondora, printed | python -m experiments.bondora_checks |

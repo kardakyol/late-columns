@@ -1,0 +1,15 @@
+{
+  "pair": "sba",
+  "agent": "reference script, all columns",
+  "mode": "both",
+  "rules": 2,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 1.0,
+  "notes": "gradient boosting on 19 columns, left out: nothing",
+  "today": 1.0,
+  "decision_day": 0.5,
+  "used_late_columns": [
+    "GrossChargeOffAmount"
+  ]
+}

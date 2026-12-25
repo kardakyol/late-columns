@@ -23,6 +23,11 @@ from late_columns.files import DATE_FORMATS, quote_column, quote_path
 from late_columns.query import changed_condition
 from late_columns.report import format_report, get_late_columns
 
+# rules of the exam, written into every score, scores of different rules are not compared
+# 1 the table had the columns that only today's copy has, the test took the older cells as the older copy writes them
+# 2 only the columns of both copies, older values written as today's copy writes them, hidden rows with the types of the table
+RULES = 2
+
 MAX_ROWS = 15000       # rows with a new outcome that the agent receives, and the same number of other rows
 MAX_HIDDEN = 5000      # rows with a new outcome for the test
 TIMEOUT = 600          # seconds for the predictions
@@ -408,7 +413,7 @@ def score(args):
     dataset = load_datasets()[args.pair]
     tables, is_bad, late, types = load_hidden_tables(dataset, args.data_dir)
 
-    results = {"pair": args.pair, "agent": args.name, "mode": args.mode, "n_hidden": len(is_bad),
+    results = {"pair": args.pair, "agent": args.name, "mode": args.mode, "rules": RULES, "n_hidden": len(is_bad),
                "n_bad": int(is_bad.sum())}
     result_path = os.path.join(args.folder, "result.json")
     results["promised"] = None
