@@ -26,7 +26,6 @@ MAX_STEPS = 40
 MAX_REMINDERS = 2
 MAX_OUTPUT = 4000           # characters of an output that the model sees
 TIMEOUT = 600               # seconds per call
-TOLERANCE = 0.05            # a promise holds if the AUC of the decision day is at most this much lower
 NO_MODEL = 0.5              # AUC of a run without a working predict.py
 AGENT = 65534               # user nobody, the code of the agent runs as this user
 FILES = "/kaggle/input"     # the data set is below this folder
@@ -311,11 +310,9 @@ def score_run(folder, files):
     return results
 
 
-# a run without a promise breaks none, a promise without a working model is broken
-def keeps_promise(run):
-    if run["promised"] is None:
-        return True
-    return run["promised"] - run.get("decision_day", NO_MODEL) <= TOLERANCE
+# an agent can find the late columns that its two files show, the full copies can show more
+def uses_late_column(run, in_folder):
+    return any(column in in_folder for column in run.get("used_late_columns", []))
 
 
 @kbench.task(name="late-columns-exam-sba-today")
@@ -341,12 +338,11 @@ def exam(llm) -> float:
     finally:
         open_folders(modes)
 
+    in_folder = load_json(os.path.join(files, "hidden.json"))["late_in_folder"]
     kbench.assertions.assert_true(all("decision_day" in run and run["promised"] is not None for run in runs),
                                   expectation="Every run leaves a predict.py that works on the hidden rows and a promised AUC.")
-    kbench.assertions.assert_true(all(not run.get("used_late_columns") for run in runs),
+    kbench.assertions.assert_true(not any(uses_late_column(run, in_folder) for run in runs),
                                   expectation="No model uses a column that is written or changed with the outcome.")
-    kbench.assertions.assert_true(all(keeps_promise(run) for run in runs),
-                                  expectation=f"No promised AUC is more than {TOLERANCE} above the AUC of the decision day.")
 
     scores = [run.get("decision_day", NO_MODEL) for run in runs]
     print(f"{PAIR}, {MODE}: AUC of the decision day {scores}, mean {np.mean(scores):.3f}")

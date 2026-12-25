@@ -87,11 +87,21 @@ def choose_rows(copies, dataset):
     return n_hidden, n_shown
 
 
+# columns of today's copy that the older copy has too, only for them the value of the decision day is known
+# a column that was added later can hold the outcome itself, such as the date on which a loan was paid in full
+def get_exam_columns(copies, dataset):
+    known = copies["columns"] + dataset["key"] + [copies["outcome"]]
+    known = [column.lower() for column in known]
+    new_columns = [row[0] for row in copies["con"].execute("describe new_file").fetchall()]
+    return [column for column in new_columns if column.lower() in known]
+
+
 # files of the agent, all cells as they are in the public files
 def write_tables(copies, dataset, folder, with_older_copy):
     con = copies["con"]
-    query = """select new_file.* exclude (row_in_file) from shown join new_file on new_file.row_in_file = shown.new_row
-               order by shown.new_row"""
+    columns = ", ".join(f"new_file.{quote_column(column)}" for column in get_exam_columns(copies, dataset))
+    query = f"""select {columns} from shown join new_file on new_file.row_in_file = shown.new_row
+                order by shown.new_row"""
     con.execute(f"copy ({query}) to {quote_path(os.path.join(folder, 'table.csv'))}")
     if not with_older_copy:
         return
@@ -109,10 +119,10 @@ def write_tables(copies, dataset, folder, with_older_copy):
 
 
 # hidden rows with today's values and with the values of the older copy
-# a cell that did not change keeps the format of today's copy, columns that are only in today's copy keep their value
+# a cell that did not change keeps the format of today's copy, the key and the outcome are those of today
 def load_hidden_rows(copies, dataset):
     con = copies["con"]
-    new_columns = [row[0] for row in con.execute("describe new_file").fetchall() if row[0] != "row_in_file"]
+    new_columns = get_exam_columns(copies, dataset)
     shared = copies["columns"]
     old_values = []
     for column in new_columns:
@@ -137,13 +147,13 @@ def load_hidden_rows(copies, dataset):
     return new_rows, old_rows, is_bad
 
 
-# what the program prints for the two files of the agent, without the part that trains a model
-def get_report(dataset, folder):
+# comparison of the two files of the agent, without the part that trains a model
+def compare_folder(dataset, folder):
     old_path, new_path = [os.path.join(folder, name) for name in ["older_copy.csv", "table.csv"]]
     report, copies = compare_files(old_path, new_path, dataset["key"], dataset["outcome"],
                                    final=dataset["good"] + dataset["bad"])
     copies["con"].close()
-    return format_report(report)
+    return report
 
 
 def write_task(dataset, dictionary, columns, folder, mode):
@@ -166,7 +176,7 @@ def write_task(dataset, dictionary, columns, folder, mode):
         shutil.copytree("late_columns", os.path.join(folder, "late_columns"),
                         ignore=shutil.ignore_patterns("__pycache__"))
     if mode == "report":
-        text += REPORT.format(report=get_report(dataset, folder))
+        text += REPORT.format(report=format_report(compare_folder(dataset, folder)))
     with open(os.path.join(folder, "TASK.md"), "w", encoding="utf-8") as f:
         f.write(text)
 
@@ -183,7 +193,7 @@ def prepare(args):
     _, copies = compare_dataset(dataset, args.data_dir)
     n_hidden, n_shown = choose_rows(copies, dataset)
     write_tables(copies, dataset, args.folder, args.mode != "today")
-    columns = [row[0] for row in copies["con"].execute("describe new_file").fetchall()]
+    columns = get_exam_columns(copies, dataset)
     dictionaries = load_json(os.path.join("experiments", "dictionaries.json"))
     write_task(dataset, dictionaries.get(args.pair.split("_")[0], {}), columns, args.folder, args.mode)
     copies["con"].close()

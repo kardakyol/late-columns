@@ -8,7 +8,7 @@ import sys
 import pandas as pd
 
 from experiments import agent_exam
-from synthetic_loans import write_copies
+from synthetic_loans import make_rows, write_copies
 
 DATASET = {
     "question": "whether a loan will be paid back", "moment": "right after the loan was opened",
@@ -80,3 +80,17 @@ def test_score(tmp_path, monkeypatch):
     assert scores["today"] == 1
     assert scores["decision_day"] == 0.5
     assert scores["used_late_columns"] == ["term"]
+
+
+# a column that only today's copy has is not in the exam, nobody knows what it held on the decision day
+def test_column_of_one_copy(tmp_path, monkeypatch):
+    old_rows, new_rows = make_rows()
+    for row in new_rows:
+        row["paid_on"] = "2026-03-01" if row["status"] == "paid" else ""
+    write_copies(tmp_path, old_rows, new_rows)
+    folder = run_exam(tmp_path, monkeypatch, "prepare", "report")
+    assert "paid_on" not in pd.read_csv(folder / "table.csv").columns
+    assert "paid_on" not in (folder / "TASK.md").read_text(encoding="utf-8")
+
+    tables, is_bad, late = agent_exam.load_hidden_tables(DATASET, str(tmp_path))
+    assert list(tables["decision_day"].columns) == ["id", "amount", "opened", "town", "term", "loss", "balance", "bank"]

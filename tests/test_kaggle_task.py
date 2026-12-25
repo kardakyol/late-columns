@@ -76,7 +76,7 @@ def test_scores(tmp_path, monkeypatch, capsys):
     task, files = load_task(tmp_path, monkeypatch)
     run = task.exam.run(ScriptedModel([WRITE_FILES]))
     assert run.result == 0.5
-    assert [result.passed for result in run.assertion_results] == [True, False, False]
+    assert [result.passed for result in run.assertion_results] == [True, False]
 
     line = [line for line in capsys.readouterr().out.splitlines() if line.startswith("run 1: ")][0]
     results = json.loads(line.removeprefix("run 1: "))
@@ -92,7 +92,7 @@ def test_agent_without_files(tmp_path, monkeypatch, capsys):
     task, files = load_task(tmp_path, monkeypatch)
     run = task.exam.run(ScriptedModel([]))
     assert run.result == task.NO_MODEL
-    assert [result.passed for result in run.assertion_results] == [False, True, True]
+    assert [result.passed for result in run.assertion_results] == [False, True]
     results = json.loads(capsys.readouterr().out.split("run 1: ")[1].splitlines()[0])
     assert results["steps"] == 3
     assert "predict.py stopped with an error" in results["error"]

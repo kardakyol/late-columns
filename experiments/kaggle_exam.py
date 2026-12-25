@@ -12,6 +12,7 @@ import tempfile
 
 from experiments import agent_exam
 from experiments.common import load_datasets, save_json
+from late_columns.report import get_late_columns
 
 MODES = ["today", "both", "tool", "report"]
 SHARED = ["table.csv", "older_copy.csv", "columns.txt"]   # the same in every mode that has them
@@ -41,7 +42,11 @@ def write_hidden_rows(pair, args):
     tables, is_bad, late = agent_exam.load_hidden_tables(dataset, args.data_dir)
     folder = os.path.join(args.out_dir, pair)
     agent_exam.join_tables(tables).to_csv(os.path.join(folder, "hidden_rows.csv"), index=False)
-    save_json({"is_bad": [int(value) for value in is_bad], "late": late}, os.path.join(folder, "hidden.json"))
+
+    # the files of the agent have half of the new outcomes, so they can show fewer late columns than the full copies
+    in_folder = get_late_columns(agent_exam.compare_folder(dataset, folder))
+    answers = {"is_bad": [int(value) for value in is_bad], "late": late, "late_in_folder": in_folder}
+    save_json(answers, os.path.join(folder, "hidden.json"))
 
 
 def parse_args():
