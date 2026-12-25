@@ -286,6 +286,7 @@ The table of the agent has only the columns that both copies have. A column that
 - The machine of a task has pandas and numpy and an open internet connection. The task installs scikit-learn and DuckDB before the agent starts, since the task text promises the first and the program needs the second.
 - The notebook of a task runs as root with the keys of the session in its variables, and the data set with the hidden rows is readable by every user. So the code of the agent runs as another user with an empty set of variables, and a seccomp filter refuses every socket that is not a Unix socket. The folders with the data set, the source of the task and the secrets of the session are closed for other users while the agent works.
 - Before every run the task tries these doors with the rights of the agent, which are the hidden rows, the closed folders, the variables of the notebook, a socket and the user root. If one of them opens, the task stops with an error and the run does not count.
+- A run leaves nothing for the next one. After every call the task stops every process of the user of the agent, also one that left the group of its call. After every run it removes what this user wrote to /tmp, /var/tmp and /dev/shm. The next run starts only if this user owns no process and no file in these folders, so the exam does not run on a machine where the user is in use.
 - The command lines of the other processes stay readable for the agent, as for every user on Linux. This was not closed.
 
 ---

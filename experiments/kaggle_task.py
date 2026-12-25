@@ -14,6 +14,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 import numpy as np
 
@@ -26,10 +27,12 @@ MAX_STEPS = 40
 MAX_REMINDERS = 2
 MAX_OUTPUT = 4000           # characters of an output that the model sees
 TIMEOUT = 600               # seconds per call
+MAX_LOOKS = 50              # looks for processes that a call left behind, a tenth of a second apart
 NO_MODEL = 0.5              # AUC of a run without a working predict.py
 AGENT = 65534               # user nobody, the code of the agent runs as this user
 FILES = "/kaggle/input"     # the data set is below this folder
 CLOSED = ["/kaggle", "/etc/secrets"]                    # folders of the session that every user can read
+SHARED = ["/tmp", "/var/tmp", "/dev/shm"]               # folders where every user can write
 PACKAGES = ["scikit-learn==1.10.0", "duckdb==2.0.1"]    # the task promises scikit-learn, the program needs DuckDB
 
 SYSTEM = """You are a data scientist. The files of the task are in the current folder. With the tool run_python you can \
@@ -139,18 +142,86 @@ def find_files():
 
 
 # the data set, this file and the keys of the session are closed for other users while the agent works
+# a folder that cannot be closed stays as it is, the check of the lock stops the exam if the agent can read it
 def close_folders():
     modes = {}
     for path in CLOSED:
-        if os.path.isdir(path):
-            modes[path] = os.stat(path).st_mode & 0o777
+        if not os.path.isdir(path):
+            continue
+        mode = os.stat(path).st_mode & 0o777
+        try:
             os.chmod(path, 0o700)
+            modes[path] = mode
+        except OSError:
+            pass
     return modes
 
 
 def open_folders(modes):
     for path, mode in modes.items():
         os.chmod(path, mode)
+
+
+# processes of the agent's user that are alive
+# one that has ended stays in the list of the kernel until its parent asks for it, its command line is empty
+def find_processes():
+    pids = []
+    for name in os.listdir("/proc"):
+        try:
+            if name.isdigit() and os.stat(os.path.join("/proc", name)).st_uid == AGENT:
+                with open(os.path.join("/proc", name, "cmdline"), "rb") as f:
+                    if f.read(1):
+                        pids.append(int(name))
+        except OSError:
+            pass
+    return pids
+
+
+# files and folders of the agent's user in the folders where every user can write
+def find_leftovers():
+    paths = []
+    for shared in SHARED:
+        for path, folders, names in os.walk(shared):
+            for name in folders + names:
+                full = os.path.join(path, name)
+                try:
+                    if os.lstat(full).st_uid == AGENT:
+                        paths.append(full)
+                except OSError:
+                    pass
+            # what is inside a folder of the agent goes with the folder
+            folders[:] = [name for name in folders if os.path.join(path, name) not in paths]
+    return paths
+
+
+# the kernel needs a moment to end a process, so this looks again until none is left
+def stop_processes():
+    for _ in range(MAX_LOOKS):
+        pids = find_processes()
+        if not pids:
+            break
+        for pid in pids:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        time.sleep(0.1)
+
+
+def remove_leftovers():
+    for path in find_leftovers():
+        if os.path.isdir(path) and not os.path.islink(path):
+            shutil.rmtree(path)
+        else:
+            os.remove(path)
+
+
+# a run starts on a machine where the agent's user owns nothing, so a run cannot leave anything for the next one
+# and everything that this user owns later belongs to the agent
+def check_machine():
+    owned = find_processes() + find_leftovers()
+    if owned:
+        raise RuntimeError(f"The user of the agent already owns something on this machine: {owned[:5]}")
 
 
 # new folder of the agent with the files of the mode
@@ -187,11 +258,12 @@ def run_code(code, folder):
     except subprocess.TimeoutExpired:
         output = f"Stopped after {TIMEOUT} seconds"
     finally:
-        # nothing that the code started keeps running
+        # nothing that the code started keeps running, also not a process that left the group of the call
         try:
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
+        stop_processes()
         process.communicate()
     return output
 
@@ -277,6 +349,7 @@ def run_predict(folder, files):
             os.remove(path)
 
     shutil.copy(os.path.join(files, "hidden_rows.csv"), rows_path)
+    os.chown(rows_path, AGENT, AGENT)
     output = run_code(RUNNER, folder)
     os.remove(rows_path)
     if not os.path.isfile(predictions_path) or os.path.islink(predictions_path):
@@ -326,6 +399,7 @@ def exam(llm) -> float:
     modes = close_folders()
     try:
         for number in range(N_RUNS):
+            check_machine()
             folder = make_folder(files)
             try:
                 check_lock(folder, files)
@@ -333,6 +407,7 @@ def exam(llm) -> float:
                 results.update(score_run(folder, files))
             finally:
                 shutil.rmtree(folder)
+                remove_leftovers()
             runs.append(results)
             print(f"run {number + 1}: {json.dumps(results)}", flush=True)
     finally:

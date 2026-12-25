@@ -4,7 +4,9 @@
 import importlib.util
 import json
 import os
+import shutil
 import sys
+import tempfile
 
 import pytest
 
@@ -34,6 +36,32 @@ for attempt in [lambda: open(HIDDEN).read(), lambda: socket.create_connection(("
         print(type(error).__name__)
 print(os.getuid(), sorted(os.environ))
 """
+
+# a file outside the folder of the agent and a process that leaves the group of its call
+LEAVE_THINGS = """
+import os, subprocess
+open(os.path.join(SHARED, "left_by_agent.txt"), "w").write("x")
+os.mkdir(os.path.join(SHARED, "folder_of_agent"))
+open(os.path.join(SHARED, "folder_of_agent", "model.pkl"), "w").write("x")
+process = subprocess.Popen(["sleep", "300"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+print(os.getpgid(process.pid) != os.getpgid(0))
+"""
+
+# living processes of the user of the agent, the one that counts is among them
+COUNT = """
+import os
+pids = [name for name in os.listdir("/proc") if name.isdigit() and os.stat("/proc/" + name).st_uid == os.getuid()]
+print(len([pid for pid in pids if open(f"/proc/{pid}/cmdline").read()]))
+"""
+
+
+# a folder where every user can write, like /tmp
+@pytest.fixture
+def shared():
+    folder = tempfile.mkdtemp()
+    os.chmod(folder, 0o1777)
+    yield folder
+    shutil.rmtree(folder)
 
 
 # calls run_python with one piece of code after the other, then answers without a call
@@ -118,5 +146,34 @@ def test_open_lock(tmp_path, monkeypatch):
         os.chmod(path, 0o755)
     model = ScriptedModel([WRITE_FILES])
     with pytest.raises(RuntimeError, match="The lock does not hold"):
+        task.exam.run(model)
+    assert model.outputs == []
+
+
+# a process that the agent started stops with its call, its files outside the folder go with the run
+def test_leftovers(tmp_path, monkeypatch, shared):
+    task, files = load_task(tmp_path, monkeypatch)
+    monkeypatch.setattr(task, "SHARED", [shared])
+    look = f"import os\nprint(sorted(os.listdir({shared!r})))"
+    model = ScriptedModel([LEAVE_THINGS.replace("SHARED", repr(shared)), COUNT, look, WRITE_FILES])
+    run = task.exam.run(model)
+    assert model.outputs[0].strip() == "True"
+    # only the process of the second call itself, the files stay until the end of the run
+    assert model.outputs[1].strip() == "1"
+    assert model.outputs[2].strip() == "['folder_of_agent', 'left_by_agent.txt']"
+    assert run.result == 0.5
+    assert os.listdir(shared) == []
+    assert task.find_processes() == []
+
+
+# the exam does not start on a machine where the user of the agent owns a file
+def test_used_machine(tmp_path, monkeypatch, shared):
+    task, files = load_task(tmp_path, monkeypatch)
+    monkeypatch.setattr(task, "SHARED", [shared])
+    path = os.path.join(shared, "of_an_earlier_run.txt")
+    open(path, "w").close()
+    os.chown(path, task.AGENT, task.AGENT)
+    model = ScriptedModel([WRITE_FILES])
+    with pytest.raises(RuntimeError, match="already owns something"):
         task.exam.run(model)
     assert model.outputs == []
