@@ -1,6 +1,7 @@
 # exam for agents, with the synthetic loans instead of a public table
 
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -8,7 +9,7 @@ import sys
 import pandas as pd
 
 from experiments import agent_exam
-from synthetic_loans import make_rows, write_copies
+from synthetic_loans import N_LOANS, make_rows, write_copies
 
 DATASET = {
     "question": "whether a loan will be paid back", "moment": "right after the loan was opened",
@@ -92,5 +93,95 @@ def test_column_of_one_copy(tmp_path, monkeypatch):
     assert "paid_on" not in pd.read_csv(folder / "table.csv").columns
     assert "paid_on" not in (folder / "TASK.md").read_text(encoding="utf-8")
 
-    tables, is_bad, late = agent_exam.load_hidden_tables(DATASET, str(tmp_path))
+    tables, is_bad, late, types = agent_exam.load_hidden_tables(DATASET, str(tmp_path))
     assert list(tables["decision_day"].columns) == ["id", "amount", "opened", "town", "term", "loss", "balance", "bank"]
+
+
+# the older copy writes amounts, dates and towns in another way and has the old name of a bank
+# on the decision day only the cells that held something else differ, and they are written as today's copy writes them
+def test_values_of_the_decision_day(tmp_path):
+    write_copies(tmp_path)
+    tables, is_bad, late, types = agent_exam.load_hidden_tables(DATASET, str(tmp_path))
+    today, decision_day = tables["today"], tables["decision_day"]
+    assert agent_exam.count_changed(tables) == {"term": int(is_bad.sum()), "loss": int(is_bad.sum()), "balance": 100}
+    for column in ["amount", "opened", "town", "bank"]:
+        assert decision_day[column].equals(today[column])
+    assert "New Bank" in set(decision_day["bank"])
+
+    # the term before it was overwritten, and no loss yet
+    assert set(decision_day["term"]) == {"84"}
+    assert decision_day["loss"].isna().all()
+    assert set(today["loss"][is_bad]) == {"500"}
+    # no row of today has the balance 700 any more, the loans that are still open show 600
+    assert set(decision_day["balance"]) == {"600"}
+    assert set(today["balance"]) == {"0"}
+
+
+# an older value is only replaced if today's copy does not have it any more and the rows without a new outcome agree
+def test_older_values_that_stay(tmp_path):
+    old_rows, new_rows = make_rows()
+    # one loan keeps the old name of the bank
+    new_rows[0]["bank"] = "Old Bank"
+    # a bank that was renamed only in rows with a new outcome, nothing shows what it is called today
+    # the same rows were opened on another day and for another amount by the older copy
+    for i in range(200, 300):
+        old_rows[i]["bank"] = "Tiny Bank"
+        new_rows[i]["bank"] = "Small Bank"
+        old_rows[i]["opened"] = f"2019-12-{i % 28 + 1:02d}"
+        old_rows[i]["amount"] = f"{9000 + i}.50"
+    write_copies(tmp_path, old_rows, new_rows)
+    tables, is_bad, late, types = agent_exam.load_hidden_tables(DATASET, str(tmp_path))
+    today, decision_day = tables["today"], tables["decision_day"]
+
+    renamed = today["bank"] == "New Bank"
+    assert renamed.sum() > 0
+    assert set(decision_day["bank"][renamed]) == {"Old Bank"}
+    small = today["bank"] == "Small Bank"
+    assert small.sum() > 0
+    assert set(decision_day["bank"][small]) == {"Tiny Bank"}
+
+    # the older day in the format of today's copy, the older amount as a plain number
+    ids = today["id"][small].astype(int)
+    assert list(decision_day["opened"][small]) == [f"{i % 28 + 1:02d}.12.2019" for i in ids]
+    assert list(decision_day["amount"][small]) == [f"{9000 + i}.5" for i in ids]
+    assert list(today["opened"][small]) == [f"{i % 28 + 1:02d}.01.2020" for i in ids]
+
+
+# stops if a column of the hidden rows has another type than the same column of table.csv
+CHECK_TYPES = """
+import pandas as pd
+
+def predict(table):
+    expected = pd.read_csv("table.csv").drop(columns="status").dtypes
+    assert list(table.dtypes) == list(expected), list(table.dtypes)
+    assert list(table["branch"].unique()) == ["007"]
+    return [0.5] * len(table)
+"""
+
+
+# pandas alone would read the branch of the hidden rows as the number 7 and their rooms as whole numbers
+def test_types_of_the_hidden_rows(tmp_path, monkeypatch):
+    old_rows, new_rows = make_rows()
+    for i, row in enumerate(old_rows + new_rows):
+        row["branch"] = "A12" if i % N_LOANS == 0 else "007"
+        row["rooms"] = "" if i % N_LOANS == 0 else 3
+    write_copies(tmp_path, old_rows, new_rows)
+    folder = run_exam(tmp_path, monkeypatch, "prepare", "today")
+    table = pd.read_csv(folder / "table.csv")
+    assert table["rooms"].dtype == "float64"
+    assert table["branch"][1] == "007"
+    (folder / "predict.py").write_text(CHECK_TYPES, encoding="utf-8")
+
+    scores_path = tmp_path / "scores.json"
+    run_exam(tmp_path, monkeypatch, "score", "today", ["--save", str(scores_path)])
+    scores = json.loads(scores_path.read_text(encoding="utf-8"))
+    assert "error" not in scores
+    assert scores["today"] == 0.5
+
+
+# the task on Kaggle cannot import this file, it reads the hidden rows with its own copy of the same code
+def test_same_types_on_kaggle():
+    with open(os.path.join("experiments", "kaggle_task.py"), encoding="utf-8") as f:
+        task = f.read()
+    runner = agent_exam.RUNNER
+    assert runner[runner.index("def read_like_table"):] in task

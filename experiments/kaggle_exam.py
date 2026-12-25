@@ -39,14 +39,16 @@ def write_agent_files(pair, args):
 # the tables that the model of the agent is tested on, and the outcome of their rows
 def write_hidden_rows(pair, args):
     dataset = load_datasets()[pair]
-    tables, is_bad, late = agent_exam.load_hidden_tables(dataset, args.data_dir)
+    tables, is_bad, late, types = agent_exam.load_hidden_tables(dataset, args.data_dir)
     folder = os.path.join(args.out_dir, pair)
     agent_exam.join_tables(tables).to_csv(os.path.join(folder, "hidden_rows.csv"), index=False)
 
     # the files of the agent have half of the new outcomes, so they can show fewer late columns than the full copies
     in_folder = get_late_columns(agent_exam.compare_folder(dataset, folder))
-    answers = {"is_bad": [int(value) for value in is_bad], "late": late, "late_in_folder": in_folder}
+    answers = {"is_bad": [int(value) for value in is_bad], "late": late, "late_in_folder": in_folder, "types": types,
+               "changed": agent_exam.count_changed(tables)}
     save_json(answers, os.path.join(folder, "hidden.json"))
+    print(f"cells of the {len(is_bad):,} hidden rows that differ on the decision day: {answers['changed']}")
 
 
 def parse_args():

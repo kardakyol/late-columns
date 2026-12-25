@@ -326,7 +326,7 @@ Between the two commands the agent works in the folder, where the file TASK.md h
 
 So far the first three versions were run once and the fourth twice, with the open model gpt-oss-20b on the older SBA pair. With only the table of today the agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95, and on the hidden rows its model has 0.90 with the values of today and 0.59 with those of the older copy. With both copies the agent did not compare them and trained on the older one, where the term of the failed loans is overwritten as well. It promised 0.97 and has 0.84 and 0.40. With both copies and this program the agent did not run the program, although the task gives the command. It removed four columns by their names and kept the term, promised 0.89 and has 0.78 and 0.57. With the report inside the task the agent removed the term and the seven other columns that the report calls late or lists for a check by hand, in both runs. In the first one it promised 0.75 and did not save its predict.py, so this run has no score by the rules. With the function that it had tested, saved by hand, its model has 0.70 and 0.70. In the second one it promised 0.78 and has 0.71 and 0.67. Five runs of one small model say nothing about agents in general.
 
-These five runs had the first version of the exam, where the table also had the eight columns that the older copy does not have. Nobody knows what such a column held on the decision day, and one of them is the date on which a loan was paid in full. The scores gave these columns their value of today, so a model that had read this date would have reached 1.00 on the decision day. None of the five models reads it. With the eight columns emptied their AUC of the decision day is 0.59, 0.40, 0.52, 0.70 and 0.64. Since then the table of the agent has only the columns of both copies.
+These five runs had the first version of the exam, where the table also had the eight columns that the older copy does not have. Nobody knows what such a column held on the decision day, and one of them is the date on which a loan was paid in full. The scores gave these columns their value of today, so a model that had read this date would have reached 1.00 on the decision day. None of the five models reads it. The first version also gave the cells of the older copy as that copy writes them, with other date formats and other names for the same thing. Since then the table of the agent has only the columns of both copies, and the older values are written as the copy of today writes them. With these two rules the AUC of the five models on the decision day is 0.60, 0.41, 0.52, 0.70 and 0.68.
 
 The rules are in [METHOD.md](METHOD.md#exam-for-agents), and `experiments/simple_agent.py` is a small agent for any model behind a server with the OpenAI API.
 
@@ -339,7 +339,7 @@ kaggle datasets create -p ../exam/kaggle --dir-mode zip
 kaggle benchmarks tasks push late-columns-exam-sba-today -f experiments/kaggle_task.py -d <user>/late-columns-exam
 ```
 
-The task uses the same system message, tool and scores as the exam above. Its result is the mean AUC of the decision day over three runs of the agent.
+The task uses the same system message, rules and scores as the exam above. Its result is the mean AUC of the decision day over three runs of the agent.
 
 ---
 

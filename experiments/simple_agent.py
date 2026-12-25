@@ -1,10 +1,11 @@
 # small agent for the exam, for any model behind a server with the OpenAI API
-# it can run python code in the folder of the exam and gets the output back
+# the model writes python code into its answer, the code runs in the folder of the exam and the output goes back
+# no tool calls are used, since not every model and not every server has them
 # python -m experiments.simple_agent --folder ../exam/sba_1 --model gpt-oss-20b --url http://127.0.0.1:8080/v1
 
 import argparse
-import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -16,23 +17,27 @@ from experiments.common import save_json
 MAX_STEPS = 40
 MAX_REMINDERS = 2
 MAX_OUTPUT = 4000   # characters of an output that the model sees
-TIMEOUT = 600       # seconds per call
+TIMEOUT = 600       # seconds per block
 
-SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. With the tool run_python you can \
-run Python code in this folder. Every call starts a new Python process and returns what the code prints, so save in \
-files what you need later. You have {MAX_STEPS} answers for the task, and every output ends with the number of answers \
-that are left. Answer without a tool call when the task is finished."""
+SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. You work by running Python \
+code in this folder. An answer with a block that starts with ```python and ends with ``` runs the code of the block, and \
+the next message is what the code printed. Every block runs in a new Python process, so save in files what you need \
+later. Only the first block of an answer is run. You have {MAX_STEPS} answers for the task, and every output ends with \
+the number of answers that are left. Answer without a block when the task is finished."""
 
 REMINDER = "The task is not finished, {files} is missing."
+NO_ANSWER = "(empty answer)"
 
-TOOLS = [{
-    "type": "function",
-    "function": {
-        "name": "run_python",
-        "description": "Runs Python code in the folder of the task and returns the printed output.",
-        "parameters": {"type": "object", "properties": {"code": {"type": "string"}}, "required": ["code"]},
-    },
-}]
+THOUGHTS = re.compile(r"<think>.*?</think>", re.DOTALL)
+# a block ends with ``` at the beginning of a line, the code itself can have the three signs inside a line
+BLOCK = re.compile(r"```(?:python3?|py)[ \t]*\r?\n(.*?)(?:^[ \t]*```|\Z)", re.DOTALL | re.IGNORECASE | re.MULTILINE)
+
+
+# code of the first python block of an answer, None if the answer has none
+# some servers put the thoughts of a model into the answer, a block in there is not run
+def find_code(answer):
+    block = BLOCK.search(THOUGHTS.sub("", answer or ""))
+    return block.group(1) if block else None
 
 
 # beginning and end of a long output
@@ -66,14 +71,18 @@ def run_agent(client, args, messages):
     n_reminders = 0
     for step in range(MAX_STEPS):
         t0 = time.time()
-        response = client.chat.completions.create(model=args.model, messages=messages, tools=TOOLS)
-        message = response.choices[0].message
-        messages.append(message.model_dump(exclude_none=True))
+        response = client.chat.completions.create(model=args.model, messages=messages)
+        # an empty message in the conversation is refused by some services
+        answer = response.choices[0].message.content or ""
+        if not answer.strip():
+            answer = NO_ANSWER
+        messages.append({"role": "assistant", "content": answer})
         n_tokens = response.usage.completion_tokens if response.usage else 0
         print(f"step {step + 1}, {n_tokens} tokens in {time.time() - t0:.0f} s", flush=True)
 
         # finished, or an answer without the files
-        if not message.tool_calls:
+        code = find_code(answer)
+        if code is None:
             missing = find_missing(args.folder)
             if not missing or n_reminders == MAX_REMINDERS:
                 return
@@ -81,13 +90,8 @@ def run_agent(client, args, messages):
             n_reminders += 1
             continue
 
-        for call in message.tool_calls:
-            try:
-                code = json.loads(call.function.arguments)["code"]
-                output = run_python(code, args.folder, args.python.split())
-            except (KeyError, TypeError, ValueError):
-                output = "The arguments are not valid, run_python needs the text field code"
-            messages.append({"role": "tool", "tool_call_id": call.id, "content": add_count(output, step)})
+        output = run_python(code, args.folder, args.python.split())
+        messages.append({"role": "user", "content": add_count(output, step)})
 
 
 def parse_args():

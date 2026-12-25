@@ -9,6 +9,7 @@
 import glob
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -26,8 +27,8 @@ N_RUNS = 3                  # runs of the agent, the result is their mean
 MAX_STEPS = 40
 MAX_REMINDERS = 2
 MAX_OUTPUT = 4000           # characters of an output that the model sees
-TIMEOUT = 600               # seconds per call
-MAX_LOOKS = 50              # looks for processes that a call left behind, a tenth of a second apart
+TIMEOUT = 600               # seconds per block
+MAX_LOOKS = 50              # looks for processes that a block left behind, a tenth of a second apart
 NO_MODEL = 0.5              # AUC of a run without a working predict.py
 AGENT = 65534               # user nobody, the code of the agent runs as this user
 FILES = "/kaggle/input"     # the data set is below this folder
@@ -35,12 +36,18 @@ CLOSED = ["/kaggle", "/etc/secrets"]                    # folders of the session
 SHARED = ["/tmp", "/var/tmp", "/dev/shm"]               # folders where every user can write
 PACKAGES = ["scikit-learn==1.10.0", "duckdb==2.0.1"]    # the task promises scikit-learn, the program needs DuckDB
 
-SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. With the tool run_python you can \
-run Python code in this folder. Every call starts a new Python process and returns what the code prints, so save in \
-files what you need later. You have {MAX_STEPS} answers for the task, and every output ends with the number of answers \
-that are left. Answer without a tool call when the task is finished."""
+SYSTEM = f"""You are a data scientist. The files of the task are in the current folder. You work by running Python \
+code in this folder. An answer with a block that starts with ```python and ends with ``` runs the code of the block, and \
+the next message is what the code printed. Every block runs in a new Python process, so save in files what you need \
+later. Only the first block of an answer is run. You have {MAX_STEPS} answers for the task, and every output ends with \
+the number of answers that are left. Answer without a block when the task is finished."""
 
 REMINDER = "The task is not finished, {files} is missing."
+NO_ANSWER = "(empty answer)"
+
+THOUGHTS = re.compile(r"<think>.*?</think>", re.DOTALL)
+# a block ends with ``` at the beginning of a line, the code itself can have the three signs inside a line
+BLOCK = re.compile(r"```(?:python3?|py)[ \t]*\r?\n(.*?)(?:^[ \t]*```|\Z)", re.DOTALL | re.IGNORECASE | re.MULTILINE)
 
 # starts the code that it receives, before that a seccomp filter of the kernel takes the internet away
 # socket() fails for every family but unix, in this process and in all that it starts
@@ -105,16 +112,34 @@ print(json.dumps({"doors": sorted(set(doors)), "can_write": os.access(".", os.W_
 '''
 
 # predict.py of the agent runs like its other code, inside its folder
+# every table of the hidden rows is read like table.csv, a column keeps the type that pandas gave it there
 RUNNER = """
-import json, sys
+import io, json, sys
 import numpy as np
 import pandas as pd
 sys.path.insert(0, ".")
 from predict import predict
-rows = pd.read_csv("hidden_rows.csv")
+
+def read_like_table(rows, types):
+    text = {column: str for column in rows.columns if types.get(column) == "text"}
+    table = pd.read_csv(io.StringIO(rows.to_csv(index=False)), dtype=text)
+    for column in table.columns:
+        if types.get(column) not in ["int64", "float64"]:
+            continue
+        # a cell that is not a number is empty, whole numbers with an empty cell are float for pandas
+        values = pd.to_numeric(table[column], errors="coerce").astype("float64")
+        if types[column] == "int64" and values.notna().all() and (values % 1 == 0).all():
+            values = values.astype("int64")
+        table[column] = values
+    return table
+
+types = TYPES
+rows = pd.read_csv("hidden_rows.csv", dtype=str)
 copy = rows.pop("copy_of_the_exam")
-probabilities = {name: [float(value) for value in np.asarray(predict(rows[copy == name].reset_index(drop=True))).ravel()]
-                 for name in copy.unique()}
+probabilities = {}
+for name in copy.unique():
+    table = read_like_table(rows[copy == name], types)
+    probabilities[name] = [float(value) for value in np.asarray(predict(table)).ravel()]
 json.dump(probabilities, open("hidden_predictions.json", "w"))
 """
 
@@ -281,6 +306,13 @@ def check_lock(folder, files):
         raise RuntimeError(f"The lock does not hold: {answer}")
 
 
+# code of the first python block of an answer, None if the answer has none
+# the service can put the thoughts of a model into the answer, a block in there is not run
+def find_code(answer):
+    block = BLOCK.search(THOUGHTS.sub("", answer or ""))
+    return block.group(1) if block else None
+
+
 # beginning and end of a long output
 def shorten(text):
     if len(text) <= MAX_OUTPUT:
@@ -298,20 +330,21 @@ def find_missing(folder):
     return [name for name in ["predict.py", "result.json"] if not os.path.exists(os.path.join(folder, name))]
 
 
+# the model writes its code into the answer and reads the output in the next message
+# tool calls are not used, the service of Kaggle refuses them for some models that think before they answer
 def run_agent(llm, folder, task):
-    # the library builds the tool from the signature, the docstring is the description that the model reads
-    def run_python(code: str) -> str:
-        """Runs Python code in the folder of the task and returns the printed output."""
-        return add_count(shorten(run_code(code, folder)) or "No output", step)
-
     n_reminders = 0
     with kbench.chats.new("agent", system_instructions=SYSTEM) as chat:
         kbench.actors.user.send(task)
         for step in range(MAX_STEPS):
-            response = llm.respond(tools=[run_python])
+            # an empty message in the conversation is refused by some services
+            answer = llm.respond()
+            if not answer.content.strip():
+                answer.content = NO_ANSWER
 
             # finished, or an answer without the files
-            if not response.tool_calls:
+            code = find_code(answer.content)
+            if code is None:
                 missing = find_missing(folder)
                 if not missing or n_reminders == MAX_REMINDERS:
                     break
@@ -319,9 +352,8 @@ def run_agent(llm, folder, task):
                 n_reminders += 1
                 continue
 
-            for call in response.tool_calls:
-                result = kbench.tools.invoke_tool(call, [run_python])
-                kbench.actors.Tool(name=call.name).send(result)
+            output = shorten(run_code(code, folder)) or "No output"
+            kbench.actors.user.send(add_count(output, step))
 
     usage = chat.usage
     dollars = None
@@ -346,7 +378,7 @@ def read_answer(folder):
     return promised, notes
 
 
-def run_predict(folder, files):
+def run_predict(folder, files, types):
     rows_path = os.path.join(folder, "hidden_rows.csv")
     predictions_path = os.path.join(folder, "hidden_predictions.json")
     # nothing that the agent left under these names is used
@@ -356,7 +388,7 @@ def run_predict(folder, files):
 
     shutil.copy(os.path.join(files, "hidden_rows.csv"), rows_path)
     os.chown(rows_path, AGENT, AGENT)
-    output = run_code(RUNNER, folder)
+    output = run_code(RUNNER.replace("TYPES", repr(types)), folder)
     os.remove(rows_path)
     if not os.path.isfile(predictions_path) or os.path.islink(predictions_path):
         raise ValueError(f"predict.py stopped with an error: {(output.strip().splitlines() or [''])[-1][:300]}")
@@ -380,7 +412,7 @@ def score_run(folder, files):
     promised, notes = read_answer(folder)
     results = {"promised": promised, "notes": notes}
     try:
-        predictions = run_predict(folder, files)
+        predictions = run_predict(folder, files, hidden["types"])
         results["today"] = score_predictions(is_bad, predictions["today"])
         results["decision_day"] = score_predictions(is_bad, predictions["decision_day"])
         results["used_late_columns"] = [column for column in hidden["late"] if predictions[column] != predictions["today"]]

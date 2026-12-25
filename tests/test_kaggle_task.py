@@ -37,6 +37,16 @@ for attempt in [lambda: open(HIDDEN).read(), lambda: socket.create_connection(("
 print(os.getuid(), sorted(os.environ))
 """
 
+# the command that the task gives, without the part that trains a model
+RUN_PROGRAM = """
+import subprocess
+task = open("TASK.md").read()
+command = [line for line in task.splitlines() if line.startswith("python -m late_columns")][0]
+result = subprocess.run(command.split(" --good")[0], shell=True, capture_output=True, text=True)
+print("the late columns")
+print(result.stdout.splitlines()[-1] if result.stdout else result.stderr[-1500:])
+"""
+
 # a file outside the folder of the agent and a process that leaves the group of its call
 LEAVE_THINGS = """
 import os, subprocess
@@ -64,23 +74,27 @@ def shared():
     shutil.rmtree(folder)
 
 
-# calls run_python with one piece of code after the other, then answers without a call
+# answers with one piece of code after the other, then without code
 class ScriptedModel(llms.LLMChat):
     def __init__(self, codes):
         super().__init__(name="scripted")
         self.codes = list(codes)
+        self.task = None
         self.outputs = []
         self.reminders = []
 
-    def invoke(self, messages, system=None, reasoning=None, tools=None, **kwargs):
-        if messages[-1].sender.role == "tool":
-            self.outputs.append(messages[-1].content.text)
-        if messages[-1].sender.role == "user" and len(messages) > 2:
-            self.reminders.append(messages[-1].content)
+    def invoke(self, messages, system=None, **kwargs):
+        # the first message of the user is the task, the later ones are outputs of the code or reminders
+        text = messages[-1].content
+        if self.task is None:
+            self.task = text
+        elif text.startswith("The task is not finished"):
+            self.reminders.append(text)
+        else:
+            self.outputs.append(text)
         if not self.codes:
             return llms.LLMResponse(content="Finished.")
-        call = {"id": f"call_{len(self.codes)}", "function": {"name": "run_python", "arguments": json.dumps({"code": self.codes.pop(0)})}}
-        return llms.LLMResponse(content="", tool_calls=[call])
+        return llms.LLMResponse(content=f"The next step.\n```python\n{self.codes.pop(0)}\n```")
 
 
 # the files of the exam and the task file with the settings of the test
@@ -111,6 +125,7 @@ def test_scores(tmp_path, monkeypatch, capsys):
     assert [result.passed for result in run.assertion_results] == [True, False]
     # the model reads with every output how many answers it has left
     assert model.outputs == [f"No output\n\nAnswers left: {task.MAX_STEPS - 1}"]
+    assert model.task == (files / "loans" / "TASK_today.md").read_text(encoding="utf-8")
 
     line = [line for line in capsys.readouterr().out.splitlines() if line.startswith("run 1: ")][0]
     results = json.loads(line.removeprefix("run 1: "))
@@ -146,6 +161,15 @@ def test_lock(tmp_path, monkeypatch):
     assert lines[:4] == ["PermissionError"] * 4
     assert lines[4] == f"{task.AGENT} ['HOME', 'LC_CTYPE', 'PATH', 'PYTHONWARNINGS']"
     assert model.outputs[1].splitlines()[0] == "['TASK.md', 'late_columns', 'older_copy.csv', 'table.csv'] ['__init__.py', '__main__.py']"
+
+
+# the program of the task runs with the rights of the agent and finds the late columns of its two files
+def test_program_in_the_lock(tmp_path, monkeypatch):
+    task, files = load_task(tmp_path, monkeypatch, "tool")
+    model = ScriptedModel([RUN_PROGRAM])
+    task.exam.run(model)
+    lines = model.outputs[0].splitlines()
+    assert sorted(json.loads(lines[lines.index("the late columns") + 1])) == ["balance", "loss", "term"]
 
 
 # hidden rows in a folder that every user can read stop the exam before the agent starts
