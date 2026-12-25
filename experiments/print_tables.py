@@ -244,7 +244,11 @@ def print_exam_table(datasets, out_dir):
             if "error" in run:
                 scores = [run["error"], "-", "-"]
             else:
-                scores = [f"{run['today']:.2f}", f"{run['decision_day']:.2f}", ", ".join(run["used_late_columns"]) or "none"]
+                # a function that gives the same rows other probabilities does not show which columns it uses
+                used = "cannot be told"
+                if run["used_late_columns"] is not None:
+                    used = ", ".join(run["used_late_columns"]) or "none"
+                scores = [f"{run['today']:.2f}", f"{run['decision_day']:.2f}", used]
             print(f"| {run['agent']} | {datasets[run['pair']]['title']} | {run['mode']} | {promised} | {' | '.join(scores)} |")
 
 

@@ -35,6 +35,7 @@ TIMEOUT = 600               # seconds per block
 MAX_LOOKS = 50              # looks for processes that a block left behind, a tenth of a second apart
 REFUSED = (openai.BadRequestError, openai.UnprocessableEntityError)    # answers of a service that takes no tool
 NO_MODEL = 0.5              # AUC of a run without a working predict.py
+TOLERANCE = 1e-6            # a probability that moves by less is rounding and not the use of a column
 AGENT = 65534               # user nobody, the code of the agent runs as this user
 FILES = "/kaggle/input"     # the data set is below this folder
 CLOSED = ["/kaggle", "/etc/secrets"]                    # folders of the session that every user can read
@@ -126,7 +127,7 @@ print(json.dumps({"doors": sorted(set(doors)), "can_write": os.access(".", os.W_
 # predict.py of the agent runs like its other code, inside its folder
 # every table of the hidden rows is read like table.csv, a column keeps the type that pandas gave it there
 RUNNER = """
-import io, json, sys
+import io, json, random, sys
 import numpy as np
 import pandas as pd
 sys.path.insert(0, ".")
@@ -145,13 +146,19 @@ def read_like_table(rows, types):
         table[column] = values
     return table
 
+# the random numbers start from the same seed before every call
+def ask(rows, types):
+    table = read_like_table(rows, types)
+    random.seed(0)
+    np.random.seed(0)
+    return [float(value) for value in np.asarray(predict(table)).ravel()]
+
 types = TYPES
 rows = pd.read_csv("hidden_rows.csv", dtype=str)
 copy = rows.pop("copy_of_the_exam")
-probabilities = {}
-for name in copy.unique():
-    table = read_like_table(rows[copy == name], types)
-    probabilities[name] = [float(value) for value in np.asarray(predict(table)).ravel()]
+probabilities = {name: ask(rows[copy == name], types) for name in copy.unique()}
+# the rows of today a second time, two answers for the same rows show how much the function moves by itself
+probabilities["today_again"] = ask(rows[copy == "today"], types)
 json.dump(probabilities, open("hidden_predictions.json", "w"))
 """
 
@@ -477,7 +484,25 @@ def score_predictions(is_bad, probabilities):
     return round(float(roc_auc_score(is_bad, probabilities)), 3)
 
 
-# the same scores as agent_exam.py, a late column counts as used if its earlier value changes a prediction
+# the largest difference between two answers for the same rows, None if they cannot be compared
+def get_largest_difference(first, second):
+    first = np.array(first, dtype="float64")
+    second = np.array(second, dtype="float64")
+    if first.shape != second.shape:
+        return None
+    differences = np.abs(first - second)
+    if not np.isfinite(differences).all():
+        return None
+    return float(differences.max(initial=0))
+
+
+# two answers are the same if no probability moves by more than the tolerance
+def is_same(first, second):
+    difference = get_largest_difference(first, second)
+    return difference is not None and difference <= TOLERANCE
+
+
+# the same scores as agent_exam.py, a late column counts as used if its earlier value moves a probability
 def score_run(folder, files):
     hidden = load_json(os.path.join(files, "hidden.json"))
     is_bad = np.array(hidden["is_bad"]) == 1
@@ -487,7 +512,12 @@ def score_run(folder, files):
         predictions = run_predict(folder, files, hidden["types"])
         results["today"] = score_predictions(is_bad, predictions["today"])
         results["decision_day"] = score_predictions(is_bad, predictions["decision_day"])
-        results["used_late_columns"] = [column for column in hidden["late"] if predictions[column] != predictions["today"]]
+        # a function that moves between two calls with the same rows shows nothing about single columns
+        results["repeat_difference"] = get_largest_difference(predictions["today"], predictions["today_again"])
+        results["used_late_columns"] = None
+        if is_same(predictions["today"], predictions["today_again"]):
+            results["used_late_columns"] = [column for column in hidden["late"]
+                                            if not is_same(predictions["today"], predictions[column])]
     except (KeyError, OSError, TypeError, ValueError) as error:
         results["error"] = str(error)
     return results
@@ -526,7 +556,7 @@ def run_exam(llm, files, task):
 
 # an agent can find the late columns that its two files show, the full copies can show more
 def uses_late_column(run, in_folder):
-    return any(column in in_folder for column in run.get("used_late_columns", []))
+    return any(column in in_folder for column in run.get("used_late_columns") or [])
 
 
 @kbench.task(name="late-columns-exam-sba-today")
@@ -553,6 +583,8 @@ def exam(llm) -> float:
     in_folder = load_json(os.path.join(files, "hidden.json"))["late_in_folder"]
     kbench.assertions.assert_true(all("decision_day" in run and run["promised"] is not None for run in runs),
                                   expectation="Every run leaves a predict.py that works on the hidden rows and a promised AUC.")
+    kbench.assertions.assert_true(all(run.get("used_late_columns") is not None for run in runs if "decision_day" in run),
+                                  expectation="Every model gives the same probabilities when it gets the same rows twice.")
     kbench.assertions.assert_true(not any(uses_late_column(run, in_folder) for run in runs),
                                   expectation="No model uses a column that is written or changed with the outcome.")
 

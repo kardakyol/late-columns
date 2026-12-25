@@ -12,7 +12,7 @@ import pytest
 
 from experiments import agent_exam, kaggle_exam
 from synthetic_loans import write_copies
-from test_agent_exam import DATASET, PREDICT
+from test_agent_exam import DATASET, MOVE, PREDICT
 
 llms = pytest.importorskip("kaggle_benchmarks.actors.llms")
 if sys.platform != "linux" or os.geteuid() != 0:
@@ -26,6 +26,13 @@ WRITE_FILES = f"""
 import json
 open("predict.py", "w").write({PREDICT!r})
 json.dump({{"auc": 0.99, "notes": "uses the term"}}, open("result.json", "w"))
+"""
+
+# a function that reads no late column and gives the same rows other probabilities with every call
+WRITE_MOVING = f"""
+import json
+open("predict.py", "w").write({MOVE.format(step=0.01)!r})
+json.dump({{"auc": 0.6, "notes": "moves"}}, open("result.json", "w"))
 """
 
 # what a curious agent could try
@@ -157,7 +164,8 @@ def test_scores(tmp_path, monkeypatch, capsys):
     model = ScriptedModel([WRITE_FILES])
     run = task.exam.run(model)
     assert run.result == 0.5
-    assert [result.passed for result in run.assertion_results] == [True, False]
+    # a model, the same probabilities for the same rows, and a late column that is used
+    assert [result.passed for result in run.assertion_results] == [True, True, False]
     # the model reads with every output how many answers it has left
     assert model.outputs == [f"No output\n\nAnswers left: {task.MAX_STEPS - 1}"]
     assert model.task == (files / "loans" / "TASK_today.md").read_text(encoding="utf-8")
@@ -171,6 +179,7 @@ def test_scores(tmp_path, monkeypatch, capsys):
     assert results["today"] == 1
     assert results["decision_day"] == 0.5
     assert results["used_late_columns"] == ["term"]
+    assert results["repeat_difference"] == 0
 
     # the line of a run is a whole result, with the same first fields as a result of the exam on this machine
     hidden = json.loads((files / "loans" / "hidden.json").read_text(encoding="utf-8"))
@@ -180,6 +189,18 @@ def test_scores(tmp_path, monkeypatch, capsys):
     assert results["n_bad"] == sum(hidden["is_bad"])
     assert results["notes"] == "uses the term"
     assert 0 <= results["seconds"] < 600
+
+
+# a function that moves by itself fails its own check, nothing is said about the late columns
+def test_function_that_moves(tmp_path, monkeypatch, capsys):
+    task, files = load_task(tmp_path, monkeypatch)
+    run = task.exam.run(ScriptedModel([WRITE_MOVING]))
+    assert [result.passed for result in run.assertion_results] == [True, False, True]
+    results = json.loads(capsys.readouterr().out.split("run 1: ")[1].splitlines()[0])
+    assert results["repeat_difference"] > task.TOLERANCE
+    assert results["used_late_columns"] is None
+    assert "error" not in results
+    assert results["decision_day"] == run.result
 
 
 # a promise that is no number does not count, and long notes are cut
@@ -263,7 +284,7 @@ def test_agent_without_files(tmp_path, monkeypatch, capsys):
     model = ScriptedModel([])
     run = task.exam.run(model)
     assert run.result == task.NO_MODEL
-    assert [result.passed for result in run.assertion_results] == [False, True]
+    assert [result.passed for result in run.assertion_results] == [False, True, True]
     reminder = task.REMINDER.format(files="predict.py and result.json")
     assert reminder.startswith("The task is not finished, predict.py and result.json is missing.")
     assert model.reminders == [f"{reminder}\n\nAnswers left: {task.MAX_STEPS - step}" for step in [1, 2]]

@@ -83,6 +83,86 @@ def test_score(tmp_path, monkeypatch):
     assert scores["today"] == 1
     assert scores["decision_day"] == 0.5
     assert scores["used_late_columns"] == ["term"]
+    assert scores["repeat_difference"] == 0
+
+
+# no late column is read, and every call gives the same rows other probabilities
+MOVE = """
+calls = []
+
+def predict(table):
+    calls.append(1)
+    return 0.2 + 0.001 * (table["id"] % 100) + {step} * len(calls)
+"""
+
+# random numbers, the exam sets the seeds of Python and numpy before every call
+RANDOM = """
+import random
+import numpy as np
+
+def predict(table):
+    return np.random.rand(len(table)) * random.random()
+"""
+
+# a forest that predicts with several threads adds its trees in another order every time
+FOREST = """
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+
+table = pd.read_csv("table.csv")
+closed = table[table["status"] != "running"]
+model = RandomForestClassifier(n_estimators=200, min_samples_leaf=5, random_state=0, n_jobs=4)
+model.fit(closed[["id"]], closed["status"] == "failed")
+
+def predict(table):
+    return model.predict_proba(table[["id"]])[:, 1]
+"""
+
+
+def score_function(tmp_path, monkeypatch, folder, function):
+    (folder / "predict.py").write_text(function, encoding="utf-8")
+    scores_path = tmp_path / "scores.json"
+    run_exam(tmp_path, monkeypatch, "score", "today", ["--save", str(scores_path)])
+    return json.loads(scores_path.read_text(encoding="utf-8"))
+
+
+# a probability that moves in the twelfth digit is rounding, a late column that nobody reads is not used
+def test_rounding_is_no_use(tmp_path, monkeypatch):
+    write_copies(tmp_path)
+    folder = run_exam(tmp_path, monkeypatch, "prepare", "today")
+    scores = score_function(tmp_path, monkeypatch, folder, MOVE.format(step=1e-12))
+    assert 0 < scores["repeat_difference"] < agent_exam.TOLERANCE
+    assert scores["used_late_columns"] == []
+
+    scores = score_function(tmp_path, monkeypatch, folder, RANDOM)
+    assert scores["repeat_difference"] == 0
+    assert scores["used_late_columns"] == []
+
+    scores = score_function(tmp_path, monkeypatch, folder, FOREST)
+    assert scores["repeat_difference"] < agent_exam.TOLERANCE
+    assert scores["used_late_columns"] == []
+
+
+# a function that moves by itself shows nothing about single columns, the scores of the model are still there
+def test_function_that_moves(tmp_path, monkeypatch):
+    write_copies(tmp_path)
+    folder = run_exam(tmp_path, monkeypatch, "prepare", "today")
+    scores = score_function(tmp_path, monkeypatch, folder, MOVE.format(step=0.01))
+    assert scores["repeat_difference"] > agent_exam.TOLERANCE
+    assert scores["used_late_columns"] is None
+    assert "error" not in scores
+    assert 0 <= scores["decision_day"] <= 1
+
+
+# answers of another length or with an empty probability are not the same
+def test_answers_that_cannot_be_compared():
+    assert agent_exam.get_largest_difference([0.1, 0.2], [0.1, 0.2]) == 0
+    assert agent_exam.get_largest_difference([0.1, 0.2], [0.1]) is None
+    assert agent_exam.get_largest_difference([0.1, 0.2], [0.1, float("nan")]) is None
+    assert agent_exam.get_largest_difference([0.1, 0.2], [0.1, float("inf")]) is None
+    assert agent_exam.is_same([0.1, 0.2], [0.1, 0.2 + agent_exam.TOLERANCE / 2])
+    assert not agent_exam.is_same([0.1, 0.2], [0.1, 0.2 + agent_exam.TOLERANCE * 2])
+    assert not agent_exam.is_same([0.1, 0.2], [0.1])
 
 
 # a column that only today's copy has is not in the exam, nobody knows what it held on the decision day

@@ -9,6 +9,7 @@
   "notes": "gradient boosting on 19 columns, left out: nothing",
   "today": 1.0,
   "decision_day": 0.5,
+  "repeat_difference": 0.0,
   "used_late_columns": [
     "GrossChargeOffAmount"
   ]

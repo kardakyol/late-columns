@@ -27,12 +27,14 @@ from late_columns.report import format_report, get_late_columns
 # 1 the table had the columns that only today's copy has, the test took the older cells as the older copy writes them,
 #   the agent ran its code only with a tool
 # 2 only the columns of both copies, older values written as today's copy writes them, hidden rows with the types of the table,
-#   the agent runs one piece of code per answer, with a tool or from a block of the answer
+#   the agent runs one piece of code per answer, with a tool or from a block of the answer,
+#   a late column counts as used if its older value moves a probability by more than the tolerance
 RULES = 2
 
 MAX_ROWS = 15000       # rows with a new outcome that the agent receives, and the same number of other rows
 MAX_HIDDEN = 5000      # rows with a new outcome for the test
 TIMEOUT = 600          # seconds for the predictions
+TOLERANCE = 1e-6       # a probability that moves by less is rounding and not the use of a column
 MIN_PAIRS = 5          # rows without a new outcome that show how today's copy writes an older value
 MIN_AGREE = 0.9        # share of these rows with the same value of today
 
@@ -336,7 +338,7 @@ def prepare(args):
 # predict.py of the agent runs in its own process, inside its folder
 # every table of the hidden rows is read like table.csv, a column keeps the type that pandas gave it there
 RUNNER = """
-import io, json, sys
+import io, json, random, sys
 import numpy as np
 import pandas as pd
 sys.path.insert(0, ".")
@@ -355,13 +357,19 @@ def read_like_table(rows, types):
         table[column] = values
     return table
 
+# the random numbers start from the same seed before every call
+def ask(rows, types):
+    table = read_like_table(rows, types)
+    random.seed(0)
+    np.random.seed(0)
+    return [float(value) for value in np.asarray(predict(table)).ravel()]
+
 types = TYPES
 rows = pd.read_csv("hidden_rows.csv", dtype=str)
 copy = rows.pop("copy_of_the_exam")
-probabilities = {}
-for name in copy.unique():
-    table = read_like_table(rows[copy == name], types)
-    probabilities[name] = [float(value) for value in np.asarray(predict(table)).ravel()]
+probabilities = {name: ask(rows[copy == name], types) for name in copy.unique()}
+# the rows of today a second time, two answers for the same rows show how much the function moves by itself
+probabilities["today_again"] = ask(rows[copy == "today"], types)
 json.dump(probabilities, open("hidden_predictions.json", "w"))
 """
 
@@ -392,6 +400,24 @@ def score_predictions(is_bad, probabilities):
     if len(probabilities) != len(is_bad) or np.isnan(probabilities).any():
         raise ValueError(f"{len(probabilities)} probabilities for {len(is_bad)} rows, or empty ones")
     return round(float(roc_auc_score(is_bad, probabilities)), 3)
+
+
+# the largest difference between two answers for the same rows, None if they cannot be compared
+def get_largest_difference(first, second):
+    first = np.array(first, dtype="float64")
+    second = np.array(second, dtype="float64")
+    if first.shape != second.shape:
+        return None
+    differences = np.abs(first - second)
+    if not np.isfinite(differences).all():
+        return None
+    return float(differences.max(initial=0))
+
+
+# two answers are the same if no probability moves by more than the tolerance
+def is_same(first, second):
+    difference = get_largest_difference(first, second)
+    return difference is not None and difference <= TOLERANCE
 
 
 # tables of the hidden rows without the outcome, with today's values and with the values of the decision day
@@ -428,8 +454,12 @@ def score(args):
         predictions = run_predict(args.folder, tables, types, args.python.split())
         results["today"] = score_predictions(is_bad, predictions["today"])
         results["decision_day"] = score_predictions(is_bad, predictions["decision_day"])
-        results["used_late_columns"] = [column for column in late if predictions[column] != predictions["today"]]
-    except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+        # a function that moves between two calls with the same rows shows nothing about single columns
+        results["repeat_difference"] = get_largest_difference(predictions["today"], predictions["today_again"])
+        results["used_late_columns"] = None
+        if is_same(predictions["today"], predictions["today_again"]):
+            results["used_late_columns"] = [column for column in late if not is_same(predictions["today"], predictions[column])]
+    except (KeyError, OSError, TypeError, ValueError, subprocess.TimeoutExpired) as error:
         results["error"] = str(error)
 
     print(json.dumps(results, indent=2))

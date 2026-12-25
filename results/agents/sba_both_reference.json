@@ -9,5 +9,6 @@
   "notes": "gradient boosting on 14 columns, left out: ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, BorrZip",
   "today": 0.723,
   "decision_day": 0.721,
+  "repeat_difference": 0.0,
   "used_late_columns": []
 }

@@ -9,6 +9,7 @@
   "notes": "gradient boosting on 17 columns, left out: ChargeOffDate, GrossChargeOffAmount",
   "today": 0.923,
   "decision_day": 0.646,
+  "repeat_difference": 0.0,
   "used_late_columns": [
     "FirstDisbursementDate",
     "TermInMonths",
