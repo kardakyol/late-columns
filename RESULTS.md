@@ -508,13 +508,15 @@ A language model may recognise late columns from their names. Ministral 3 3B, an
 
 ## Exam for agents
 
-The exam gives an agent the table of today and asks for a model and for the AUC that it promises. So far there are two valid runs. Both used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy.
+The exam gives an agent the table of today and asks for a model and for the AUC that it promises. So far there are three valid runs, one for each version of the exam. All three used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy, and in the third it had both copies, this program and the command that compares them.
 
 | Agent | Table | Mode | Promised AUC | AUC today | AUC on the decision day | Late columns used |
 |---|---|---|---|---|---|---|
 | gpt-oss-20b | SBA 7(a), loans of 2013 to 2019 | today | 0.95 | 0.90 | 0.59 | TermInMonths, BorrZip |
 | gpt-oss-20b | SBA 7(a), loans of 2013 to 2019 | both | 0.97 | 0.84 | 0.40 | TermInMonths |
+| gpt-oss-20b | SBA 7(a), loans of 2013 to 2019 | tool | 0.89 | 0.78 | 0.57 | TermInMonths, BorrZip |
 
 - With the table of today alone the agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95. On the hidden rows its model reaches 0.90 with the values of today and 0.59 with the values of the older copy.
 - With both copies the agent looked at each file alone and did not compare them. It trained on the older copy, where 92% of the failed loans already have a term that is not in full years, and promised 0.97. Its model reaches 0.84 with the values of today and 0.40 with the values of the older copy, which is below a guess. On the hidden rows a short term alone has an AUC of 0.74 with the values of today and 0.47 with those of the older copy.
-- Two runs of a small model say nothing about agents in general. The runs with the tool and with larger models are still to be done.
+- With both copies and the program the agent did not run the program, although the task gives the command. It printed the first rows of both files and trained on the table of today. It removed the two dates of the outcome, the charge-off amount and the number of jobs by their names and kept the loan term. It promised 0.89. Its model reaches 0.78 with the values of today and 0.57 with the values of the older copy. Its function also turns the 23 text columns into missing numbers before the model is called, so the model is used with the numeric columns alone.
+- Three runs of one small model say nothing about agents in general. In none of them the agent compared the copies. The third run does not show what the report is worth to an agent either, since the agent never read it. Runs with larger models are still to be done.
