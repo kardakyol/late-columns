@@ -341,7 +341,7 @@ kaggle datasets create -p ../exam/kaggle --dir-mode zip
 kaggle benchmarks tasks push late-columns-exam-sba-today -f experiments/kaggle_task.py -d <user>/late-columns-exam
 ```
 
-The task uses the same system message, rules and scores as the exam above. Its result is the mean AUC of the decision day over three runs of the agent.
+The task uses the same system message, rules and scores as the exam above. Its result is the mean AUC of the decision day over three runs of the agent. For every run the task prints one line with the whole result, and `experiments/kaggle_runs.py` writes these lines of a saved log into results/agents.
 
 ---
 

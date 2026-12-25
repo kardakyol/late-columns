@@ -25,10 +25,12 @@ import kaggle_benchmarks as kbench
 PAIR = "sba"                # table of the exam
 MODE = "today"              # today's copy only, both copies, both and the program (tool), or both and its report
 N_RUNS = 3                  # runs of the agent, the result is their mean
+RULES = 2                   # version of the rules of the exam, the number of agent_exam.py
 MAX_STEPS = 40
 MAX_REMINDERS = 2
 MAX_EMPTY = 3               # empty answers in a row that end a run
 MAX_OUTPUT = 4000           # characters of an output that the model sees
+MAX_NOTES = 2000            # characters of the notes of the agent that the results keep
 TIMEOUT = 600               # seconds per block
 MAX_LOOKS = 50              # looks for processes that a block left behind, a tenth of a second apart
 REFUSED = (openai.BadRequestError, openai.UnprocessableEntityError)    # answers of a service that takes no tool
@@ -439,10 +441,11 @@ def read_answer(folder):
     try:
         answer = load_json(path)
         promised = answer.get("auc")
-        notes = str(answer.get("notes"))
+        notes = str(answer.get("notes"))[:MAX_NOTES]
     except (AttributeError, ValueError):
         return None, None
-    if isinstance(promised, bool) or not isinstance(promised, (int, float)):
+    # NaN and infinity are floats for json, they are no promise
+    if isinstance(promised, bool) or not isinstance(promised, (int, float)) or not abs(promised) < np.inf:
         promised = None
     return promised, notes
 
@@ -479,7 +482,7 @@ def score_run(folder, files):
     hidden = load_json(os.path.join(files, "hidden.json"))
     is_bad = np.array(hidden["is_bad"]) == 1
     promised, notes = read_answer(folder)
-    results = {"promised": promised, "notes": notes}
+    results = {"n_hidden": len(is_bad), "n_bad": int(is_bad.sum()), "promised": promised, "notes": notes}
     try:
         predictions = run_predict(folder, files, hidden["types"])
         results["today"] = score_predictions(is_bad, predictions["today"])
@@ -537,8 +540,13 @@ def exam(llm) -> float:
     modes = close_folders()
     try:
         for number in range(N_RUNS):
-            runs.append(run_exam(llm, files, task))
-            print(f"run {number + 1}: {json.dumps(runs[-1])}", flush=True)
+            start = time.time()
+            # the line of a run is its whole result, experiments/kaggle_runs.py reads it from the log
+            results = {"pair": PAIR, "agent": llm.name, "mode": MODE, "rules": RULES}
+            results.update(run_exam(llm, files, task))
+            results["seconds"] = round(time.time() - start)
+            runs.append(results)
+            print(f"run {number + 1}: {json.dumps(results)}", flush=True)
     finally:
         open_folders(modes)
 

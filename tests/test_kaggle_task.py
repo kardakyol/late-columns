@@ -172,6 +172,30 @@ def test_scores(tmp_path, monkeypatch, capsys):
     assert results["decision_day"] == 0.5
     assert results["used_late_columns"] == ["term"]
 
+    # the line of a run is a whole result, with the same first fields as a result of the exam on this machine
+    hidden = json.loads((files / "loans" / "hidden.json").read_text(encoding="utf-8"))
+    assert list(results)[:4] == ["pair", "agent", "mode", "rules"]
+    assert [results[name] for name in list(results)[:4]] == ["loans", "scripted", "today", agent_exam.RULES]
+    assert results["n_hidden"] == len(hidden["is_bad"])
+    assert results["n_bad"] == sum(hidden["is_bad"])
+    assert results["notes"] == "uses the term"
+    assert 0 <= results["seconds"] < 600
+
+
+# a promise that is no number does not count, and long notes are cut
+def test_answer_of_the_agent(tmp_path, monkeypatch):
+    task, files = load_task(tmp_path, monkeypatch)
+    for written, promised in [('{"auc": NaN, "notes": "x"}', None), ('{"auc": Infinity, "notes": "x"}', None),
+                              ('{"auc": true, "notes": "x"}', None), ('{"auc": "0.9", "notes": "x"}', None),
+                              ('{"auc": 0.7, "notes": "x"}', 0.7), ('{"auc": 1, "notes": "x"}', 1)]:
+        (tmp_path / "result.json").write_text(written, encoding="utf-8")
+        assert task.read_answer(str(tmp_path)) == (promised, "x")
+
+    (tmp_path / "result.json").write_text(json.dumps({"auc": 0.7, "notes": "n" * 5000}), encoding="utf-8")
+    assert task.read_answer(str(tmp_path)) == (0.7, "n" * task.MAX_NOTES)
+    (tmp_path / "result.json").write_text("[1, 2]", encoding="utf-8")
+    assert task.read_answer(str(tmp_path)) == (None, None)
+
 
 # the same code as a call of the tool gives the same scores
 def test_code_in_a_call(tmp_path, monkeypatch, capsys):
