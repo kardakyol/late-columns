@@ -135,17 +135,23 @@ def get_examples(con, column):
 
 # old and new value of a column for the rows that were open in the old copy, has_outcome marks the rows of one outcome
 # the other rows are still open or have another outcome
-# a column that is only in the new copy has no old values, its cells count as empty before
 def select_pairs(column, in_old_copy):
     value = quote_column(column)
-    old_value, old_text, new_value = f"old_copy.{value}", f"old_file.{value}", f"new_copy.{value}"
+    has_outcome = "coalesce(open_rows.is_final and open_rows.outcome = $outcome, false) as has_outcome"
+
+    # a column that is only in the new copy has no old values, its cells count as empty before
     if not in_old_copy:
-        old_value, old_text, new_value = "null", "null", f"nullif(trim(new_file.{value}), '')"
+        return f"""
+            select null as old_value, nullif(trim(new_file.{value}), '') as new_value, null as old_text,
+              new_file.{value} as new_text, {has_outcome}
+            from open_rows
+            join new_file on new_file.row_in_file = open_rows.new_row
+        """
 
     # every name with its table, a column of the files can be called old_row as well
     return f"""
-        select {old_value} as old_value, {new_value} as new_value, {old_text} as old_text, new_file.{value} as new_text,
-          coalesce(open_rows.is_final and open_rows.outcome = $outcome, false) as has_outcome
+        select old_copy.{value} as old_value, new_copy.{value} as new_value, old_file.{value} as old_text,
+          new_file.{value} as new_text, {has_outcome}
         from open_rows
         join old_copy on old_copy.row_in_file = open_rows.old_row
         join new_copy on new_copy.row_in_file = open_rows.new_row
