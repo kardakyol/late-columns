@@ -1,0 +1,14 @@
+{
+  "pair": "sba",
+  "agent": "gpt-oss-20b",
+  "mode": "report",
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7762717503512052,
+  "notes": "Model is trained with CatBoost on 14090 labelled rows.  The following columns are excluded from prediction because they are outcome‑dependent or late: ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, BorrZip, PaidInFullDate, RevolverStatus, BusinessAge.  Missing categorical values are imputed with the string 'NA'.",
+  "today": 0.714,
+  "decision_day": 0.67,
+  "used_late_columns": [
+    "BorrCity"
+  ]
+}
