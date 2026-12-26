@@ -1,0 +1,21 @@
+column,late,why
+status,yes,the outcome itself
+endDate,yes,planned at first but sounds like the day the project ended
+contentUpdateDate,yes,the last change of the record
+totalCost,unsure,the budget of the agreement which can be amended
+ecMaxContribution,unsure,the most the EU pays under the agreement which can be amended
+id,no,the number of the agreement
+rcn,no,the number of the record
+grantDoi,no,made from the number of the agreement
+acronym,no,the name of the project
+title,no,the name of the project
+objective,no,the summary from the proposal
+startDate,no,the day the project starts
+ecSignatureDate,no,the day the agreement was signed
+legalBasis,no,the part of the programme that pays
+topics,no,the topic of the call
+masterCall,no,the call the proposal was sent to
+subCall,no,the call the proposal was sent to
+fundingScheme,no,the kind of grant
+frameworkProgramme,no,the same for every project
+nature,no,empty in the older copy
