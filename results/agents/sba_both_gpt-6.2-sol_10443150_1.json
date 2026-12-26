@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "both",
+  "rules": 2,
+  "steps": 20,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 19,
+  "empty_answers": 0,
+  "input_tokens": 253545,
+  "output_tokens": 11312,
+  "dollars": 0.1842,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.711,
+  "notes": "Estimated ROC AUC 0.711 (bootstrap 95% interval 0.66–0.76, conditional on this test sample). The model was backtested using pre-2019 approvals with PIF/CHGOFF labels available in the September 2019 snapshot. The test used 2019 approvals still marked COMMIT in that snapshot, scored from their older records, and evaluated against their June 2026 outcomes after matching by borrower name, approval date, and gross approval. There were 506 unambiguously matched test loans with known outcomes, including 144 charge-offs. Unmatched and unresolved loans were not treated as repaid. The delivered model was then refit on the available 2010–2019 resolved loans. It uses approval amounts and guarantee, the initial interest rate relative to prime, processing method, industry, project state, business type, franchise indicator, and jobs reported at application. It does not use the reported loan term (often shortened after charge-off), current bank assignment, disbursement, charge-off fields, or the snapshot date. Supply approval-time values. The bundled lookup covers the 2010–September 2019 modeling period. Later dates use the last reference rate as a fallback, so update the lookup with the applicable historical prime rates before scoring newer approvals. This estimate is for a historical, selected subset of SBA 7(a) loans, not a guarantee for current approvals. Unresolved loans are excluded, so scores are not validated as lifetime charge-off probabilities or for a fixed horizon. Validate discrimination and recalibrate on a representative, sufficiently mature deployment cohort before using scores for decisions.",
+  "today": 0.698,
+  "decision_day": 0.697,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 221,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10443150,
+    "run": 1
+  }
+}

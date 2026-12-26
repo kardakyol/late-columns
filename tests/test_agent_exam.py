@@ -25,7 +25,7 @@ def predict(table):
 
 
 def run_exam(tmp_path, monkeypatch, step, mode, options=()):
-    monkeypatch.setattr(agent_exam, "load_datasets", lambda: {"loans": DATASET})
+    monkeypatch.setattr(agent_exam, "load_exam_pairs", lambda: {"loans": DATASET})
     folder = tmp_path / mode
     command = ["agent_exam", step, "--pair", "loans", "--mode", mode, "--folder", str(folder), "--data_dir", str(tmp_path)]
     monkeypatch.setattr("sys.argv", command + list(options))

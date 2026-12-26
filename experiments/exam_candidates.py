@@ -13,8 +13,9 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
+from experiments import reference_agent
 from experiments.agent_exam import RUNNER
-from experiments.common import load_datasets, save_json
+from experiments.common import load_exam_pairs, save_json
 from experiments.reference_agent import PREDICT, choose_columns
 
 N_SEEDS = 5
@@ -84,13 +85,15 @@ def parse_args():
     parser.add_argument("--pair", type=str, required=True, help="name from datasets.json")
     parser.add_argument("--folder", type=str, required=True, help="folder of this pair written by experiments.kaggle_exam")
     parser.add_argument("--also_leave_out", type=str, nargs="*", default=[], help="columns treated as if their name gave them away")
+    parser.add_argument("--max_values", type=int, default=reference_agent.MAX_VALUES, help="a text column with more different values is not read")
     parser.add_argument("--save", type=str, default=None)
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
-    dataset = load_datasets()[args.pair]
+    reference_agent.MAX_VALUES = args.max_values
+    dataset = load_exam_pairs()[args.pair]
     outcome = dataset["outcome"]
     encode, read_like_table = load_functions()
 

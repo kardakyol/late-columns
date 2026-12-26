@@ -344,6 +344,25 @@ No pair passes, so the exam stays with one table. Of the 30 pairs 25 are out bef
 
 The search then goes on once outside of `experiments/datasets.json`, with the same six rules and the same limits. It is one round with at most eight measured tables, since a rule that is tried on enough tables is passed by one of them by chance. The names that give a late column away are written into a file in labels/ before the table is measured. Every table that was measured is listed here, also when it fails, and every source that was looked at without a measurement is named with the reason. If several tables pass, the one with the most hidden rows is taken, and if none passes, the search ends.
 
+Three of the eight tables were measured on 26 December 2026, and none of them passes. Both copies of each are public files on GitHub, their addresses are in `experiments/searched_tables.json`. No other experiment uses them.
+
+| Dataset | Hidden rows | Fewer frequent outcome | Loss | 95% interval | Highest AUC of one late column alone | Without late columns |
+|---|---|---|---|---|---|---|
+| Research projects of the EU, Horizon 2020 | 3,909 | 243 | 0.01 | 0.00 to 0.03 | fundingScheme, see below | 0.82 |
+| COVID-19 cases in Toronto | 4,085 | 76 | 0.00 | -0.01 to 0.01 | Episode Date 0.68 | 0.90 |
+| Crimes reported to the police of Los Angeles, a fifth of the reports | 1,170 | 392 | 0.00 | 0.00 to 0.01 | LAT 0.51 | 0.67 |
+
+- In the projects of the EU the column fundingScheme is written again when a project is terminated. All 436 fellowships that were terminated between the copies have the short name MSCA-IF in the newer copy, against 625 of the 2,381 that were closed. The model of the measurement does not read this column, since it has 58 different values and the limit is 50. This was noticed after the measurement. With a limit of 60 the loss is 0.13, with an interval of 0.10 to 0.15, but the column then has an AUC of 0.95 alone, which is above the limit of rule 5. The table fails either way, once by rule 4 and once by rule 5.
+- The older copy of the EU projects has no legal basis, signature date and call in 76% of its rows. A part of every loss on this table comes from these empty cells and not from a late column.
+- In Toronto the columns that change with the outcome are the ones on the hospital, and their names say so. In Los Angeles almost nothing changes apart from the outcome.
+
+These sources were looked at without a measurement.
+
+- Building permits of San Francisco. Every full copy that was found is the same file of 2018.
+- COVID-19 cases in Ontario and in Colombia, and the planet candidates of the Kepler mission. No two usable copies of different dates were found.
+- Projects of the World Bank and the register of companies in the United Kingdom. Only short excerpts were found.
+- Clinical trials on all conditions. The columns are those of the trials on COVID-19, which were measured above.
+
 ---
 
 ## Language model baseline

@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from experiments.common import compare_dataset, load_datasets, load_json, save_json
+from experiments.common import compare_dataset, load_exam_pairs, load_json, save_json
 from late_columns.compare import compare_files, match_keys, select_keys
 from late_columns.files import DATE_FORMATS, quote_column, quote_path
 from late_columns.query import changed_condition
@@ -318,7 +318,7 @@ def write_task(dataset, dictionary, columns, folder, mode):
 
 # an empty folder outside of this repository, the labels and results here would give the answer away
 def prepare(args):
-    dataset = load_datasets()[args.pair]
+    dataset = load_exam_pairs()[args.pair]
     if os.path.exists(args.folder) and os.listdir(args.folder):
         raise ValueError(f"{args.folder} is not empty")
     if os.path.abspath(args.folder).startswith(os.path.abspath(".") + os.sep):
@@ -438,7 +438,7 @@ def load_hidden_tables(dataset, data_dir):
 
 
 def score(args):
-    dataset = load_datasets()[args.pair]
+    dataset = load_exam_pairs()[args.pair]
     tables, is_bad, late, types = load_hidden_tables(dataset, args.data_dir)
 
     results = {"pair": args.pair, "agent": args.name, "mode": args.mode, "rules": RULES, "n_hidden": len(is_bad),

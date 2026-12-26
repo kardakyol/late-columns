@@ -22,6 +22,11 @@ def load_datasets():
     return load_json(os.path.join("experiments", "datasets.json"))
 
 
+# with the tables that were only looked at for the exam, no other experiment uses them
+def load_exam_pairs():
+    return {**load_datasets(), **load_json(os.path.join("experiments", "searched_tables.json"))}
+
+
 # report and loaded copies of one dataset
 def compare_dataset(dataset, data_dir):
     old_path = os.path.join(data_dir, dataset["old"]["file"])

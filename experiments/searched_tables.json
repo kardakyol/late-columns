@@ -1,0 +1,119 @@
+{
+  "cordis": {
+    "title": "Research projects of the EU, Horizon 2020",
+    "old": {
+      "date": "2021-11-26",
+      "file": "cordis_2021.csv",
+      "sha256": "673f4e355b9bff85e0b99ef562024fb8161384ea0e74e97ab06869e5ab181051",
+      "urls": [
+        "https://raw.githubusercontent.com/ohusiev/enercomm-h2020-categorisation/00dc335832400cc4d9a452f2d39860a073331daa/data/cordis-h2020projects-csv/project.csv"
+      ]
+    },
+    "new": {
+      "date": "2023-08-30",
+      "file": "cordis_2023.csv",
+      "sha256": "6fd1c8507b269ee0c396f0aa8595988039151c0bf89d5bacd62ec44d85b0eb49",
+      "urls": [
+        "https://raw.githubusercontent.com/OOS-Team/DsKi_DataPreparation/95618481328f56e1b919174fb7c766265ba4dd95/data/cordis_eu_2020/project.csv"
+      ]
+    },
+    "key": [
+      "id"
+    ],
+    "outcome": "status",
+    "running": [
+      "SIGNED"
+    ],
+    "good": [
+      "CLOSED"
+    ],
+    "bad": [
+      "TERMINATED"
+    ],
+    "labels": "cordis",
+    "question": "whether a research project of the EU will be closed as planned (CLOSED) or terminated early (TERMINATED)",
+    "moment": "while the project is still running"
+  },
+  "toronto": {
+    "title": "COVID-19 cases in Toronto",
+    "old": {
+      "date": "2022-02-01",
+      "file": "toronto_2022.csv",
+      "sha256": "f84c4b51a4b6cfa6952ce5542880bb50a964998b8995b969b39cd8c0552e5a34",
+      "urls": [
+        "https://raw.githubusercontent.com/basilwongg/Toronto_covid_cases/12248e4badb10a0b2a9d2cd8439bda29a22d25fb/toronto_covid_cases.csv"
+      ]
+    },
+    "new": {
+      "date": "2024-02-13",
+      "file": "toronto_2024.csv",
+      "sha256": "e236089129d03f77f2c9bf69a7e220a013d4618fa68f7e5734835d07f0b74b35",
+      "urls": [
+        "https://raw.githubusercontent.com/dhruv5423/Covid19-R-Project/3b8178ace6c5b9f5c08b3c5fb6f479149a05a6c4/data/raw_data/raw_covid_data.csv"
+      ]
+    },
+    "key": [
+      "Assigned_ID"
+    ],
+    "outcome": "Outcome",
+    "running": [
+      "ACTIVE"
+    ],
+    "good": [
+      "RESOLVED"
+    ],
+    "bad": [
+      "FATAL"
+    ],
+    "renamed": {
+      "Outbreak Associated": "Outbreak.Associated",
+      "Age Group": "Age.Group",
+      "Neighbourhood Name": "Neighbourhood.Name",
+      "Source of Infection": "Source.of.Infection",
+      "Episode Date": "Episode.Date",
+      "Reported Date": "Reported.Date",
+      "Client Gender": "Client.Gender",
+      "Ever Hospitalized": "Ever.Hospitalized",
+      "Ever in ICU": "Ever.in.ICU",
+      "Ever Intubated": "Ever.Intubated"
+    },
+    "labels": "toronto",
+    "question": "whether a person with COVID-19 will recover (RESOLVED) or die (FATAL)",
+    "moment": "while the case is still active"
+  },
+  "los_angeles": {
+    "title": "Crimes reported to the police of Los Angeles",
+    "old": {
+      "date": "2023-07-15",
+      "file": "los_angeles_2023.parquet",
+      "sha256": "e7294b5d477ed0ef29a01f8f1336c28e737546b12e80c3cee9729b4fcee9e424",
+      "urls": [
+        "https://media.githubusercontent.com/media/ViniciusGN/CIS-1-Trainee/077b01a007ff745c864ac502222942b8272024e3/Crime_Data_from_2020_to_Present.csv"
+      ]
+    },
+    "new": {
+      "date": "2025-06-04",
+      "file": "los_angeles_2025.parquet",
+      "sha256": "4fb3496b144c2e5375d2cb031640d1a741349854c63c528a715892ce3925189e",
+      "urls": [
+        "https://media.githubusercontent.com/media/CiaraYang/LA-CrimeRate-SpatialAnalysis/fdda99be85fc9fe7ec12838a417c614eca677a37/Crime_Data_from_2020_to_Present.csv"
+      ]
+    },
+    "key": [
+      "DR_NO"
+    ],
+    "outcome": "Status Desc",
+    "running": [
+      "Invest Cont"
+    ],
+    "good": [
+      "Adult Other"
+    ],
+    "bad": [
+      "Adult Arrest"
+    ],
+    "labels": "los_angeles",
+    "question": "whether a reported crime ends with the arrest of an adult (Adult Arrest) or is closed without one (Adult Other)",
+    "moment": "while the police still investigates the crime"
+  }
+}

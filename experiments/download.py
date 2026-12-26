@@ -16,7 +16,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from experiments.common import load_datasets
+from experiments.common import load_datasets, load_exam_pairs
 
 WAIT_SECONDS = [10, 30, 60, 120]   # GitHub allows only a few downloads per minute
 
@@ -242,6 +242,13 @@ def flatten_vulnerability(record):
     }
 
 
+# a fifth of the police reports, the same ones in both copies
+def convert_los_angeles(path, target):
+    reports = pd.read_csv(path, dtype=str)
+    is_kept = [hashlib.md5(number.encode()).digest()[0] < 51 for number in reports["DR_NO"]]
+    reports[is_kept].to_parquet(target, index=False)
+
+
 # records of the NVD as the mirror of Fraunhofer FKIE keeps them, one json file per vulnerability
 def convert_vulnerabilities(folder, target):
     rows = []
@@ -295,6 +302,9 @@ def prepare_copy(copy, data_dir):
     elif copy["file"].startswith("football"):
         check_sha256_of_all(paths, copy["sha256"])
         convert_football(paths, target)
+    elif copy["file"].startswith("los_angeles"):
+        check_sha256(paths[0], copy["sha256"])
+        convert_los_angeles(paths[0], target)
     elif copy["file"].startswith("f1"):
         check_sha256(paths[0], copy["sha256"])
         convert_f1(paths[0], target)
@@ -317,8 +327,8 @@ def parse_args():
 
 def main():
     args = parse_args()
-    datasets = load_datasets()
-    for name in args.datasets or datasets:
+    datasets = load_exam_pairs()
+    for name in args.datasets or load_datasets():
         prepare_copy(datasets[name]["old"], args.data_dir)
         prepare_copy(datasets[name]["new"], args.data_dir)
         print(f"{name} ready")

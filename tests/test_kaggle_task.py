@@ -142,8 +142,8 @@ class ScriptedModel(llms.LLMChat):
 # the files of the exam and the task file with the settings of the test
 def load_task(tmp_path, monkeypatch, mode="today"):
     write_copies(tmp_path)
-    monkeypatch.setattr(agent_exam, "load_datasets", lambda: {"loans": DATASET})
-    monkeypatch.setattr(kaggle_exam, "load_datasets", lambda: {"loans": DATASET})
+    monkeypatch.setattr(agent_exam, "load_exam_pairs", lambda: {"loans": DATASET})
+    monkeypatch.setattr(kaggle_exam, "load_exam_pairs", lambda: {"loans": DATASET})
     files = tmp_path / "exam"
     monkeypatch.setattr("sys.argv", ["kaggle_exam", "--pairs", "loans", "--out_dir", str(files), "--data_dir", str(tmp_path)])
     kaggle_exam.main()

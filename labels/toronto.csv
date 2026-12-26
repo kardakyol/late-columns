@@ -3,17 +3,17 @@ Outcome,yes,the outcome itself
 Currently Hospitalized,yes,where the person is on the day of the copy
 Currently in ICU,yes,where the person is on the day of the copy
 Currently Intubated,yes,how the person is on the day of the copy
-Ever Hospitalized,yes,everything that happened until the day of the copy
-Ever in ICU,yes,everything that happened until the day of the copy
-Ever Intubated,yes,everything that happened until the day of the copy
-Source of Infection,unsure,found out by an investigation that can end later
-Outbreak Associated,unsure,found out by an investigation that can end later
+Ever.Hospitalized,yes,everything that happened until the day of the copy
+Ever.in.ICU,yes,everything that happened until the day of the copy
+Ever.Intubated,yes,everything that happened until the day of the copy
+Source.of.Infection,unsure,found out by an investigation that can end later
+Outbreak.Associated,unsure,found out by an investigation that can end later
 Classification,unsure,a probable case can be confirmed later
 Assigned_ID,no,the number of the case
 _id,no,the number of the row
-Age Group,no,known when the case is reported
-Client Gender,no,known when the case is reported
-Neighbourhood Name,no,where the person lives
+Age.Group,no,known when the case is reported
+Client.Gender,no,known when the case is reported
+Neighbourhood.Name,no,where the person lives
 FSA,no,where the person lives
-Episode Date,no,when the person became ill
-Reported Date,no,when the case was reported
+Episode.Date,no,when the person became ill
+Reported.Date,no,when the case was reported
