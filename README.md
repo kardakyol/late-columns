@@ -388,6 +388,7 @@ python -m experiments.download
 | results/llm/\*_alone.json | python -m experiments.llm_baseline --datasets sba |
 | results/llm/\*_with_tool.json | python -m experiments.llm_baseline --with_tool --datasets sba |
 | results/agents/\*.json | python -m experiments.agent_exam, see above |
+| results/exam_candidates/\*.json | python -m experiments.exam_candidates on a folder of experiments.kaggle_exam |
 | results/agents/\*\_\<id of the task run\>\_\*.json | python -m experiments.kaggle_runs with the log of a task run on Kaggle, see above |
 | results/agents/sba_both_reference\*.json | python -m experiments.reference_agent between the two commands of the exam, with `--mode both` |
 | data/sba_running_loans.parquet | python -m experiments.sba_running_loans |

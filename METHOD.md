@@ -327,6 +327,21 @@ The columns of rule 4 are those that the files in labels/ call late. The clinica
 
 If several pairs pass, the one with the most hidden rows is taken. If none passes, the exam stays with one table and this section says so. What an agent does with a table plays no part in the choice. Once the first counted run on the second table has started, the table is not exchanged, and its runs are reported whatever they show.
 
+No pair passes, so the exam stays with one table. Of the 30 pairs 25 are out before a measurement. Two are loans of the SBA. Nine come from companies, which are LendingClub, Bondora, Kickstarter and Crunchbase. The eleven pairs of the sports have fewer than 200 hidden rows. In the three pairs of the power plants and the vulnerabilities all new outcomes are the same. The other five were measured with `experiments/exam_candidates.py`, and the older SBA pair for comparison. The loss is the AUC of today minus the AUC of the decision day, without the columns that their name gives away. The last column is the AUC of the decision day without all late columns.
+
+| Dataset | Hidden rows | Fewer frequent outcome | Loss | 95% interval | Highest AUC of one late column alone | Without late columns |
+|---|---|---|---|---|---|---|
+| Clinical trials on COVID-19, ClinicalTrials.gov | 340 | 102 | 0.22 | 0.16 to 0.28 | Enrollment 0.83 | 0.58 |
+| NASA planet candidates, ExoFOP table | 454 | 223 | 0.10 | 0.07 to 0.13 | TESS Disposition 0.94 | 0.83 |
+| NASA planet candidates, Exoplanet Archive | 125 | 53 | 0.02 | 0.00 to 0.04 | none left | 0.92 |
+| Loans of the World Bank, IBRD | 157 | 9 | 0.01 | 0.00 to 0.02 | none left | 1.00 |
+| Complaints about banks and lenders, CFPB | 1,509 | 56 | 0.00 | 0.00 to 0.00 | none left that the model reads | 0.77 |
+| SBA 7(a), loans of 2013 to 2019, for comparison | 866 | 197 | 0.50 | 0.50 to 0.50 | TermInMonths 0.94 | 0.73 |
+
+- The clinical trials miss two limits narrowly. The number of patients alone has an AUC of 0.83, and without the late columns the model has 0.58 on the decision day. The limits were not moved after the measurement.
+- In the ExoFOP table one column, the disposition of the TESS mission, says almost everything that the outcome says. Without this column as well the loss is 0.04, which is below the limit of rule 4.
+- The SBA pair has no file in labels/, so its loss includes the charge-off date and the charge-off amount, which have an AUC of 1.00 alone. The table names the loan term instead.
+
 ---
 
 ## Language model baseline

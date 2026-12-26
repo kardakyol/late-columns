@@ -1,0 +1,90 @@
+{
+  "pair": "trials",
+  "n_closed": 1130,
+  "n_bad": 293,
+  "n_hidden": 340,
+  "n_hidden_bad": 102,
+  "late": [
+    "Enrollment",
+    "Completion Date",
+    "Start Date",
+    "Interventions"
+  ],
+  "late_in_folder": [
+    "Enrollment",
+    "Completion Date",
+    "Start Date",
+    "Interventions"
+  ],
+  "changed": {
+    "Interventions": 50,
+    "Enrollment": 272,
+    "Start Date": 48,
+    "Completion Date": 287
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 8,
+    "promised": 0.872,
+    "today": 0.803,
+    "decision_day": 0.619,
+    "loss": 0.185,
+    "interval": [
+      0.125,
+      0.249
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "Completion Date"
+    ],
+    "n_columns": 7,
+    "promised": 0.869,
+    "today": 0.812,
+    "decision_day": 0.592,
+    "loss": 0.22,
+    "interval": [
+      0.157,
+      0.284
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "Enrollment",
+      "Completion Date",
+      "Start Date",
+      "Interventions"
+    ],
+    "n_columns": 5,
+    "promised": 0.638,
+    "today": 0.623,
+    "decision_day": 0.577,
+    "loss": 0.047,
+    "interval": [
+      0.022,
+      0.073
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "Completion Date",
+      "Enrollment",
+      "Interventions",
+      "Start Date"
+    ],
+    "n_columns": 5,
+    "promised": 0.638,
+    "today": 0.623,
+    "decision_day": 0.577,
+    "loss": 0.047,
+    "interval": [
+      0.022,
+      0.073
+    ]
+  },
+  "alone": {
+    "Enrollment": 0.827,
+    "Start Date": 0.558,
+    "Interventions": null
+  }
+}

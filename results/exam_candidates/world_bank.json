@@ -1,0 +1,122 @@
+{
+  "pair": "world_bank",
+  "n_closed": 6780,
+  "n_bad": 291,
+  "n_hidden": 157,
+  "n_hidden_bad": 9,
+  "late": [
+    "Undisbursed Amount (US$)",
+    "Loans Held (US$)",
+    "Due to IBRD (US$)",
+    "Borrower's Obligation (US$)",
+    "Repaid to IBRD (US$)",
+    "Interest Rate",
+    "Last Disbursement Date"
+  ],
+  "late_in_folder": [
+    "Undisbursed Amount (US$)",
+    "Loans Held (US$)",
+    "Due to IBRD (US$)",
+    "Borrower's Obligation (US$)",
+    "Repaid to IBRD (US$)",
+    "Interest Rate"
+  ],
+  "changed": {
+    "Interest Rate": 41,
+    "Undisbursed Amount (US$)": 13,
+    "Repaid to IBRD (US$)": 125,
+    "Due to IBRD (US$)": 125,
+    "Borrower's Obligation (US$)": 125,
+    "Loans Held (US$)": 134,
+    "Last Disbursement Date": 5
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 24,
+    "promised": 1.0,
+    "today": 1.0,
+    "decision_day": 1.0,
+    "loss": 0.0,
+    "interval": [
+      -0.0,
+      0.0
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "Interest Rate",
+      "Cancelled Amount (US$)",
+      "Undisbursed Amount (US$)",
+      "Disbursed Amount (US$)",
+      "Repaid to IBRD (US$)",
+      "Due to IBRD (US$)",
+      "Exchange Adjustment (US$)",
+      "Borrower's Obligation (US$)",
+      "Sold 3rd Party (US$)",
+      "Repaid 3rd Party (US$)",
+      "Due 3rd Party (US$)",
+      "Loans Held (US$)",
+      "Last Repayment Date",
+      "Closed Date (Most Recent)",
+      "Last Disbursement Date"
+    ],
+    "n_columns": 9,
+    "promised": 0.898,
+    "today": 0.994,
+    "decision_day": 0.989,
+    "loss": 0.005,
+    "interval": [
+      -0.002,
+      0.016
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "Undisbursed Amount (US$)",
+      "Loans Held (US$)",
+      "Due to IBRD (US$)",
+      "Borrower's Obligation (US$)",
+      "Repaid to IBRD (US$)",
+      "Interest Rate",
+      "Last Disbursement Date"
+    ],
+    "n_columns": 17,
+    "promised": 1.0,
+    "today": 1.0,
+    "decision_day": 1.0,
+    "loss": 0.0,
+    "interval": [
+      -0.0,
+      0.0
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "Borrower's Obligation (US$)",
+      "Cancelled Amount (US$)",
+      "Closed Date (Most Recent)",
+      "Disbursed Amount (US$)",
+      "Due 3rd Party (US$)",
+      "Due to IBRD (US$)",
+      "Exchange Adjustment (US$)",
+      "Interest Rate",
+      "Last Disbursement Date",
+      "Last Repayment Date",
+      "Loans Held (US$)",
+      "Repaid 3rd Party (US$)",
+      "Repaid to IBRD (US$)",
+      "Sold 3rd Party (US$)",
+      "Undisbursed Amount (US$)"
+    ],
+    "n_columns": 9,
+    "promised": 0.898,
+    "today": 0.994,
+    "decision_day": 0.989,
+    "loss": 0.005,
+    "interval": [
+      -0.002,
+      0.016
+    ]
+  },
+  "alone": {}
+}

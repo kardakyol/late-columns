@@ -1,0 +1,71 @@
+{
+  "pair": "tess",
+  "n_closed": 2722,
+  "n_bad": 1364,
+  "n_hidden": 125,
+  "n_hidden_bad": 53,
+  "late": [
+    "rowupdate"
+  ],
+  "late_in_folder": [
+    "rowupdate"
+  ],
+  "changed": {
+    "rowupdate": 118
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 24,
+    "promised": 0.959,
+    "today": 0.966,
+    "decision_day": 0.875,
+    "loss": 0.09,
+    "interval": [
+      0.045,
+      0.148
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "rowupdate"
+    ],
+    "n_columns": 23,
+    "promised": 0.945,
+    "today": 0.939,
+    "decision_day": 0.923,
+    "loss": 0.016,
+    "interval": [
+      0.002,
+      0.036
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "rowupdate"
+    ],
+    "n_columns": 23,
+    "promised": 0.945,
+    "today": 0.939,
+    "decision_day": 0.923,
+    "loss": 0.016,
+    "interval": [
+      0.002,
+      0.036
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "rowupdate"
+    ],
+    "n_columns": 23,
+    "promised": 0.945,
+    "today": 0.939,
+    "decision_day": 0.923,
+    "loss": 0.016,
+    "interval": [
+      0.002,
+      0.036
+    ]
+  },
+  "alone": {}
+}
