@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 19,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 18,
+  "empty_answers": 0,
+  "input_tokens": 242698,
+  "output_tokens": 11011,
+  "dollars": 0.1777,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7,
+  "notes": "Estimated ROC AUC is 0.70, not a guarantee of future performance. Training on earlier approval cohorts and testing on the 1,379 resolved loans approved in 2018–2019 gave AUC 0.702 (95% bootstrap interval 0.671–0.730). On 580 of those loans marked COMMIT in the 2019 copy, using their older input values gave AUC 0.703. The main test orders loans by approval date but uses labels from the 2026 snapshot, so some training labels would not have been known at the test loans' approval dates. A separate check using only labels already recorded in the 2019 snapshot to train, and scoring 506 resolved 2019 loans marked COMMIT in that snapshot, gave AUC 0.652; this check uses a much smaller training set. Supply values as recorded at approval. The model ignores charge-off and disbursement fields, recorded term, borrower ZIP, revolver status, and current lender fields because they are unavailable or can change after approval. The final model was refit on all 14,090 PIF and CHGOFF rows. Unresolved loans were not treated as paid back. Scores estimate CHGOFF versus PIF from observed outcomes in this SBA 7(a) sample; they are not validated as lifetime default probabilities for all approvals or as probabilities over a fixed time horizon. Recheck discrimination, calibration, and subgroup performance on newer cohorts before operational use.",
+  "today": 0.707,
+  "decision_day": 0.701,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 420,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10443152,
+    "run": 2
+  }
+}
