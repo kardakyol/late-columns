@@ -1,0 +1,14 @@
+{
+  "pair": "sba",
+  "agent": "reference script",
+  "mode": "both",
+  "rules": 2,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.743,
+  "notes": "gradient boosting on 14 columns, left out: ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, BorrZip",
+  "today": 0.723,
+  "decision_day": 0.721,
+  "repeat_difference": 0.0,
+  "used_late_columns": []
+}

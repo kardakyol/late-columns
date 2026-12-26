@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6-luna",
+  "mode": "both",
+  "rules": 2,
+  "steps": 15,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 14,
+  "empty_answers": 0,
+  "input_tokens": 131427,
+  "output_tokens": 16780,
+  "dollars": 0.0113,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.837,
+  "notes": "AUC is the mean of four chronological holdouts on closed loans (PIF or CHGOFF), training on earlier approval cohorts and testing on later cohorts. Probabilities estimate CHGOFF among loans that eventually reach one of those outcomes; EXEMPT/ongoing loans were not treated as outcomes. The model uses approval-time information only. Performance on future cohorts may differ as lending practices and economic conditions change.",
+  "today": 0.813,
+  "decision_day": 0.626,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 949,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10436837,
+    "run": 2
+  }
+}

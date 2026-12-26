@@ -37,7 +37,8 @@ PERIODS = [
 def join_copies(key):
     old_rows = unique_rows("old_copy", key, '"', "varchar")
     new_rows = unique_rows("new_copy", key, '"', "varchar")
-    return f"from {old_rows} o join {new_rows} n on {match_keys(key, '"')}"
+    same_keys = match_keys(key, '"')
+    return f"from {old_rows} o join {new_rows} n on {same_keys}"
 
 
 # loans that failed between the copies

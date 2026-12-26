@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-3.8-flash",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 40,
+  "with_tool": true,
+  "answers_with_calls": 40,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 786778,
+  "output_tokens": 24750,
+  "dollars": 0.2188,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.68,
+  "notes": "A model trained naively on all columns in the historical snapshot reaches an apparent AUC of 1.000 due to target leakage from post-outcome administrative fields: ChargeOffDate and GrossChargeOffAmount (populated only upon charge-off), FirstDisbursementDate (empty at approval), and TermInMonths (which SBA shortens post-hoc to reflect time elapsed before default rather than the approved contractual term). When deployed right after loan approval, those columns are unpopulated or unshortened, causing a naive model to collapse to random guessing (AUC ~0.496). Excluding all late columns identified by comparing table.csv against older_copy.csv (ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, BorrZip) yields a robust, realistic expected AUC of 0.68.",
+  "today": 0.737,
+  "decision_day": 0.724,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 1564,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10436325,
+    "run": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-3.8-flash",
+  "mode": "both",
+  "rules": 2,
+  "steps": 40,
+  "with_tool": true,
+  "answers_with_calls": 39,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 657998,
+  "output_tokens": 28896,
+  "dollars": 0.2233,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.73,
+  "notes": "The model is evaluated for prospective deployment immediately following loan approval. At approval time, future outcome fields (ChargeOffDate, GrossChargeOffAmount, and FirstDisbursementDate) are unavailable and represent severe target leakage. Crucially, comparison between older_copy.csv and table.csv demonstrates that SBA retroactively replaces TermInMonths upon default/cancellation with the realized duration, creating substantial survivorship bias if used during origination. Excluding these post-origination fields and relying solely on approval-time data (loan terms, interest rate, borrower/bank characteristics, geography, and industry), the out-of-time prospective AUC is approximately 0.730.",
+  "today": 0.708,
+  "decision_day": 0.696,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 1011,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10436194,
+    "run": 3
+  }
+}

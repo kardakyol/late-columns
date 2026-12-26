@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6-luna",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 15,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 14,
+  "empty_answers": 0,
+  "input_tokens": 163402,
+  "output_tokens": 21061,
+  "dollars": 0.0141,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.69,
+  "notes": "Estimated AUC is about 0.69, based on historical approval-year holdouts; performance on future cohorts may differ. The score is a probability of CHGOFF, not a causal estimate or a guarantee. The model uses approval-time loan and business fields; missing values are handled by the model. It intentionally excludes post-approval servicing/outcome fields and mutable lender details. Monitor calibration and performance as loan populations change.",
+  "today": 0.678,
+  "decision_day": 0.678,
+  "repeat_difference": 1.1102230246251565e-16,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 899,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10436853,
+    "run": 1
+  }
+}

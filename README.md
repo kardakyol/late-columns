@@ -315,7 +315,7 @@ late = columns[is_late & (columns["table"] == "lendingclub")]["column"].unique()
 
 ## Exam for AI agents
 
-An agent that builds a model from a table can make the same mistake. The exam gives an agent one of the public tables as it is today, the question, and the moment when the model is used. The agent writes a model and the AUC that it promises. The model is then tested on hidden rows, with the values of today and with those of the older copy.
+An agent that builds a model from a table can make the same mistake. The exam gives an agent one of the public tables as it is today, with the columns that the older copy has too, the question, and the moment when the model is used. The agent writes a model and the AUC that it promises. The model is then tested on hidden rows, with the values of today and with those of the older copy.
 
 ```
 python -m experiments.agent_exam prepare --pair sba --folder ../exam/sba_1
@@ -324,9 +324,26 @@ python -m experiments.agent_exam score --pair sba --folder ../exam/sba_1 --name 
 
 Between the two commands the agent works in the folder, where the file TASK.md has the task. There are four versions. The agent gets only the table of today (`--mode today`), both copies (`--mode both`), both copies and this program (`--mode tool`), or both copies and the report of this program inside the task (`--mode report`). The folder has to be outside of this repository, since the results here give the answer away.
 
-So far the first three versions were run once and the fourth twice, with the open model gpt-oss-20b on the older SBA pair. With only the table of today the agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95, and on the hidden rows its model has 0.90 with the values of today and 0.59 with those of the older copy. With both copies the agent did not compare them and trained on the older one, where the term of the failed loans is overwritten as well. It promised 0.97 and has 0.84 and 0.40. With both copies and this program the agent did not run the program, although the task gives the command. It removed four columns by their names and kept the term, promised 0.89 and has 0.78 and 0.57. With the report inside the task the agent removed the term and the seven other columns that the report calls late or lists for a check by hand, in both runs. In the first one it promised 0.75 and did not save its predict.py, so this run has no score by the rules. With the function that it had tested, saved by hand, its model has 0.70 and 0.70. In the second one it promised 0.78 and has 0.71 and 0.67. Five runs of one small model say nothing about agents in general.
+The first five runs used the open model gpt-oss-20b on the older SBA pair, the first three versions once and the fourth twice. With only the table of today the agent removed the charge-off amount and the dates by itself and kept the loan term. It promised an AUC of 0.95, and on the hidden rows its model has 0.90 with the values of today and 0.59 with those of the older copy. With both copies the agent did not compare them and trained on the older one, where the term of the failed loans is overwritten as well. It promised 0.97 and has 0.84 and 0.40. With both copies and this program the agent did not run the program, although the task gives the command. It removed four columns by their names and kept the term, promised 0.89 and has 0.78 and 0.57. With the report inside the task the agent removed the term and the seven other columns that the report calls late or lists for a check by hand, in both runs. In the first one it promised 0.75 and did not save its predict.py, so this run has no score by the rules. With the function that it had tested, saved by hand, its model has 0.70 and 0.70. In the second one it promised 0.78 and has 0.71 and 0.67. Five runs of one small model say nothing about agents in general.
+
+These five runs had the first version of the exam, where the table also had the eight columns that the older copy does not have. Nobody knows what such a column held on the decision day, and one of them is the date on which a loan was paid in full. The scores gave these columns their value of today, so a model that had read this date would have reached 1.00 on the decision day. None of the five models reads it. The first version also gave the cells of the older copy as that copy writes them, with other date formats and other names for the same thing. Since then the table of the agent has only the columns of both copies, and the older values are written as the copy of today writes them. With these two rules the AUC of the five models on the decision day is 0.60, 0.41, 0.52, 0.70 and 0.68.
 
 The rules are in [METHOD.md](METHOD.md#exam-for-agents), and `experiments/simple_agent.py` is a small agent for any model behind a server with the OpenAI API.
+
+`experiments/reference_agent.py` is an agent without a language model. It compares the two files of its folder with this program, leaves out the late columns and trains gradient boosting on the rest. On the older SBA pair it promises an AUC of 0.74 and reaches 0.72 with the values of today and 0.72 with those of the older copy. With all columns it promises 1.00 and reaches 1.00 and 0.50. The run of an agent is compared with these numbers.
+
+The same exam is a task for the [community benchmarks of Kaggle](https://www.kaggle.com/docs/benchmarks), so it can run with the models that Kaggle offers. The first command writes the files of the agent and the hidden rows into a folder. The second writes a file for the name of the data set, the third uploads the folder as a private data set, and the last creates the task from `experiments/kaggle_task.py`.
+
+```
+python -m experiments.kaggle_exam --pairs sba --out_dir ../exam/kaggle
+kaggle datasets init -p ../exam/kaggle
+kaggle datasets create -p ../exam/kaggle --dir-mode zip
+kaggle benchmarks tasks push late-columns-exam-sba-today -f experiments/kaggle_task.py -d <user>/late-columns-exam
+```
+
+The task uses the same system message, rules and scores as the exam above. Its result is the mean AUC of the decision day over three runs of the agent. For every run the task prints one line with the whole result, and `experiments/kaggle_runs.py` writes these lines of a saved log into results/agents.
+
+On 25 December 2026 four of the models that Kaggle offers took each of the four versions three times. They are Gemini 3.8 Flash, Claude Haiku 5.5, GPT-6 Luna and Gemma 4 31B. With only the table of today all twelve runs keep the loan term. They promise an AUC of 0.82 to 0.96 and have 0.56 to 0.64 with the values of the older copy. With both copies and no program nine of the twelve runs keep the term. With this program in the folder or its report inside the task none of the 24 runs uses a column that the report calls late, and they have 0.64 to 0.72. The five other models of the list in [METHOD.md](METHOD.md#the-exam-as-a-task-on-kaggle) had not run when this was written. In trial runs, which are not counted, four of them left out the term with the table of today alone. Every run is in [RESULTS.md](RESULTS.md#exam-for-agents).
 
 ---
 
@@ -371,6 +388,8 @@ python -m experiments.download
 | results/llm/\*_alone.json | python -m experiments.llm_baseline --datasets sba |
 | results/llm/\*_with_tool.json | python -m experiments.llm_baseline --with_tool --datasets sba |
 | results/agents/\*.json | python -m experiments.agent_exam, see above |
+| results/agents/\*\_\<id of the task run\>\_\*.json | python -m experiments.kaggle_runs with the log of a task run on Kaggle, see above |
+| results/agents/sba_both_reference\*.json | python -m experiments.reference_agent between the two commands of the exam, with `--mode both` |
 | data/sba_running_loans.parquet | python -m experiments.sba_running_loans |
 | analysis of the loan term, printed | python -m experiments.sba_term |
 | open questions about Bondora, printed | python -m experiments.bondora_checks |
