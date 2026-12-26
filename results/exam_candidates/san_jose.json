@@ -1,0 +1,132 @@
+{
+  "pair": "san_jose",
+  "n_closed": 15387,
+  "n_bad": 12336,
+  "n_hidden": 428,
+  "n_hidden_bad": 252,
+  "late": [
+    "OutcomeDate",
+    "OutcomeCondition",
+    "LastUpdate",
+    "Age",
+    "IntakeSubtype",
+    "Sex",
+    "AnimalName",
+    "DOB",
+    "IntakeCondition",
+    "IntakeType",
+    "Crossing"
+  ],
+  "late_in_folder": [
+    "OutcomeDate",
+    "OutcomeCondition",
+    "LastUpdate",
+    "Age",
+    "IntakeSubtype",
+    "Sex",
+    "AnimalName",
+    "DOB",
+    "IntakeType"
+  ],
+  "changed": {
+    "AnimalName": 152,
+    "Sex": 142,
+    "DOB": 45,
+    "Age": 306,
+    "IntakeCondition": 9,
+    "IntakeType": 13,
+    "IntakeSubtype": 23,
+    "OutcomeDate": 426,
+    "OutcomeCondition": 391,
+    "Crossing": 11,
+    "LastUpdate": 428
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 14,
+    "promised": 0.953,
+    "today": 0.939,
+    "decision_day": 0.645,
+    "loss": 0.295,
+    "interval": [
+      0.237,
+      0.351
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "OutcomeSubtype",
+      "OutcomeDate",
+      "OutcomeCondition",
+      "LastUpdate"
+    ],
+    "n_columns": 10,
+    "promised": 0.934,
+    "today": 0.864,
+    "decision_day": 0.666,
+    "loss": 0.198,
+    "interval": [
+      0.146,
+      0.252
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "OutcomeDate",
+      "OutcomeCondition",
+      "LastUpdate",
+      "Age",
+      "IntakeSubtype",
+      "Sex",
+      "AnimalName",
+      "DOB",
+      "IntakeCondition",
+      "IntakeType",
+      "Crossing"
+    ],
+    "n_columns": 6,
+    "promised": 0.717,
+    "today": 0.622,
+    "decision_day": 0.623,
+    "loss": -0.001,
+    "interval": [
+      -0.002,
+      0.0
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "Age",
+      "AnimalName",
+      "Crossing",
+      "DOB",
+      "IntakeCondition",
+      "IntakeSubtype",
+      "IntakeType",
+      "LastUpdate",
+      "OutcomeCondition",
+      "OutcomeDate",
+      "OutcomeSubtype",
+      "Sex"
+    ],
+    "n_columns": 5,
+    "promised": 0.717,
+    "today": 0.622,
+    "decision_day": 0.623,
+    "loss": -0.001,
+    "interval": [
+      -0.002,
+      0.0
+    ]
+  },
+  "alone": {
+    "Age": null,
+    "IntakeSubtype": 0.646,
+    "Sex": 0.776,
+    "AnimalName": null,
+    "DOB": 0.807,
+    "IntakeCondition": 0.756,
+    "IntakeType": 0.718,
+    "Crossing": null
+  }
+}
