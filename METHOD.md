@@ -342,6 +342,8 @@ No pair passes, so the exam stays with one table. Of the 30 pairs 25 are out bef
 - In the ExoFOP table one column, the disposition of the TESS mission, says almost everything that the outcome says. Without this column as well the loss is 0.04, which is below the limit of rule 4.
 - The SBA pair has no file in labels/, so its loss includes the charge-off date and the charge-off amount, which have an AUC of 1.00 alone. The table names the loan term instead.
 
+The search then goes on once outside of `experiments/datasets.json`, with the same six rules and the same limits. It is one round with at most eight measured tables, since a rule that is tried on enough tables is passed by one of them by chance. The names that give a late column away are written into a file in labels/ before the table is measured. Every table that was measured is listed here, also when it fails, and every source that was looked at without a measurement is named with the reason. If several tables pass, the one with the most hidden rows is taken, and if none passes, the search ends.
+
 ---
 
 ## Language model baseline
