@@ -1,0 +1,104 @@
+{
+  "pair": "chicago_complaints",
+  "n_closed": 4215,
+  "n_bad": 4040,
+  "n_hidden": 233,
+  "n_hidden_bad": 112,
+  "late": [
+    "CURRENT_STATUS",
+    "CURRENT_CATEGORY",
+    "SEX_OF_INVOLVED_OFFICERS",
+    "AGE_OF_COMPLAINANTS",
+    "SEX_OF_COMPLAINANTS",
+    "RACE_OF_COMPLAINANTS",
+    "CASE_TYPE"
+  ],
+  "late_in_folder": [
+    "CURRENT_STATUS",
+    "POLICE_SHOOTING",
+    "CASE_TYPE"
+  ],
+  "changed": {
+    "CASE_TYPE": 9,
+    "CURRENT_STATUS": 206,
+    "CURRENT_CATEGORY": 205,
+    "RACE_OF_COMPLAINANTS": 21,
+    "SEX_OF_COMPLAINANTS": 32,
+    "AGE_OF_COMPLAINANTS": 28,
+    "SEX_OF_INVOLVED_OFFICERS": 70
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 8,
+    "promised": 0.969,
+    "today": 0.86,
+    "decision_day": 0.631,
+    "loss": 0.229,
+    "interval": [
+      0.157,
+      0.296
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "CURRENT_STATUS"
+    ],
+    "n_columns": 7,
+    "promised": 0.937,
+    "today": 0.548,
+    "decision_day": 0.533,
+    "loss": 0.015,
+    "interval": [
+      0.003,
+      0.032
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "CURRENT_STATUS",
+      "CURRENT_CATEGORY",
+      "SEX_OF_INVOLVED_OFFICERS",
+      "AGE_OF_COMPLAINANTS",
+      "SEX_OF_COMPLAINANTS",
+      "RACE_OF_COMPLAINANTS",
+      "CASE_TYPE"
+    ],
+    "n_columns": 6,
+    "promised": 0.934,
+    "today": 0.549,
+    "decision_day": 0.547,
+    "loss": 0.002,
+    "interval": [
+      -0.005,
+      0.009
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "AGE_OF_COMPLAINANTS",
+      "CASE_TYPE",
+      "CURRENT_CATEGORY",
+      "CURRENT_STATUS",
+      "RACE_OF_COMPLAINANTS",
+      "SEX_OF_COMPLAINANTS",
+      "SEX_OF_INVOLVED_OFFICERS"
+    ],
+    "n_columns": 6,
+    "promised": 0.934,
+    "today": 0.549,
+    "decision_day": 0.547,
+    "loss": 0.002,
+    "interval": [
+      -0.005,
+      0.009
+    ]
+  },
+  "alone": {
+    "CURRENT_CATEGORY": null,
+    "SEX_OF_INVOLVED_OFFICERS": null,
+    "AGE_OF_COMPLAINANTS": null,
+    "SEX_OF_COMPLAINANTS": null,
+    "RACE_OF_COMPLAINANTS": null,
+    "CASE_TYPE": 0.539
+  }
+}
