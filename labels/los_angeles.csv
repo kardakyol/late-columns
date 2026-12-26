@@ -1,0 +1,29 @@
+column,late,why
+Status Desc,yes,the outcome itself
+Status,yes,the code of the outcome
+Crm Cd,unsure,the crime can be written again after the investigation
+Crm Cd Desc,unsure,the crime can be written again after the investigation
+Crm Cd 1,unsure,the crime can be written again after the investigation
+Crm Cd 2,unsure,a further crime can be added after the investigation
+Crm Cd 3,unsure,a further crime can be added after the investigation
+Crm Cd 4,unsure,a further crime can be added after the investigation
+Mocodes,unsure,what the suspect did and more of it can be found out later
+Weapon Used Cd,unsure,known when the crime is reported or found out later
+Weapon Desc,unsure,known when the crime is reported or found out later
+DR_NO,no,the number of the report
+Date Rptd,no,when the crime was reported
+DATE OCC,no,when the crime happened
+TIME OCC,no,when the crime happened
+AREA,no,where the crime happened
+AREA NAME,no,where the crime happened
+Rpt Dist No,no,where the crime happened
+Part 1-2,no,the class of the crime
+Vict Age,no,known when the crime is reported
+Vict Sex,no,known when the crime is reported
+Vict Descent,no,known when the crime is reported
+Premis Cd,no,where the crime happened
+Premis Desc,no,where the crime happened
+LOCATION,no,where the crime happened
+Cross Street,no,where the crime happened
+LAT,no,where the crime happened
+LON,no,where the crime happened
