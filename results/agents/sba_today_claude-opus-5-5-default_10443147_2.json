@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "today",
+  "rules": 2,
+  "steps": 11,
+  "with_tool": true,
+  "answers_with_calls": 10,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 69109,
+  "output_tokens": 8101,
+  "dollars": 0.281,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.66,
+  "notes": "Gradient boosting on information known at approval: approval year, loan amount, SBA guaranteed share, initial interest rate (missing before 2009), jobs, NAICS sector, franchise flag, processing method, business type, revolver flag, borrower state, bank name, whether the bank is in the borrower's state. Left out because they leak the outcome or come after approval: TermInMonths (for charged-off loans it is the months until charge-off, not the contracted term), ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, AsOfDate. Trained only on loans with a final outcome (PIF/CHGOFF, 1999-2019); EXEMPT loans were excluded. About 44% of these loans are charged off, far more than among all loans, and recent years are biased toward fast outcomes (early defaults, early payoffs). So treat the outputs as risk scores for ranking, not as calibrated probabilities. AUC 0.66 comes from tests that train on earlier years and score later years (0.63-0.70). Random cross-validation gives about 0.75, which is too optimistic. Expect the AUC on new loans to be about 0.6-0.7. Bank names and states not seen in training are put in an 'other' group.",
+  "today": 0.693,
+  "decision_day": 0.696,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 106,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10443147,
+    "run": 2
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "report",
+  "rules": 2,
+  "steps": 10,
+  "with_tool": true,
+  "answers_with_calls": 9,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 63488,
+  "output_tokens": 7819,
+  "dollars": 0.2643,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.63,
+  "notes": "Gradient boosting on information known at approval: approval date/year, loan amount, SBA guarantee share, interest rate (missing before 2009), jobs, franchise flag, processing method, business type, borrower/project state, NAICS sector. Excluded as late/leaking: ChargeOffDate, GrossChargeOffAmount, TermInMonths (shortened at charge-off), FirstDisbursementDate, BorrZip, RevolverStatus (recoded dependent on outcome), and current bank/district fields (bank = current assignee, not the approving lender). AUC 0.63 estimated by training on earlier years and testing on the next 3 years (range 0.58-0.67). Training labels for recent years are only loans that already closed (early defaults/prepayments), so probabilities are not calibrated default rates for new loans; base rate in labeled data (44% CHGOFF) is far above the real charge-off rate. Use for ranking only; retrain periodically. Only 7(a) loans.",
+  "today": 0.696,
+  "decision_day": 0.696,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 111,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10443153,
+    "run": 3
+  }
+}

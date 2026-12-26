@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "today",
+  "rules": 2,
+  "steps": 9,
+  "with_tool": true,
+  "answers_with_calls": 8,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 51325,
+  "output_tokens": 7123,
+  "dollars": 0.2344,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.62,
+  "notes": "Gradient boosting on information known at approval: loan amount, SBA guarantee share, interest rate (missing before FY2009), jobs, franchise flag, fiscal year, processing method, business type, revolver flag, borrower state, NAICS sector, district office, and whether the bank is in another state. Trained on resolved 7(a) loans approved FY2000-2019 (PIF vs CHGOFF). I left out TermInMonths, ChargeOffDate, GrossChargeOffAmount and FirstDisbursementDate because they are recorded after the outcome. TermInMonths alone gives AUC 0.93 but seems to be updated at charge-off. AUC 0.62 is estimated by training on older years and testing on newer ones (0.59-0.65). A random split gives about 0.75, which is too optimistic. The labeled data is biased: the bad years 2005-2008 have many charge-offs, and recent loans are labeled only if they were resolved early, so the probability levels are not calibrated for new loans. Use the scores for ranking, not as true default rates. BankName is the current holder, not necessarily the originator, so it is not used.",
+  "today": 0.706,
+  "decision_day": 0.705,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 98,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10443147,
+    "run": 3
+  }
+}
