@@ -249,6 +249,33 @@ def convert_los_angeles(path, target):
     reports[is_kept].to_parquet(target, index=False)
 
 
+# animals of the shelter of San Jose, one file per fiscal year
+def convert_san_jose(paths, target):
+    animals = pd.concat([pd.read_csv(path, dtype=str, encoding_errors="replace") for path in paths], ignore_index=True)
+    animals.to_parquet(target, index=False)
+
+
+# permits of Seattle, the older copy is a csv file that a spreadsheet program saved, the newer one has types
+# a date like 10/3/05 0:00 is not read as a date, so dates and numbers get the same form in both copies
+def convert_seattle(path, target):
+    if path.endswith(".parquet"):
+        permits = pd.read_parquet(path)
+        dates = ["applied_date", "issued_date", "expires_date", "completed_date"]
+        numbers = ["housing_units", "housing_units_removed", "housing_units_added", "est_project_cost", "latitude", "longitude"]
+        for column in dates:
+            permits[column] = permits[column].dt.strftime("%Y-%m-%d")
+    else:
+        permits = pd.read_csv(path, dtype=str, encoding_errors="replace")
+        dates = ["AppliedDate", "IssuedDate", "ExpiresDate", "CompletedDate"]
+        numbers = ["HousingUnits", "HousingUnitsRemoved", "HousingUnitsAdded", "EstProjectCost", "Latitude", "Longitude"]
+        for column in dates:
+            permits[column] = pd.to_datetime(permits[column], format="%m/%d/%y %H:%M").dt.strftime("%Y-%m-%d")
+
+    for column in numbers:
+        permits[column] = permits[column].astype(float)
+    permits.to_parquet(target, index=False)
+
+
 # records of the NVD as the mirror of Fraunhofer FKIE keeps them, one json file per vulnerability
 def convert_vulnerabilities(folder, target):
     rows = []
@@ -305,6 +332,12 @@ def prepare_copy(copy, data_dir):
     elif copy["file"].startswith("los_angeles"):
         check_sha256(paths[0], copy["sha256"])
         convert_los_angeles(paths[0], target)
+    elif copy["file"].startswith("san_jose"):
+        check_sha256_of_all(paths, copy["sha256"])
+        convert_san_jose(paths, target)
+    elif copy["file"].startswith("seattle"):
+        check_sha256(paths[0], copy["sha256"])
+        convert_seattle(paths[0], target)
     elif copy["file"].startswith("f1"):
         check_sha256(paths[0], copy["sha256"])
         convert_f1(paths[0], target)

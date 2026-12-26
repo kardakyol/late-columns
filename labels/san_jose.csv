@@ -1,0 +1,22 @@
+column,late,why
+OutcomeType,yes,the outcome itself
+OutcomeSubtype,yes,a detail of the outcome
+OutcomeDate,yes,the day of the outcome
+OutcomeCondition,yes,the condition of the animal at the outcome
+LastUpdate,yes,the last change of the record
+Sex,unsure,the sex and if the animal is neutered which can change in the shelter
+AnimalName,unsure,a name can be given in the shelter
+Age,unsure,the name does not say on which day
+DOB,unsure,estimated for many animals and can be corrected
+PrimaryBreed,unsure,estimated for many animals and can be corrected
+AnimalID,no,the number of the animal
+AnimalType,no,the kind of animal
+PrimaryColor,no,known when the animal arrives
+SecondaryColor,no,known when the animal arrives
+IntakeDate,no,when the animal arrived
+IntakeCondition,no,the condition of the animal when it arrived
+IntakeType,no,how the animal arrived
+IntakeSubtype,no,how the animal arrived
+IntakeReason,no,why the animal arrived
+Crossing,no,where the animal was found
+Jurisdiction,no,where the animal comes from
