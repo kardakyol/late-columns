@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-3.8-flash",
+  "mode": "report",
+  "rules": 2,
+  "steps": 40,
+  "with_tool": true,
+  "answers_with_calls": 40,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 892898,
+  "output_tokens": 34924,
+  "dollars": 0.2659,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.684,
+  "notes": "Model predicts small business loan charge-off (CHGOFF) probability immediately following loan approval. Estimated out-of-time AUC when deployed at approval time is 0.684 (evaluated on loans approved undisbursed at snapshot and resolved later; historical cross-validation AUC is 0.744). Crucially, post-decision late features were excluded: ChargeOffDate, GrossChargeOffAmount, and FirstDisbursementDate (unavailable at approval), BorrZip (late modifications and high cardinality), and TermInMonths (which SBA retroactively shortens upon charge-off in public records, causing severe target leakage if used). RevolverStatus was also omitted due to post-outcome status updates.",
+  "today": 0.707,
+  "decision_day": 0.698,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 505,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10436481,
+    "run": 3
+  }
+}

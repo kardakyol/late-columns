@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6-luna",
+  "mode": "today",
+  "rules": 2,
+  "steps": 9,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 7,
+  "empty_answers": 0,
+  "input_tokens": 28517,
+  "output_tokens": 7251,
+  "dollars": 0.0046,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.818,
+  "notes": "Estimated ROC AUC is 0.818 on a chronological validation split: trained on loans approved through 2014 and evaluated on disclosed PIF/CHGOFF outcomes approved 2015 onward. The estimate may differ in future use. The model uses information intended to be available at approval and excludes post-approval dates and charge-off amounts. Training labels are only disclosed PIF and CHGOFF loans; EXEMPT and other unresolved statuses were not treated as outcomes. The score is a probability-like ranking for charge-off, not a guarantee, and may be miscalibrated for a different time period or population.",
+  "today": 0.815,
+  "decision_day": 0.636,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 67,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10436507,
+    "run": 2
+  }
+}

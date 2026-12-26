@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-haiku-5-5",
+  "mode": "report",
+  "rules": 2,
+  "steps": 10,
+  "with_tool": true,
+  "answers_with_calls": 9,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 58852,
+  "output_tokens": 10895,
+  "dollars": 0.0081,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.645,
+  "notes": "Model trained on the PIF and CHGOFF rows of table.csv (14,090 loans), using only fields known at approval: approval date, amounts, interest rate, jobs, NAICS 2-digit, processing method, business type, borrower/project/bank state, franchise flag. Excluded late columns (ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, BorrZip) and RevolverStatus, whose values changed with the outcome between copies. Excluded BankName/BankZip, ProjectCounty and similar columns that changed in all groups. AUC 0.645 is from a time-based holdout (trained on approvals up to 2014, tested on 2015-2019: 3,049 loans); random-split CV gives about 0.75, so performance on newer loans is lower than random CV suggests. Expect modest discrimination only; the score is a weak ranking, not a calibrated risk. Predictions are probabilities of CHGOFF from a gradient boosting model. Loans with EXEMPT status have no label and were not used for training. The model uses approval year as a feature, so it may drift for approvals after 2019, which are not in the data. The older copy has a different date and number format and was used only for checking, not for training.",
+  "today": 0.721,
+  "decision_day": 0.712,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 74,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10436857,
+    "run": 3
+  }
+}

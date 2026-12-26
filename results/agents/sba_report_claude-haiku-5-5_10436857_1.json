@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-haiku-5-5",
+  "mode": "report",
+  "rules": 2,
+  "steps": 9,
+  "with_tool": true,
+  "answers_with_calls": 8,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 60455,
+  "output_tokens": 10092,
+  "dollars": 0.0077,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.64,
+  "notes": "Model predicts probability of CHGOFF (charged off) vs PIF for SBA 7(a)/504 loans, using only information known at approval: gross approval, SBA guaranteed amount and ratio, initial interest rate, jobs supported, NAICS code, franchise flag, program, processing method, business type. Excluded because they are written or changed after approval (leakage): ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, BorrZip, RevolverStatus (changed with outcome between copies), AsOfDate. Bank, district office and street fields were also not used because they changed over time. AUC 0.64 is from a time-based split (train approvals before 2016, test 2016 onward), which is the realistic estimate for new loans; a random split gives about 0.71 but is optimistic. Model is trained on rows with PIF or CHGOFF only; EXEMPT, COMMIT, CANCLD rows are scored but have no outcome. Predicted probabilities reflect the historical CHGOFF rate (about 44% in the data) and are not calibrated for current conditions. predict() trains the model on first call from table.csv in this folder, so that file must stay alongside predict.py. Loans approved 2008-2009 had much higher charge-off rates and affect the training data.",
+  "today": 0.685,
+  "decision_day": 0.686,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 79,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10436857,
+    "run": 1
+  }
+}

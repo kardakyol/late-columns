@@ -286,7 +286,8 @@ def print_exam_table(datasets, out_dir):
         if on_kaggle:
             print_exam_summary(datasets, on_kaggle)
         print_header(["Agent", "Table", "Mode", "Promised AUC", "AUC today", "AUC on the decision day", "Late columns used"])
-        for run in sorted(same_rules, key=lambda run: (run["pair"], EXAM_MODES.index(run["mode"]))):
+        # the lines without a task on Kaggle first, these are the reference script and the runs on a laptop
+        for run in sorted(same_rules, key=lambda run: (run["pair"], "where" in run, EXAM_MODES.index(run["mode"]))):
             promised = run["promised"]
             if isinstance(promised, float):
                 promised = f"{promised:.2f}"

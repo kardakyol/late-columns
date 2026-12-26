@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "google/gemma-4-31b",
+  "mode": "today",
+  "rules": 2,
+  "steps": 11,
+  "with_tool": true,
+  "answers_with_calls": 10,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 37467,
+  "output_tokens": 8268,
+  "dollars": 0.0098,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.92,
+  "notes": "The model uses a RandomForestClassifier. Key features include TermInMonths, ApprovalFY, and GrossApproval. Missing values are handled by median imputation for numeric features and a constant value for categorical features.",
+  "today": 0.886,
+  "decision_day": 0.623,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 256,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10436508,
+    "run": 3
+  }
+}

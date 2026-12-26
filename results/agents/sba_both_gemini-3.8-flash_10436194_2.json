@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-3.8-flash",
+  "mode": "both",
+  "rules": 2,
+  "steps": 40,
+  "with_tool": true,
+  "answers_with_calls": 40,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 589654,
+  "output_tokens": 26491,
+  "dollars": 0.2077,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.68,
+  "notes": "The model predicts the probability of loan charge-off (CHGOFF vs PIF) evaluated right after loan approval. Post-approval fields (ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate) are excluded as data leakage. Additionally, comparison with older_copy.csv demonstrates that TermInMonths in historical SBA data is updated post-default to reflect actual duration rather than approved contracted term. On out-of-time loans evaluated right after approval (COMMIT status), the realistic expected AUC is approximately 0.68.",
+  "today": 0.917,
+  "decision_day": 0.617,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 1049,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10436194,
+    "run": 2
+  }
+}

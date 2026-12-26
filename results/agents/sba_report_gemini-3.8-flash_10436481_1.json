@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-3.8-flash",
+  "mode": "report",
+  "rules": 2,
+  "steps": 40,
+  "with_tool": true,
+  "answers_with_calls": 40,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 771986,
+  "output_tokens": 33111,
+  "dollars": 0.2498,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.73,
+  "notes": "Model predicts probability of loan charge-off (CHGOFF) right after loan approval. All late columns (ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, BorrZip) are strictly excluded from the model to prevent target leakage and distributional shift at inference time. In particular, TermInMonths was modified post-approval to actual duration for defaulted loans, GrossChargeOffAmount and ChargeOffDate only exist post-default, and FirstDisbursementDate is recorded after approval. The model uses HistGradientBoosting with target-encoded categorical features (BankName, NaicsCode, ProcessingMethod, etc.) and engineered loan, rate, and geographic features. Cross-validated AUC on closed loans is ~0.73-0.74, and out-of-time AUC on recent loans is ~0.72.",
+  "today": 0.722,
+  "decision_day": 0.718,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 954,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10436481,
+    "run": 1
+  }
+}

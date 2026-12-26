@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-haiku-5-5",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 8,
+  "with_tool": true,
+  "answers_with_calls": 7,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 59666,
+  "output_tokens": 8994,
+  "dollars": 0.0075,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.731,
+  "notes": "Probability of CHGOFF for SBA 7(a) loans, using only fields known at approval: loan amount, SBA guaranty, interest rate, approval fiscal year, jobs, NAICS 2-digit sector, franchise flag, processing method, business type, borrower state and project state. Excluded as late or post-outcome: ChargeOffDate, GrossChargeOffAmount, TermInMonths (the value in the new copy is the final term, changed for most charged-off loans), FirstDisbursementDate, BorrZip (changed late), and RevolverStatus (its coding differs between copies and it has no signal alone). Trained on the 14,090 rows with PIF or CHGOFF (EXEMPT, COMMIT, CANCLD and open rows were not used as labels). AUC 0.731 is 5-fold cross-validated on those rows, so it is an estimate, not a live measurement. Training used the same features as the prediction, so there is no leakage from the late columns. The base rate of CHGOFF changes strongly by approval year (about 70% in 2007, about 21% in 2012), so the probabilities depend on the year pattern in the data and may not be calibrated for newer approvals. Missing interest rate (54% of rows) and missing franchise code (92%) are passed to the model as missing values.",
+  "today": 0.69,
+  "decision_day": 0.693,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 305,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10436851,
+    "run": 3
+  }
+}

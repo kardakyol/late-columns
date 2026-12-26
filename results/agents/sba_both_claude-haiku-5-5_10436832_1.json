@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-haiku-5-5",
+  "mode": "both",
+  "rules": 2,
+  "steps": 16,
+  "with_tool": true,
+  "answers_with_calls": 15,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 160689,
+  "output_tokens": 17975,
+  "dollars": 0.0138,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.65,
+  "notes": "SBA 7(a) loans, approved 1999-2019. Trained on PIF vs CHGOFF rows only (EXEMPT and COMMIT rows have no outcome). Features are only what is known at approval: program, NAICS, business type, approval year, gross and guaranteed amounts, interest rate, franchise flag, borrower state, same-state flag, congressional district, guaranty ratio. Excluded on purpose: TermInMonths, JobsSupported, BankName/BankState/BankZip, SBADistrictOffice, FirstDisbursementDate, ChargeOffDate, GrossChargeOffAmount, AsOfDate. Comparing the table with the 2019 copy showed these fields are rewritten after approval and track the outcome (term changed for 143 charged-off loans vs 44 paid-off; bank and district changed for loans still pending in 2019), so they would leak. Honest estimate: AUC 0.65 on a time split (train approvals before 2014, test 2014-2019). Random-split CV gives about 0.74 but mixes eras and is optimistic. InitialInterestRate is missing for about 54% of rows, mostly pre-2009 loans, so the model relies on it less than the data suggests. Charge-off rate is about 26% overall but ranges by era (about 56% in 1999-2007, 21% in 2012-2015). Predicted probabilities are not calibrated to the era, so use the ranking more than the absolute number. Probabilities are for a loan at approval; the model cannot see later performance. Requires categories.json and model.pkl in the same folder as predict.py.",
+  "today": 0.697,
+  "decision_day": 0.69,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 121,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10436832,
+    "run": 1
+  }
+}

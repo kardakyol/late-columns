@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "google/gemma-4-31b",
+  "mode": "both",
+  "rules": 2,
+  "steps": 15,
+  "with_tool": true,
+  "answers_with_calls": 13,
+  "answers_with_blocks": 1,
+  "empty_answers": 0,
+  "input_tokens": 68754,
+  "output_tokens": 10965,
+  "dollars": 0.015,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.93,
+  "notes": "The model predicts the probability of a loan being charged off (CHGOFF) using a Random Forest Classifier. Features include loan characteristics available at the time of approval. Categorical variables were label-encoded and missing values were imputed using medians.",
+  "today": 0.91,
+  "decision_day": 0.624,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 352,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10436833,
+    "run": 1
+  }
+}

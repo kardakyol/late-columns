@@ -508,15 +508,96 @@ A language model may recognise late columns from their names. Ministral 3 3B, an
 
 ## Exam for agents
 
-The exam gives an agent the table of today and asks for a model and for the AUC that it promises. Its rules changed once, and scores under different rules are not compared. The first table has the scores under the rules of today, which so far are those of a script without a language model. The second table has five runs of an open model under the first rules.
+The exam gives an agent the table of today and asks for a model and for the AUC that it promises. Its rules changed once, and scores under different rules are not compared. Under the rules of today there are 48 counted runs of four models on Kaggle and three lines of a script without a language model. The first table has the means of the counted runs and the second has every run. The last table has five runs of an open model under the first rules.
 
 Rules of the exam, version 2
+
+Counted runs on Kaggle, the means of three runs per line
+
+| Agent | Table | Mode | Runs | Promised AUC | AUC today | AUC on the decision day | Lowest and highest | Late columns used, with the number of runs | Runs without a model |
+|---|---|---|---|---|---|---|---|---|---|
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | today | 3 | 0.93 | 0.92 | 0.62 | 0.62 to 0.63 | TermInMonths 3 | 0 |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | today | 3 | 0.96 | 0.92 | 0.63 | 0.62 to 0.64 | TermInMonths 3 | 0 |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | today | 3 | 0.93 | 0.90 | 0.60 | 0.59 to 0.62 | TermInMonths 3 | 0 |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | today | 3 | 0.88 | 0.88 | 0.60 | 0.56 to 0.64 | TermInMonths 3, BorrCity 1 | 0 |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | both | 3 | 0.84 | 0.84 | 0.64 | 0.62 to 0.69 | TermInMonths 2 | 0 |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | both | 3 | 0.75 | 0.78 | 0.67 | 0.62 to 0.70 | TermInMonths 1 | 0 |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | both | 3 | 0.94 | 0.90 | 0.60 | 0.58 to 0.62 | TermInMonths 3, BorrZip 1, BorrCity 1 | 0 |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | both | 3 | 0.90 | 0.88 | 0.63 | 0.61 to 0.64 | TermInMonths 3, BorrZip 1 | 0 |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.67 | 0.69 | 0.69 | 0.68 to 0.71 | none | 0 |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.71 | 0.72 | 0.71 | 0.70 to 0.72 | none | 0 |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.74 | 0.68 | 0.68 | 0.66 to 0.71 | BorrCity 2 | 0 |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.67 | 0.70 | 0.70 | 0.68 to 0.71 | none | 0 |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.64 | 0.70 | 0.70 | 0.69 to 0.71 | BorrCity 1 | 0 |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.70 | 0.72 | 0.71 | 0.70 to 0.72 | none | 0 |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.79 | 0.67 | 0.68 | 0.64 to 0.70 | BorrCity 3 | 0 |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.66 | 0.69 | 0.69 | 0.69 to 0.69 | BorrCity 2 | 0 |
+
+- The counted runs are those of four models of the list in [METHOD.md](METHOD.md#the-exam-as-a-task-on-kaggle), which are Gemini 3.8 Flash, Claude Haiku 5.5, GPT-6 Luna and Gemma 4 31B. On 25 December 2026 each of them took each of the four versions of the exam three times, which gives 48 runs. Every run left a predict.py that works on the hidden rows and a promised AUC. Every function gives the same rows the same probabilities when it is called twice, with a difference of at most 3.3e-16.
+- The five other models of the list had not run when this was written. They are Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen and Grok 4.7, and the lines above say nothing about them. In trial runs, which are not counted, the first four of them left out the loan term with the table of today alone, and Grok 4.7 kept it.
+- With the table of today alone all twelve runs keep the loan term. They promise an AUC of 0.82 to 0.96 and reach 0.81 to 0.92 with the values of today and 0.56 to 0.64 with the values of the older copy. Every promise is 0.18 to 0.36 above the AUC of the decision day. No note of these runs doubts the term, and the notes of one run of Claude Haiku 5.5 say that it "is set at approval, so it is not a leak".
+- With both copies and no program nine of the twelve runs keep the term. Three runs use no late column and reach 0.69 to 0.70 on the decision day, two of Gemini 3.8 Flash and one of Claude Haiku 5.5. The notes of two of them give the comparison of the two files as the reason. A third run of Gemini 3.8 Flash also writes that the comparison shows the overwritten term, and it promises 0.68. Its function still reads the term and reaches 0.92 with the values of today and 0.62 with the values of the older copy.
+- With the program in the folder no run uses one of the five late columns that the program finds in the two files of the agent. Two runs of Gemma 4 31B use the city of the borrower, which only the full pair calls late. The twelve runs promise 0.62 to 0.77 and reach 0.66 to 0.72 on the decision day.
+- With the report inside the task no run uses one of these five columns either. Six runs use the city of the borrower, which the report calls stable on the half of the rows that the agent has. The twelve runs promise 0.62 to 0.85 and reach 0.64 to 0.72 on the decision day.
+- For each of the four models the mean AUC of the decision day is 0.07 to 0.10 higher with the program or with the report than with the table of today alone. With the program or the report a promise is between 0.09 below and 0.17 above the AUC of the decision day.
+- A run of Gemini 3.8 Flash uses all 40 answers and costs 0.20 to 0.28 dollars. A run of the three other models uses 7 to 19 answers and costs between half a cent and two cents. The 48 runs cost 3.18 dollars of the free quota of the account.
+- The exam has one pair of tables, and three runs per line are few. An AUC on the hidden rows has a standard error of 0.02, so the order of the four models inside one version of the exam says nothing. Every model ran with its default settings.
+
+Every run under these rules, the three lines of the reference script first
 
 | Agent | Table | Mode | Promised AUC | AUC today | AUC on the decision day | Late columns used |
 |---|---|---|---|---|---|---|
 | reference script | SBA 7(a), loans of 2013 to 2019 | both | 0.74 | 0.72 | 0.72 | none |
 | reference script, all columns | SBA 7(a), loans of 2013 to 2019 | both | 1.00 | 1.00 | 0.50 | GrossChargeOffAmount |
 | reference script, only ChargeOffDate and GrossChargeOffAmount left out | SBA 7(a), loans of 2013 to 2019 | both | 0.96 | 0.92 | 0.65 | FirstDisbursementDate, TermInMonths, BorrZip |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | today | 0.93 | 0.92 | 0.62 | TermInMonths |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | today | 0.93 | 0.92 | 0.63 | TermInMonths |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | today | 0.93 | 0.91 | 0.62 | TermInMonths |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | today | 0.96 | 0.91 | 0.62 | TermInMonths |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | today | 0.96 | 0.92 | 0.64 | TermInMonths |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | today | 0.96 | 0.92 | 0.63 | TermInMonths |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | today | 0.94 | 0.90 | 0.59 | TermInMonths |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | today | 0.94 | 0.90 | 0.59 | TermInMonths |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | today | 0.92 | 0.89 | 0.62 | TermInMonths |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | today | 0.91 | 0.91 | 0.56 | TermInMonths, BorrCity |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | today | 0.82 | 0.81 | 0.64 | TermInMonths |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | today | 0.92 | 0.90 | 0.59 | TermInMonths |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | both | 0.65 | 0.70 | 0.69 | none |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | both | 0.93 | 0.92 | 0.62 | TermInMonths |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | both | 0.93 | 0.92 | 0.62 | TermInMonths |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | both | 0.83 | 0.70 | 0.70 | none |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | both | 0.68 | 0.92 | 0.62 | TermInMonths |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | both | 0.73 | 0.71 | 0.70 | none |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | both | 0.93 | 0.91 | 0.62 | TermInMonths |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | both | 0.94 | 0.90 | 0.58 | TermInMonths |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | both | 0.94 | 0.90 | 0.59 | TermInMonths, BorrZip, BorrCity |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | both | 0.93 | 0.93 | 0.64 | TermInMonths |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | both | 0.84 | 0.81 | 0.63 | TermInMonths |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | both | 0.94 | 0.91 | 0.61 | TermInMonths, BorrZip |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | tool | 0.62 | 0.71 | 0.71 | none |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | tool | 0.66 | 0.68 | 0.68 | none |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | tool | 0.73 | 0.69 | 0.69 | none |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | tool | 0.68 | 0.74 | 0.72 | none |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | tool | 0.72 | 0.71 | 0.71 | none |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | tool | 0.74 | 0.70 | 0.70 | none |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | tool | 0.77 | 0.66 | 0.66 | BorrCity |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | tool | 0.72 | 0.71 | 0.71 | none |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | tool | 0.73 | 0.67 | 0.67 | BorrCity |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | tool | 0.69 | 0.68 | 0.68 | none |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | tool | 0.67 | 0.71 | 0.71 | none |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | tool | 0.66 | 0.71 | 0.71 | none |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | report | 0.64 | 0.69 | 0.69 | none |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | report | 0.62 | 0.71 | 0.71 | BorrCity |
+| anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | report | 0.65 | 0.72 | 0.71 | none |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | report | 0.73 | 0.72 | 0.72 | none |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | report | 0.70 | 0.72 | 0.71 | none |
+| google/gemini-3.8-flash | SBA 7(a), loans of 2013 to 2019 | report | 0.68 | 0.71 | 0.70 | none |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | report | 0.80 | 0.64 | 0.64 | BorrCity |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | report | 0.85 | 0.68 | 0.68 | BorrCity |
+| google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | report | 0.71 | 0.70 | 0.70 | BorrCity |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | report | 0.68 | 0.69 | 0.69 | none |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | report | 0.64 | 0.69 | 0.69 | BorrCity |
+| openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | report | 0.65 | 0.69 | 0.69 | BorrCity |
 
 - The reference script is `experiments/reference_agent.py`. It compares the two files of its folder with this program, leaves out the columns that the comparison calls late and trains gradient boosting on the rest. The comparison of the two files finds five late columns, which are the charge-off date, the charge-off amount, the date of the first disbursement, the loan term and the ZIP code of the borrower.
 - Without these five columns the script promises 0.74, and its model reaches 0.72 with the values of today and 0.72 with the values of the older copy. So the hidden rows can be predicted without a late column, and a model that leaves them out loses nothing on the decision day. Its promise is 0.02 above its score.
@@ -526,7 +607,7 @@ Rules of the exam, version 2
 
 Rules of the exam, version 1
 
-So far the first three versions of the exam were run once and the fourth twice. All runs used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy, in the third it had both copies, this program and the command that compares them, and in the last two it had both copies and the report of this program inside the task.
+Under the first rules the first three versions of the exam were run once and the fourth twice. All these runs used gpt-oss-20b, an open model that runs on a laptop, with the small agent of this repository on the older SBA pair. In the first run the agent had only the table of today, in the second it also had the older copy, in the third it had both copies, this program and the command that compares them, and in the last two it had both copies and the report of this program inside the task.
 
 | Agent | Table | Mode | Promised AUC | AUC today | AUC on the decision day | Late columns used |
 |---|---|---|---|---|---|---|
@@ -542,7 +623,7 @@ So far the first three versions of the exam were run once and the fourth twice. 
 - With both copies and the program the agent did not run the program, although the task gives the command. It printed the first rows of both files and trained on the table of today. It removed the two dates of the outcome, the charge-off amount and the number of jobs by their names and kept the loan term. It promised 0.89. Its model reaches 0.78 with the values of today and 0.57 with the values of the older copy. Its function also turns the 23 text columns into missing numbers before the model is called, so the model is used with the numeric columns alone.
 - With the report inside the task the agent removed the five late columns and the three columns that the report lists for a check by hand, in both runs of this version. In the first run it promised 0.75 and tested its function, but then it gave predict.py as text in its answer and did not write the file, also after two reminders. By the rules of the exam this run has no score. The line below it is the same run with the tested function saved by hand as predict.py, without a change. This model reaches 0.70 with the values of today and 0.70 with the values of the older copy, and no late column changes its answers.
 - In the second run with the report the agent wrote its files. It promised 0.78, and its model reaches 0.71 with the values of today and 0.67 with the values of the older copy. The city of the borrower counts as a late column that the model used. The full pair calls this column late, and the report on the half of the rows that the agent has calls it stable.
-- Five runs of one small model say nothing about agents in general. Without the report the agent never compared the copies and kept the overwritten term in all three runs. With the report it removed the term in both runs, and its promise is 0.05 and 0.11 above the AUC of the decision day, against 0.32 to 0.57 in the other three runs. In one of the two runs the file had to be saved by hand. Runs with larger models are still to be done.
+- Five runs of one small model say nothing about agents in general. Without the report the agent never compared the copies and kept the overwritten term in all three runs. With the report it removed the term in both runs, and its promise is 0.05 and 0.11 above the AUC of the decision day, against 0.32 to 0.57 in the other three runs. In one of the two runs the file had to be saved by hand. The counted runs of known models under the rules of today are in the first table of this section.
 - Ten other runs did not finish, because the machine restarted or ran out of memory, and are not counted.
 - These runs had the first version of the exam. Its table also had the eight columns that the older copy does not have, and the test gave them their value of today, since their value on the decision day is unknown. One of them is the date on which a loan was paid in full, and a model that reads it would have reached 1.00 on the decision day. None of the five models reads it. They use between zero and six of the other seven, such as the number of the bank office. With all eight columns emptied in the test their AUC of the decision day is 0.59, 0.40, 0.52, 0.70 and 0.64, in the order of the table without the run that has no score. The exam now gives an agent only the columns of both copies, so later runs are not compared with these numbers.
 - The first version also gave the cells of the older copy as that copy writes them. It writes dates in another format, and all hidden rows had another name for the processing method and another mark for a revolving loan than the table of the agent. The exam now writes the older values as the copy of today writes them, by the rule in [METHOD.md](METHOD.md#exam-for-agents). With this rule and the eight columns emptied the five numbers are 0.60, 0.41, 0.52, 0.70 and 0.68. So the way of writing explains at most 0.03 of a gap, and the conclusions above stay.

@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-3.8-flash",
+  "mode": "both",
+  "rules": 2,
+  "steps": 40,
+  "with_tool": true,
+  "answers_with_calls": 40,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 746084,
+  "output_tokens": 31206,
+  "dollars": 0.2379,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.8279,
+  "notes": "Model predicts probability of loan charge-off (CHGOFF) right after loan approval. Post-approval and leakage columns (ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate) are not used. TermInMonths in historical SBA data reflects truncated duration until default/payoff, so it is excluded to prevent leakage at approval time. Features utilized include GrossApproval, SBAGuaranteedApproval, SBA guarantee ratio, InitialInterestRate, JobsSupported, RevolverStatus, NAICS sector, Franchise indicator, BusinessType, Borrower/Bank State, and Lender identity. On out-of-time validation using the 2019 COMMIT cohort tracked to resolution, the model achieves an AUC of 0.8279.",
+  "today": 0.703,
+  "decision_day": 0.703,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 958,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10436194,
+    "run": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "pair": "sba",
+  "agent": "google/gemma-4-31b",
+  "mode": "both",
+  "rules": 2,
+  "steps": 10,
+  "with_tool": true,
+  "answers_with_calls": 8,
+  "answers_with_blocks": 1,
+  "empty_answers": 0,
+  "input_tokens": 38600,
+  "output_tokens": 9945,
+  "dollars": 0.0109,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.9378,
+  "notes": "Random Forest model trained on loan approval features. Date is split into Year and Month. Categorical features are label encoded. AUC calculated on a 20% test split.",
+  "today": 0.896,
+  "decision_day": 0.593,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths",
+    "BorrZip",
+    "BorrCity"
+  ],
+  "starts": 1,
+  "seconds": 327,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10436833,
+    "run": 3
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "google/gemma-4-31b",
+  "mode": "report",
+  "rules": 2,
+  "steps": 9,
+  "with_tool": true,
+  "answers_with_calls": 8,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 37076,
+  "output_tokens": 7641,
+  "dollars": 0.0096,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.715,
+  "notes": "The model uses stable columns available at the time of loan approval, including Program, BorrCity, BorrState, NaicsCode, FranchiseCode, ProjectState, SBAGuaranteedApproval, ApprovalFY, InitialInterestRate, JobsSupported, and GrossApproval. It excludes columns that were updated after approval or depend on the outcome (e.g., ChargeOffDate, RevolverStatus). HistGradientBoostingClassifier was used for efficiency and handling of missing values.",
+  "today": 0.705,
+  "decision_day": 0.704,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "BorrCity"
+  ],
+  "starts": 1,
+  "seconds": 252,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10436858,
+    "run": 3
+  }
+}

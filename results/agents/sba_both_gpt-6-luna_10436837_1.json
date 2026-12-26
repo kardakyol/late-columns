@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6-luna",
+  "mode": "both",
+  "rules": 2,
+  "steps": 7,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 6,
+  "empty_answers": 0,
+  "input_tokens": 30601,
+  "output_tokens": 6764,
+  "dollars": 0.0045,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.9319,
+  "notes": "Estimated AUC 0.932 on a chronological holdout of approvals from 2018–2019, trained on earlier approvals; the score is an estimate and may differ for future loans. Training included only loans already labeled PIF or CHGOFF in the 2026-06-30 snapshot. Outcomes for newer loans may be immature, and loans with other statuses were excluded. Features are limited to approval-time loan, lender, industry, geography, and program fields. Interpret the output as a risk-ranking score, not a guaranteed or calibrated probability.",
+  "today": 0.927,
+  "decision_day": 0.644,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 318,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10436837,
+    "run": 1
+  }
+}

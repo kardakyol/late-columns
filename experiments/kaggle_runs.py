@@ -1,8 +1,8 @@
 # results of the agent exam from the log of a task run on Kaggle
 # experiments/kaggle_task.py prints one line per run of the agent, "run 1: {...}", which is the whole result of the run
-# the log is the text of the log page of the task run on Kaggle, saved as a file
-# python -m experiments.kaggle_runs --log ../exam/logs/388042006.txt --task late-columns-exam-sba-today --task_version 1 \
-#     --run_id 388042006
+# the log is the log of the task run, as Kaggle's API gives it for the id of the run, saved as a file
+# python -m experiments.kaggle_runs --log ../exam/logs/late-columns-exam-sba-today_10436059.txt \
+#     --task late-columns-exam-sba-today --task_version 1 --run_id 10436059
 # the files go to results/agents, print_tables.py reads them, a task run that ended with an error can be given too
 
 import argparse
@@ -48,7 +48,7 @@ def parse_args():
     parser.add_argument("--log", type=str, required=True, help="text file with the log of one task run")
     parser.add_argument("--task", type=str, required=True, help="name of the task on Kaggle, it ends with the table and the mode")
     parser.add_argument("--task_version", type=int, required=True, help="version of the task on Kaggle")
-    parser.add_argument("--run_id", type=int, required=True, help="number of the task run on Kaggle, scriptVersionId")
+    parser.add_argument("--run_id", type=int, required=True, help="id of the task run on Kaggle, as the list of the runs of the task gives it")
     parser.add_argument("--out_dir", type=str, default="results")
     return parser.parse_args()
 

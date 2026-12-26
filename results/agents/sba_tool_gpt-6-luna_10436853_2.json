@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6-luna",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 12,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 11,
+  "empty_answers": 0,
+  "input_tokens": 74029,
+  "output_tokens": 10290,
+  "dollars": 0.007,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.67,
+  "notes": "Estimated AUC is approximate: temporal validation was about 0.68 for loans approved in 2017 or later, and an older-snapshot validation of loans that subsequently resolved was about 0.69. Performance varied by approval period and was lower in earlier temporal tests. Trained only on PIF/CHGOFF loans; unresolved statuses were not treated as negatives. Inputs exclude fields identified as written or changed after approval, but this is observational historical performance, not a guarantee of future performance or calibration. Predictions are probabilities of CHGOFF.",
+  "today": 0.709,
+  "decision_day": 0.713,
+  "repeat_difference": 2.220446049250313e-16,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 434,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10436853,
+    "run": 2
+  }
+}
