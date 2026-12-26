@@ -276,6 +276,49 @@ def convert_seattle(path, target):
     permits.to_parquet(target, index=False)
 
 
+# complaints about the police of Chicago, the older copy writes most numbers without the year of the complaint
+# 1046336 of June 2011 is 2011-1046336 in the newer copy
+# a finding has one result per allegation and more than a thousand mixtures, the outcome is if one of them is Sustained
+def convert_chicago_complaints(path, target):
+    complaints = pd.read_csv(path, dtype=str)
+    has_year = complaints["LOG_NO"].str.contains("-")
+    year = complaints["COMPLAINT_DATE"].str[6:10]   # 06/21/2011 05:36:46 PM
+    complaints["LOG_NO"] = complaints["LOG_NO"].where(has_year, year + "-" + complaints["LOG_NO"])
+
+    findings = complaints["FINDING_CODE"]
+    parts = findings.fillna("").str.split("|")
+    is_sustained = parts.apply(lambda results: any(result.strip() == "Sustained" for result in results))
+    outcome = is_sustained.map({True: "sustained", False: "none sustained"})
+    complaints["FINDING_CODE"] = outcome.where(findings.notna())
+    complaints.to_parquet(target, index=False)
+
+
+# animals of the shelter of Broward County, the older copy is UTF-8 with times in UTC, the newer one cp1252 with local times
+# the older copy writes an empty number as 0, so the newer one gets the same 0, a missing date is 1900-01-01 in both
+def convert_broward(path, target):
+    try:
+        animals = pd.read_csv(path, dtype=str, encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        animals = pd.read_csv(path, dtype=str, encoding="cp1252")
+    animals = animals.rename(columns={"Impound Number": "Impound_Number"})
+
+    days = ["IntakeDate", "OutcomeDate", "DateofBirth", "IntakeWeightDate", "OutcomeWeightDate", "WeightDate"]
+    times = ["LatestUpdate", "Extra11"]
+    for column in days + times:
+        is_utc = animals[column].str.endswith("+00").any()
+        dates = pd.to_datetime(animals[column], format="ISO8601", utc=is_utc)
+        if is_utc:
+            dates = dates.dt.tz_convert("America/New_York")
+        text = dates.dt.strftime("%Y-%m-%d" if column in days else "%Y-%m-%d %H:%M:%S")
+        animals[column] = text.where(text.str[:10] != "1900-01-01")
+
+    numbers = ["OutcomeFiscalYear", "OutcomeCalendarYear", "IntakeAgeInDays", "OutcomeAgeInDays", "LengthOfStay",
+               "IsValidOutcome", "IsLiveRelease"]
+    for column in numbers:
+        animals[column] = animals[column].fillna("0")
+    animals.to_parquet(target, index=False)
+
+
 # records of the NVD as the mirror of Fraunhofer FKIE keeps them, one json file per vulnerability
 def convert_vulnerabilities(folder, target):
     rows = []
@@ -338,6 +381,12 @@ def prepare_copy(copy, data_dir):
     elif copy["file"].startswith("seattle"):
         check_sha256(paths[0], copy["sha256"])
         convert_seattle(paths[0], target)
+    elif copy["file"].startswith("chicago_complaints"):
+        check_sha256(paths[0], copy["sha256"])
+        convert_chicago_complaints(paths[0], target)
+    elif copy["file"].startswith("broward"):
+        check_sha256(paths[0], copy["sha256"])
+        convert_broward(paths[0], target)
     elif copy["file"].startswith("f1"):
         check_sha256(paths[0], copy["sha256"])
         convert_f1(paths[0], target)

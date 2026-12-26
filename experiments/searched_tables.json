@@ -256,5 +256,75 @@
     "labels": "seattle",
     "question": "whether a building permit ends with the completed work (Completed) or without it (Expired, Canceled, Withdrawn)",
     "moment": "while the application or the permit is still open"
+  },
+  "chicago_complaints": {
+    "title": "Complaints about police officers of Chicago",
+    "old": {
+      "date": "2025-02-01",
+      "file": "chicago_complaints_2025.parquet",
+      "sha256": "1641c64b449926ffca4755318c3cfdc8a6e9cadbca7b151521d0114b752862c9",
+      "urls": [
+        "https://web.archive.org/web/20250201024020id_/https://data.cityofchicago.org/api/views/mft5-nfa8/rows.csv?accessType=DOWNLOAD"
+      ]
+    },
+    "new": {
+      "date": "2026-12-27",
+      "file": "chicago_complaints_2026.parquet",
+      "sha256": "ec5ad85b347264a537f254aa3a7c99aa9f48851701f6a6b7b8040499178dae9c",
+      "urls": [
+        "https://data.cityofchicago.org/api/v3/views/mft5-nfa8/export.csv?accessType=DOWNLOAD"
+      ]
+    },
+    "key": [
+      "LOG_NO"
+    ],
+    "outcome": "FINDING_CODE",
+    "good": [
+      "sustained"
+    ],
+    "bad": [
+      "none sustained"
+    ],
+    "labels": "chicago_complaints",
+    "question": "whether a complaint ends with at least one sustained finding (sustained) or with none (none sustained)",
+    "moment": "while the complaint is still open"
+  },
+  "broward": {
+    "title": "Animals of the shelter of Broward County",
+    "old": {
+      "date": "2025-02-07",
+      "file": "broward_2025.parquet",
+      "sha256": "bf6423569f4b6387f5a2ccadcb02e870e94981c16b8c14484d92dc11d571ece7",
+      "urls": [
+        "https://hub.arcgis.com/api/v3/datasets/e4bcb4afaf7941eba50f148178fd0afd_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1"
+      ]
+    },
+    "new": {
+      "date": "2026-12-24",
+      "file": "broward_2026.parquet",
+      "sha256": "17c879de78f4b63d4e993ea516d79499812824a4814ac2bc6432d561144a3d29",
+      "urls": [
+        "https://www.arcgis.com/sharing/rest/content/items/392a0591700e4e8e93c6a80145bc5b75/data"
+      ]
+    },
+    "key": [
+      "Impound_Number"
+    ],
+    "outcome": "OutcomeDescription",
+    "good": [
+      "H: Adoption"
+    ],
+    "bad": [
+      "I: Return to Owner",
+      "J: Transfered to Another Agency",
+      "K: Return to Field",
+      "N: Died in Care",
+      "O: Lost in Care",
+      "P: Shelter Euthanasia",
+      "Q: Owner Intended Euthanasia"
+    ],
+    "labels": "broward",
+    "question": "whether the stay of an animal ends with an adoption (H: Adoption) or in another way (every other outcome)",
+    "moment": "while the animal is still in the shelter"
   }
 }

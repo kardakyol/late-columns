@@ -1,0 +1,75 @@
+column,late,why
+OutcomeDescription,yes,the outcome itself
+OutcomeDate,yes,the day of the outcome
+OutcomeType,yes,the outcome in other words
+OutcomeSubtype,yes,a detail of the outcome
+OutcomeElement,yes,the letter of the outcome
+OutcomeCode,yes,the code of the outcome
+OutcomeFiscalYear,yes,the year of the outcome
+OutcomeFiscalQuarter,yes,the quarter of the outcome
+OutcomeCalendarYear,yes,the year of the outcome
+OutcomeMonth,yes,the month of the outcome
+OutcomeAgeInDays,yes,the age at the outcome
+OutcomeWeight,yes,the weight at the outcome
+OutcomeWeightDate,yes,the day of the weight at the outcome
+OutcomeWeightCaptureType,yes,how the weight at the outcome was taken
+OutcomeSizeCategory,yes,the size at the outcome
+OutcomePersonID,yes,the person of the outcome
+OutcomeFirstName,yes,the person of the outcome
+OutcomeLastName,yes,the person of the outcome
+IsValidOutcome,yes,says if the record has an outcome
+IsLiveRelease,yes,says if the animal left alive
+LengthOfStay,yes,the days in the shelter which are known at the end
+KennelStatus,yes,the status of the admission sounds like where the stay stands today
+Extra1,yes,the description says outcome status
+LatestUpdate,yes,the last change of the record
+Extra11,yes,the time of the upload
+KennelLocation,unsure,an animal can be moved in the shelter
+Location,unsure,an animal can be moved in the shelter
+PhysicalLocation,unsure,an animal can be moved in the shelter
+Weight,unsure,the latest weight can be taken again in the shelter
+Size,unsure,the latest size follows the latest weight
+WeightDate,unsure,the day of the latest weight
+WeightType,unsure,belongs to the latest weight
+WeightCaptureStatus,unsure,belongs to the latest weight
+AnimalName,unsure,a name can be given in the shelter
+DateofBirth,unsure,an estimate that can be corrected
+PreviousOutcomeType,unsure,sounds like the outcome of an earlier stay
+Reason,unsure,the name does not say the reason of what
+Extra2,unsure,the name says nothing
+Extra3,unsure,the name says nothing
+Extra4,unsure,the name says nothing
+Extra5,unsure,the name says nothing
+Extra6,unsure,the name says nothing
+Extra7,unsure,the name says nothing
+Extra8,unsure,the name says nothing
+Extra9,unsure,the name says nothing
+Extra10,unsure,the name says nothing
+Extra12,unsure,the name says nothing
+Extra13,unsure,the name says nothing
+Extra14,unsure,the name says nothing
+Extra15,unsure,the name says nothing
+UniqueRecordID,no,the number of the record
+Impound_Number,no,the number of the admission
+AnimalID,no,the number of the animal
+IntakeDate,no,the day of the intake
+AnimalType,no,known at the intake
+Species,no,known at the intake
+IntakeType,no,how the animal came
+IntakeSubtype,no,how the animal came
+IntakeDescription,no,how the animal came
+IntakeElement,no,the letter of the intake
+IntakeCode,no,the code of the intake
+IsValidIntake,no,says if the record is an intake
+IntakeFiscalYear,no,the year of the intake
+IntakeFiscalQuarter,no,the quarter of the intake
+IntakeCalendarYear,no,the year of the intake
+IntakeMonth,no,the month of the intake
+IntakeAgeInDays,no,the age at the intake
+IntakeWeight,no,the weight at the intake
+IntakeWeightDate,no,the day of the weight at the intake
+IntakeWeightCaptureType,no,how the weight at the intake was taken
+IntakeSizeCategory,no,the size at the intake
+Latitude,no,where the animal was found
+Longitude,no,where the animal was found
+PickupLocation,no,where the animal was found

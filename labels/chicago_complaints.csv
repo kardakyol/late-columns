@@ -1,0 +1,20 @@
+column,late,why
+FINDING_CODE,yes,the outcome itself
+CURRENT_STATUS,yes,the status of the investigation on the day of publication
+CURRENT_CATEGORY,unsure,the name says current and the category of the main allegation can be set again during the investigation
+ASSIGNMENT,unsure,a case can be passed to another office
+RACE_OF_INVOLVED_OFFICERS,unsure,the officers can become known during the investigation
+SEX_OF_INVOLVED_OFFICERS,unsure,the officers can become known during the investigation
+AGE_OF_INVOLVED_OFFICERS,unsure,the officers can become known during the investigation
+YEARS_ON_FORCE_OF_INVOLVED_OFFICERS,unsure,the officers can become known during the investigation
+LOG_NO,no,the number of the case
+COMPLAINT_DATE,no,the day of the complaint
+CASE_TYPE,no,complaint or notification
+POLICE_SHOOTING,no,known from the incident
+BEAT,no,the place of the incident
+RACE_OF_COMPLAINANTS,no,known from the complaint
+SEX_OF_COMPLAINANTS,no,known from the complaint
+AGE_OF_COMPLAINANTS,no,known from the complaint
+COMPLAINT_HOUR,no,a part of the day of the complaint
+COMPLAINT_DAY,no,a part of the day of the complaint
+COMPLAINT_MONTH,no,a part of the day of the complaint
