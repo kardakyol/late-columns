@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 19,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 18,
+  "empty_answers": 0,
+  "input_tokens": 235881,
+  "output_tokens": 10603,
+  "dollars": 0.1759,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.664,
+  "notes": "Estimated approval-time ROC AUC was 0.664 (95% bootstrap interval 0.615–0.710) on 552 July–September 2019 approvals, including 166 charge-offs. Test inputs came from the 2019-09-30 extract, at most 90 days after approval, and outcomes came from the 2026-06-30 extract. The retrospective test trained only on earlier approval cohorts and excluded matching borrower names from training. The final model was then refit on resolved 7(a) loans from fiscal years 2010–2019. Use the original approval-time amounts, initial interest rate (in percentage points), jobs supported, industry, franchise code, business type, and processing method. The model does not use recorded term, revolving status, lender or borrower identifiers, disbursement, or charge-off fields. Scores estimate charge-off conditional on a recorded PIF or CHGOFF outcome; unresolved loans were excluded, so the estimates may be biased for cohorts that have not matured. There are no post-2019 approval cohorts in these data. Validate both discrimination and calibration on a recent representative cohort before operational use; the historical AUC is not a guarantee of future performance.",
+  "today": 0.681,
+  "decision_day": 0.68,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 547,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10443152,
+    "run": 3
+  }
+}

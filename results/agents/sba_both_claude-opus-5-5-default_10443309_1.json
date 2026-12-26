@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "both",
+  "rules": 2,
+  "steps": 12,
+  "with_tool": true,
+  "answers_with_calls": 11,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 102768,
+  "output_tokens": 10697,
+  "dollars": 0.3645,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.69,
+  "notes": "Gradient boosting model for SBA 7(a) loans that predicts P(CHGOFF) at approval time. It uses only information known at approval: amount, guarantee share, interest rate, jobs, franchise flag, processing method, business type, revolver, state, NAICS, district office and approval month. Left out on purpose because they leak the outcome or change after approval: TermInMonths (it gets rewritten after approval and charged-off loans end up with short, odd terms), ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, BankName/Bank address (the current loan holder, not the originating lender), AsOfDate and LoanStatus. The AUC was estimated on loans that were still undisbursed (COMMIT) in the 2019-09-30 snapshot and have resolved since, using a model trained on outcomes known in 2019 (0.71-0.72); out-of-time splits on the current table gave 0.66-0.69. So expect about 0.69. The training labels only cover resolved loans. Recent loans that are still outstanding (EXEMPT) were left out, so recent vintages are biased toward early resolution, and the probabilities are calibrated to the training charge-off rate (about 44%), which is much higher than the real rate. Use the scores for ranking, not as literal probabilities. The interest rate is missing for loans approved before FY2009. Category values never seen in training fall back to the prior.",
+  "today": 0.719,
+  "decision_day": 0.706,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 130,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10443309,
+    "run": 1
+  }
+}

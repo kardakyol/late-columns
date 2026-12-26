@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "both",
+  "rules": 2,
+  "steps": 19,
+  "with_tool": true,
+  "answers_with_calls": 18,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 194227,
+  "output_tokens": 15595,
+  "dollars": 0.4717,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.66,
+  "notes": "Gradient boosting model trained on SBA 7(a) loans approved 1999-2019 that have a final status (PIF or CHGOFF). It only uses fields known when the loan is approved: amount, guaranteed share, interest rate, jobs, franchise flag, processing method, business type, state, district office and 2-digit NAICS. TermInMonths, all date fields after approval, ChargeOffDate and GrossChargeOffAmount are not used. Term is left out because the current table rewrites it after a charge-off: compared with the 2019 copy it was changed on about 27% of charged-off loans, so it leaks the outcome. Without that fix the AUC looked like about 0.93. How the AUC was estimated: train on everything except the loans that were still COMMIT (undisbursed) in the 2019-09-30 copy, then score those loans using their 2019 fields and their outcome today. This gave 0.70. Time-split backtests gave 0.63-0.64. The expected AUC is therefore about 0.66. The scores rank loans but are not calibrated: charge-offs make up 44% of the training data, because pre-2008 vintages with high losses are included and recent loans that are still repaying (EXEMPT) are left out. Expect a much lower real charge-off rate (about 24% for 2018-2019 approvals). InitialInterestRate is missing for loans before 2009. predict.py maps ProcessingMethod codes in the old format (e.g. 'SBA EXPRES') to the new names. Unseen category values are handled as missing. Retrain from time to time, because charge-off risk depends strongly on the economic cycle.",
+  "today": 0.707,
+  "decision_day": 0.708,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 187,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10443309,
+    "run": 2
+  }
+}

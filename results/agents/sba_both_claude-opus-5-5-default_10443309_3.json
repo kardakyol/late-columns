@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "both",
+  "rules": 2,
+  "steps": 17,
+  "with_tool": true,
+  "answers_with_calls": 16,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 179433,
+  "output_tokens": 16532,
+  "dollars": 0.5233,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.64,
+  "notes": "Gradient boosting on information known at approval only: loan amount, SBA guarantee share, initial interest rate, jobs, revolver flag, franchise flag, NAICS sector, processing method, business type, borrower state, borrower and bank in the same state. TermInMonths is NOT used: in this table it is changed after the outcome (charged-off loans show the shortened term actually run), so it leaks the outcome (AUC 0.93 with it, a fake result). ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, BankName (the bank the loan is assigned to now) and AsOfDate are also not used. Approval year is not used either, because the share of resolved loans for recent years is skewed. Expected AUC is about 0.64 (0.63-0.66 when trained on earlier years and tested on later years). Trained only on resolved loans (PIF/CHGOFF); recent cohorts are mostly early outcomes, and the EXEMPT/open loans are left out. So the probabilities are relative risk scores, not calibrated default rates (the training set is about 44% CHGOFF, much higher than for all loans). Only 7(a) loans. Inputs use the 2026 column format (RevolverStatus Y/N or 1/0 are both accepted). The rate is missing for loans before 2009.",
+  "today": 0.702,
+  "decision_day": 0.702,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 212,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10443309,
+    "run": 3
+  }
+}
