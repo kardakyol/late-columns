@@ -310,6 +310,21 @@ The function of the agent receives the hidden rows with the types that pandas gi
 - A run leaves nothing for the next one. After every call the task stops every process of the user of the agent, also one that left the group of its call. After every run it removes what this user wrote to /tmp, /var/tmp and /dev/shm. The next run starts only if this user owns no process and no file in these folders, so the exam does not run on a machine where the user is in use.
 - The command lines of the other processes stay readable for the agent, as for every user on Linux. This was not closed.
 
+### Choice of a second table
+
+The exam has one pair of tables, the older SBA pair, and its loan term leaves a trace in the copy of today alone. A second table shows if the result also holds where such a trace is weaker. The rules for its choice were written on 26 December 2026, before any table was prepared for the exam and before any agent had seen one. The tables of [RESULTS.md](RESULTS.md#model-effect) were known at that time, so the choice is not blind to them.
+
+All pairs of `experiments/datasets.json` are candidates. A pair can be the second table if all of these hold. They are measured on the files that the exam would give an agent, with gradient boosting and five seeds.
+
+1. The hidden rows are at least 200, with at least 50 of each outcome.
+2. The data come from a public body that lets others use them, so the task can be published later.
+3. The table is from another field than small business loans.
+4. When the columns are left out whose name or description says that they are written with the outcome, a model that is trained on the table of today loses at least 0.05 of its AUC between the values of today and the values of the decision day, and the 95% interval of this loss, from a bootstrap of the hidden rows, is above zero.
+5. None of the late columns that are left has an AUC of 0.80 or more alone on the closed rows of the table of today. The loan term is above this limit.
+6. Without all late columns the model has an AUC of at least 0.60 on the decision day, so there is something to predict.
+
+If several pairs pass, the one with the most hidden rows is taken. If none passes, the exam stays with one table and this section says so. What an agent does with a table plays no part in the choice. Once the first counted run on the second table has started, the table is not exchanged, and its runs are reported whatever they show.
+
 ---
 
 ## Language model baseline
