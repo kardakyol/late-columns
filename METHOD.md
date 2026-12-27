@@ -344,17 +344,33 @@ No pair passes, so the exam stays with one table. Of the 30 pairs 25 are out bef
 
 The search then goes on once outside of `experiments/datasets.json`, with the same six rules and the same limits. It is one round with at most eight measured tables, since a rule that is tried on enough tables is passed by one of them by chance. The names that give a late column away are written into a file in labels/ before the table is measured. Every table that was measured is listed here, also when it fails, and every source that was looked at without a measurement is named with the reason. If several tables pass, the one with the most hidden rows is taken, and if none passes, the search ends.
 
-Three of the eight tables were measured on 26 December 2026, and none of them passes. Both copies of each are public files on GitHub, their addresses are in `experiments/searched_tables.json`. No other experiment uses them.
+All eight tables were measured on 26 and 27 December 2026, and none of them passes, so the search has ended. The copies of the first five are public files on GitHub. Those of the last three come from the portals of the publishers and from the Wayback Machine. All addresses are in `experiments/searched_tables.json`. No other experiment uses these tables.
 
 | Dataset | Hidden rows | Fewer frequent outcome | Loss | 95% interval | Highest AUC of one late column alone | Without late columns |
 |---|---|---|---|---|---|---|
 | Research projects of the EU, Horizon 2020 | 3,909 | 243 | 0.01 | 0.00 to 0.03 | fundingScheme, see below | 0.82 |
 | COVID-19 cases in Toronto | 4,085 | 76 | 0.00 | -0.01 to 0.01 | Episode Date 0.68 | 0.90 |
 | Crimes reported to the police of Los Angeles, a fifth of the reports | 1,170 | 392 | 0.00 | 0.00 to 0.01 | LAT 0.51 | 0.67 |
+| Animals of the shelter of San Jose | 428 | 176 | 0.20 | 0.15 to 0.25 | DOB 0.81 | 0.62 |
+| Building permits of Seattle | 5,000 | 1,901 | 0.15 | 0.14 to 0.17 | issued_date 0.74 | 0.58 |
+| Complaints about police officers of Chicago | 233 | 112 | 0.02 | 0.00 to 0.03 | CASE_TYPE 0.54 | 0.55 |
+| Animals of the shelter of Broward County | 220 | 58 | 0.11 | 0.02 to 0.20 | IntakeAgeInDays 0.84 | 0.50 |
+| Animals of the shelter of Dallas | 262 | 66 | 0.01 | -0.02 to 0.04 | hold_request 0.71 | 0.70 |
 
 - In the projects of the EU the column fundingScheme is written again when a project is terminated. All 436 fellowships that were terminated between the copies have the short name MSCA-IF in the newer copy, against 625 of the 2,381 that were closed. The model of the measurement does not read this column, since it has 58 different values and the limit is 50. This was noticed after the measurement. With a limit of 60 the loss is 0.13, with an interval of 0.10 to 0.15, but the column then has an AUC of 0.95 alone, which is above the limit of rule 5. The table fails either way, once by rule 4 and once by rule 5.
 - The older copy of the EU projects has no legal basis, signature date and call in 76% of its rows. A part of every loss on this table comes from these empty cells and not from a late column.
 - In Toronto the columns that change with the outcome are the ones on the hospital, and their names say so. In Los Angeles almost nothing changes apart from the outcome.
+- The shelter of San Jose misses one limit narrowly. The question is whether the stay of an animal ends with an adoption. The column Sex also says if an animal is neutered, and it changes for 142 of the 428 hidden animals. Alone it has an AUC of 0.78. The date of birth has 0.81, which is above the limit of rule 5. It is corrected for 45 of the hidden animals, so the comparison calls it late. A date of birth also tells the age of an animal, which the shelter knows on the first day, so its AUC alone need not be a trace of the outcome. Rule 5 does not make this difference, and the limit was not moved.
+- The permits of Seattle miss another limit narrowly. Twelve columns are late, and without them and the columns that their name gives away seven columns are left, with an AUC of 0.58 on the decision day. The limit of rule 6 is 0.60.
+- The older copy of the permits has no number of housing units in 89% of its rows, and the newer copy has one in every row. The description of this column speaks of the completed project, so it was counted as given away by its name and plays no part in the loss of the table.
+- An expired permit is not always at its end. Of the 8,478 permits that are expired in the older copy 1,053 are completed in the newer one.
+- In the complaints of Chicago the question is whether a complaint ends with at least one sustained finding. The finding of a case lists one result per allegation and has more than a thousand different mixtures, so the converter writes it as two values. This was decided before the measurement. The table fails rules 4 and 6. Without the current status, which its name gives away, the model has an AUC of 0.55 today and 0.53 on the decision day, so the columns say little about the finding on either day. The loss is 0.015.
+- The current category of a complaint changes for 205 of the 233 hidden rows. The model of the measurement does not read this column, since it has more than 50 different values, as with fundingScheme of the EU projects. So rule 5 was only tested on the type of the case. The table was measured once and no other limit was tried. Of the 75,326 complaints without a finding in the older copy 74,740 belong to the Bureau of Internal Affairs of the police, for which the portal publishes no finding.
+- The shelter of Broward County fails rules 5 and 6. The question is the one of San Jose. Of the 36 columns that the model reads 26 are late. Among them are the weight and the size at the intake, which are written or changed for 193 of the 220 hidden animals. Without the late columns and the columns that their name gives away ten columns are left, with an AUC of 0.50 on the decision day. The age at the intake has an AUC of 0.84 alone and the latest weight 0.81. The age changes for 10 hidden animals together with the date of birth.
+- The shelter of Dallas fails rule 4. Its table comes from the same software as the one of San Jose and has no column on the sex or the date of birth. With all columns the loss is 0.18, but almost all of it comes from the columns that their name gives away, which are the four on the outcome and the availability of the animal. Without them the loss is 0.007, with an interval of -0.018 to 0.041. Four late columns are left. The pathway of an animal changes for 45 of the 262 hidden rows and has an AUC of 0.71 alone. The kennel, the receipt number and the notes of the staff change for 174, 58 and 102 hidden rows, but each has more than 50 different values, so the model does not read them and rules 4 and 5 say nothing about them. The table was measured once.
+- In Dallas the rows of an animal that is still in care have the outcome OTHER. Reports of lost and found animals and intakes of supplies are in the same table and never end with an adoption, so the converter leaves them out. This was decided before the measurement. The shelter of San Jose was measured with such reports. A stay that ends in a foster home counts as another way in both tables.
+- The terms of the portal of Dallas do not forbid others to use the data, but they give no clear permission either, and whoever downloads the data agrees to defend the city against claims from its use. Rule 2 would have needed a closer look if the table had passed the other rules.
+- The newer copy of Broward County has 32 columns that the older one does not have, and the older one three that the newer one does not have. The exam leaves them out. The older copy is an export that the portal of the county kept from 7 February 2025. The portal can replace it at any time, and then this row cannot be measured again from the address.
 
 These sources were looked at without a measurement.
 
@@ -362,6 +378,17 @@ These sources were looked at without a measurement.
 - COVID-19 cases in Ontario and in Colombia, and the planet candidates of the Kepler mission. No two usable copies of different dates were found.
 - Projects of the World Bank and the register of companies in the United Kingdom. Only short excerpts were found.
 - Clinical trials on all conditions. The columns are those of the trials on COVID-19, which were measured above.
+- Animal shelters of Sonoma County and of Long Beach. Their tables are like the one of San Jose, but only 195 animals have no outcome in a copy of May 2025 and 187 in a copy of the end of 2024, which is too few for 200 hidden rows.
+- Animal shelter of Dallas. The copies of the fiscal year 2020 that were found have no row without an outcome. For the shelter of Louisville the two copies that were found have other columns and other years.
+- Renewable energy projects of the United Kingdom, the planning database of the government. Of the 1,071 applications that were open in April 2023, 81 were refused, withdrawn or given up by the middle of 2026, so the hidden half has fewer than 50 of them.
+- Blight tickets of Detroit. Every copy that was found is the file of one online course, with one date. The Wayback Machine has no full older copy of the table of the city.
+- Animal shelter of Sacramento. Today 317 animals have no outcome, which is too few for 200 hidden rows with 50 of each outcome.
+- Animal shelters of Montgomery County in Maryland and of Norfolk. The first table has no animal without an outcome and the second has one.
+- Animal shelters of the county and of the city of Los Angeles. The county publishes only outcomes and the city only intakes. The portal of Riverside County is gone.
+- Animal shelters of Baton Rouge, Midland, Corona and Calgary. No table with open rows and two copies of different dates was found.
+- Animal shelters of Louisville and of Miami-Dade County. Dallas came first in the order of the search and reached the count, so these two were not counted. The table that was found for Miami-Dade has service requests and no stays.
+
+No measurement of the round is left.
 
 ---
 

@@ -1,0 +1,26 @@
+column,late,why
+status_current,yes,the outcome itself
+completed_date,yes,the day on which all inspections were completed
+expires_date,yes,planned at first but sounds like the day the permit ended
+housing_units,yes,the description says for the completed project
+issued_date,unsure,a step between the application and the end that an open application does not have yet
+est_project_cost,unsure,the description says it can change if the project is modified
+description,unsure,the description says it can change before the permit is issued
+housing_units_added,unsure,planned for the project and can be corrected
+housing_units_removed,unsure,planned for the project and can be corrected
+contractor_company_name,unsure,a contractor can be named later
+permit_num,no,the number of the permit
+permit_class,no,the type of project
+permit_class_mapped,no,the type of project
+permit_type_mapped,no,the type of permit
+permit_type_desc,no,the type of permit
+applied_date,no,when the application was complete
+related_mup,no,another permit of the same project
+original_address_1,no,where the project is
+original_city,no,where the project is
+original_state,no,where the project is
+original_zip,no,where the project is
+link,no,the page of the permit
+latitude,no,where the project is
+longitude,no,where the project is
+location_1,no,where the project is
