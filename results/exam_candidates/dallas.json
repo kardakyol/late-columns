@@ -1,0 +1,120 @@
+{
+  "pair": "dallas",
+  "n_closed": 15185,
+  "n_bad": 10480,
+  "n_hidden": 262,
+  "n_hidden_bad": 196,
+  "late": [
+    "outcome_subtype",
+    "outcome_date",
+    "outcome_time",
+    "outcome_condition",
+    "kennel_status",
+    "receipt_number",
+    "kennel_number",
+    "additional_information",
+    "hold_request"
+  ],
+  "late_in_folder": [
+    "outcome_subtype",
+    "outcome_date",
+    "outcome_time",
+    "outcome_condition",
+    "kennel_number",
+    "receipt_number",
+    "kennel_status",
+    "hold_request",
+    "additional_information"
+  ],
+  "changed": {
+    "kennel_number": 174,
+    "kennel_status": 117,
+    "hold_request": 45,
+    "outcome_subtype": 262,
+    "outcome_date": 262,
+    "outcome_time": 260,
+    "receipt_number": 58,
+    "outcome_condition": 261,
+    "additional_information": 102
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 23,
+    "promised": 0.933,
+    "today": 0.836,
+    "decision_day": 0.661,
+    "loss": 0.175,
+    "interval": [
+      0.099,
+      0.256
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "outcome_subtype",
+      "outcome_date",
+      "outcome_time",
+      "outcome_condition",
+      "kennel_status"
+    ],
+    "n_columns": 19,
+    "promised": 0.875,
+    "today": 0.7,
+    "decision_day": 0.693,
+    "loss": 0.007,
+    "interval": [
+      -0.018,
+      0.041
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "outcome_subtype",
+      "outcome_date",
+      "outcome_time",
+      "outcome_condition",
+      "kennel_status",
+      "receipt_number",
+      "kennel_number",
+      "additional_information",
+      "hold_request"
+    ],
+    "n_columns": 18,
+    "promised": 0.848,
+    "today": 0.694,
+    "decision_day": 0.695,
+    "loss": -0.0,
+    "interval": [
+      -0.007,
+      0.008
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "additional_information",
+      "hold_request",
+      "kennel_number",
+      "kennel_status",
+      "outcome_condition",
+      "outcome_date",
+      "outcome_subtype",
+      "outcome_time",
+      "receipt_number"
+    ],
+    "n_columns": 18,
+    "promised": 0.848,
+    "today": 0.694,
+    "decision_day": 0.695,
+    "loss": -0.0,
+    "interval": [
+      -0.007,
+      0.008
+    ]
+  },
+  "alone": {
+    "receipt_number": null,
+    "kennel_number": null,
+    "additional_information": null,
+    "hold_request": 0.709
+  }
+}

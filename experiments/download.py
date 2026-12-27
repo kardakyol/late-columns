@@ -319,6 +319,26 @@ def convert_broward(path, target):
     animals.to_parquet(target, index=False)
 
 
+# animals of the shelter of Dallas, without the reports of lost and found animals and the intakes of supplies
+# the older copy writes 10/08/2025, 17:16:00.0000000 and 011602 where the newer one has 2025-10-08T00:00:00.000, 17:16:00 and 11602
+def convert_dallas(path, target):
+    animals = pd.read_csv(path, dtype=str)
+    is_kennel = animals["kennel_number"].str.startswith(("LOST", "FOUND", "RESOURCE"), na=False)
+    is_subtype = animals["intake_subtype"].isin(["WEB", "LOST", "FOUND"])
+    is_type = animals["intake_type"].isin(["LOST", "FOUND", "RESOURCE"])
+    animals = animals[~(is_kennel | is_subtype | is_type)].reset_index(drop=True)
+
+    for column in ["intake_date", "due_out", "outcome_date"]:
+        dates = animals[column]
+        has_slash = dates.str.contains("/", na=False)
+        turned = dates.str[6:10] + "-" + dates.str[:2] + "-" + dates.str[3:5]
+        animals[column] = turned.where(has_slash, dates.str[:10])
+    for column in ["intake_time", "outcome_time"]:
+        animals[column] = animals[column].str[:8]
+    animals["census_tract"] = animals["census_tract"].str.lstrip("0").replace("", "0")
+    animals.to_parquet(target, index=False)
+
+
 # records of the NVD as the mirror of Fraunhofer FKIE keeps them, one json file per vulnerability
 def convert_vulnerabilities(folder, target):
     rows = []
@@ -387,6 +407,9 @@ def prepare_copy(copy, data_dir):
     elif copy["file"].startswith("broward"):
         check_sha256(paths[0], copy["sha256"])
         convert_broward(paths[0], target)
+    elif copy["file"].startswith("dallas"):
+        check_sha256(paths[0], copy["sha256"])
+        convert_dallas(paths[0], target)
     elif copy["file"].startswith("f1"):
         check_sha256(paths[0], copy["sha256"])
         convert_f1(paths[0], target)

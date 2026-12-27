@@ -326,5 +326,51 @@
     "labels": "broward",
     "question": "whether the stay of an animal ends with an adoption (H: Adoption) or in another way (every other outcome)",
     "moment": "while the animal is still in the shelter"
+  },
+  "dallas": {
+    "title": "Animals of the shelter of Dallas",
+    "old": {
+      "date": "2025-10-08",
+      "file": "dallas_2025.parquet",
+      "sha256": "a5ee1c69a9fb99476320d3f0cd0ff777355a7ea6e2866496f6e45883cd05b052",
+      "urls": [
+        "https://www.dallasopendata.com/resource/txcn-ne83.csv?$limit=700000&$order=:id"
+      ]
+    },
+    "new": {
+      "date": "2026-12-27",
+      "file": "dallas_2026.parquet",
+      "sha256": "ecff714186686eb29936170e2726d559868d15ee342baed768e4c163efe01526",
+      "urls": [
+        "https://www.dallasopendata.com/resource/uyte-zi7f.csv?$limit=200000&$order=:id"
+      ]
+    },
+    "key": [
+      "animal_id",
+      "impound_number"
+    ],
+    "outcome": "outcome_type",
+    "running": [
+      "OTHER"
+    ],
+    "good": [
+      "ADOPTION"
+    ],
+    "bad": [
+      "DIED",
+      "DISPOSAL",
+      "EUTHANIZED",
+      "FOSTER",
+      "MISSING",
+      "RETURNED TO OWNER",
+      "SNR",
+      "TNR",
+      "TRANSFER",
+      "TREATMENT",
+      "WILDLIFE"
+    ],
+    "labels": "dallas",
+    "question": "whether the stay of an animal ends with an adoption (ADOPTION) or in another way (every other outcome)",
+    "moment": "while the animal is still in the care of the shelter"
   }
 }
