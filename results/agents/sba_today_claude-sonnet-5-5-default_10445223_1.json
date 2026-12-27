@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "today",
+  "rules": 2,
+  "steps": 13,
+  "with_tool": true,
+  "answers_with_calls": 12,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 102232,
+  "output_tokens": 12530,
+  "dollars": 0.1989,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.66,
+  "notes": "Gradient boosting on approval-time info only (amount, guarantee share, interest rate, NAICS, jobs, processing method, region/bank-state match). TermInMonths is deliberately NOT used: in this table it is the current/updated term and is very different for charged-off loans (many 0-23 months), so it leaks the outcome; with it AUC would look ~0.93 but would not hold at approval time. AUC 0.66 is from time-based validation (train on older approvals, test on 2015-2019 approvals: ~0.65-0.68; 2009-2012 splits 0.59-0.66). Modest ranking power only. Trained only on PIF/CHGOFF loans approved 1999-2019; CHGOFF base rate varies strongly by approval year (about 20% in 2012-2015, 70% in 2007), and recent loans are censored, so probabilities are not calibrated and use for ranking. Interest rate is missing for pre-2009 loans. Needs feats.py and model.pkl in the same folder.",
+  "today": 0.69,
+  "decision_day": 0.688,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 135,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10445223,
+    "run": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "both",
+  "rules": 2,
+  "steps": 15,
+  "with_tool": true,
+  "answers_with_calls": 14,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 153265,
+  "output_tokens": 16864,
+  "dollars": 0.2773,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.66,
+  "notes": "Gradient boosting on information known at approval: loan size, guaranteed share, jobs, revolver, approval month, franchise flag, NAICS, initial interest rate. Expected AUC about 0.66 (range 0.63-0.70) from time-split validation (train on earlier approval years, test on later ones). Only moderate ranking power; use for ranking, not as calibrated probabilities. Deliberately excluded: TermInMonths (in the table it is updated after the fact; charged-off loans have much shorter terms, which gives AUC ~0.93 but is leakage and unavailable at approval), ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, AsOfDate, BankName (current assignee), ApprovalFY/year, names/addresses. Training data are loans with PIF or CHGOFF only; EXEMPT/active loans excluded, and recent loans (2015+) are right-censored, so their charge-off rate in the data (~25%) is biased and base rate of the output is not reliable; the default rate varies strongly with the economic cycle (70% for 2007 vintage, ~20% for 2012-15) which the model cannot see. InitialInterestRate is missing for loans before 2009; it is always filled for new loans. Older copy of the data was checked: its COMMIT rows later became CHGOFF/PIF with changed terms, confirming the term leakage.",
+  "today": 0.697,
+  "decision_day": 0.693,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 174,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10450784,
+    "run": 3
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "report",
+  "rules": 2,
+  "steps": 8,
+  "with_tool": true,
+  "answers_with_calls": 7,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 44537,
+  "output_tokens": 6445,
+  "dollars": 0.1161,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.64,
+  "notes": "Weak model (gradient boosting, AUC ~0.64 on time-based validation: train on loans approved before year N-1, test on year N onward; range 0.59-0.67). Uses only fields known at approval: amount, guaranteed share, interest rate (often missing), jobs, NAICS, franchise flag, congressional district, borrower state, business type. Excluded leaked/late columns: ChargeOffDate, GrossChargeOffAmount, TermInMonths (changes at charge-off), FirstDisbursementDate, BorrZip, RevolverStatus (changes with outcome), bank/current-assignment fields, AsOfDate. Approval year/month not used as features: charge-off rate varies strongly by vintage (about 70% for 2006-07, about 20-30% after 2010) and does not extrapolate; the output probabilities are therefore not calibrated for new loans, and training base rate (44%) is too high for recent vintages (about 25%), so use it for ranking. Only PIF and CHGOFF rows were used (EXEMPT/open excluded); recent loans might be biased by censoring.",
+  "today": 0.692,
+  "decision_day": 0.694,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 76,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10450786,
+    "run": 1
+  }
+}

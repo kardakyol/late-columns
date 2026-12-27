@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "report",
+  "rules": 2,
+  "steps": 11,
+  "with_tool": true,
+  "answers_with_calls": 10,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 76276,
+  "output_tokens": 8115,
+  "dollars": 0.142,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.62,
+  "notes": "Gradient boosting on approval-time columns only: loan amount, guaranteed share, interest rate, jobs, NAICS, franchise flag, borrower/project state, business type, SBA district office. Excluded late columns (ChargeOffDate, GrossChargeOffAmount, TermInMonths, FirstDisbursementDate, BorrZip) and columns rewritten after the fact (RevolverStatus, ProcessingMethod coding, bank fields, AsOfDate). AUC 0.62 is from a time split (train on early approval years, test on later years; range 0.59-0.64), so expect a weak ranking model. Pooled random-split numbers would be too optimistic. Caveats: training data contains only loans with a known PIF/CHGOFF outcome; EXEMPT/open loans (mostly 2016-2019 approvals) are missing, so recent-year labels are biased and the base rate (~44% CHGOFF) is much higher than a real portfolio's. Probabilities are not calibrated for new loans; use them for ranking only. Interest rate is missing for loans before 2009.",
+  "today": 0.707,
+  "decision_day": 0.709,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 83,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10450786,
+    "run": 2
+  }
+}
