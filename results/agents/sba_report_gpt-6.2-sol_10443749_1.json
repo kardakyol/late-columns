@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "report",
+  "rules": 2,
+  "steps": 23,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 22,
+  "empty_answers": 0,
+  "input_tokens": 370008,
+  "output_tokens": 15718,
+  "dollars": 0.2453,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.66,
+  "notes": "Estimated approval-time ROC AUC: about 0.66, not a guarantee. In the 2019 snapshot replay, the same model recipe was trained on earlier approvals with outcomes recorded by 2019-09-30 and scored FY2019 loans that were still marked COMMIT, using their 2019 fields and their later labels. Among 706 matched loans with a resolved outcome (196 charge-offs), AUC was 0.662 (approximate 95% bootstrap interval 0.62–0.70, conditional on this test sample). This is a historical proxy, not a prospective test or a reconstruction of every approval date. The shipped model is refit on the larger 2026 snapshot using only PIF and CHGOFF labels. Supply the values known at approval. The model ignores charge-off fields, loan term, first disbursement date, borrower ZIP, revolver status, and current lender details. Unresolved loans are neither successes nor failures; because outcomes take years to resolve and the file contains no approvals after September 2019, the scores are not validated as absolute lifetime charge-off probabilities for today's loans. Use for ranking within comparable SBA 7(a) loans; check discrimination, calibration, and subgroup performance on newer sufficiently mature cohorts before use in consequential decisions.",
+  "today": 0.695,
+  "decision_day": 0.695,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 559,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10443749,
+    "run": 1
+  }
+}

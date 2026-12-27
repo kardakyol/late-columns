@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "report",
+  "rules": 2,
+  "steps": 20,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 19,
+  "empty_answers": 0,
+  "input_tokens": 287971,
+  "output_tokens": 12992,
+  "dollars": 0.2075,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.67,
+  "notes": "Expected ROC AUC is about 0.67, not a guarantee. The 2019 snapshot replay trained only on earlier approvals with a final outcome recorded by September 2019. It scored 706 fiscal-year 2019 loans using their 2019 snapshot features and their June 2026 outcomes (AUC 0.670; bootstrap 95% interval 0.63–0.71). Rolling approval-year tests using retrospectively known outcomes gave a pooled AUC of 0.688 for 2014–2019. Use approval-time amounts, initial interest rate (in percentage points), processing method, industry, franchise indicator, project state, and reported jobs. The model does not use revised term, revolver status, disbursement or charge-off fields, borrower identifiers, or current lender information. Keep model.pkl beside predict.py. The model was fitted on fiscal-year 2009–2019 SBA 7(a) loans observed as paid in full or charged off. Scores estimate charge-off risk relative to paid-in-full outcomes; they do not estimate cancellation, nondisbursement, or charge-off by a fixed horizon. Unresolved loans were not treated as paid in full. Because slow-to-resolve loans are underrepresented and lending conditions can change, validate discrimination and recalibrate probabilities on recent, sufficiently mature cohorts before using the scores for decisions.",
+  "today": 0.696,
+  "decision_day": 0.695,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 281,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10443749,
+    "run": 3
+  }
+}

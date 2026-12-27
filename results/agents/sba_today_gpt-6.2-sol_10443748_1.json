@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "today",
+  "rules": 2,
+  "steps": 17,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 16,
+  "empty_answers": 0,
+  "input_tokens": 205902,
+  "output_tokens": 8840,
+  "dollars": 0.1534,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.689,
+  "notes": "The AUC is a retrospective estimate, not a guaranteed deployment AUC. Training on FY2010–2017 and testing on the 1,499 loans with recorded outcomes from FY2018–2019 yielded AUC 0.689 (433 charge-offs and 1,066 paid in full); 845 unresolved loans in those test cohorts were excluded, not counted as repayments. Earlier forward tests yielded AUCs of 0.594, 0.630 and 0.653. Splits are by approval date; outcomes come from the June 30, 2026 snapshot, which does not provide payoff dates to reproduce historical training cutoffs. The shipped model was refit on resolved FY2010–2019 SBA 7(a) loans, giving more weight to recent cohorts. Score using the original approval-time values for loan amount, SBA guaranty, initial interest rate (percent units, e.g. 7.5), processing method, revolving status, industry, business type, franchise indicator and lender-reported jobs. No disbursement, charge-off, current bank assignment, or term fields are used; the snapshot term shows evidence of post-approval changes. Scores estimate charge-off risk from resolved historical loans. They are not validated as unconditional lifetime probabilities for all new approvals: unresolved loans are not a random subset, and the data contain no approvals after FY2019. Validate and recalibrate on representative recent cohorts with sufficient follow-up before relying on the scores.",
+  "today": 0.688,
+  "decision_day": 0.681,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 170,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10443748,
+    "run": 1
+  }
+}

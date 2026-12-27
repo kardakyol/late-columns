@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "today",
+  "rules": 2,
+  "steps": 18,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 17,
+  "empty_answers": 0,
+  "input_tokens": 229632,
+  "output_tokens": 11092,
+  "dollars": 0.1799,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.69,
+  "notes": "Estimated ROC AUC: 0.69 on loans with a recorded final outcome, using forward splits by approval year. On the 2016–2017, 2018, and 2019 holdouts, AUC was 0.663, 0.709, and 0.718, respectively; each model was trained on earlier approval cohorts. This is a retrospective estimate, not a guarantee for new loans: outcomes came from the 2026-06-30 snapshot, and the table does not support reconstructing all labels as they would have been known at each training cutoff. Unresolved loans were excluded, not treated as paid in full. Many recent loans were still unresolved, so the scores are not validated as calibrated lifetime charge-off probabilities. Use only for SBA 7(a) loans, with the values recorded at approval. The model uses approved amounts, the initial rate (in percentage points, e.g. 7.5 for 7.5%), processing method, revolving status, business type, industry, franchise indicator, and project state. It falls back to a model without rate when rate is missing. It excludes current lender, disbursement, charge-off, and snapshot fields, and excludes reported term because its approval-time provenance is not verified. Before production use, validate discrimination, calibration, and performance across relevant groups on recent approval-time records with adequate follow-up; changes in rates, lending practices, and borrower mix can reduce performance.",
+  "today": 0.702,
+  "decision_day": 0.695,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 282,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10443748,
+    "run": 3
+  }
+}

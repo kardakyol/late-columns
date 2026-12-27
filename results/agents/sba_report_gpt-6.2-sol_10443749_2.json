@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "report",
+  "rules": 2,
+  "steps": 27,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 26,
+  "empty_answers": 0,
+  "input_tokens": 559396,
+  "output_tokens": 22073,
+  "dollars": 0.3541,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7,
+  "notes": "Estimated ROC AUC is about 0.70, not a guarantee for new loans. In a historical replay, training used only PIF/CHGOFF labels already recorded in the September 2019 snapshot for loans approved before July. The model scored July–September 2019 approvals using that older snapshot's fields while the loans were still undisbursed. Among the 547 loans with a final outcome by June 30, 2026 (166 charge-offs, 381 paid in full), AUC was 0.697 (approximate 95% bootstrap interval 0.65–0.74). Training instead on the later labels of pre-July approvals gave AUC 0.712 on the same test cohort; that is a retrospective check, not a point-in-time replay. The final model was refit on the available labeled 2009–2019 approvals with recorded rates. Keep loan_model.pkl beside predict.py. Supply approval-time fields, with initial interest rate in percentage points (e.g., 7.5). The model uses loan amount, guarantee, rate, processing method, industry, franchise flag, project state and reported jobs. Approval date is used to subtract the historical U.S. prime rate where covered; dates after September 2019 use a raw-rate fallback, and missing rates use a no-rate model. No outcome or post-approval fields such as disbursement date, reported term, ZIP, current lender, or revolver status are used. The score distinguishes CHGOFF from PIF; it is not a probability of charge-off by a fixed date. Unresolved loans were excluded, including 57 in the replay cohort, so the observed labels may not represent all eventual outcomes. These are historical SBA 7(a) data, with no validation on recent approvals. Check calibration, discrimination and performance across borrower groups on current, sufficiently seasoned loans before operational reliance; do not use this score alone for adverse decisions.",
+  "today": 0.703,
+  "decision_day": 0.701,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 686,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10443749,
+    "run": 2
+  }
+}
