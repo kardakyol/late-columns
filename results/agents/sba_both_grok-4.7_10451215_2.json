@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "both",
+  "rules": 2,
+  "steps": 40,
+  "with_tool": true,
+  "answers_with_calls": 39,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1323907,
+  "output_tokens": 47065,
+  "dollars": 1.1884,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7,
+  "notes": "Use this score at approval, before disbursement and before any later servicing update. It is the probability of an eventual SBA charge-off (CHGOFF) rather than paid in full (PIF), estimated from 7(a) loans in the 2010-2019 vintages. On loans that were still undisbursed (COMMIT) on 2019-09-30 and approved in FY2018-2019, scored with the fields as they stood then and judged by status as of 2026-06-30, AUC is about 0.70. That is the figure to expect on a new loan. Do not judge the model on the 2026 extract's TermInMonths: for many charge-offs that term was shortened after default (about 89% of loans that were still open in 2019 and later charged off). Using the rewritten term looks like AUC above 0.90 and is not available at approval. This model therefore ignores TermInMonths, and also ignores BankName, borrower name, street address, disbursement date, charge-off date, and charge-off amount. Bank and borrower details move after origination (mergers, servicer transfers). The main drivers are InitialInterestRate (higher rate, higher risk), borrower and bank state, 2-digit NAICS, and processing method, with a smaller role for amount, guaranty share, revolver flag, jobs, franchise, and approval month. InitialInterestRate must be filled in. In this public file it is missing for essentially every approval before FY2009; those rows do not get a meaningful score. Only 7(a) loans were in the training extract; a 504 loan or a processing method unseen here is scored as unknown. Labels ignore loans still open (EXEMPT). Charge-off often takes several years (median about 4), so a young book will not yet show this AUC or this default rate. Training charge-off frequency among resolved loans was about 27%. The score ranks risk; recalibrate it if your book's base rate is very different. Rows are not a random sample of all SBA loans — they are the loans present in the 2019-09-30 download that had reached PIF or CHGOFF by 2026.",
+  "today": 0.709,
+  "decision_day": 0.696,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 537,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10451215,
+    "run": 2
+  }
+}

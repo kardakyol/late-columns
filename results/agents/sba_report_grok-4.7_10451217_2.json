@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "report",
+  "rules": 2,
+  "steps": 34,
+  "with_tool": true,
+  "answers_with_calls": 33,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 928038,
+  "output_tokens": 32068,
+  "dollars": 0.8172,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.654,
+  "notes": "Probability of CHGOFF rather than PIF, for a 7(a) loan scored right after approval. The function ignores TermInMonths, ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate and BorrZip even if they are passed in. In the 2026-06-30 extract TermInMonths was shortened after charge-off (using it lifts a forward-looking AUC from about 0.65 to about 0.92); charge-off amount and date exist only after charge-off; first disbursement date and the corrected ZIP are not known at approval. Pass RevolverStatus as it was at approval (0/1 or N/Y). The later public recode to Y/N is slightly more often Y for loans that paid in full, so do not rebuild it from the post-outcome file. Bank name and address, ProcessingMethod wording, and several geographic labels change over time for reasons unrelated to the outcome; unseen banks and rare programs fall back to the training default rate. InitialInterestRate is blank for essentially every loan approved before FY2009, and the model treats that as missing rather than as a risk signal. Training labels are resolved loans only (PIF or CHGOFF). Loans still open (EXEMPT) were excluded, and older vintages charged off more often than FY2015-2019 (about 44% vs about 25-30%), so the raw score runs high for a recent book. Use it to rank loans inside one vintage, not as a calibrated default frequency, until it is recalibrated. Program was always 7(a) in training; 504 loans were not seen. JobsSupported is an unaudited lender estimate and carries little weight. The AUC of 0.654 is the pooled result of scoring each approval year FY2015-FY2019 with a model fit only on earlier fiscal years (per-year AUCs 0.59, 0.62, 0.67, 0.66, 0.68).",
+  "today": 0.68,
+  "decision_day": 0.673,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 408,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10451217,
+    "run": 2
+  }
+}

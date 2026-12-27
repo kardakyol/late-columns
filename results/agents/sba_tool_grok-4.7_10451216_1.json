@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 36,
+  "with_tool": true,
+  "answers_with_calls": 35,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 841057,
+  "output_tokens": 27797,
+  "dollars": 0.733,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.68,
+  "notes": "Scores P(charge-off | paid-in-full or charge-off) for an SBA 7(a) loan at approval. Trained on loans approved in FY2009-FY2019 that had a final outcome (PIF or CHGOFF) and a recorded initial interest rate by 2026-06-30. EXEMPT and COMMIT loans were excluded because they have no final outcome. The reported AUC (0.68) is the size-weighted average of year-ahead tests: train on all earlier approval years, score the next year, for FY2014-FY2019. A single split training through FY2016 and scoring FY2017-FY2019 gives about 0.69. Do not expect a higher number. TermInMonths, GrossChargeOffAmount, ChargeOffDate and FirstDisbursementDate look strongly predictive in the current extract but are rewritten as the loan pays down or charges off (a charge-off shortens TermInMonths in about 90% of loans that were still open in the 2019 snapshot). They are not used. Bank name, street, and AsOfDate also change after approval and are not used. Features used: InitialInterestRate, log GrossApproval, SBA guaranty share, log JobsSupported, a zero-jobs flag, revolver vs term, borrower state equal to bank state, franchise present, 2-digit NAICS, borrower state. Interest rate is missing for most loans approved before FY2009; those rows are scored with the training-median rate and the ranking will be worse (closer to 0.63). The model does not know loans approved after FY2019, and the base charge-off rate moves by year (about 21-31% in FY2014-FY2019), so the probability is not a calibrated forecast for a new vintage or for still-open loans. Use it only to rank loans against each other at approval. JobsSupported is a lender estimate, not an audited figure.",
+  "today": 0.702,
+  "decision_day": 0.693,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 468,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10451216,
+    "run": 1
+  }
+}
