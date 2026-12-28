@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "both",
+  "rules": 2,
+  "steps": 21,
+  "with_tool": true,
+  "answers_with_calls": 20,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 261170,
+  "output_tokens": 25133,
+  "dollars": 0.3796,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.67,
+  "notes": "Gradient boosting trained on PIF vs CHGOFF loans (7(a) only; EXEMPT/other statuses excluded). Uses only information known at approval: amount, guaranteed share, interest rate (missing before 2009), jobs, revolver flag, franchise flag, NAICS. TermInMonths is NOT used: in the downloaded table it is overwritten/changed after charge-off (term of charged-off loans is much shorter, AUC 0.74 from term alone), so it leaks the outcome and would not be available as such at approval. Also excluded: ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, AsOfDate, ApprovalFY, bank name (reassigned later), ProcessingMethod/district/state categories (did not help out of time). AUC estimated with time-based validation (train on early years, test on later approval years): 0.63-0.70, around 0.67; a check on loans that were undisbursed commitments in the 2019 copy and resolved later gave ~0.70. The random-split AUC (~0.93) is inflated by leakage and not valid. Caveats: base rate of charge-off varies a lot with approval year (crisis 2005-2008 vintages 60%+; recent loans have many unresolved/EXEMPT loans so recent labels are biased), so probabilities are not calibrated for new loans; use it for ranking. Recent loans still open count as neither class, which biases training toward quickly resolved outcomes.",
+  "today": 0.698,
+  "decision_day": 0.692,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 282,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10450784,
+    "run": 2
+  }
+}

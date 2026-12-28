@@ -8,6 +8,22 @@ It runs on the command line, in the browser, in BigQuery and as an MCP server.
 
 ---
 
+## The AUC of a credit model falls from 0.92 to between 0.61 and 0.83
+
+The US Small Business Administration (SBA) publishes its 7(a) loans every quarter. When a loan fails, its term is overwritten, and a model that is trained on the current file learns from this value. With the recorded term the model has an AUC of 0.92. An older file of the same loans still has the earlier term, and with this value the same model has 0.61 on 1,730 loans closed between 2019 and 2026 and 0.83 on 39,976 loans closed between 2024 and 2026. The drop is smaller for the second group, since some of its terms had already been overwritten when the older file was made.
+
+AI agents that build a model by themselves meet the same column. Eight models, among them Claude, GPT, Gemini and Grok, got the older one of these two pairs and the task to build a model for the day of approval.
+
+| What the agent gets | Runs | Runs that use the overwritten term |
+|---|---|---|
+| Only the current table | 24 | 17 |
+| Both copies | 23 | 11 |
+| Both copies and late-columns, or its report | 47 | 0 |
+
+With only the current table the 17 runs promise an AUC of 0.82 to 0.96 and have 0.56 to 0.64 with the values at approval. Claude Opus 5.5 and GPT-6.2 Sol leave the term out in all of their runs, also without late-columns, so it brings them nothing on this table. The rules are in [Exam for AI agents](#exam-for-ai-agents).
+
+---
+
 ## One line finds 89% of the failed loans
 
 ```python
@@ -20,7 +36,7 @@ An unusual term is the result of a failure and not its cause. When a loan fails,
 
 ![Histograms of the loan term in three panels. Paid loans have usual terms such as 5, 7 and 10 years. The recorded terms of failed loans are spread over all months. With the months until the charge-off added, a third of the failed loans have 85 or 86 months.](images/teaching_set_terms.png)
 
-The US Small Business Administration (SBA) publishes its 7(a) loans every quarter, and two of these files show the change directly. Between June 2024 and June 2026 the term changed for 54% of the loans that failed and for 3% of the loans that were paid back. Two other projects compared the files of June and September 2026 and report the same change ([cedar-credit-risk](https://github.com/deardanny/cedar-credit-risk), [AEGIS](https://github.com/KorayAydin3k/AEGIS)). The official description of the column is only "Length of loan term".
+The course data has only one copy, but the quarterly files of the SBA show the change directly. Between June 2024 and June 2026 the term changed for 54% of the loans that failed and for 3% of the loans that were paid back. Two other projects compared the files of June and September 2026 and report the same change ([cedar-credit-risk](https://github.com/deardanny/cedar-credit-risk), [AEGIS](https://github.com/KorayAydin3k/AEGIS)). The official description of the column is only "Length of loan term".
 
 The table shows the effect on a model with the columns that are known at approval. In the third column the same model is tested with the term at approval, since only this value is available when the decision is made.
 
@@ -343,7 +359,7 @@ kaggle benchmarks tasks push late-columns-exam-sba-today -f experiments/kaggle_t
 
 The task uses the same system message, rules and scores as the exam above. Its result is the mean AUC of the decision day over three runs of the agent. For every run the task prints one line with the whole result, and `experiments/kaggle_runs.py` writes these lines of a saved log into results/agents.
 
-On 25 December 2026 four of the models that Kaggle offers took each of the four versions three times. They are Gemini 3.8 Flash, Claude Haiku 5.5, GPT-6 Luna and Gemma 4 31B. With only the table of today all twelve runs keep the loan term. They promise an AUC of 0.82 to 0.96 and have 0.56 to 0.64 with the values of the older copy. With both copies and no program nine of the twelve runs keep the term. With this program in the folder or its report inside the task none of the 24 runs uses a column that the report calls late, and they have 0.64 to 0.72. The five other models of the list in [METHOD.md](METHOD.md#the-exam-as-a-task-on-kaggle) had not run when this was written. In trial runs, which are not counted, four of them left out the term with the table of today alone. Every run is in [RESULTS.md](RESULTS.md#exam-for-agents).
+From 25 to 27 December 2026 eight of the models that Kaggle offers took each of the four versions, which gives 94 runs. With only the table of today 17 of 24 runs keep the loan term. They promise an AUC of 0.82 to 0.96 and have 0.56 to 0.64 with the values of the older copy. The other seven runs are all runs of Claude Opus 5.5 and GPT-6.2 Sol and one of Claude Sonnet 5.5. They find by themselves that the term cannot be trusted and have 0.67 to 0.70. With both copies and no program 11 of 23 runs keep the term. With this program in the folder or its report inside the task none of the 47 runs uses a column that the report calls late, and they have 0.64 to 0.72. So on this table the program helps the six models that keep the term, and brings the two others nothing. The ninth model of the list in [METHOD.md](METHOD.md#the-exam-as-a-task-on-kaggle), Gemini 4 Hydrogen, had not run when this was written. Every run is in [RESULTS.md](RESULTS.md#exam-for-agents).
 
 ---
 
@@ -388,6 +404,7 @@ python -m experiments.download
 | results/llm/\*_alone.json | python -m experiments.llm_baseline --datasets sba |
 | results/llm/\*_with_tool.json | python -m experiments.llm_baseline --with_tool --datasets sba |
 | results/agents/\*.json | python -m experiments.agent_exam, see above |
+| results/exam_candidates/\*.json | python -m experiments.exam_candidates on a folder of experiments.kaggle_exam |
 | results/agents/\*\_\<id of the task run\>\_\*.json | python -m experiments.kaggle_runs with the log of a task run on Kaggle, see above |
 | results/agents/sba_both_reference\*.json | python -m experiments.reference_agent between the two commands of the exam, with `--mode both` |
 | data/sba_running_loans.parquet | python -m experiments.sba_running_loans |

@@ -1,0 +1,140 @@
+{
+  "pair": "seattle",
+  "n_closed": 20733,
+  "n_bad": 4819,
+  "n_hidden": 5000,
+  "n_hidden_bad": 1901,
+  "late": [
+    "completed_date",
+    "expires_date",
+    "issued_date",
+    "housing_units_added",
+    "description",
+    "housing_units_removed",
+    "applied_date",
+    "contractor_company_name",
+    "est_project_cost",
+    "original_address_1",
+    "permit_type_desc",
+    "original_city"
+  ],
+  "late_in_folder": [
+    "completed_date",
+    "expires_date",
+    "issued_date",
+    "housing_units_added",
+    "description",
+    "housing_units_removed",
+    "applied_date",
+    "contractor_company_name",
+    "est_project_cost",
+    "original_address_1",
+    "permit_type_desc",
+    "original_city"
+  ],
+  "changed": {
+    "permit_type_desc": 149,
+    "description": 862,
+    "housing_units_removed": 830,
+    "housing_units_added": 938,
+    "est_project_cost": 394,
+    "applied_date": 498,
+    "issued_date": 1264,
+    "expires_date": 2050,
+    "completed_date": 2842,
+    "original_address_1": 193,
+    "original_city": 72,
+    "contractor_company_name": 427
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 17,
+    "promised": 0.987,
+    "today": 0.986,
+    "decision_day": 0.602,
+    "loss": 0.384,
+    "interval": [
+      0.368,
+      0.4
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "completed_date",
+      "expires_date",
+      "housing_units"
+    ],
+    "n_columns": 14,
+    "promised": 0.838,
+    "today": 0.802,
+    "decision_day": 0.652,
+    "loss": 0.15,
+    "interval": [
+      0.135,
+      0.165
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "completed_date",
+      "expires_date",
+      "issued_date",
+      "housing_units_added",
+      "description",
+      "housing_units_removed",
+      "applied_date",
+      "contractor_company_name",
+      "est_project_cost",
+      "original_address_1",
+      "permit_type_desc",
+      "original_city"
+    ],
+    "n_columns": 8,
+    "promised": 0.635,
+    "today": 0.626,
+    "decision_day": 0.554,
+    "loss": 0.072,
+    "interval": [
+      0.057,
+      0.086
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "applied_date",
+      "completed_date",
+      "contractor_company_name",
+      "description",
+      "est_project_cost",
+      "expires_date",
+      "housing_units",
+      "housing_units_added",
+      "housing_units_removed",
+      "issued_date",
+      "original_address_1",
+      "original_city",
+      "permit_type_desc"
+    ],
+    "n_columns": 7,
+    "promised": 0.604,
+    "today": 0.58,
+    "decision_day": 0.578,
+    "loss": 0.001,
+    "interval": [
+      -0.002,
+      0.004
+    ]
+  },
+  "alone": {
+    "issued_date": 0.736,
+    "housing_units_added": 0.511,
+    "description": null,
+    "housing_units_removed": 0.515,
+    "applied_date": 0.656,
+    "contractor_company_name": null,
+    "est_project_cost": 0.563,
+    "original_address_1": null,
+    "permit_type_desc": 0.578,
+    "original_city": 0.516
+  }
+}

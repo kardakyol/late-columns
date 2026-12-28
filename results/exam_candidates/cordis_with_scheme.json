@@ -1,0 +1,86 @@
+{
+  "pair": "cordis",
+  "n_closed": 11789,
+  "n_bad": 641,
+  "n_hidden": 3909,
+  "n_hidden_bad": 243,
+  "late": [
+    "fundingScheme",
+    "endDate",
+    "startDate"
+  ],
+  "late_in_folder": [
+    "fundingScheme",
+    "endDate",
+    "startDate"
+  ],
+  "changed": {
+    "startDate": 30,
+    "endDate": 282,
+    "fundingScheme": 772
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 10,
+    "promised": 0.992,
+    "today": 0.997,
+    "decision_day": 0.811,
+    "loss": 0.186,
+    "interval": [
+      0.152,
+      0.221
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "endDate",
+      "contentUpdateDate"
+    ],
+    "n_columns": 8,
+    "promised": 0.962,
+    "today": 0.965,
+    "decision_day": 0.839,
+    "loss": 0.126,
+    "interval": [
+      0.101,
+      0.154
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "fundingScheme",
+      "endDate",
+      "startDate"
+    ],
+    "n_columns": 7,
+    "promised": 0.991,
+    "today": 0.996,
+    "decision_day": 0.678,
+    "loss": 0.317,
+    "interval": [
+      0.278,
+      0.358
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "contentUpdateDate",
+      "endDate",
+      "fundingScheme",
+      "startDate"
+    ],
+    "n_columns": 6,
+    "promised": 0.867,
+    "today": 0.923,
+    "decision_day": 0.82,
+    "loss": 0.103,
+    "interval": [
+      0.078,
+      0.129
+    ]
+  },
+  "alone": {
+    "fundingScheme": 0.95,
+    "startDate": 0.793
+  }
+}

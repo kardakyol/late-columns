@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "both",
+  "rules": 2,
+  "steps": 18,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 17,
+  "empty_answers": 0,
+  "input_tokens": 217456,
+  "output_tokens": 10780,
+  "dollars": 0.1769,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.6785,
+  "notes": "Estimated ROC AUC, not a guarantee of future performance. The held-out test used approval-era fields from the September 2019 snapshot for 417 SBA 7(a) loans approved July–September 2019 and still undisbursed at that snapshot. Loans were matched by borrower name, approval date and gross approval amount to the June 2026 snapshot, which supplied 130 CHGOFF and 287 PIF labels. The approximate 95% bootstrap interval is 0.62–0.74 and reflects test sampling uncertainty, not drift. Training used earlier approval cohorts and retrospectively observed outcomes; this is not a replay of a model fitted with labels available in September 2019. Unresolved loans were excluded, not counted as paid back. In the matched test cohort, 46 loans were still unresolved, so the reported AUC and probability calibration may not generalize to all approvals. Supply application and approval-time values, with interest rates in percentage points. The model does not use term (which often changed by charge-off), current lender details, disbursement or charge-off fields, or borrower identifiers. Validate and recalibrate on newer, adequately followed SBA 7(a) cohorts before operational use; do not use the score as the sole basis for decisions.",
+  "today": 0.686,
+  "decision_day": 0.68,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 273,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10443150,
+    "run": 3
+  }
+}

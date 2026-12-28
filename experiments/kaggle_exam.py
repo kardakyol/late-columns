@@ -11,7 +11,7 @@ import shutil
 import tempfile
 
 from experiments import agent_exam
-from experiments.common import load_datasets, save_json
+from experiments.common import load_exam_pairs, save_json
 from late_columns.report import get_late_columns
 
 MODES = ["today", "both", "tool", "report"]
@@ -38,7 +38,7 @@ def write_agent_files(pair, args):
 
 # the tables that the model of the agent is tested on, and the outcome of their rows
 def write_hidden_rows(pair, args):
-    dataset = load_datasets()[pair]
+    dataset = load_exam_pairs()[pair]
     tables, is_bad, late, types = agent_exam.load_hidden_tables(dataset, args.data_dir)
     folder = os.path.join(args.out_dir, pair)
     agent_exam.join_tables(tables).to_csv(os.path.join(folder, "hidden_rows.csv"), index=False)

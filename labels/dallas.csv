@@ -1,0 +1,35 @@
+column,late,why
+outcome_type,yes,the outcome itself
+outcome_subtype,yes,a detail of the outcome
+outcome_date,yes,the day of the outcome
+outcome_time,yes,the time of the outcome
+outcome_condition,yes,the condition of the animal at the outcome
+kennel_status,yes,the availability of the animal sounds like where the stay stands today
+kennel_number,unsure,the place of the animal at the time of the report
+hold_request,unsure,the description says that the pathway is updated often during the stay
+due_out,unsure,the end of the stray hold can be set again
+chip_status,unsure,an animal can be scanned again in the shelter
+additional_information,unsure,notes of the staff can be added at any time
+receipt_number,unsure,a payment can come at any time of the stay
+activity_number,unsure,an activity can get a follow up
+activity_sequence,unsure,the description says that follow ups are created until the activity is completed
+staff_id,unsure,the person who entered the record
+tag_type,unsure,the portal has no description
+animal_id,no,the number of the animal
+animal_type,no,known at the intake
+animal_breed,no,known at the intake
+source_id,no,the person who started the intake
+census_tract,no,the place of the intake
+council_district,no,the place of the intake
+intake_type,no,how the animal came
+intake_subtype,no,how the animal came
+intake_total,no,how many animals came together
+reason,no,why the animal came
+intake_date,no,the day of the intake
+intake_time,no,the time of the intake
+intake_condition,no,the condition at the intake
+impound_number,no,the number of the impound
+service_request_number,no,the number of the service request
+animal_origin,no,how the animal came
+month,no,the month in which the record was created
+year,no,the fiscal year in which the record was created

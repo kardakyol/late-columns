@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 10,
+  "with_tool": true,
+  "answers_with_calls": 9,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 77069,
+  "output_tokens": 8415,
+  "dollars": 0.147,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.62,
+  "notes": "Trained on 14,090 closed loans (PIF/CHGOFF, approved 1999-2019; EXEMPT rows have no outcome and were excluded). Uses only facts known at approval: loan size, guarantee ratio, interest rate, jobs, franchise flag, NAICS code. Dropped columns that are written after the outcome or change with it: ChargeOffDate, GrossChargeOffAmount, TermInMonths (changes for charged-off loans, using it gives a fake AUC near 0.89-1.0), FirstDisbursementDate, RevolverStatus (recoded and outcome-dependent), BorrZip, and current bank/office fields (reassigned over time). AUC 0.62 is an estimate from time-split tests (train on older approvals, test on later ones: 0.58-0.68, depending on cut date); it is a weak ranking model. Probabilities are not calibrated for new loans: the training set has 44% CHGOFF because recent loans are mostly still open/EXEMPT or already paid, and loans approved in 2005-2008 are over-represented among charge-offs. Use the score only to rank loans, not as an absolute default rate. Interest rate is missing for about half the loans (mostly older ones).",
+  "today": 0.689,
+  "decision_day": 0.69,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 465,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10450785,
+    "run": 1
+  }
+}

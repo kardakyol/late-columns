@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 10,
+  "with_tool": true,
+  "answers_with_calls": 9,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 65605,
+  "output_tokens": 7125,
+  "dollars": 0.1467,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.6,
+  "notes": "Weak model. HistGradientBoosting on features known at approval only: amount, guaranteed share, interest rate (often missing), jobs, franchise flag, processing method, revolver, business type, NAICS 2/3-digit, states, district office, congressional district, approval month. Excluded columns written/changed after the outcome (ChargeOffDate, GrossChargeOffAmount, TermInMonths, FirstDisbursementDate, BorrZip) because they leak the outcome (AUC 1.0 with them, ~0.5 in real use at approval); also ApprovalFY/dates to avoid time leakage. AUC 0.60 is from time-forward validation (train on earlier approvals, test on later ones: 0.59-0.63 across cut years); a random split would look better but is optimistic. Caveats: only PIF and CHGOFF rows were used; EXEMPT/open loans (mostly 2016-2019 approvals) are excluded, so recent loans with known outcomes are a biased sample and the charge-off rate depends strongly on approval year (peak 2005-2007 crisis vintages). Probabilities are not calibrated to a real charge-off rate (training rate ~44%) - use for ranking only. RevolverStatus and ProcessingMethod codes differ between old and new copy (0/1 vs N/Y); the new coding is used.",
+  "today": 0.706,
+  "decision_day": 0.704,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 449,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10450785,
+    "run": 2
+  }
+}

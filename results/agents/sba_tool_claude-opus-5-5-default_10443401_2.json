@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 12,
+  "with_tool": true,
+  "answers_with_calls": 11,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 95161,
+  "output_tokens": 8431,
+  "dollars": 0.3316,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.63,
+  "notes": "Gradient boosting on information known at approval only: loan amount, SBA guaranteed share, initial interest rate, jobs supported, revolver flag, NAICS sector/subsector, franchise flag, borrower state, processing method, business type, program, current bank and whether the bank is in the borrower's state. Excluded as leaky/late (changed with or after the outcome per comparison with the 2019 copy): ChargeOffDate, GrossChargeOffAmount, TermInMonths (rewritten at charge-off), FirstDisbursementDate, BorrZip; also AsOfDate and approval year (outcome availability depends strongly on age, recent years only contain early resolutions). RevolverStatus coding changed (0/1 -> N/Y); both are accepted. BankName is the bank the loan is currently assigned to, which may differ from the approving bank, so it is only an approximation at approval. Trained on 14,090 resolved loans approved FY2000-2019 (44% charged off, far higher than typical portfolios, mostly pre-2009 loans), so probabilities are not calibrated to current default rates; use for ranking. Expected AUC ~0.6-0.68 (time-split validation 0.60-0.68, random CV 0.61). Weak model; no borrower credit info available.",
+  "today": 0.71,
+  "decision_day": 0.71,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 358,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10443401,
+    "run": 2
+  }
+}

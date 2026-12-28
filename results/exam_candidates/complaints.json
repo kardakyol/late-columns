@@ -1,0 +1,96 @@
+{
+  "pair": "complaints",
+  "n_closed": 16405,
+  "n_bad": 15126,
+  "n_hidden": 1509,
+  "n_hidden_bad": 1453,
+  "late": [
+    "Timely response?",
+    "Company public response",
+    "Consumer disputed?",
+    "Consumer complaint narrative",
+    "Company"
+  ],
+  "late_in_folder": [
+    "Timely response?",
+    "Company public response",
+    "Consumer disputed?",
+    "Consumer complaint narrative",
+    "Company"
+  ],
+  "changed": {
+    "Consumer complaint narrative": 584,
+    "Company public response": 691,
+    "Company": 1,
+    "Timely response?": 37,
+    "Consumer disputed?": 642
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 10,
+    "promised": 0.84,
+    "today": 0.806,
+    "decision_day": 0.79,
+    "loss": 0.016,
+    "interval": [
+      -0.007,
+      0.039
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "Consumer complaint narrative",
+      "Company public response",
+      "Timely response?",
+      "Consumer disputed?"
+    ],
+    "n_columns": 7,
+    "promised": 0.828,
+    "today": 0.772,
+    "decision_day": 0.772,
+    "loss": 0.0,
+    "interval": [
+      -0.0,
+      0.0
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "Timely response?",
+      "Company public response",
+      "Consumer disputed?",
+      "Consumer complaint narrative",
+      "Company"
+    ],
+    "n_columns": 7,
+    "promised": 0.828,
+    "today": 0.772,
+    "decision_day": 0.772,
+    "loss": 0.0,
+    "interval": [
+      -0.0,
+      0.0
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "Company",
+      "Company public response",
+      "Consumer complaint narrative",
+      "Consumer disputed?",
+      "Timely response?"
+    ],
+    "n_columns": 7,
+    "promised": 0.828,
+    "today": 0.772,
+    "decision_day": 0.772,
+    "loss": 0.0,
+    "interval": [
+      -0.0,
+      0.0
+    ]
+  },
+  "alone": {
+    "Company": null
+  }
+}

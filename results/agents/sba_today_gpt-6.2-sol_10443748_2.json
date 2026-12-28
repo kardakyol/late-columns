@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "today",
+  "rules": 2,
+  "steps": 27,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 26,
+  "empty_answers": 0,
+  "input_tokens": 530816,
+  "output_tokens": 20470,
+  "dollars": 0.3327,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.65,
+  "notes": "Estimated ROC AUC for future approvals: about 0.65, not a guaranteed deployment result. In a chronological backtest on FY2018–2019 approvals using only charge-offs recorded before the validation period for training, the raw-interest-rate fallback scored 0.638 on resolved PIF/CHGOFF loans (1,499 of 2,344) and 0.646 under a model-based adjustment for unresolved loans. The historical interest-spread model scored 0.672 on resolved loans; with no interest rate, the fallback scored 0.587. The raw-rate fallback is used for new approval dates outside the historical prime-rate lookup. Supply the original approved fields, with interest rates in percentage points. The model does not use snapshot dates, disbursement, charge-off fields, currently assigned lender, borrower identifiers, or the reported term (which could not be verified as the original approved term). Unresolved loans are right-censored, not assumed paid in full; probabilities of eventual charge-off depend on a fitted time-to-charge-off model and are not validated as calibrated on current borrowers. Training data are historical SBA 7(a) approvals through September 2019 from a single public extract; its sampling and changes in rates, program rules, and borrower mix may limit generalization. Validate discrimination, calibration and fairness on a representative recent portfolio before using these scores in lending decisions.",
+  "today": 0.679,
+  "decision_day": 0.674,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 795,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10443748,
+    "run": 2
+  }
+}

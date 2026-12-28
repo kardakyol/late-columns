@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 32,
+  "with_tool": true,
+  "answers_with_calls": 31,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 677316,
+  "output_tokens": 23414,
+  "dollars": 0.6424,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.69,
+  "notes": "Score is the probability of eventual CHGOFF (charged off) rather than PIF, for use right after an SBA 7(a) approval. The model was fit only on loans approved in FY2010-2016 that had reached PIF or CHGOFF by the 2026-06-30 file; FY2017-2019 resolved loans were held out and scored at AUC 0.70 (about 0.70, 0.71 and 0.69 inside those three years). Rolling year-ahead tests back to FY2014 averaged about 0.67, and FY2016 alone was only about 0.61, so 0.69 is the AUC to expect on a new vintage, not a guarantee. Inputs used: GrossApproval, SBA guaranty share, InitialInterestRate, RevolverStatus, NAICS sector (2-digit), ProcessingMethod, BusinessType, ProjectState, BankState, BankName (lenders with fewer than 40 training loans map to OTHER), whether FranchiseCode is present, and JobsSupported. Do not use ChargeOffDate, GrossChargeOffAmount, or TermInMonths. Term is shortened after most charge-offs (about 89% of newly charged-off loans changed term between the 2019 and 2026 copies, versus about 7% of loans that paid off), so the value on a later extract is not the term at approval and leaks the outcome. BankName and the bank address change on roughly a third of loans after approval because the loan is reassigned; pass the lender at approval, not a later servicer. FirstDisbursementDate is usually blank until disbursement and is not used. InitialInterestRate is missing for essentially every loan before FY2009 in this file and is one of the strongest signals; without it the score is much weaker. JobsSupported is the lender's unverified application estimate. Still-open EXEMPT loans were not used as negatives, and older crisis vintages (high charge-off rates around FY2006-2008) were left out, so the score is a rank within a post-2010 book, not a calibrated default probability for a different credit cycle. Training charge-off rate among resolved FY2010-2016 loans is about 23%; the average score is in that range and should not be read as a precise percent.",
+  "today": 0.654,
+  "decision_day": 0.649,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 429,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10451216,
+    "run": 2
+  }
+}

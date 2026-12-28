@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 13,
+  "with_tool": true,
+  "answers_with_calls": 12,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 103061,
+  "output_tokens": 8350,
+  "dollars": 0.2985,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.66,
+  "notes": "Gradient boosting model that uses only fields known when the loan is approved: amount, guaranteed share, interest rate, jobs, franchise flag, NAICS sector, state, business type, revolver flag, processing method, district office, bank, and approval month. I left out ChargeOffDate, GrossChargeOffAmount, TermInMonths (it gets rewritten when the loan is charged off), FirstDisbursementDate and BorrZip because they change after approval. AsOfDate and ApprovalFY are also left out. The model was trained on loans with outcome PIF or CHGOFF from FY2000 to FY2019. The AUC estimate comes from testing on later approval years: 0.60 to 0.70, depending on the period. A random split gives 0.75, which is too optimistic. Charge-off rates change a lot with the economy (2005-2008 loans had very high charge-offs), so the probabilities are only good for ranking loans and are not calibrated for future vintages. For recent years, only loans that have already finished are in the training data, so those labels are biased. Older-format codes such as RevolverStatus 0/1 are mapped to N/Y; ProcessingMethod values in the old format become unknown categories.",
+  "today": 0.706,
+  "decision_day": 0.704,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 374,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10443401,
+    "run": 3
+  }
+}

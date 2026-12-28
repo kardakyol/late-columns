@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 10,
+  "with_tool": true,
+  "answers_with_calls": 9,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 64010,
+  "output_tokens": 7635,
+  "dollars": 0.2892,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.66,
+  "notes": "Gradient boosting on information known at approval only: loan amount, SBA guarantee share, initial interest rate, jobs, NAICS sector, franchise flag, revolver flag, business type, processing method, borrower state, bank (target-encoded), and whether the bank, borrower and project are in the same state. Columns written or changed after approval are not used (ChargeOffDate, GrossChargeOffAmount, TermInMonths, FirstDisbursementDate, BorrZip). Approval year is also left out. Trained on PIF/CHGOFF loans approved FY2000-2019. In forward-in-time tests (train on early years, test on later years) the AUC was 0.61-0.68, so expect about 0.66. Output is a ranking score: the probabilities follow the training charge-off rate (about 44%, which is high because of the 2005-2008 loans), so recalibrate them before treating them as actual default rates. The training data only has loans that are already resolved, and recent loans that are resolved are biased toward early outcomes. Retrain from time to time. RevolverStatus may be coded Y/N or 1/0; both are handled.",
+  "today": 0.706,
+  "decision_day": 0.696,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 344,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10443401,
+    "run": 1
+  }
+}

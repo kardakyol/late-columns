@@ -1,0 +1,376 @@
+{
+  "cordis": {
+    "title": "Research projects of the EU, Horizon 2020",
+    "old": {
+      "date": "2021-11-26",
+      "file": "cordis_2021.csv",
+      "sha256": "673f4e355b9bff85e0b99ef562024fb8161384ea0e74e97ab06869e5ab181051",
+      "urls": [
+        "https://raw.githubusercontent.com/ohusiev/enercomm-h2020-categorisation/00dc335832400cc4d9a452f2d39860a073331daa/data/cordis-h2020projects-csv/project.csv"
+      ]
+    },
+    "new": {
+      "date": "2023-08-30",
+      "file": "cordis_2023.csv",
+      "sha256": "6fd1c8507b269ee0c396f0aa8595988039151c0bf89d5bacd62ec44d85b0eb49",
+      "urls": [
+        "https://raw.githubusercontent.com/OOS-Team/DsKi_DataPreparation/95618481328f56e1b919174fb7c766265ba4dd95/data/cordis_eu_2020/project.csv"
+      ]
+    },
+    "key": [
+      "id"
+    ],
+    "outcome": "status",
+    "running": [
+      "SIGNED"
+    ],
+    "good": [
+      "CLOSED"
+    ],
+    "bad": [
+      "TERMINATED"
+    ],
+    "labels": "cordis",
+    "question": "whether a research project of the EU will be closed as planned (CLOSED) or terminated early (TERMINATED)",
+    "moment": "while the project is still running"
+  },
+  "toronto": {
+    "title": "COVID-19 cases in Toronto",
+    "old": {
+      "date": "2022-02-01",
+      "file": "toronto_2022.csv",
+      "sha256": "f84c4b51a4b6cfa6952ce5542880bb50a964998b8995b969b39cd8c0552e5a34",
+      "urls": [
+        "https://raw.githubusercontent.com/basilwongg/Toronto_covid_cases/12248e4badb10a0b2a9d2cd8439bda29a22d25fb/toronto_covid_cases.csv"
+      ]
+    },
+    "new": {
+      "date": "2024-02-13",
+      "file": "toronto_2024.csv",
+      "sha256": "e236089129d03f77f2c9bf69a7e220a013d4618fa68f7e5734835d07f0b74b35",
+      "urls": [
+        "https://raw.githubusercontent.com/dhruv5423/Covid19-R-Project/3b8178ace6c5b9f5c08b3c5fb6f479149a05a6c4/data/raw_data/raw_covid_data.csv"
+      ]
+    },
+    "key": [
+      "Assigned_ID"
+    ],
+    "outcome": "Outcome",
+    "running": [
+      "ACTIVE"
+    ],
+    "good": [
+      "RESOLVED"
+    ],
+    "bad": [
+      "FATAL"
+    ],
+    "renamed": {
+      "Outbreak Associated": "Outbreak.Associated",
+      "Age Group": "Age.Group",
+      "Neighbourhood Name": "Neighbourhood.Name",
+      "Source of Infection": "Source.of.Infection",
+      "Episode Date": "Episode.Date",
+      "Reported Date": "Reported.Date",
+      "Client Gender": "Client.Gender",
+      "Ever Hospitalized": "Ever.Hospitalized",
+      "Ever in ICU": "Ever.in.ICU",
+      "Ever Intubated": "Ever.Intubated"
+    },
+    "labels": "toronto",
+    "question": "whether a person with COVID-19 will recover (RESOLVED) or die (FATAL)",
+    "moment": "while the case is still active"
+  },
+  "los_angeles": {
+    "title": "Crimes reported to the police of Los Angeles",
+    "old": {
+      "date": "2023-07-15",
+      "file": "los_angeles_2023.parquet",
+      "sha256": "e7294b5d477ed0ef29a01f8f1336c28e737546b12e80c3cee9729b4fcee9e424",
+      "urls": [
+        "https://media.githubusercontent.com/media/ViniciusGN/CIS-1-Trainee/077b01a007ff745c864ac502222942b8272024e3/Crime_Data_from_2020_to_Present.csv"
+      ]
+    },
+    "new": {
+      "date": "2025-06-04",
+      "file": "los_angeles_2025.parquet",
+      "sha256": "4fb3496b144c2e5375d2cb031640d1a741349854c63c528a715892ce3925189e",
+      "urls": [
+        "https://media.githubusercontent.com/media/CiaraYang/LA-CrimeRate-SpatialAnalysis/fdda99be85fc9fe7ec12838a417c614eca677a37/Crime_Data_from_2020_to_Present.csv"
+      ]
+    },
+    "key": [
+      "DR_NO"
+    ],
+    "outcome": "Status Desc",
+    "running": [
+      "Invest Cont"
+    ],
+    "good": [
+      "Adult Other"
+    ],
+    "bad": [
+      "Adult Arrest"
+    ],
+    "labels": "los_angeles",
+    "question": "whether a reported crime ends with the arrest of an adult (Adult Arrest) or is closed without one (Adult Other)",
+    "moment": "while the police still investigates the crime"
+  },
+  "san_jose": {
+    "title": "Animals of the shelter of San Jose",
+    "old": {
+      "date": "2024-10-01",
+      "file": "san_jose_2024.parquet",
+      "sha256": "542dabdce5f10772b364327fb0208f2b613c53ddb9d1902de15f21d787f58a0c",
+      "urls": [
+        "https://raw.githubusercontent.com/TranMinett/data245group1/c64be626adace00c8ed3d8270bfb18714d503c45/data/raw/animalshelterdata_fy1819.csv",
+        "https://raw.githubusercontent.com/TranMinett/data245group1/c64be626adace00c8ed3d8270bfb18714d503c45/data/raw/animalshelterdata_fy1920.csv",
+        "https://raw.githubusercontent.com/TranMinett/data245group1/c64be626adace00c8ed3d8270bfb18714d503c45/data/raw/animalshelterdata_fy2021.csv",
+        "https://raw.githubusercontent.com/TranMinett/data245group1/c64be626adace00c8ed3d8270bfb18714d503c45/data/raw/animalshelterdata_fy2122.csv",
+        "https://raw.githubusercontent.com/TranMinett/data245group1/c64be626adace00c8ed3d8270bfb18714d503c45/data/raw/animalshelterdata_fy2223.csv",
+        "https://raw.githubusercontent.com/TranMinett/data245group1/c64be626adace00c8ed3d8270bfb18714d503c45/data/raw/animalshelterdata_fy2324.csv",
+        "https://raw.githubusercontent.com/TranMinett/data245group1/c64be626adace00c8ed3d8270bfb18714d503c45/data/raw/animalshelterdata_fy2425.csv"
+      ]
+    },
+    "new": {
+      "date": "2025-09-19",
+      "file": "san_jose_2025.parquet",
+      "sha256": "e0c4672303df9a86b6583a73fa4625ece87fe691b1041a333eb8f1f1553fe999",
+      "urls": [
+        "https://raw.githubusercontent.com/anna-wadlow/shelter-dog-los-regression/0215bfeda392f1a19465a76ba85309b1608e18f3/data/animalshelterdata_fy1819.csv",
+        "https://raw.githubusercontent.com/anna-wadlow/shelter-dog-los-regression/0215bfeda392f1a19465a76ba85309b1608e18f3/data/animalshelterdata_fy1920.csv",
+        "https://raw.githubusercontent.com/anna-wadlow/shelter-dog-los-regression/0215bfeda392f1a19465a76ba85309b1608e18f3/data/animalshelterdata_fy2021.csv",
+        "https://raw.githubusercontent.com/anna-wadlow/shelter-dog-los-regression/0215bfeda392f1a19465a76ba85309b1608e18f3/data/animalshelterdata_fy2122.csv",
+        "https://raw.githubusercontent.com/anna-wadlow/shelter-dog-los-regression/0215bfeda392f1a19465a76ba85309b1608e18f3/data/animalshelterdata_fy2223.csv",
+        "https://raw.githubusercontent.com/anna-wadlow/shelter-dog-los-regression/0215bfeda392f1a19465a76ba85309b1608e18f3/data/animalshelterdata_fy2324.csv",
+        "https://raw.githubusercontent.com/anna-wadlow/shelter-dog-los-regression/0215bfeda392f1a19465a76ba85309b1608e18f3/data/animalshelterdata_fy2425.csv"
+      ]
+    },
+    "key": [
+      "AnimalID",
+      "IntakeDate"
+    ],
+    "outcome": "OutcomeType",
+    "good": [
+      "ADOPTION"
+    ],
+    "bad": [
+      "DIED",
+      "DISPOSAL",
+      "EUTH",
+      "FOSTER",
+      "FOUND ANIM",
+      "FOUND EXP",
+      "LOST EXP",
+      "MISSING",
+      "NEUTER",
+      "REQ EUTH",
+      "RESCUE",
+      "RTF",
+      "RTO",
+      "S/N UNABLE",
+      "SPAY",
+      "TRANSFER"
+    ],
+    "labels": "san_jose",
+    "question": "whether the stay of an animal ends with an adoption (ADOPTION) or in another way (every other outcome)",
+    "moment": "while the animal is still in the shelter"
+  },
+  "seattle": {
+    "title": "Building permits of Seattle",
+    "old": {
+      "date": "2021-10-14",
+      "file": "seattle_2021.parquet",
+      "sha256": "f2508d370941c254cd01583c65fb19fbeaf65c44874280c626e3f0cb53a4d426",
+      "urls": [
+        "https://raw.githubusercontent.com/aboskovic21/STAT302-SUMMER2022/f413814d16a9a71f80c0a383a4cf35ff441fd1f9/files/projects/01_data-visualization/Building_Permits.csv"
+      ]
+    },
+    "new": {
+      "date": "2026-12-14",
+      "file": "seattle_2026.parquet",
+      "sha256": "768ccb5e846a180fc568e0241f07d2ec3714c069b729ebef74a290e87fd7d39c",
+      "urls": [
+        "https://raw.githubusercontent.com/Susie0718/seattle-building-permits/ccf39cc2e42fa4eac8c4145d98f3f21be44d6be1/data/building_permits.parquet"
+      ]
+    },
+    "key": [
+      "permit_num"
+    ],
+    "outcome": "status_current",
+    "running": [
+      "Issued",
+      "Additional Info Requested",
+      "Corrections Required",
+      "Scheduled",
+      "Reviews In Process",
+      "Application Completed",
+      "Reviews Completed",
+      "Ready for Issuance",
+      "Awaiting Information",
+      "Active",
+      "Initiated",
+      "Inspections Completed",
+      "Scheduled and Submitted",
+      "Ready for Intake",
+      "Approved to Occupy",
+      "Corrections Submitted",
+      "Phase Issued",
+      "Pending"
+    ],
+    "good": [
+      "Completed"
+    ],
+    "bad": [
+      "Expired",
+      "Canceled",
+      "Withdrawn"
+    ],
+    "renamed": {
+      "PermitNum": "permit_num",
+      "PermitClass": "permit_class",
+      "PermitClassMapped": "permit_class_mapped",
+      "PermitTypeMapped": "permit_type_mapped",
+      "PermitTypeDesc": "permit_type_desc",
+      "Description": "description",
+      "HousingUnits": "housing_units",
+      "HousingUnitsRemoved": "housing_units_removed",
+      "HousingUnitsAdded": "housing_units_added",
+      "EstProjectCost": "est_project_cost",
+      "AppliedDate": "applied_date",
+      "IssuedDate": "issued_date",
+      "ExpiresDate": "expires_date",
+      "CompletedDate": "completed_date",
+      "StatusCurrent": "status_current",
+      "RelatedMup": "related_mup",
+      "OriginalAddress1": "original_address_1",
+      "OriginalCity": "original_city",
+      "OriginalState": "original_state",
+      "OriginalZip": "original_zip",
+      "ContractorCompanyName": "contractor_company_name",
+      "Link": "link",
+      "Latitude": "latitude",
+      "Longitude": "longitude",
+      "Location1": "location_1"
+    },
+    "labels": "seattle",
+    "question": "whether a building permit ends with the completed work (Completed) or without it (Expired, Canceled, Withdrawn)",
+    "moment": "while the application or the permit is still open"
+  },
+  "chicago_complaints": {
+    "title": "Complaints about police officers of Chicago",
+    "old": {
+      "date": "2025-02-01",
+      "file": "chicago_complaints_2025.parquet",
+      "sha256": "1641c64b449926ffca4755318c3cfdc8a6e9cadbca7b151521d0114b752862c9",
+      "urls": [
+        "https://web.archive.org/web/20250201024020id_/https://data.cityofchicago.org/api/views/mft5-nfa8/rows.csv?accessType=DOWNLOAD"
+      ]
+    },
+    "new": {
+      "date": "2026-12-27",
+      "file": "chicago_complaints_2026.parquet",
+      "sha256": "ec5ad85b347264a537f254aa3a7c99aa9f48851701f6a6b7b8040499178dae9c",
+      "urls": [
+        "https://data.cityofchicago.org/api/v3/views/mft5-nfa8/export.csv?accessType=DOWNLOAD"
+      ]
+    },
+    "key": [
+      "LOG_NO"
+    ],
+    "outcome": "FINDING_CODE",
+    "good": [
+      "sustained"
+    ],
+    "bad": [
+      "none sustained"
+    ],
+    "labels": "chicago_complaints",
+    "question": "whether a complaint ends with at least one sustained finding (sustained) or with none (none sustained)",
+    "moment": "while the complaint is still open"
+  },
+  "broward": {
+    "title": "Animals of the shelter of Broward County",
+    "old": {
+      "date": "2025-02-07",
+      "file": "broward_2025.parquet",
+      "sha256": "bf6423569f4b6387f5a2ccadcb02e870e94981c16b8c14484d92dc11d571ece7",
+      "urls": [
+        "https://hub.arcgis.com/api/v3/datasets/e4bcb4afaf7941eba50f148178fd0afd_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1"
+      ]
+    },
+    "new": {
+      "date": "2026-12-24",
+      "file": "broward_2026.parquet",
+      "sha256": "17c879de78f4b63d4e993ea516d79499812824a4814ac2bc6432d561144a3d29",
+      "urls": [
+        "https://www.arcgis.com/sharing/rest/content/items/392a0591700e4e8e93c6a80145bc5b75/data"
+      ]
+    },
+    "key": [
+      "Impound_Number"
+    ],
+    "outcome": "OutcomeDescription",
+    "good": [
+      "H: Adoption"
+    ],
+    "bad": [
+      "I: Return to Owner",
+      "J: Transfered to Another Agency",
+      "K: Return to Field",
+      "N: Died in Care",
+      "O: Lost in Care",
+      "P: Shelter Euthanasia",
+      "Q: Owner Intended Euthanasia"
+    ],
+    "labels": "broward",
+    "question": "whether the stay of an animal ends with an adoption (H: Adoption) or in another way (every other outcome)",
+    "moment": "while the animal is still in the shelter"
+  },
+  "dallas": {
+    "title": "Animals of the shelter of Dallas",
+    "old": {
+      "date": "2025-10-08",
+      "file": "dallas_2025.parquet",
+      "sha256": "a5ee1c69a9fb99476320d3f0cd0ff777355a7ea6e2866496f6e45883cd05b052",
+      "urls": [
+        "https://www.dallasopendata.com/resource/txcn-ne83.csv?$limit=700000&$order=:id"
+      ]
+    },
+    "new": {
+      "date": "2026-12-27",
+      "file": "dallas_2026.parquet",
+      "sha256": "ecff714186686eb29936170e2726d559868d15ee342baed768e4c163efe01526",
+      "urls": [
+        "https://www.dallasopendata.com/resource/uyte-zi7f.csv?$limit=200000&$order=:id"
+      ]
+    },
+    "key": [
+      "animal_id",
+      "impound_number"
+    ],
+    "outcome": "outcome_type",
+    "running": [
+      "OTHER"
+    ],
+    "good": [
+      "ADOPTION"
+    ],
+    "bad": [
+      "DIED",
+      "DISPOSAL",
+      "EUTHANIZED",
+      "FOSTER",
+      "MISSING",
+      "RETURNED TO OWNER",
+      "SNR",
+      "TNR",
+      "TRANSFER",
+      "TREATMENT",
+      "WILDLIFE"
+    ],
+    "labels": "dallas",
+    "question": "whether the stay of an animal ends with an adoption (ADOPTION) or in another way (every other outcome)",
+    "moment": "while the animal is still in the care of the shelter"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 10,
+  "with_tool": true,
+  "answers_with_calls": 9,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 73805,
+  "output_tokens": 8284,
+  "dollars": 0.1507,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.67,
+  "notes": "HistGradientBoosting on approval-time columns only: loan size, guarantee ratio, interest rate (and whether it is present), jobs, franchise flag, NAICS, revolver flag, approval month. Left out TermInMonths, ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate and BorrZip, because they were written or changed after the outcome (leak; TermInMonths alone gives AUC 0.89 on new values but is a late column). RevolverStatus is coded 0/1 in the old copy and N/Y in the new one; both are handled. Categorical columns (bank, state, processing method) did not help out of time and were left out. AUC 0.67 is the time-split estimate: trained on earlier approval years and tested on later ones, which gave 0.65-0.69. Scores are weak to moderate. Rates are not calibrated: charge-off share was 20-70% by year (peak in 2006-2008 loans), and recent loans are partly censored because many have no outcome yet. Interest rate is only filled from FY2009 on; older loans without it score lower. Only 7(a) loans, only rows with PIF or CHGOFF were used.",
+  "today": 0.689,
+  "decision_day": 0.684,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 462,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10450785,
+    "run": 3
+  }
+}

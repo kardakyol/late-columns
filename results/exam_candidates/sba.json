@@ -1,0 +1,100 @@
+{
+  "pair": "sba",
+  "n_closed": 14090,
+  "n_bad": 6247,
+  "n_hidden": 866,
+  "n_hidden_bad": 197,
+  "late": [
+    "ChargeOffDate",
+    "GrossChargeOffAmount",
+    "FirstDisbursementDate",
+    "TermInMonths",
+    "BorrZip",
+    "BorrCity"
+  ],
+  "late_in_folder": [
+    "ChargeOffDate",
+    "GrossChargeOffAmount",
+    "FirstDisbursementDate",
+    "TermInMonths",
+    "BorrZip"
+  ],
+  "changed": {
+    "BorrCity": 19,
+    "BorrZip": 25,
+    "FirstDisbursementDate": 846,
+    "ChargeOffDate": 197,
+    "TermInMonths": 225,
+    "GrossChargeOffAmount": 197
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 19,
+    "promised": 1.0,
+    "today": 1.0,
+    "decision_day": 0.5,
+    "loss": 0.5,
+    "interval": [
+      0.5,
+      0.5
+    ]
+  },
+  "without the late names": {
+    "left_out": [],
+    "n_columns": 19,
+    "promised": 1.0,
+    "today": 1.0,
+    "decision_day": 0.5,
+    "loss": 0.5,
+    "interval": [
+      0.5,
+      0.5
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "ChargeOffDate",
+      "GrossChargeOffAmount",
+      "FirstDisbursementDate",
+      "TermInMonths",
+      "BorrZip",
+      "BorrCity"
+    ],
+    "n_columns": 14,
+    "promised": 0.743,
+    "today": 0.726,
+    "decision_day": 0.725,
+    "loss": 0.0,
+    "interval": [
+      -0.003,
+      0.004
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "BorrCity",
+      "BorrZip",
+      "ChargeOffDate",
+      "FirstDisbursementDate",
+      "GrossChargeOffAmount",
+      "TermInMonths"
+    ],
+    "n_columns": 14,
+    "promised": 0.743,
+    "today": 0.726,
+    "decision_day": 0.725,
+    "loss": 0.0,
+    "interval": [
+      -0.003,
+      0.004
+    ]
+  },
+  "alone": {
+    "ChargeOffDate": 1.0,
+    "GrossChargeOffAmount": 1.0,
+    "FirstDisbursementDate": 0.693,
+    "TermInMonths": 0.939,
+    "BorrZip": 0.581,
+    "BorrCity": null
+  }
+}

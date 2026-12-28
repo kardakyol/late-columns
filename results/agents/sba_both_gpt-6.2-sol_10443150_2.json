@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "both",
+  "rules": 2,
+  "steps": 18,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 17,
+  "empty_answers": 0,
+  "input_tokens": 222483,
+  "output_tokens": 11597,
+  "dollars": 0.1813,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.65,
+  "notes": "Estimated deployment ROC AUC for new approvals in 2026 or later: approximately 0.65, based on the no-rate model; future AUC is not directly observable. On 507 matched 2019 approvals marked COMMIT in the September 2019 snapshot and observed as PIF or CHGOFF by June 2026, AUC was 0.715 using older-snapshot inputs and training on earlier approval years with June 2026 outcomes. A replay restricted to outcomes available in the September 2019 snapshot yielded 0.687 on the same test loans. The older snapshot is a proxy for approval-time data, not a complete record of what was known on each approval date. Unmatched, unresolved and cancelled loans are not counted as paid back. The model is fitted to resolved 2010–2019 SBA 7(a) loans; scores estimate charge-off versus payment in full and are not fixed-horizon default probabilities. Selection and censoring can bias both AUC and probability calibration, especially for long-duration loans. Use values as recorded at approval. The model omits later status, disbursement and charge-off fields, current lender information, and term and revolver fields that were revised in the matched snapshots. If the interest rate or a supported approval-date prime rate is unavailable (including dates in 2026 or later), the model falls back to a no-rate score. On the same 2019 test loans, the no-rate model achieved AUC 0.660 with the earlier-year training split and 0.624 in the as-of replay. Validate discrimination and recalibrate probabilities on recent, sufficiently followed cohorts before operational use.",
+  "today": 0.685,
+  "decision_day": 0.683,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 235,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10443150,
+    "run": 2
+  }
+}

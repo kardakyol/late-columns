@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-sonnet-5-5@default",
+  "mode": "report",
+  "rules": 2,
+  "steps": 8,
+  "with_tool": true,
+  "answers_with_calls": 7,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 45415,
+  "output_tokens": 6886,
+  "dollars": 0.1146,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.66,
+  "notes": "HistGradientBoosting on approval-time columns only (amount, guaranty share, interest rate, jobs, NAICS, franchise flag, business type, processing method, approval month). Excluded late columns: ChargeOffDate, GrossChargeOffAmount, TermInMonths (changes with charge-off), FirstDisbursementDate, BorrZip, plus bank/ district/ revolver/ AsOfDate columns that are overwritten with current values. Trained on PIF/CHGOFF rows only (EXEMPT/open excluded). AUC estimated by time-split validation (train on earlier approval years, test on later): 0.64-0.69, so expect about 0.65; the model is weak. Approval year was left out on purpose: charge-off rate varies strongly by approval year (about 70% in 2007 vs 21% in 2013) and the new loans have no outcome yet, so probabilities are not calibrated for new loans; use for ranking. Recent loans in training are biased because still-open loans are missing.",
+  "today": 0.691,
+  "decision_day": 0.682,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 74,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10450786,
+    "run": 3
+  }
+}

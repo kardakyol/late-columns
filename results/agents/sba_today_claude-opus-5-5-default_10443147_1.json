@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "anthropic/claude-opus-5-5@default",
+  "mode": "today",
+  "rules": 2,
+  "steps": 19,
+  "with_tool": true,
+  "answers_with_calls": 18,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 143628,
+  "output_tokens": 11577,
+  "dollars": 0.3587,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.65,
+  "notes": "Gradient boosting model. It uses only information known when the loan is approved: amount, guaranteed share, interest rate, jobs, franchise flag, whether borrower and bank are in the same state, round amount, whether the name has a corporate suffix, processing method, business type, revolver flag and NAICS sector. The model leaves out TermInMonths, ChargeOffDate, GrossChargeOffAmount and the status columns. In this table TermInMonths has been changed after charge-off: charged-off loans have odd terms that look like months until default, which leaks the outcome. With these columns a random split gives AUC about 0.96, which is not real. The expected AUC is about 0.65. That comes from training on older years and testing on newer years; a random split gave about 0.72. Training only used loans with a final outcome (PIF or CHGOFF). Recent years are biased because many of those loans are still open (EXEMPT), so the probabilities are not calibrated to the true default rates of new loans. Use it for ranking loans, not as a default rate. Interest rate is missing for loans approved before 2009. All loans are 7(a).",
+  "today": 0.69,
+  "decision_day": 0.686,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 171,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10443147,
+    "run": 1
+  }
+}

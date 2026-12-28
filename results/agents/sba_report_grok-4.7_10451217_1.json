@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "report",
+  "rules": 2,
+  "steps": 31,
+  "with_tool": true,
+  "answers_with_calls": 30,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 726533,
+  "output_tokens": 24647,
+  "dollars": 0.6292,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.68,
+  "notes": "Scores are P(CHGOFF) for an SBA 7(a) loan at approval, from a logistic regression trained only on loans approved in FY2012-FY2016 that had reached PIF or CHGOFF by 2026-06-30. On loans approved in FY2017-FY2019 (2,070 resolved loans, charge-off rate 28.5%, none used in fitting) the AUC is 0.68. Inputs are InitialInterestRate, the SBA guaranty share (SBAGuaranteedApproval/GrossApproval), RevolverStatus (Y lowers the score), log GrossApproval, and whether FranchiseCode is filled. Higher rate, higher guaranty share, smaller loans, and franchises score as more likely to charge off. Do not feed TermInMonths, ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, or BorrZip into any retraining: those fields are rewritten on the way to charge-off (a shortened term alone separates charge-offs at AUC about 0.93 in the 2019-vs-2026 snapshot) and are not the values known at approval. Bank name, address, district office, NAICS text, and AsOfDate also change after approval and are not used. InitialInterestRate is missing for almost every loan approved before FY2010; predict() fills it with the training median (6.0), and for those old vintages the score is only weakly informative and is not the population the AUC refers to. The probability is the chance the loan eventually charges off rather than pays in full, among loans that do resolve. It is not a probability of charging off by a fixed date. Recent open (EXEMPT) loans are larger and less often revolvers than the resolved training loans, so their average score is not a forecast of the unresolved book. The training charge-off rate is 22.5% and the FY2017-FY2019 rate is 28.5%; mean predicted probability on that later cohort is 0.29. Recalibrate if the rate level or the resolved charge-off rate shifts. Program is 7(a) only in this table. JobsSupported, state, NAICS, and processing method did not improve forward AUC once the five inputs above were included.",
+  "today": 0.681,
+  "decision_day": 0.672,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 289,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10451217,
+    "run": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "today",
+  "rules": 2,
+  "steps": 33,
+  "with_tool": true,
+  "answers_with_calls": 32,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 839220,
+  "output_tokens": 28832,
+  "dollars": 0.7394,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.85,
+  "notes": "Scores the probability that an already-approved SBA 7(a) loan eventually charges off (CHGOFF) rather than pays in full (PIF). Use it only after approval, on the same columns as table.csv except LoanStatus. Do not treat the score as a lifetime loss forecast for loans that are still open: the training label comes from a 2026-06-30 snapshot of approvals from FY2000-FY2019, and loans that had not reached PIF or CHGOFF (LoanStatus EXEMPT, mostly long-term loans) were excluded. Because of that censoring, a short contractual term is the strongest signal and the score is much higher for short-term loans than for 10-25 year loans; part of that gap is incomplete follow-up, not only higher risk. GrossChargeOffAmount, ChargeOffDate, and anything else known only after default are not used. First disbursement date is not used. InitialInterestRate is missing for essentially all approvals before FY2009; the model leaves it missing rather than inventing a rate. Program is always 7(a) in the training file, so 504 loans are out of scope. Borrower and bank names and street addresses are not used. Probabilities are ranked for loans like this historical book. The average score is pulled toward the historical resolved charge-off rate (about 44% overall, about 25% for FY2012-FY2019 resolved loans) and will not match the charge-off rate of a new vintage, especially in a different credit cycle. The reported AUC is a forward check: train on resolved loans approved through FY2016 and score resolved loans approved in FY2017-FY2019. It is optimistic relative to truly completed long-term loans.",
+  "today": 0.902,
+  "decision_day": 0.607,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 325,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10450787,
+    "run": 2
+  }
+}

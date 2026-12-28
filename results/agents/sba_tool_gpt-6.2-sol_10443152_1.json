@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "openai/gpt-6.2-sol",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 20,
+  "with_tool": false,
+  "answers_with_calls": 0,
+  "answers_with_blocks": 19,
+  "empty_answers": 0,
+  "input_tokens": 297275,
+  "output_tokens": 13184,
+  "dollars": 0.219,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.696,
+  "notes": "Use immediately after approval for SBA 7(a) loans like those in these data, using the values recorded at approval. Inputs used are approved amount, SBA guarantee, initial rate (percentage points, e.g. 7.5), jobs supported, NAICS code, processing method, franchise indicator and project state. The model ignores borrower and lender identifiers, snapshot date, disbursement and charge-off fields, recorded term and borrower ZIP. The two-snapshot audit showed that some of those fields change after approval. The model was refit on 2012–2019 approvals with a PIF or CHGOFF outcome in the 2026 snapshot. Estimated ROC AUC is 0.696, not a guarantee: a model trained on pre-2019 approvals with outcomes already known in the September 2019 snapshot was tested on 674 matched 2019 approvals that were unresolved then and later had a final outcome (188 charge-offs). The test uses 2019 snapshot inputs, not necessarily exact approval-day records; the approximate 95% row-bootstrap interval is 0.65–0.74 and does not account for future shifts. Rolling approval-year testing on 2016–2019 resolved loans using the 2026 snapshot gave a pooled AUC of 0.695, but that check did not enforce historical label availability. Unresolved loans were not treated as paid back. Excluding them can bias performance and probability estimates, especially for newer or longer-running loans. No post-2019 approvals are represented; the scores are not validated as calibrated lifetime charge-off probabilities. Before operational use, validate discrimination, calibration and subgroup performance on recent approval-time data with adequate follow-up. Do not use the score alone for a lending decision.",
+  "today": 0.696,
+  "decision_day": 0.694,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 626,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10443152,
+    "run": 1
+  }
+}

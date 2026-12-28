@@ -1,0 +1,106 @@
+{
+  "pair": "toronto",
+  "n_closed": 19073,
+  "n_bad": 248,
+  "n_hidden": 4085,
+  "n_hidden_bad": 76,
+  "late": [
+    "Ever.Hospitalized",
+    "Source.of.Infection",
+    "Ever.in.ICU",
+    "Ever.Intubated",
+    "Episode.Date",
+    "Neighbourhood.Name",
+    "FSA"
+  ],
+  "late_in_folder": [
+    "Ever.Hospitalized",
+    "Ever.in.ICU",
+    "Episode.Date",
+    "Neighbourhood.Name",
+    "FSA"
+  ],
+  "changed": {
+    "Neighbourhood.Name": 85,
+    "FSA": 79,
+    "Source.of.Infection": 308,
+    "Episode.Date": 216,
+    "Ever.Hospitalized": 91,
+    "Ever.in.ICU": 13,
+    "Ever.Intubated": 16
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 11,
+    "promised": 0.96,
+    "today": 0.962,
+    "decision_day": 0.934,
+    "loss": 0.027,
+    "interval": [
+      0.012,
+      0.047
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "Ever.Hospitalized",
+      "Ever.in.ICU",
+      "Ever.Intubated"
+    ],
+    "n_columns": 8,
+    "promised": 0.914,
+    "today": 0.898,
+    "decision_day": 0.895,
+    "loss": 0.003,
+    "interval": [
+      -0.007,
+      0.014
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "Ever.Hospitalized",
+      "Source.of.Infection",
+      "Ever.in.ICU",
+      "Ever.Intubated",
+      "Episode.Date",
+      "Neighbourhood.Name",
+      "FSA"
+    ],
+    "n_columns": 6,
+    "promised": 0.914,
+    "today": 0.902,
+    "decision_day": 0.897,
+    "loss": 0.005,
+    "interval": [
+      -0.001,
+      0.011
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "Episode.Date",
+      "Ever.Hospitalized",
+      "Ever.Intubated",
+      "Ever.in.ICU",
+      "FSA",
+      "Neighbourhood.Name",
+      "Source.of.Infection"
+    ],
+    "n_columns": 6,
+    "promised": 0.914,
+    "today": 0.902,
+    "decision_day": 0.897,
+    "loss": 0.005,
+    "interval": [
+      -0.001,
+      0.011
+    ]
+  },
+  "alone": {
+    "Source.of.Infection": 0.669,
+    "Episode.Date": 0.681,
+    "Neighbourhood.Name": null,
+    "FSA": null
+  }
+}

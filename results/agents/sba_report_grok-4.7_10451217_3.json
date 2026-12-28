@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "report",
+  "rules": 2,
+  "steps": 30,
+  "with_tool": true,
+  "answers_with_calls": 29,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 897168,
+  "output_tokens": 38668,
+  "dollars": 0.8229,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.67,
+  "notes": "Probability of CHGOFF (charged off) rather than PIF (paid in full) for an SBA 7(a) or 504 loan, meant to be applied right after approval. Pass the values known on the approval date. Do not pass ChargeOffDate, GrossChargeOffAmount, or a TermInMonths that was cut down at charge-off: on loans still open at 2019-09-30 that later charged off, term fell from a median of 120 months at approval to 74 months in the 2026 file, and training on that shortened term inflates AUC from about 0.67 to above 0.90. FirstDisbursementDate is usually empty at approval, and the 0/1 to N/Y recode of RevolverStatus is correlated with the outcome, so those columns are not used. The score uses initial interest rate (higher is riskier, including within SBA Express and within PLP), the SBA guaranty share of the gross approval, log gross approval (larger loans are slightly safer), whether BankState equals BorrState, and whether FranchiseCode is filled in. It was fit on FY2010-FY2016 loans that had reached PIF or CHGOFF by 2026-06-30. On later approval years, which were not used in fitting, AUC is 0.70 (FY2017), 0.68 (FY2018) and 0.68 (FY2019); on the 706 FY2019 loans that were still open on 2019-09-30, scored with their 2019 values, AUC is 0.67. Loans still EXEMPT were left out of training, so the newest vintages are partly censored and slow payers look a bit riskier than they will. The score is not a probability of cancellation, and it is not calibrated to a new rate cycle: typical initial rates rose from about 6% in 2014 to about 8% in 2019, so rank order is more trustworthy than the level of the probability. Industry and state default rates did not stay stable across vintages and are not in the model. Reported AUC is 0.67, the figure for a new approval cohort scored with approval-time fields.",
+  "today": 0.647,
+  "decision_day": 0.647,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 370,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10451217,
+    "run": 3
+  }
+}

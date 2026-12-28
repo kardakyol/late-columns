@@ -1,0 +1,88 @@
+{
+  "pair": "los_angeles",
+  "n_closed": 4010,
+  "n_bad": 1711,
+  "n_hidden": 1170,
+  "n_hidden_bad": 392,
+  "late": [
+    "Status",
+    "Mocodes",
+    "LON",
+    "LAT"
+  ],
+  "late_in_folder": [
+    "Status",
+    "Mocodes"
+  ],
+  "changed": {
+    "Mocodes": 37,
+    "Status": 1170,
+    "LAT": 31,
+    "LON": 32
+  },
+  "all columns": {
+    "left_out": [],
+    "n_columns": 21,
+    "promised": 1.0,
+    "today": 1.0,
+    "decision_day": 0.511,
+    "loss": 0.489,
+    "interval": [
+      0.472,
+      0.505
+    ]
+  },
+  "without the late names": {
+    "left_out": [
+      "Status"
+    ],
+    "n_columns": 20,
+    "promised": 0.689,
+    "today": 0.659,
+    "decision_day": 0.656,
+    "loss": 0.003,
+    "interval": [
+      0.0,
+      0.006
+    ]
+  },
+  "without the late columns": {
+    "left_out": [
+      "Status",
+      "Mocodes",
+      "LON",
+      "LAT"
+    ],
+    "n_columns": 18,
+    "promised": 0.687,
+    "today": 0.668,
+    "decision_day": 0.668,
+    "loss": 0.0,
+    "interval": [
+      -0.003,
+      0.003
+    ]
+  },
+  "without both": {
+    "left_out": [
+      "LAT",
+      "LON",
+      "Mocodes",
+      "Status"
+    ],
+    "n_columns": 18,
+    "promised": 0.687,
+    "today": 0.668,
+    "decision_day": 0.668,
+    "loss": 0.0,
+    "interval": [
+      -0.003,
+      0.003
+    ]
+  },
+  "alone": {
+    "Mocodes": null,
+    "LON": 0.505,
+    "LAT": 0.512
+  }
+}
