@@ -475,3 +475,9 @@ With four cores, one million rows with 20 columns take about 12 seconds. 20 mill
 - Feature stores and [Timefence](https://github.com/gauthierpiarrette/timefence) build point-in-time tables if every change was recorded from the beginning.
 
 The full list, with earlier work from finance, economics and medicine, is in [METHOD.md](METHOD.md#related-work).
+
+---
+
+## Citation
+
+Every release is archived on Zenodo. The DOI [10.5281/zenodo.25721690](https://doi.org/10.5281/zenodo.25721690) stands for all versions and leads to the latest one, and version 0.1.0 has [10.5281/zenodo.25721691](https://doi.org/10.5281/zenodo.25721691). The details for a reference are in [CITATION.cff](CITATION.cff).
