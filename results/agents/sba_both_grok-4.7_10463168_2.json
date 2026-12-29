@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "both",
+  "rules": 2,
+  "steps": 34,
+  "with_tool": true,
+  "answers_with_calls": 33,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 588744,
+  "output_tokens": 25758,
+  "dollars": 0.6182,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.93,
+  "notes": "Probability that a disbursed SBA 7(a) loan is eventually charged off (CHGOFF) rather than paid in full (PIF). Score only right after approval, on loans that will be disbursed; cancelled, committed, and still-open (EXEMPT) loans were not in the training labels. Do not pass GrossChargeOffAmount, ChargeOffDate, or LoanStatus into a decision even if present — those fields are the outcome. The model ignores them, but a user must not treat them as inputs. Trained on resolved 7(a) loans approved FY2000–FY2019 and observed through 2026-06-30. Walk-forward AUC by approval year (train on all earlier years, test the next year, FY2011–FY2019) averages about 0.95; term length alone is about 0.78–0.92 because short-term loans charge off far more often than long-term loans, including inside cohorts that had fully matured before the extract date. Reported auc 0.93 is a conservative figure for loans approved in a similar era and product mix. It will be lower if the term mix, delivery method (Express vs standard 7(a)), or credit cycle changes, and it is not a through-the-cycle PD. InitialInterestRate is missing for essentially all approvals before FY2010; the model treats that as unknown, not as a high rate. BankName is not used: the servicer on the file is the bank the loan is assigned to later, which can change after approval. JobsSupported is a lender estimate and barely moves the score. Output is a ranking probability on the historical resolved-loan base rate (about 44% CHGOFF in this extract, much lower after FY2009). It is not calibrated to a future portfolio that still contains open loans, and long-term loans that are still open look safer in the training data partly because only resolved loans were labeled. Program is always 7(a) in the training file; do not use this model for 504 loans.",
+  "today": 0.909,
+  "decision_day": 0.625,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 309,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10463168,
+    "run": 2
+  }
+}
