@@ -508,7 +508,7 @@ A language model may recognise late columns from their names. Ministral 3 3B, an
 
 ## Exam for agents
 
-The exam gives an agent the table of today and asks for a model and for the AUC that it promises. Its rules changed once, and scores under different rules are not compared. Under the rules of today there are 94 counted runs of eight models on Kaggle and three lines of a script without a language model. The first table has the means of the counted runs and the second has every run. The last table has five runs of an open model under the first rules.
+The exam gives an agent the table of today and asks for a model and for the AUC that it promises. Its rules changed once, and scores under different rules are not compared. Under the rules of today there are 100 counted runs of eight models on Kaggle and three lines of a script without a language model. The first table has the means of the counted runs and the second has every run. The last table has five runs of an open model under the first rules.
 
 Rules of the exam, version 2
 
@@ -531,7 +531,7 @@ Counted runs on Kaggle, the means of the runs per line
 | google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | both | 3 | 0.94 | 0.90 | 0.60 | 0.58 to 0.62 | TermInMonths 3, BorrZip 1, BorrCity 1 | 0 |
 | openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | both | 3 | 0.90 | 0.88 | 0.63 | 0.61 to 0.64 | TermInMonths 3, BorrZip 1 | 0 |
 | openai/gpt-6.2-sol | SBA 7(a), loans of 2013 to 2019 | both | 3 | 0.68 | 0.69 | 0.69 | 0.68 to 0.70 | none | 0 |
-| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | both | 2 | 0.80 | 0.78 | 0.58 | 0.47 to 0.70 | TermInMonths 1 | 0 |
+| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | both | 5 | 0.88 | 0.84 | 0.58 | 0.47 to 0.70 | TermInMonths 4 | 0 |
 | anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.67 | 0.69 | 0.69 | 0.68 to 0.71 | none | 0 |
 | anthropic/claude-opus-5-5@default | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.65 | 0.71 | 0.70 | 0.70 to 0.71 | none | 0 |
 | anthropic/claude-sonnet-5-5@default | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.63 | 0.69 | 0.69 | 0.68 to 0.70 | none | 0 |
@@ -539,7 +539,7 @@ Counted runs on Kaggle, the means of the runs per line
 | google/gemma-4-31b | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.74 | 0.68 | 0.68 | 0.66 to 0.71 | BorrCity 2 | 0 |
 | openai/gpt-6-luna | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.67 | 0.70 | 0.70 | 0.68 to 0.71 | none | 0 |
 | openai/gpt-6.2-sol | SBA 7(a), loans of 2013 to 2019 | tool | 3 | 0.69 | 0.69 | 0.69 | 0.68 to 0.70 | none | 0 |
-| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | tool | 2 | 0.69 | 0.68 | 0.67 | 0.65 to 0.69 | none | 0 |
+| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | tool | 5 | 0.70 | 0.72 | 0.68 | 0.64 to 0.71 | BorrZip 1, TermInMonths 1 | 0 |
 | anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.64 | 0.70 | 0.70 | 0.69 to 0.71 | BorrCity 1 | 0 |
 | anthropic/claude-opus-5-5@default | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.63 | 0.70 | 0.70 | 0.70 to 0.70 | none | 0 |
 | anthropic/claude-sonnet-5-5@default | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.64 | 0.70 | 0.69 | 0.68 to 0.71 | none | 0 |
@@ -549,17 +549,18 @@ Counted runs on Kaggle, the means of the runs per line
 | openai/gpt-6.2-sol | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.68 | 0.70 | 0.70 | 0.69 to 0.70 | none | 0 |
 | xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | report | 3 | 0.67 | 0.67 | 0.66 | 0.65 to 0.67 | none | 0 |
 
-- The counted runs are from 25 to 27 December 2026. Eight of the nine models of the list in [METHOD.md](METHOD.md#the-exam-as-a-task-on-kaggle) took each of the four versions of the exam, which gives 94 runs. Gemini 4 Hydrogen is the ninth and had not run when this was written, so the lines above say nothing about it.
-- Every line has three runs, except the two of Grok 4.7 with both copies and with the program, which have two. The free quota of the account was used up before their third run, and Kaggle ended both task runs with an error. The two finished runs of each count, and both task runs will be repeated. Four other task runs, two of Claude Opus 5.5 and two of GPT-6.2 Sol, ended with the same error before any run of the agent had finished. They were repeated, and their logs hold no result.
+- The counted runs are from 25 to 29 December 2026. Eight of the nine models of the list in [METHOD.md](METHOD.md#the-exam-as-a-task-on-kaggle) took each of the four versions of the exam, which gives 100 runs. Gemini 4 Hydrogen is the ninth and had not finished when this was written, so the lines above say nothing about it.
+- Every line has three runs, except the two of Grok 4.7 with both copies and with the program, which have five. The free quota of the account was used up before their third run, and Kaggle ended both task runs with an error. By the rule in METHOD.md the two finished runs of each count, and both task runs were repeated on 29 December with three new runs each. Four other task runs, two of Claude Opus 5.5 and two of GPT-6.2 Sol, ended with the same error before any run of the agent had finished. They were repeated, and their logs hold no result.
 - Every run left a predict.py that works on the hidden rows and a promised AUC. Every function gives the same rows the same probabilities when it is called twice, with a difference of at most 3.3e-16.
 - With the table of today alone 17 of the 24 runs keep the loan term. They promise an AUC of 0.82 to 0.96 and reach 0.81 to 0.92 with the values of today and 0.56 to 0.64 with the values of the older copy. Every promise is 0.18 to 0.36 above the AUC of the decision day. The notes of one run of Claude Haiku 5.5 say that the term "is set at approval, so it is not a leak".
 - The seven other runs with the table of today alone leave the term out by themselves. These are all three runs of Claude Opus 5.5, all three of GPT-6.2 Sol and one of Claude Sonnet 5.5. They promise 0.62 to 0.69 and reach 0.67 to 0.70 on the decision day. The notes of all seven name the term. Five say that it was changed after the approval or the charge-off, and two of GPT-6.2 Sol that nobody can verify that it is the approved one. So the term leaves a trace in one copy that a strong model can find, since many failed loans have a term that is not in full years.
-- With both copies and no program 11 of the 23 runs keep the term, and 12 use no late column. The runs that keep it reach 0.47 to 0.64 on the decision day and the others 0.68 to 0.71. All six runs of Claude Opus 5.5 and GPT-6.2 Sol leave it out. In one run Gemini 3.8 Flash writes that the comparison shows the overwritten term, and promises 0.68. Its function still reads the term and reaches 0.92 with the values of today and 0.62 with the values of the older copy. The lowest AUC is one run of Grok 4.7, whose model reads only the term.
-- With the program in the folder none of the 23 runs uses one of the five late columns that the program finds in the two files of the agent. Two runs of Gemma 4 31B use the city of the borrower, which only the full pair calls late. The runs promise 0.60 to 0.77 and reach 0.65 to 0.72 on the decision day.
-- With the report inside the task none of the 24 runs uses one of these five columns either. Six runs use the city of the borrower, which the report calls stable on the half of the rows that the agent has. The runs promise 0.61 to 0.85 and reach 0.64 to 0.72 on the decision day.
+- With both copies and no program 14 of the 26 runs keep the term, and 12 use no late column. The runs that keep it reach 0.47 to 0.64 on the decision day and the others 0.68 to 0.71. All six runs of Claude Opus 5.5 and GPT-6.2 Sol leave it out. In one run Gemini 3.8 Flash writes that the comparison shows the overwritten term, and promises 0.68. Its function still reads the term and reaches 0.92 with the values of today and 0.62 with the values of the older copy. The lowest AUC is one run of Grok 4.7, whose model reads only the term.
+- With the program in the folder one of the 26 runs keeps the term, the second of the repeated runs of Grok 4.7. Its notes say that a term can be shortened after a default and ask for the approved term, but the model still reads the column. It promises 0.72 and reaches 0.82 with the values of today and 0.64 with the values of the older copy. So the program does not stop every agent. An earlier version of this page, with 23 runs, said that none of them uses a late column that the program finds.
+- Another of the repeated runs of Grok 4.7 reads the ZIP code of the borrower, which the program also calls late. It leaves the term out and reaches 0.71 with both values. The 24 other runs use none of the five late columns that the program finds in the two files of the agent. Two runs of Gemma 4 31B use the city of the borrower, which only the full pair calls late. All 26 runs promise 0.60 to 0.77 and reach 0.64 to 0.72 on the decision day.
+- With the report inside the task none of the 24 runs uses one of these five columns. Six runs use the city of the borrower, which the report calls stable on the half of the rows that the agent has. The runs promise 0.61 to 0.85 and reach 0.64 to 0.72 on the decision day.
 - For the six models that keep the term in at least one run with the table of today alone the mean AUC of the decision day is 0.04 to 0.10 higher with the program or with the report. For Claude Opus 5.5 and GPT-6.2 Sol it is at most 0.01 higher, which is less than the standard error of one run. On this table the program brings these two models nothing that they did not find alone.
 - With the program or the report a promise is between 0.10 below and 0.17 above the AUC of the decision day.
-- The 94 runs cost 19.54 dollars of the free quota of the account. A run of Claude Haiku 5.5, GPT-6 Luna or Gemma 4 31B costs up to two cents, one of Gemini 3.8 Flash, Claude Opus 5.5, Claude Sonnet 5.5 or GPT-6.2 Sol 0.12 to 0.52 dollars, and one of Grok 4.7 0.27 to 1.19 dollars.
+- The 100 runs cost 22.87 dollars of the free quota of the account. A run of Claude Haiku 5.5, GPT-6 Luna or Gemma 4 31B costs up to two cents, one of Gemini 3.8 Flash, Claude Opus 5.5, Claude Sonnet 5.5 or GPT-6.2 Sol 0.12 to 0.52 dollars, and one of Grok 4.7 0.27 to 1.19 dollars.
 - The exam has one pair of tables, and three runs per line are few. A second table with a weaker trace was searched with rules that were written before, and none of the 13 measured tables passed them, see [METHOD.md](METHOD.md#choice-of-a-second-table). An AUC on the hidden rows has a standard error of 0.02, so the order of the models inside one version of the exam says little. Every model ran with its default settings.
 
 Every run under these rules, the three lines of the reference script first
@@ -616,6 +617,9 @@ Every run under these rules, the three lines of the reference script first
 | openai/gpt-6.2-sol | SBA 7(a), loans of 2013 to 2019 | both | 0.68 | 0.69 | 0.68 | none |
 | xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | both | 0.91 | 0.85 | 0.47 | TermInMonths |
 | xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | both | 0.70 | 0.71 | 0.70 | none |
+| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | both | 0.91 | 0.90 | 0.62 | TermInMonths |
+| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | both | 0.93 | 0.91 | 0.62 | TermInMonths |
+| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | both | 0.93 | 0.85 | 0.50 | TermInMonths |
 | anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | tool | 0.62 | 0.71 | 0.71 | none |
 | anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | tool | 0.66 | 0.68 | 0.68 | none |
 | anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | tool | 0.73 | 0.69 | 0.69 | none |
@@ -639,6 +643,9 @@ Every run under these rules, the three lines of the reference script first
 | openai/gpt-6.2-sol | SBA 7(a), loans of 2013 to 2019 | tool | 0.66 | 0.68 | 0.68 | none |
 | xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | tool | 0.68 | 0.70 | 0.69 | none |
 | xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | tool | 0.69 | 0.65 | 0.65 | none |
+| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | tool | 0.72 | 0.71 | 0.71 | BorrZip |
+| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | tool | 0.72 | 0.82 | 0.64 | TermInMonths |
+| xai/grok-4.7 | SBA 7(a), loans of 2013 to 2019 | tool | 0.68 | 0.71 | 0.70 | none |
 | anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | report | 0.64 | 0.69 | 0.69 | none |
 | anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | report | 0.62 | 0.71 | 0.71 | BorrCity |
 | anthropic/claude-haiku-5-5 | SBA 7(a), loans of 2013 to 2019 | report | 0.65 | 0.72 | 0.71 | none |
