@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 19,
+  "with_tool": true,
+  "answers_with_calls": 18,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 267677,
+  "output_tokens": 17064,
+  "dollars": 0.3837,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.68,
+  "notes": "Score is the probability that an approved SBA 7(a) loan eventually charges off (CHGOFF) rather than pays in full (PIF). Use it only at approval, before performance is observed. Do not feed post-approval fields: ChargeOffDate and GrossChargeOffAmount are the outcome itself, TermInMonths is shortened after charge-off (using the later term inflates AUC to about 0.96 and is invalid), and FirstDisbursementDate and BorrZip are often filled in or corrected after approval. The model ignores those columns if they are present and instead uses approval amount, SBA guaranty share, jobs supported, approval month, revolver flag, franchise indicator, initial interest rate, borrower business type, processing method, borrower state, bank state, and 2-digit NAICS. Initial interest rate is missing for essentially every loan approved before FY2010; the model treats that as missing and is much less informative on that older book. Bank identity is not used: the bank name on the file is the bank the loan is currently assigned to and changes after approval. Training labels are resolved loans only (PIF vs CHGOFF). Loans still open (EXEMPT) were excluded; they are longer-term and more recent, so a score on a brand-new long-term loan is an extrapolation. Charge-off rates fell over the 2000-2019 approval window, so a random-split AUC overstates performance. On a year-by-year walk-forward (train on all earlier approval fiscal years, test on the next, FY2014-FY2019) the AUC is about 0.68 (about 0.70 in FY2017-FY2019). Probabilities are roughly calibrated to the historical resolved-loan charge-off rate of that era (around 0.25-0.30 in the late 2010s, higher before). They are not a current expected-loss rate: underwriting, the economy, and how long loans are followed have changed, and loans approved after September 2019 were not in the training table. Jobs supported are lender self-reports and are not audited. All rows in this table are program 7(a).",
+  "today": 0.706,
+  "decision_day": 0.704,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 389,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10463557,
+    "run": 3
+  }
+}

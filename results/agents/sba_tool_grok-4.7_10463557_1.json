@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 33,
+  "with_tool": true,
+  "answers_with_calls": 32,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 676643,
+  "output_tokens": 31337,
+  "dollars": 0.6669,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.72,
+  "notes": "Score is the probability of eventual charge-off (CHGOFF vs paid in full), for use immediately after approval. Expected ranking performance is about AUC 0.72. That figure is from loans still open on 2019-09-30 that later resolved by 2026-06-30 (about 7 years of follow-up), with the model trained only on loans already resolved by the earlier snapshot. Do not treat a high in-sample AUC as the operating number: ChargeOffDate and GrossChargeOffAmount are outcomes, not inputs, and are ignored. TermInMonths in the historical file was often shortened when a loan charged off, so term is not used; pass the original approved term if you have it, it will not affect the score. FirstDisbursementDate, borrower/bank street, and borrower name are ignored. BankName should be the lender at approval, not a later assignee after a merger or transfer. RevolverStatus may be Y/N or 1/0. InitialInterestRate may be missing; that is expected for older loans and is handled. The training charge-off rate is about 46 percent, higher than recent books (the 2019-open cohort later charged off about 24 percent), so the probabilities run a bit high (mean prediction near 0.31 on that cohort) even though the rank order tracks risk. Recalibrate before using the number as a frequency. Loans still open (EXEMPT) were not labeled and are not a pure low-risk group. The score is not a lifetime probability for very long terms, and it reflects SBA 7(a) loans approved through FY2019.",
+  "today": 0.707,
+  "decision_day": 0.707,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "BorrZip"
+  ],
+  "starts": 1,
+  "seconds": 548,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10463557,
+    "run": 1
+  }
+}

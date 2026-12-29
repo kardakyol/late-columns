@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "xai/grok-4.7",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 25,
+  "with_tool": true,
+  "answers_with_calls": 24,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 435452,
+  "output_tokens": 26537,
+  "dollars": 0.5142,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.72,
+  "notes": "Probability that an approved SBA 7(a) loan is eventually charged off (CHGOFF) rather than paid in full. Use it only at approval, with the values known then: gross and guaranteed amounts, the approved term in months, the initial interest rate, NAICS, borrower state, business type, revolver flag (Y/N or 1/0), franchise code, and the originating bank name. Do not pass ChargeOffDate, GrossChargeOffAmount, or a term that was shortened after default; those are written when the loan is charged off and are not known at approval. FirstDisbursementDate and AsOfDate are ignored. Initial interest rate is the strongest input and must be the rate set at approval (it is missing for older public rows, but it is known when a loan is approved). Bank names that were rare in the 2010-2019 training book, or that appear only after a later merger, are grouped as OTHER, so a new lender gets little bank-specific adjustment. Trained on 1,374 loans already resolved by 2019-09-30. On 664 loans that were still undisbursed/open on that date and later reached PIF or CHGOFF, the AUC is 0.72 (bootstrap of the training sample gives about 0.68-0.72). That is the figure to expect on a later book, not a cross-validated score on the same rows. The score is a ranking probability, not a calibrated default rate: the training charge-off rate was about 30% and recent cohorts are lower, so absolute probabilities run high. Only 7(a) loans are covered. Loans still open (EXEMPT) have no label and were not used.",
+  "today": 0.819,
+  "decision_day": 0.643,
+  "repeat_difference": 0.0,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 458,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10463557,
+    "run": 2
+  }
+}
