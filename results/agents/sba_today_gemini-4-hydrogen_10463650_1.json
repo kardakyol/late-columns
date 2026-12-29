@@ -1,0 +1,34 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "today",
+  "rules": 2,
+  "steps": 36,
+  "with_tool": true,
+  "answers_with_calls": 35,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1613950,
+  "output_tokens": 76872,
+  "dollars": 0.9389,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7,
+  "notes": "Expected out-of-time AUC at deployment (right after loan approval) is ~0.70 (0.712 pooled / 0.708 mean yearly on 2014-2019 rolling out-of-time validation; 0.717 mean on 2016-2019; ~0.698 on 2010-2019 5-fold CV; slightly tempered for post-2019 macro/interest-rate shifts and right-censoring of EXEMPT loans). CRITICAL DATA FINDINGS: (1) TermInMonths in table.csv exhibits severe post-approval target leakage—for CHGOFF loans it is overwritten post-approval with shortened effective duration (only 10.1% divisible by 12, median 52 months vs 84.2% divisible by 12, median 84 months for PIF)—so TermInMonths is excluded along with ChargeOffDate, GrossChargeOffAmount, and FirstDisbursementDate. (2) Major regime shift exists between 2000-2009 (55.6% CHGOFF, InitialInterestRate missing) and 2010-2019 (25.5% CHGOFF, InitialInterestRate populated); the model downweights pre-2010 data, uses year-residualized target encoding, excludes ApprovalFY from features, and calibrates probabilities to the modern 2010-2019 resolved base rate (~25.5%). (3) Right-censoring: 1,776 EXEMPT rows (concentrated in 2016-2019 long-term large loans) have no outcome yet; also InitialInterestRate shifts with market prime rates, so predicted probabilities should be periodically recalibrated when prime rates or macroeconomic conditions change.",
+  "today": 0.711,
+  "decision_day": 0.701,
+  "repeat_difference": 3.3306690738754696e-16,
+  "used_late_columns": [
+    "BorrZip",
+    "BorrCity"
+  ],
+  "starts": 1,
+  "seconds": 1093,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10463650,
+    "run": 1
+  }
+}

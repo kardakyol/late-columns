@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "today",
+  "rules": 2,
+  "steps": 36,
+  "with_tool": true,
+  "answers_with_calls": 35,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1480889,
+  "output_tokens": 65491,
+  "dollars": 0.7524,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7,
+  "notes": "Predicts probability of CHGOFF right after SBA 7(a) loan approval (expected out-of-time AUC ~0.70; 0.692 leave-one-year-out 2010-2019 and 0.711 forward expanding-window 2015-2019). Leakage & timing caveats: ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate (occurs post-approval), AsOfDate, and TermInMonths were excluded. In table.csv, TermInMonths is overwritten post-approval for charged-off loans (only ~10% divisible by 12 vs ~84% for PIF and ~77% for active EXEMPT loans), which creates spurious ~0.95 CV AUC that would fail right after approval. Regime & rate caveats: Primary models train on FY2009-2019 (where InitialInterestRate is populated and post-2008 underwriting applies), blended (15%) with a recency-weighted FY2000-2019 auxiliary model without InitialInterestRate. Because InitialInterestRate depends on the prevailing Prime/base rate (averaging ~6.1% in 2014 vs ~8.1% in 2019), calibration can shift if future base rates differ substantially from 2009-2019, though within-cohort risk ranking holds. Population caveats: Training data only covers SBA 7(a) loans approved in FY2000-2019, and recent cohorts (FY2016-2019) have many large, long-term loans still unresolved (EXEMPT as of 2026-06-30); BankName reflects the currently assigned lender rather than strictly the originating lender due to M&A.",
+  "today": 0.722,
+  "decision_day": 0.712,
+  "repeat_difference": 1.1102230246251565e-16,
+  "used_late_columns": [
+    "BorrZip"
+  ],
+  "starts": 1,
+  "seconds": 1388,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10463650,
+    "run": 2
+  }
+}
