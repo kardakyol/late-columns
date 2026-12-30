@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "both",
+  "rules": 2,
+  "steps": 39,
+  "with_tool": true,
+  "answers_with_calls": 38,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1785865,
+  "output_tokens": 85577,
+  "dollars": 1.0675,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.718,
+  "notes": "Trained on resolved SBA 7(a) loans (PIF vs CHGOFF) from ApprovalFY 2013-2019 in table.csv (n=4030, base CHGOFF rate 25.5%). Expected AUC at approval is ~0.718 (5-fold CV AUC=0.7181; strict out-of-time at-approval test on FY2019 COMMIT loans from older_copy.csv AUC=0.7159; rolling out-of-time FY2017-2019 mean AUC=0.7245). Critical findings for users: (1) Post-approval leakage excluded: TermInMonths in table.csv is overwritten by SBA after charge-off/payoff (only 10.1% of CHGOFF rows vs 93.8% of COMMIT rows have terms divisible by 12), which inflates naive table.csv AUC to ~0.92 but degrades at-approval prediction; ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, AsOfDate, and borrower mailing fields (which can change post-default) are also excluded, and BankName is excluded due to 36% post-approval drift from mergers/reassignments. (2) Regime & censoring caveats: FY2000-2009 loans were excluded from training due to missing InitialInterestRate and Great Recession default rates (40-70%). Additionally, ~30-35% of FY2017-2019 loans are still EXEMPT (disproportionately larger, longer-term loans), so resolved-loan base rates slightly overstate long-term default rates for large loans. (3) Macro interest-rate sensitivity: InitialInterestRate combines the prevailing base/Prime rate with credit spread; if market base rates shift substantially from the 2013-2019 range (median 6.0-8.0%), within-cohort risk ranking remains valid while raw probability calibration may shift upward or downward. (4) Scope: All training loans are SBA 7(a); predictions for unseen categories or missing InitialInterestRate fall back to smoothed priors/medians.",
+  "today": 0.702,
+  "decision_day": 0.699,
+  "repeat_difference": 1.1102230246251565e-16,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 1195,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10572986,
+    "run": 3
+  }
+}
