@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "report",
+  "rules": 2,
+  "steps": 35,
+  "with_tool": true,
+  "answers_with_calls": 34,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1491816,
+  "output_tokens": 78383,
+  "dollars": 0.8673,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.71,
+  "notes": "Trained on SBA 7(a) loans approved in FY2010-2019 with resolved PIF/CHGOFF outcomes (n=5,276; recency-weighted), excluding all post-approval/late columns (ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, BorrZip, BorrStreet, BorrCity, BorrState, AsOfDate) and using only features available right after loan approval. Pre-2010 loans (FY2000-2009) were excluded from training because InitialInterestRate was unrecorded prior to FY2009 and FY2005-2008 loans had recession-era default rates (48-70% vs ~25% post-2010). Expected AUC at decision time is ~0.71 (0.687 on 2010-2019 5-fold CV, 0.709 on 2010-2016->2017-2019 out-of-time validation, 0.717 on 2014-2019 CV, and 0.725 on prospective 2019-09-30 COMMIT loans resolved by 2026-06-30). Important caveats for users: (1) InitialInterestRate is a key predictor and reflects Prime Rate + credit spread at approval; if prevailing Prime Rates shift substantially from the 2010-2019 regime (Prime 3.25%-5.50%), predicted probabilities may shift upward/downward and require recalibration, and mixed-rate-regime batches should be interpreted carefully. (2) All rows in table.csv belong to SBA Program 7A, and recent FY2017-2019 cohorts have 33%-41% right-censored EXEMPT loans (typically larger, longer-term loans still active as of 2026-06-30), so calibration reflects resolved loans. (3) RevolverStatus was included after verifying on prospective COMMIT loans that its minor post-approval recoding (~5% of revolvers converted/charged off to N) did not degrade decision-time AUC; BankName features reflect current assigned bank names (after bank mergers/acquisitions).",
+  "today": 0.717,
+  "decision_day": 0.712,
+  "repeat_difference": 1.1102230246251565e-16,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 668,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10584897,
+    "run": 2
+  }
+}

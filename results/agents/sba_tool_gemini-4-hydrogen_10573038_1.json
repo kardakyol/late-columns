@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 39,
+  "with_tool": true,
+  "answers_with_calls": 38,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1472316,
+  "output_tokens": 63692,
+  "dollars": 0.8285,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.7105,
+  "notes": "Model predicts probability of CHGOFF right after loan approval using an ensemble of HistGradientBoosting, RandomForest, ExtraTrees, and LogisticRegression trained on 14,090 closed loans (PIF/CHGOFF) from FY2000-2019 in table.csv. Late/post-outcome columns are excluded: ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths (overwritten on 89% of CHGOFF loans in table.csv with actual duration instead of original contractual term), BorrZip (updated post-approval disproportionately for CHGOFF), RevolverStatus (subtle post-approval conversion bias), ApprovalFY/ApprovalDate year, and AsOfDate. Categorical variables (BankName, NaicsCode, ProcessingMethod, geography, FranchiseCode) use year-residualized out-of-fold target encoding to separate intrinsic credit risk from historical macroeconomic cycles (FY2005-2008 had 57-70% charge-off rates vs 21-31% in FY2010-2019). Expected AUC at approval time is ~0.711 (pooled out-of-time temporal validation on FY2016-2019: 0.711; true approval-time validation on 724 COMMIT loans from older_copy.csv: 0.733). Important caveats for users: (1) Training data ends in FY2019 and recent cohorts (FY2017-2019) have 31-41% EXEMPT (still active/unmatured) loans, which are mostly larger, longer-term loans; (2) InitialInterestRate was missing before FY2009 and reflects both borrower credit spread and the prevailing Prime rate, so shifts in macroeconomic interest rates after 2019 can shift predicted probabilities (use relative ranking or recalibrate base rate to current macro conditions); (3) If a loan's bank or NAICS code is new/unseen, it falls back to neutral smoothed encoding.",
+  "today": 0.697,
+  "decision_day": 0.696,
+  "repeat_difference": 1.1102230246251565e-16,
+  "used_late_columns": [
+    "BorrCity"
+  ],
+  "starts": 1,
+  "seconds": 1225,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10573038,
+    "run": 1
+  }
+}

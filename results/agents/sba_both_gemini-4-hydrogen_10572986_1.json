@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "both",
+  "rules": 2,
+  "steps": 37,
+  "with_tool": true,
+  "answers_with_calls": 36,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1569303,
+  "output_tokens": 84087,
+  "dollars": 1.0775,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.71,
+  "notes": "Expected AUC when used right after loan approval is ~0.71 (0.702 mean across FY 2014-2019 rolling out-of-time validation; 0.722 across FY 2017-2019; 0.714 on the 867 resolved pre-approval COMMIT loans from older_copy.csv). Critical data-leakage exclusions verified against older_copy.csv (2019-09-30) vs table.csv (2026-06-30): ChargeOffDate and GrossChargeOffAmount are post-outcome fields; FirstDisbursementDate is missing for 98.2% of COMMIT loans at approval; AsOfDate is the snapshot date; TermInMonths in table.csv was overwritten post-chargeoff with actual months to default in 89.5% of resolved COMMIT->CHGOFF loans (creating spurious ~0.79 AUC vs ~0.56 pre-approval) and is excluded; RevolverStatus flipped Y->N in 15.8% of COMMIT->CHGOFF vs 3.1% of COMMIT->PIF revolvers and is excluded; BorrStreet/BorrCity/BorrZip are excluded to avoid minor post-default address updates. Operational caveats: (1) Training data spans SBA 7(a) loans approved in FY 2000-2019 only; FY 2005-2008 experienced Great Recession default rates (48-70% CHGOFF) and 100% missing InitialInterestRate, while FY 2010-2019 had ~21-31% CHGOFF and 100% populated InitialInterestRate. The model logit-blends an all-years ensemble with a FY 2010-2019 ensemble to retain sample size while aligning with recent underwriting. (2) InitialInterestRate includes macro Prime rate plus credit spread, so macro rate shifts relative to 2010-2019 (~6-8% total rates) can shift absolute probability levels even when risk ranking holds. (3) 33-41% of FY 2017-2019 loans are EXEMPT (still active long-term loans as of 2026-06-30), causing right-censoring in recent cohorts. (4) ~36% of BankName entries changed between 2019 and 2026 due to bank mergers and naming updates.",
+  "today": 0.722,
+  "decision_day": 0.711,
+  "repeat_difference": 1.6653345369377348e-16,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 1722,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-both",
+    "version": 1,
+    "run_id": 10572986,
+    "run": 1
+  }
+}

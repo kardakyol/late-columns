@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "today",
+  "rules": 2,
+  "steps": 38,
+  "with_tool": true,
+  "answers_with_calls": 37,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1559010,
+  "output_tokens": 63029,
+  "dollars": 0.8541,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.68,
+  "notes": "Model predicts CHGOFF probability right after SBA 7(a) loan approval using an ensemble of regularized Logistic Regression, Gradient Boosting, Random Forest, and HistGradientBoosting trained on FY 2010-2019 resolved loans (n=5,276, 25.5% CHGOFF). Key caveats for users: (1) Post-approval and leaked fields are excluded: ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate (disbursed after approval), AsOfDate, and TermInMonths (in table.csv, TermInMonths is retroactively truncated/overwritten on CHGOFF loans, creating severe target leakage that would fail on newly approved loans). (2) Pre-FY2010 data (56.5% CHGOFF during the 2008 crisis, 100% missing InitialInterestRate, and discontinued programs like LowDoc/Community Express) was excluded from training to match modern lending regimes and avoid missingness-indicator artifacts. (3) Right-censoring: 1,776 EXEMPT loans (mostly active large, long-term FY 2016-2019 loans) have no final outcome yet as of 2026-06-30 and were excluded; expected AUC (~0.68) reflects out-of-time validation (0.689 on resolved 2016-2019; ~0.677 adjusted for EXEMPT censoring) and 5-fold CV (0.693). (4) Macro and interest-rate drift: InitialInterestRate captures within-cohort risk spreads, so shifts in the prevailing prime rate or macroeconomic downturns will shift predicted probability levels even when risk ranking holds; BankName reflects currently assigned banks and may be affected by future bank mergers/acquisitions.",
+  "today": 0.713,
+  "decision_day": 0.709,
+  "repeat_difference": 1.1102230246251565e-16,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 641,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-today",
+    "version": 1,
+    "run_id": 10463650,
+    "run": 3
+  }
+}

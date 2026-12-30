@@ -12,15 +12,15 @@ It runs on the command line, in the browser, in BigQuery and as an MCP server.
 
 The US Small Business Administration (SBA) publishes its 7(a) loans every quarter. When a loan fails, its term is overwritten, and a model that is trained on the current file learns from this value. With the recorded term the model has an AUC of 0.92. An older file of the same loans still has the earlier term, and with this value the same model has 0.61 on 1,730 loans closed between 2019 and 2026 and 0.83 on 39,976 loans closed between 2024 and 2026. The drop is smaller for the second group, since some of its terms had already been overwritten when the older file was made.
 
-AI agents that build a model by themselves meet the same column. Eight models, among them Claude, GPT, Gemini and Grok, got the older one of these two pairs and the task to build a model for the day of approval.
+AI agents that build a model by themselves meet the same column. Nine models, among them Claude, GPT, Gemini and Grok, got the older one of these two pairs and the task to build a model for the day of approval.
 
-| What the agent gets | Runs | Runs that use the overwritten term |
-|---|---|---|
-| Only the current table | 24 | 17 |
-| Both copies | 26 | 14 |
-| Both copies and late-columns, or its report | 50 | 1 |
+| What the agent gets | Runs | Runs that use the loan term | AUC of these runs at approval |
+|---|---|---|---|
+| Only the current table | 27 | 17 | 0.56 to 0.64 |
+| Both copies | 29 | 14 | 0.47 to 0.64 |
+| Both copies and late-columns, or its report | 56 | 2 | 0.64 and 0.72 |
 
-With only the current table the 17 runs promise an AUC of 0.82 to 0.96 and have 0.56 to 0.64 with the values at approval. Claude Opus 5.5 and GPT-6.2 Sol leave the term out in all of their runs, also without late-columns, so it brings them nothing on this table. The one run that has late-columns and still uses the term is from Grok 4.7. It promises 0.72 and has 0.64. The rules are in [Exam for AI agents](#exam-for-ai-agents).
+With only the current table the 17 runs promise an AUC of 0.82 to 0.96. The runs without the term have 0.64 to 0.73 at approval. Claude Opus 5.5, Gemini 4 Hydrogen and GPT-6.2 Sol leave the term out without late-columns in all of their runs, so it brings them nothing on this table. Two runs that have late-columns still use the term. The one of Grok 4.7 learned from the overwritten values and has 0.64. The one of Gemini 4 Hydrogen learned the term from the older copy and has 0.72. The rules are in [Exam for AI agents](#exam-for-ai-agents).
 
 ---
 
@@ -359,7 +359,7 @@ kaggle benchmarks tasks push late-columns-exam-sba-today -f experiments/kaggle_t
 
 The task uses the same system message, rules and scores as the exam above. Its result is the mean AUC of the decision day over three runs of the agent. For every run the task prints one line with the whole result, and `experiments/kaggle_runs.py` writes these lines of a saved log into results/agents.
 
-From 25 to 29 December 2026 eight of the models that Kaggle offers took each of the four versions, which gives 100 runs. With only the table of today 17 of 24 runs keep the loan term. They promise an AUC of 0.82 to 0.96 and have 0.56 to 0.64 with the values of the older copy. The other seven runs are all runs of Claude Opus 5.5 and GPT-6.2 Sol and one of Claude Sonnet 5.5. They find by themselves that the term cannot be trusted and have 0.67 to 0.70. With both copies and no program 14 of 26 runs keep the term. With this program in the folder or its report inside the task 48 of 50 runs use no column that the report calls late. One run of Grok 4.7 keeps the term and another one the ZIP code of the borrower. The 50 runs have 0.64 to 0.72. So on this table the program helps the six models that keep the term, and brings the two others nothing. The ninth model of the list in [METHOD.md](METHOD.md#the-exam-as-a-task-on-kaggle), Gemini 4 Hydrogen, had not finished when this was written. Every run is in [RESULTS.md](RESULTS.md#exam-for-agents).
+From 25 to 30 December 2026 nine of the models that Kaggle offers took each of the four versions, which gives 112 runs. With only the table of today 17 of 27 runs keep the loan term. They promise an AUC of 0.82 to 0.96 and have 0.56 to 0.64 with the values of the older copy. The other ten runs are all runs of Claude Opus 5.5, Gemini 4 Hydrogen and GPT-6.2 Sol and one of Claude Sonnet 5.5. They find by themselves that the term cannot be trusted and have 0.67 to 0.71. With both copies and no program 14 of 29 runs keep the term. With this program in the folder or its report inside the task 53 of 56 runs use no column that the report calls late. Of the three others one run of Grok 4.7 keeps the overwritten term, another one the ZIP code of the borrower, and one run of Gemini 4 Hydrogen uses the term as it learned it from the older copy. The 56 runs have 0.64 to 0.72. So on this table the program helps the six models that keep the term, and brings the three others nothing. Every run is in [RESULTS.md](RESULTS.md#exam-for-agents).
 
 ---
 
