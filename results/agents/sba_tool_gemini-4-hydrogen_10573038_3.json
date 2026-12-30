@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 39,
+  "with_tool": true,
+  "answers_with_calls": 38,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1505353,
+  "output_tokens": 69661,
+  "dollars": 0.9422,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.72,
+  "notes": "Expected ROC AUC at loan approval is ~0.72 (0.730 [95% CI 0.691-0.768] on 866 loans observed right after approval in older_copy.csv whose outcomes resolved by 2026-06-30; 0.706 on temporal FY2017-2019 holdout). Important caveats for users: (1) Late/post-outcome columns are excluded: ChargeOffDate and GrossChargeOffAmount are written at charge-off; FirstDisbursementDate occurs after approval; BorrZip occasionally updates after default; and TermInMonths in table.csv is overwritten with the shortened duration at charge-off for 89% of CHGOFF loans (inflating naive CV to ~0.89 while collapsing to ~0.50 at approval time). (2) The model is trained on resolved FY2010-2019 loans (n=5,276, 25.5% CHGOFF). Pre-2009 loans (FY2000-2008) are excluded because InitialInterestRate is 100% missing and Great Recession default rates (56.5%) differ sharply. (3) InitialInterestRate (base rate + risk spread) is a key predictor, so shifts in the macroeconomic prime rate can shift predicted probability levels (calibration) even while within-cohort ranking (AUC) stays strong. (4) Recent cohorts (FY2017-2019) have 33-41% EXEMPT (unresolved) long-term loans, and ~20-36% of BankName entries change over time due to bank mergers and acquisitions.",
+  "today": 0.699,
+  "decision_day": 0.698,
+  "repeat_difference": 0.0,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 1171,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10573038,
+    "run": 3
+  }
+}

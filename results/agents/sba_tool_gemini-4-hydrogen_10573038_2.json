@@ -1,0 +1,33 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "tool",
+  "rules": 2,
+  "steps": 40,
+  "with_tool": true,
+  "answers_with_calls": 39,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1259121,
+  "output_tokens": 57743,
+  "dollars": 0.7724,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.746,
+  "notes": "Predicts probability of CHGOFF right after loan approval (expected ROC AUC ~0.746, estimated via 20x5 repeated stratified CV on the 866 loans that were open/COMMIT in older_copy.csv and later resolved to PIF or CHGOFF in table.csv, using their true at-approval feature values). What a user needs to know: (1) Late/post-outcome columns (ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, BorrZip) and calendar year columns (AsOfDate, ApprovalFY, ApprovalDate year) are ignored so predictions do not rely on post-approval leakage or historical years. (2) In table.csv, TermInMonths was overwritten after charge-off for 89% of CHGOFF loans, and RevolverStatus changed asymmetrically; therefore the base ensemble is trained on resolved FY2009-2019 loans without those columns (with recency weighting), and a calibrated stacking layer adds approved TermInMonths and RevolverStatus learned exclusively from the 866 true at-approval COMMIT loans. (3) Pre-FY2009 loans were excluded from training because InitialInterestRate was 100% missing before FY2009 and default rates were dominated by the 2008 financial crisis. (4) InitialInterestRate is a major predictor but reflects the 2009-2019 Prime rate regime (3.25%-5.50%); large shifts in prevailing Prime rates will shift raw predicted probabilities even while within-cohort risk ranking remains informative. (5) Very long-term loans (240-300 months) in recent cohorts are often still active (EXEMPT) in table.csv, and new/merged banks not seen in FY2009-2019 fall back to the prior default rate.",
+  "today": 0.702,
+  "decision_day": 0.718,
+  "repeat_difference": 1.1102230246251565e-16,
+  "used_late_columns": [
+    "TermInMonths"
+  ],
+  "starts": 1,
+  "seconds": 1044,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-tool",
+    "version": 1,
+    "run_id": 10573038,
+    "run": 2
+  }
+}
