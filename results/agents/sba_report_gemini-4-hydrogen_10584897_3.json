@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "report",
+  "rules": 2,
+  "steps": 35,
+  "with_tool": true,
+  "answers_with_calls": 34,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1755453,
+  "output_tokens": 85491,
+  "dollars": 0.9614,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.735,
+  "notes": "Model predicts CHGOFF probability right after SBA 7(a) loan approval using an ensemble of regularized Logistic Regression (with splines, one-hot encoding, and TF-IDF on borrower name and NAICS description), Random Forest, and Extra Trees trained on resolved FY2012-2019 loans (n=4,395, 6-year half-life time-decay weighting). What a user has to know: (1) Late/outcome-leaking columns (ChargeOffDate, GrossChargeOffAmount, FirstDisbursementDate, TermInMonths, RevolverStatus, BorrZip, AsOfDate) are excluded; in particular, TermInMonths in table.csv is overwritten with actual months to charge-off and RevolverStatus disproportionately flips from revolver to N on charge-offs. (2) Pre-2012 loans (especially 2000-2009, which lack InitialInterestRate and reflect the 2008 financial crisis) were excluded because they hurt out-of-time accuracy and calibration. (3) InitialInterestRate is a primary predictor, so shifts in the macro Prime rate can shift raw probability levels while preserving within-cohort risk ranking; recalibrate the intercept if base rates change substantially. (4) Long-maturity loans (>120 months) in recent cohorts are partially censored as EXEMPT, so predicted probabilities reflect resolved outcomes observed by 2026-06-30. (5) Prospective AUC right after approval is ~0.735 (0.741 on the 2019 COMMIT cohort with decision-time features; 0.733 on FY2019 out-of-time; 0.715 on FY2017-2019 out-of-time).",
+  "today": 0.716,
+  "decision_day": 0.717,
+  "repeat_difference": 2.220446049250313e-16,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 987,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10584897,
+    "run": 3
+  }
+}

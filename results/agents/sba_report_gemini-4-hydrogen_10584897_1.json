@@ -1,0 +1,31 @@
+{
+  "pair": "sba",
+  "agent": "google/gemini-4-hydrogen",
+  "mode": "report",
+  "rules": 2,
+  "steps": 33,
+  "with_tool": true,
+  "answers_with_calls": 32,
+  "answers_with_blocks": 0,
+  "empty_answers": 0,
+  "input_tokens": 1373594,
+  "output_tokens": 87030,
+  "dollars": 0.9327,
+  "n_hidden": 866,
+  "n_bad": 197,
+  "promised": 0.715,
+  "notes": "Predicts probability of charge-off (CHGOFF) at loan approval time using only decision-date features. Late/post-outcome columns (ChargeOffDate, GrossChargeOffAmount, TermInMonths, FirstDisbursementDate, BorrZip) are excluded because TermInMonths is overwritten at charge-off in ~89% of defaults and FirstDisbursementDate is empty at approval. Trained on resolved SBA 7(a) loans from FY 2000-2019 (table.csv contains only Program='7A'), upweighting FY 2010+ (5x) and using year-residualized target encodings to account for the 2008 recession default spike (~56% CHGOFF in 2000-2009 vs ~25.5% in 2010-2019). Important caveats for users: (1) InitialInterestRate includes the prevailing market base/Prime rate (missing before FY 2009); large shifts in market interest rates relative to 2010-2019 (~6-8%) can shift predicted probability levels upward or downward while preserving within-cohort risk ranking. (2) FY 2016-2019 has ~23-33% EXEMPT (still open) loans—mostly larger, lower-rate, longer-term PLP loans—which were excluded from training. (3) BankName reflects bank mergers/reassignments over time and is normalized and heavily smoothed; ProcessingMethod and RevolverStatus accept both legacy codes and current names. Expected AUC is ~0.715 (rolling out-of-time FY 2015-2019 AUC: 0.711; pre-outcome older_copy.csv COMMIT cohort AUC: 0.731).",
+  "today": 0.708,
+  "decision_day": 0.707,
+  "repeat_difference": 2.220446049250313e-16,
+  "used_late_columns": [],
+  "starts": 1,
+  "seconds": 2134,
+  "where": {
+    "site": "kaggle",
+    "task": "late-columns-exam-sba-report",
+    "version": 1,
+    "run_id": 10584897,
+    "run": 1
+  }
+}
